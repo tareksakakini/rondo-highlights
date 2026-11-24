@@ -125,6 +125,24 @@ export const SOURCES = {
       ],
     },
   },
+  BL1: {
+    US: {
+      // No English broadcaster posts extended cuts that play in the US; both are Spanish.
+      extended: [
+        // Telemundo: ~15 min of most matches, US only (one title has "I" for "|" before Highlights).
+        { handle: '@deportes', cut: 'extended', format: /\bHighlights Bundesliga \| Jornada ?\d+/i, lang: 'es', commentary: true },
+        // NBC Sports' Spanish cuts, ~10 min, a third of the matches.
+        { handle: '@NBCSports', cut: 'extended', format: /\(En Español\) \| BUNDESLIGA HIGHLIGHTS/i, lang: 'es', commentary: true },
+      ],
+      // The Bundesliga's own English cuts: ~1 min right after the match, ~3-4 min a day or so
+      // later. The longer one wins once it is up. Their titles vary ("| Highlights | Matchday 7 –
+      // Bundesliga 2026/27", "|Highlights Matchday 1 Bundesliga 26/27"); "Bundesliga 2" is the second division.
+      short: [
+        { handle: '@bundesliga', cut: 'short', format: /\|\s*Highlights\b.*\bBundesliga(?!\s*2\b)/i, lang: 'en', commentary: true, minSec: 150 },
+        { handle: '@bundesliga', cut: 'short', format: /\|\s*Highlights\b.*\bBundesliga(?!\s*2\b)/i, lang: 'en', commentary: true },
+      ],
+    },
+  },
 };
 
 /** The registered countries of a competition (empty when it has none). */
