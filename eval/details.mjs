@@ -7,9 +7,9 @@
 //
 // Columns: home, away, season, matchday, date (kickoff, UTC), result (correct / fallback /
 // wrong / none), video link, title, length, commentary, language, hours online after kickoff,
-// chapters (Y/N: the site can auto-condense it).
+// chapters (Y/N: the site can auto-condense it; "Not read yet" where YouTube rate-limited the read).
 
-import { loadCorpus, evalComps } from './lib/corpus.mjs';
+import { loadCorpus, evalComps, corpusFile, readJson, dataBranchFile } from './lib/corpus.mjs';
 import { SOURCES } from '../scripts/sources.mjs';
 import { selectRegistry } from './lib/select.mjs';
 import { labelIndex } from './lib/labels.mjs';
@@ -26,6 +26,7 @@ const sel = selectRegistry(corpus.fixtures, corpus.uploads, { channelTitles: cor
 const from = Math.max(...Object.values(corpus.channels).map((c) => Date.parse(c.since)).filter(Number.isFinite));
 const to = Math.min(...Object.values(corpus.channels).map((c) => Date.parse(c.readAt)).filter(Number.isFinite)) - 3 * 86400e3;
 
+const chaptersRead = { ...JSON.parse(dataBranchFile('cache/chapters.json') ?? '{}'), ...readJson(corpusFile('chapters-read.json'), {}) };
 const sections = [];
 for (const cc of COUNTRIES) {
   for (const comp of evalComps()) {
@@ -47,7 +48,7 @@ for (const cc of COUNTRIES) {
           minutes: h ? (pick.condensed ? `${Math.round(corpus.condensed[h.videoId].s / 6) / 10}` : `${Math.round(h.durationSec / 6) / 10}`) : '',
           commentary: h ? (h.src?.commentary ? 'Y' : h.src ? 'N' : '?') : '', language: h ? (h.src?.commentary === false ? 'None' : LANG[h.src?.lang] ?? '') : '',
           hours_online: h ? Math.round((Date.parse(h.publishedAt) - Date.parse(f.utcDate)) / 3.6e5) / 10 : '',
-          chapters: h ? (corpus.condensed[h.videoId] ? 'Y' : 'N') : '',
+          chapters: h ? (corpus.condensed[h.videoId] ? 'Y' : chaptersRead[h.videoId] || h.kind !== 'extended' ? 'N' : 'Not read yet') : '',
         };
       });
       sections.push({ country: COUNTRY[cc] ?? cc, league: comp.short, cut: cut === 'extended' ? 'Extended' : 'Short', rows });

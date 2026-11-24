@@ -15,12 +15,14 @@
 //   median_hours_online  how long after kickoff they were published (median)
 //   languages            commentary languages of those cuts, as shares
 //   with_chapters        extended rows: how many have chapters, so the site can auto-condense them
+//   not_checked          what is still open for the row: cuts whose chapters haven't been read yet
+//                        (YouTube rate-limits the reads; npm run eval:chapters picks them up)
 // Writes eval/dashboard/selection.json as {rows, meta}; upload it to the dashboard afterwards.
 
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { loadCorpus, evalComps, EVAL_DIR } from './lib/corpus.mjs';
+import { loadCorpus, evalComps, EVAL_DIR, corpusFile, readJson, dataBranchFile } from './lib/corpus.mjs';
 import { SOURCES } from '../scripts/sources.mjs';
 import { selectRegistry } from './lib/select.mjs';
 import { labelIndex } from './lib/labels.mjs';
@@ -39,6 +41,8 @@ const reads = Object.values(corpus.channels).map((c) => Date.parse(c.readAt)).fi
 const from = Math.max(...starts);
 const to = Math.min(...reads) - 3 * 86400e3; // a match counts once its cuts have had three days to come
 const handleOf = new Map(corpus.uploads.map((u) => [u.videoId, u.handle]));
+const chaptersRead = { ...JSON.parse(dataBranchFile('cache/chapters.json') ?? '{}'), ...readJson(corpusFile('chapters-read.json'), {}) };
+const unread = (id) => !corpus.condensed[id] && !chaptersRead[id];
 const median = (xs) => { const s = [...xs].sort((a, b) => a - b); const m = s.length >> 1; return s.length % 2 ? s.at(m) : (s.at(m - 1) + s.at(m)) / 2; };
 const round1 = (x) => Math.round(x * 10) / 10;
 
@@ -48,7 +52,7 @@ for (const cc of COUNTRIES) {
     for (const cut of ['extended', 'short']) {
       const row = {
         country: COUNTRY[cc] ?? cc, country_code: cc, league: comp.short, league_code: comp.code, cut: cut === 'extended' ? 'Extended' : 'Short',
-        games_tested: null, games_correct: null, commentary_pct: null, avg_minutes: null, median_hours_online: null, languages: null, with_chapters: null,
+        games_tested: null, games_correct: null, commentary_pct: null, avg_minutes: null, median_hours_online: null, languages: null, with_chapters: null, not_checked: null,
       };
       rows.push(row);
       if (!SOURCES[comp.code]?.[cc]) continue; // no listed sources yet: keys only
@@ -57,9 +61,11 @@ for (const cc of COUNTRIES) {
         .filter((f) => f.status === 'FINISHED' && !isExcludedMatch(f))
         .filter((f) => { const k = Date.parse(f.utcDate); return k >= from && k <= to; });
       const correct = [];
+      let open = 0; // extended: correct cuts with chapters unread; short: games on an extended fallback whose chapters are unread
       for (const f of fixtures) {
         // Short: a real short cut, or the key moments of an extended cut (auto-condense).
         const pick = selection.pick(comp.code, f.id, cc, cut, cut === 'short' ? corpus.condensed : null);
+        if (cut === 'short' && pick && pick.h.kind === 'extended' && !pick.condensed && unread(pick.h.videoId)) open++;
         if (!pick || (pick.h.kind !== cut && !pick.condensed)) continue;
         if (!labels.verdict(pick.h.videoId, `${comp.code}:${f.id}`)?.ok) continue;
         correct.push({ h: pick.h, f, sec: pick.condensed ? corpus.condensed[pick.h.videoId].s : pick.h.durationSec });
@@ -74,6 +80,14 @@ for (const cc of COUNTRIES) {
         median_hours_online: correct.length ? round1(median(correct.map(({ h, f }) => (Date.parse(h.publishedAt) - Date.parse(f.utcDate)) / 3.6e6))) : null,
         languages: correct.length ? [...langs].sort((a, b) => b[1] - a[1]).map(([l, n]) => `${l} ${Math.round((100 * n) / correct.length)}%`).join(', ') : null,
         with_chapters: cut === 'extended' ? correct.filter(({ h }) => corpus.condensed[h.videoId]).length : null,
+        not_checked: (() => {
+          if (cut === 'extended') open = correct.filter(({ h }) => unread(h.videoId)).length;
+          if (!open) return 'Nothing';
+          const chans = [...new Set(correct.map(({ h }) => h).filter((h) => unread(h.videoId)).map((h) => corpus.channels[handleOf.get(h.videoId)]?.title ?? handleOf.get(h.videoId)).filter(Boolean))];
+          return cut === 'extended'
+            ? `Chapters of ${open} cut${open > 1 ? 's' : ''} not read yet${chans.length ? ` (${chans.join(', ')})` : ''}: YouTube rate-limited the reads, so with chapters may rise by up to ${open}`
+            : `${open} game${open > 1 ? 's' : ''} fall back to an extended cut whose chapters aren't read yet: key moments may be possible`;
+        })(),
       });
     }
   }
