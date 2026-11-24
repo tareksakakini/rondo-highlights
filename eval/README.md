@@ -29,6 +29,7 @@ npm run eval:mine                             # known-bad videos from the data b
 npm run eval:sources -- --comp=PL --country=US   # per listed source: coverage, embedding, length
 npm run eval:export                           # the scorecard table: one row per country, league and cut
 npm run eval:chapters                         # read chapters of listed extended cuts (YouTube rate-limits after ~25-150 pages)
+npm run eval:embed -- --country=US            # selected videos to test-play on the site (3 per untested channel)
 ```
 
 ## The scorecard and the rules doc
@@ -47,6 +48,11 @@ After a change to `scripts/sources.mjs`, run `npm run eval:export`, upload
 new `/_blob/<id>` with a fresh `updated` date, and update the rows in the rules doc.
 `eval/dashboard/page.html` is a copy of the scorecard's page. The scorecard's "Not yet checked" column (and "Not read yet" in the test results doc) shows
 checks that haven't run yet, such as chapter reads YouTube rate-limited; rerun `eval:chapters` later to clear them.
+
+Embedding: YouTube's flags and region lists are in the corpus, but a channel can still refuse
+to play in other sites (LALIGA in the US). `eval:embed` lists a few selected videos per channel;
+run them with `eval/embed-check.browser.js` in the console of the live site, from that country,
+and add the results to `embed-checks.jsonl`. Untested or refused channels show in the scorecard.
 
 ## Columns
 

@@ -16,7 +16,9 @@
 //   languages            commentary languages of those cuts, as shares
 //   with_chapters        extended rows: how many have chapters, so the site can auto-condense them
 //   not_checked          what is still open for the row: cuts whose chapters haven't been read yet
-//                        (YouTube rate-limits the reads; npm run eval:chapters picks them up)
+//                        (YouTube rate-limits the reads; npm run eval:chapters picks them up), and
+//                        channels whose videos haven't been test-played on the site from that country
+//                        (npm run eval:embed + eval/embed-check.browser.js)
 // Writes eval/dashboard/selection.json as {rows, meta}; upload it to the dashboard afterwards.
 
 import fs from 'node:fs';
@@ -26,6 +28,7 @@ import { loadCorpus, evalComps, EVAL_DIR, corpusFile, readJson, dataBranchFile }
 import { SOURCES } from '../scripts/sources.mjs';
 import { selectRegistry } from './lib/select.mjs';
 import { labelIndex } from './lib/labels.mjs';
+import { embedChecks } from './lib/embeds.mjs';
 import { isExcludedMatch } from '../scripts/lib/excluded.mjs';
 
 const args = Object.fromEntries(process.argv.slice(2).map((a) => { const i = a.indexOf('='); return i < 0 ? [a.replace(/^--/, ''), true] : [a.slice(2, i), a.slice(i + 1)]; }));
@@ -43,6 +46,7 @@ const to = Math.min(...reads) - 3 * 86400e3; // a match counts once its cuts hav
 const handleOf = new Map(corpus.uploads.map((u) => [u.videoId, u.handle]));
 const chaptersRead = { ...JSON.parse(dataBranchFile('cache/chapters.json') ?? '{}'), ...readJson(corpusFile('chapters-read.json'), {}) };
 const unread = (id) => !corpus.condensed[id] && !chaptersRead[id];
+const embeds = embedChecks();
 const median = (xs) => { const s = [...xs].sort((a, b) => a - b); const m = s.length >> 1; return s.length % 2 ? s.at(m) : (s.at(m - 1) + s.at(m)) / 2; };
 const round1 = (x) => Math.round(x * 10) / 10;
 
@@ -81,12 +85,21 @@ for (const cc of COUNTRIES) {
         languages: correct.length ? [...langs].sort((a, b) => b[1] - a[1]).map(([l, n]) => `${l} ${Math.round((100 * n) / correct.length)}%`).join(', ') : null,
         with_chapters: cut === 'extended' ? correct.filter(({ h }) => corpus.condensed[h.videoId]).length : null,
         not_checked: (() => {
+          const parts = [];
           if (cut === 'extended') open = correct.filter(({ h }) => unread(h.videoId)).length;
-          if (!open) return 'Nothing';
-          const chans = [...new Set(correct.map(({ h }) => h).filter((h) => unread(h.videoId)).map((h) => corpus.channels[handleOf.get(h.videoId)]?.title ?? handleOf.get(h.videoId)).filter(Boolean))];
-          return cut === 'extended'
-            ? `Chapters of ${open} cut${open > 1 ? 's' : ''} not read yet${chans.length ? ` (${chans.join(', ')})` : ''}: YouTube rate-limited the reads, so with chapters may rise by up to ${open}`
-            : `${open} game${open > 1 ? 's' : ''} fall back to an extended cut whose chapters aren't read yet: key moments may be possible`;
+          if (open) {
+            const chans = [...new Set(correct.map(({ h }) => h).filter((h) => unread(h.videoId)).map((h) => corpus.channels[handleOf.get(h.videoId)]?.title ?? handleOf.get(h.videoId)).filter(Boolean))];
+            parts.push(cut === 'extended'
+              ? `Chapters of ${open} cut${open > 1 ? 's' : ''} not read yet${chans.length ? ` (${chans.join(', ')})` : ''}: YouTube rate-limited the reads, so with chapters may rise by up to ${open}`
+              : `${open} game${open > 1 ? 's' : ''} fall back to an extended cut whose chapters aren't read yet: key moments may be possible`);
+          }
+          const handles = [...new Set(correct.map(({ h }) => handleOf.get(h.videoId)))];
+          const untested = handles.filter((x) => !embeds.get(`${cc} ${x}`)?.plays && !embeds.get(`${cc} ${x}`)?.refused);
+          const refused = handles.filter((x) => embeds.get(`${cc} ${x}`)?.refused);
+          const name = (x) => corpus.channels[x]?.title ?? x;
+          if (refused.length) parts.push(`Embedding refused on the site in ${cc} for ${refused.map(name).join(', ')}`);
+          if (untested.length) parts.push(`Embedding not test-played in ${cc} for ${untested.length} of ${handles.length} channels (${untested.map(name).join(', ')})`);
+          return parts.length ? parts.join('; ') : 'Nothing';
         })(),
       });
     }

@@ -26,6 +26,7 @@
     "eval:review": "node eval/review.mjs",
     "eval:sources": "node eval/sources-report.mjs",
     "eval:export": "node eval/export.mjs",
+    "eval:embed": "node eval/embed-sample.mjs",
     "eval:details": "node eval/details.mjs",
     "eval:chapters": "node eval/chapters.mjs"
   },
