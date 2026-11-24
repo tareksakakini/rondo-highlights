@@ -37,7 +37,7 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { COMPETITIONS, MATCH_WINDOW_HOURS, DEFAULT_LOOKBACK_DAYS, MAX_PAGES_PER_CHANNEL } from './config.mjs';
-import { withEmbedBlocks, looksLikeMatchHighlight, highlightLength, matchVideosToFixtures, buildCompetition, detectComps, indexFor } from './lib/match.mjs';
+import { withEmbedBlocks, looksLikeMatchHighlight, highlightLength, matchVideosToFixtures, buildCompetition, indexFor, titleCandidate } from './lib/match.mjs';
 import { makeRegistry, buildFromVideos } from './lib/videos.mjs';
 import { writeDataset, readPrevious, readIndex } from './lib/output.mjs';
 import { toFixtures } from './lib/highlightly.mjs';
@@ -311,12 +311,7 @@ async function collectCandidates(comp, sinceMs, YT, maxPages) {
     if (!info) { log(`  ! ${ch.handle}: handle not found, skipped`); continue; }
     const uploads = await recentUploads(info, since, YT, maxPages);
     readThisRun.add(ch.handle);
-    const must = ch.mustMatch ? new RegExp(ch.mustMatch, 'i') : null;
-    const keep = uploads.filter((u) => {
-      if (!looksLikeMatchHighlight(u.title, { fixtures: comp.source !== 'videos', channelId: info.id }) || (must && !must.test(u.title))) return false;
-      const hints = detectComps(u.title);
-      return !hints.size || hints.has(comp.code);
-    });
+    const keep = uploads.filter((u) => titleCandidate(comp, ch, info.id, u.title));
     if (keep.length) log(`  ${info.title.slice(0, 30).padEnd(30)} ${String(uploads.length).padStart(4)} uploads → ${keep.length} candidates`);
     for (const u of keep) candidates.push({ ...u, channel: info.title, channelId: info.id, priority, tier: ch.tier });
   }

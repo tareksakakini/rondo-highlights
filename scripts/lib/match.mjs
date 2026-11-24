@@ -279,6 +279,18 @@ export function looksLikeMatchHighlight(title, { fixtures = false, channelId } =
   return !QUOTE_OPEN_RE.test(t) && (INLINE_SCORE_RE.test(t) || PAREN_SCORE_RE.test(t));
 }
 
+/**
+ * Title-only test for one channel of one competition: does this upload go on to the matcher?
+ * `ch` is the channel's entry in config (its `mustMatch`), `channelId` its YouTube id. A title
+ * that names another competition is left to that one. Shared by ingest and the eval.
+ */
+export function titleCandidate(comp, ch, channelId, title) {
+  if (!looksLikeMatchHighlight(title, { fixtures: comp.source !== 'videos', channelId })) return false;
+  if (ch.mustMatch && !new RegExp(ch.mustMatch, 'i').test(title)) return false;
+  const hints = detectComps(title);
+  return !hints.size || hints.has(comp.code);
+}
+
 /** True when a title gets past looksLikeMatchHighlight only on an inline scoreline. */
 const scorelineOnly = (title, channelId) => {
   const t = deaccent(title);
