@@ -50,10 +50,10 @@
    "cut": "Short",
    "games_tested": 120,
    "games_correct": 118,
-   "commentary_pct": 25,
-   "avg_minutes": 3.1,
-   "median_hours_online": 3.8,
-   "languages": "No commentary 75%, English 25%",
+   "commentary_pct": 0,
+   "avg_minutes": 3,
+   "median_hours_online": 4.5,
+   "languages": "No commentary 100%",
    "with_chapters": null
   },
   {

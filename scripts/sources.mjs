@@ -104,9 +104,9 @@ export const SOURCES = {
         // ESPN Deportes: a ~12-16 min Spanish cut, US and Latin America; its studio shows end "| La Liga al Día".
         { handle: '@espndeportes', cut: 'extended', format: /\| (Resumen \| )?La ?Liga\s*$/i, lang: 'es', commentary: true, minSec: 360 },
       ],
-      // The clubs' summaries have no commentary, so the key moments of a commentary cut come first.
-      // LALIGA's own channel (with commentary) refuses embeds in the US.
-      short: [{ autoCondense: true }, ...PD_CLUBS],
+      // The clubs' summaries have no commentary (LALIGA's own, with commentary, refuses embeds in
+      // the US). A real short cut still beats key moments, which fill in for Barcelona and Rayo.
+      short: PD_CLUBS,
     },
   },
 };
