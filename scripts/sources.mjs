@@ -59,6 +59,17 @@ const PL_CLUBS = [
 // La Liga club channels, checked 2026-11-24: they re-post LALIGA's ~3 min summary WITHOUT
 // commentary (audio measured on Alavés, Getafe, Sevilla, Real Madrid and Real Sociedad; the rest
 // post the same summary). Barcelona and Rayo Vallecano post no La Liga cuts.
+// Ligue 1 clubs whose own summaries play in the US (the Ligue 1 channel refuses embeds there).
+// Lyon, Lille, Monaco and PSG post 8-13 min cuts, which count as extended; beIN already covers that slot.
+const FL1_CLUB = (handle, team, short, { lang = null, commentary = false } = {}) => ({ handle, team, cut: 'short', format: short, lang, commentary });
+const FL1_CLUBS = [
+  FL1_CLUB('@ogcnice', 'OGC Nice', /^R[ée]sum[ée]\s*:/i, { lang: 'fr', commentary: true }),
+  FL1_CLUB('@OM_Officiel', 'Olympique de Marseille', /^[^:|]*\b\d{1,2}-\d{1,2}\b[^:|]*\s[:|]\s(?!.*\b(?:conf[ée]rence|r[ée]action|interview|coulisses|vestiaire|avant-match)\b)/i, { lang: 'fr', commentary: true }),
+  FL1_CLUB('@ToulouseFC', 'Toulouse FC', /^Le r[ée]sum[ée] vid[ée]o de/i),
+  FL1_CLUB('@ParisFC', 'Paris FC', /r[ée]sum[ée]/i),
+  FL1_CLUB('@ESTAC', 'ES Troyes AC', /:\s*R[ée]sum[ée] (?:du match|de la rencontre)/i),
+];
+
 const PD_CLUB = (handle, team, short) => ({ handle, team, cut: 'short', format: short, lang: null, commentary: false });
 const PD_CLUBS = [
   PD_CLUB('@deportivoalaves1921', 'Deportivo Alavés', /^RESUMEN \|/i),
@@ -141,6 +152,19 @@ export const SOURCES = {
         { handle: '@bundesliga', cut: 'short', format: /\|\s*Highlights\b.*\bBundesliga(?!\s*2\b)/i, lang: 'en', commentary: true, minSec: 150 },
         { handle: '@bundesliga', cut: 'short', format: /\|\s*Highlights\b.*\bBundesliga(?!\s*2\b)/i, lang: 'en', commentary: true },
       ],
+    },
+  },
+  FL1: {
+    US: {
+      // beIN holds the US rights: a ~12 min English cut of every match, and for about a third
+      // of them (the bigger games) a ~20 min "EXTENDED HIGHLIGHTS" cut as well.
+      extended: [
+        { handle: '@beINSPORTSUSA', cut: 'extended', format: /^(?!.*EXTENDED).*\bvs\b.*\| HIGHLIGHTS(?: \|)? Ligue 1\b/i, lang: 'en', commentary: true },
+        { handle: '@beINSPORTSUSA', cut: 'extended', format: /\| EXTENDED HIGHLIGHTS(?: \|)? Ligue 1\b/i, lang: 'en', commentary: true },
+      ],
+      // Ligue 1's own English summary refuses embeds in the US (error 150, checked 2026-11-24), so
+      // the short slot is the clubs' French summaries, then an English beIN cut's key moments.
+      short: FL1_CLUBS,
     },
   },
 };

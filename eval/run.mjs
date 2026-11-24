@@ -17,6 +17,7 @@
 //   pool✗    labelled-wrong videos anywhere in what plays there (a visitor can switch cuts)
 //   missed   labelled highlights of the match that play there but weren't selected (recall)
 
+import { EMBED_BLOCKED } from '../scripts/config.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { loadCorpus, EVAL_DIR, readJson, evalComps } from './lib/corpus.mjs';
@@ -186,6 +187,7 @@ if (args.save) {
 if (args.against) {
   const base = readJson(path.join(OUT_DIR, `${args.against}.json`));
   if (!base) throw new Error(`No eval/out/${args.against}.json`);
+  const channelOf = new Map(corpus.uploads.map((u) => [u.videoId, u.channelId]));
   const verdictOf = (key, pick) => (pick ? labels.verdict(pick.replace(/~$/, ''), key) : null);
   const changes = { better: [], worse: [], swapped: [], unjudged: [] };
   for (const [key, m] of Object.entries(perMatch)) {
@@ -193,14 +195,16 @@ if (args.against) {
     if (!b) continue;
     for (const cc of COUNTRIES) {
       for (const slot of ['short', 'ext']) {
-        const was = b.countries[cc]?.[slot] ?? null;
+        // A saved pick from a channel now known to refuse embeds in that country never played there.
+        const saved = b.countries[cc]?.[slot] ?? null;
+        const was = saved && (EMBED_BLOCKED[channelOf.get(saved.replace(/~$/, ''))] ?? []).includes(cc) ? null : saved;
         const now = m.countries[cc]?.[slot] ?? null;
-        if (was === now) continue;
+        if (saved === now) continue;
         const vw = verdictOf(key, was);
         const vn = verdictOf(key, now);
         const good = (v, p) => (p ? (v ? (v.ok ? 2 : 0) : 1) : 0); // labelled ok 2, unlabelled 1, wrong or nothing 0
         const d = good(vn, now) - good(vw, was);
-        const line = `${key} ${m.name} ${cc} ${slot}: ${was ?? '—'} → ${now ?? '—'}${now ? `  ${titleOf.get(now.replace(/~$/, ''))?.title ?? ''}` : ''}`;
+        const line = `${key} ${m.name} ${cc} ${slot}: ${saved ?? '—'}${saved && !was ? ' (refuses embeds there)' : ''} → ${now ?? '—'}${now ? `  ${titleOf.get(now.replace(/~$/, ''))?.title ?? ''}` : ''}`;
         // Worse = the new pick is labelled wrong, or a labelled-good pick gave way to nothing or to a
         // fallback of the other cut. A new pick nobody has labelled yet is only "changed".
         const lost = vw?.ok && (!now || vn?.ok === false);

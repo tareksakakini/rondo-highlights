@@ -168,5 +168,5 @@ export const MAX_PAGES_PER_CHANNEL = 12;
 export const EMBED_BLOCKED = {
   UCpcTrCXblq78GZrTUTLWeBw: ['US'], // FIFA: World Cup 2026 highlights (checked 2026-09-28)
   'UCTv-XvfzLX3i4IGWAm4sbmA': ['US'], // LALIGA EA SPORTS: every match summary (checked 2026-10-27)
-  UCQsH5XtIc9hONE1BQjucM0g: ['DE'], // Ligue 1 McDonald's: every match summary (checked 2026-11-24)
+  UCQsH5XtIc9hONE1BQjucM0g: ['DE', 'US'], // Ligue 1 McDonald's: every match summary (DE and US checked 2026-11-24)
 };
