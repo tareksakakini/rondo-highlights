@@ -46,8 +46,8 @@ for (const cut of ['extended', 'short']) {
   }
 }
 
-if (args.json) { console.log(JSON.stringify({ comp: CODE, country: CC, matches: fixtures.length, until: new Date(until).toISOString().slice(0, 10), rows }, null, 1)); process.exit(0); }
-console.log(`${CODE} · ${CC} · ${fixtures.length} finished matches to ${new Date(until).toISOString().slice(0, 10)}\n`);
-for (const r of rows) {
+if (args.json) console.log(JSON.stringify({ comp: CODE, country: CC, matches: fixtures.length, until: new Date(until).toISOString().slice(0, 10), rows }, null, 1));
+else console.log(`${CODE} · ${CC} · ${fixtures.length} finished matches to ${new Date(until).toISOString().slice(0, 10)}\n`);
+for (const r of args.json ? [] : rows) {
   console.log(`${r.cut.padEnd(9)}${String(r.rank).padStart(2)}  ${r.handle.padEnd(22)} ${String(r.lang ?? '-').padEnd(3)} posted ${String(r.posted).padStart(3)}  embeds ${String(r.embeds).padStart(3)}  plays ${String(r.plays).padStart(3)}/${String(r.of).padEnd(4)} ${r.minLow ?? '-'}–${r.minHigh ?? '-'} min (median ${r.minMedian ?? '-'})  chapters ${r.chapters}/${r.cuts}`);
 }

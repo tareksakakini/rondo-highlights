@@ -1,0 +1,522 @@
+<meta name="dash-one-writer">
+<meta name="dash-form" content="dashboard">
+<style>
+  .sq { display: grid; gap: var(--cds-gap-xl); color: var(--color-fg); font-family: var(--font-anthropic-sans); }
+  .sq-head { display: grid; gap: var(--cds-gap-sm); }
+  .sq-title { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: var(--cds-font-size-title); margin: 0; text-wrap: balance; }
+  .sq-lede { margin: 0; max-width: 72ch; line-height: 1.5; }
+  .sq-controls { display: flex; flex-wrap: wrap; align-items: center; gap: var(--cds-gap-sm); font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+  .sq-controls label { display: flex; align-items: center; gap: var(--cds-gap-xs); }
+  .sq-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: var(--cds-gap-md); }
+  .sq-tile { display: grid; align-content: start; gap: var(--cds-gap-xs); min-width: 0; padding: var(--cds-pad-lg); background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); }
+  .sq-tile h3, .sq-fig figcaption { margin: 0; font-size: var(--cds-font-size-caption); font-weight: var(--cds-font-weight-medium); color: var(--color-fg-muted); }
+  .sq-big { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: 2.25rem; line-height: 1.1; font-variant-numeric: tabular-nums; }
+  .sq-sub { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); font-variant-numeric: tabular-nums; }
+  .sq-good { color: var(--color-ok); }
+  .sq-bad { color: var(--color-bad); }
+  .sq-flat { color: var(--color-fg-muted); }
+  .sq-section { display: grid; gap: var(--cds-gap-sm); min-width: 0; }
+  .sq-section h2 { margin: 0; font-size: var(--cds-font-size-heading); font-weight: var(--cds-font-weight-medium); }
+  .sq-note { margin: 0; max-width: 72ch; font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); line-height: 1.45; }
+  .sq-trends { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: var(--cds-gap-md); }
+  .sq-fig { margin: 0; display: grid; gap: var(--cds-gap-xs); min-width: 0; padding: var(--cds-pad-md); background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); }
+  .sq-chart { position: relative; min-height: 168px; }
+  .sq-chart svg { display: block; overflow: visible; }
+  .sq-chart text { font-size: var(--cds-font-size-caption); fill: var(--cds-text-secondary); font-variant-numeric: tabular-nums; }
+  .sq-chart .sq-val { fill: var(--color-fg); }
+  .sq-tip { position: absolute; z-index: 2; pointer-events: none; padding: 6px 8px; font-size: var(--cds-font-size-caption); white-space: nowrap; color: var(--color-fg); background: var(--cds-surface-popover); border: 1px solid var(--cds-border); border-radius: var(--cds-radius); box-shadow: var(--cds-shadow-popover); }
+  .sq-tip span { color: var(--cds-text-secondary); }
+  .sq-scroll { overflow-x: auto; min-width: 0; }
+  .sq-table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+  .sq-table th, .sq-table td { padding: 7px 10px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--color-border-line); }
+  .sq-table thead th { font-size: var(--cds-font-size-caption); font-weight: var(--cds-font-weight-medium); color: var(--color-fg-muted); white-space: nowrap; }
+  .sq-table .sq-n { text-align: right; white-space: nowrap; }
+  .sq-table tbody th { font-weight: var(--cds-font-weight-medium); white-space: nowrap; }
+  .sq-grid tbody tr { cursor: pointer; }
+  .sq-grid tbody tr:hover, .sq-grid tbody tr:focus-visible { background: color-mix(in srgb, var(--color-fg) 5%, transparent); outline: none; }
+  .sq-grid tbody tr[aria-selected="true"] { background: color-mix(in srgb, var(--color-fg) 8%, transparent); }
+  .sq-cell { display: grid; gap: 3px; min-width: 9.5rem; }
+  .sq-chip { justify-self: start; padding: 1px 8px; border-radius: 999px; font-size: var(--cds-font-size-caption); border: 1px solid var(--color-border-line); color: var(--color-fg-muted); }
+  .sq-chip.sq-on { color: var(--color-fg); border-color: color-mix(in srgb, var(--color-ok) 55%, transparent); background: color-mix(in srgb, var(--color-ok) 14%, transparent); }
+  .sq-line { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+  .sq-line b { font-weight: var(--cds-font-weight-medium); color: var(--color-fg); }
+  .sq-empty { margin: 0; padding: var(--cds-pad-md); font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); border: 1px dashed var(--color-border-line); border-radius: var(--cds-radius); }
+  .sq-defs { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+  .sq-defs summary { cursor: pointer; color: var(--color-fg); }
+  .sq-defs dl { display: grid; grid-template-columns: minmax(9rem, max-content) 1fr; gap: 6px 16px; margin: var(--cds-gap-sm) 0 0; }
+  .sq-defs dt { color: var(--color-fg); }
+  .sq-defs dd { margin: 0; }
+  .sq-a { color: inherit; }
+  @media (max-width: 520px) { .sq-defs dl { grid-template-columns: 1fr; } .sq-defs dd { margin-bottom: 6px; } }
+</style>
+
+<div class="sq">
+  <header class="sq-head" id="overview">
+    <h1 class="sq-title">Highlight Selection Scorecard</h1>
+    <p class="sq-lede" id="takeaway">In <b data-draw="t-country">—</b>, the latest run (<span data-draw="t-run">—</span>) picks <b data-draw="t-wrong">—</b> wrong videos; the run before picked <b data-draw="t-prev">—</b>. <b data-draw="t-src">—</b> of <b data-draw="t-comps">—</b> competitions there pick from listed sources.</p>
+    <div class="sq-controls">
+      <label for="sq-country">Visitor country <select id="sq-country" class="dash-select" data-draw="country-select" data-source="runs" aria-label="Visitor country"></select></label>
+      <span>Each run replays the season so far (matches from mid-August) against hand-checked labels.</span>
+    </div>
+  </header>
+
+  <section class="sq-tiles" id="headline" aria-label="Latest run against the run before">
+    <div class="sq-tile" id="tile-wrong">
+      <h3>Wrong picks</h3>
+      <div class="sq-big" data-draw="k-wrong">—</div>
+      <div class="sq-sub" data-draw="k-wrong-sub">—</div>
+    </div>
+    <div class="sq-tile" id="tile-reach">
+      <h3>Wrong videos within reach</h3>
+      <div class="sq-big" data-draw="k-reach">—</div>
+      <div class="sq-sub" data-draw="k-reach-sub">—</div>
+    </div>
+    <div class="sq-tile" id="tile-short">
+      <h3>Matches with a short cut</h3>
+      <div class="sq-big" data-draw="k-short">—</div>
+      <div class="sq-sub" data-draw="k-short-sub">—</div>
+    </div>
+    <div class="sq-tile" id="tile-ext">
+      <h3>Matches with an extended cut</h3>
+      <div class="sq-big" data-draw="k-ext">—</div>
+      <div class="sq-sub" data-draw="k-ext-sub">—</div>
+    </div>
+    <div class="sq-tile" id="tile-sources">
+      <h3>Competitions on listed sources</h3>
+      <div class="sq-big" data-draw="k-src">—</div>
+      <div class="sq-sub" data-draw="k-src-sub">—</div>
+    </div>
+  </section>
+
+  <section class="sq-section" id="trend">
+    <h2>Run by run</h2>
+    <p class="sq-note">Every run measures all competitions for the visitor country, so a change in one league shows up here. Lower is better on the left two, higher on the right.</p>
+    <div class="sq-trends">
+      <figure class="sq-fig" id="fig-wrong"><figcaption>Wrong picks</figcaption><div class="sq-chart" data-draw="trend-wrong" data-source="totals"></div></figure>
+      <figure class="sq-fig" id="fig-reach"><figcaption>Wrong videos within reach</figcaption><div class="sq-chart" data-draw="trend-reach" data-source="totals"></div></figure>
+      <figure class="sq-fig" id="fig-short"><figcaption>Matches with a short cut or key moments (%)</figcaption><div class="sq-chart" data-draw="trend-short" data-source="totals"></div></figure>
+    </div>
+  </section>
+
+  <section class="sq-section" id="grid">
+    <h2>Competitions × countries, latest run</h2>
+    <p class="sq-note">Listed sources = the ranked channels and title formats chosen for that pair. Matcher = today's keyword matcher. Pick a row to see its sources below.</p>
+    <div class="sq-scroll">
+      <table class="sq-table sq-grid" data-draw="grid"></table>
+    </div>
+  </section>
+
+  <section class="sq-section" id="sources">
+    <h2>Listed sources: <span data-draw="src-pair">—</span></h2>
+    <p class="sq-note">In rank order for each cut. A club's channel counts only its own matches; "Plays here" is the matches whose cut embeds and isn't blocked in this country.</p>
+    <p class="sq-empty" id="src-empty" hidden>No sources are listed for this competition and country yet, so today's matcher picks its videos.</p>
+    <div class="sq-scroll" id="src-wrap">
+      <table class="sq-table" data-source="sources" data-row-key="competition,country,cut,rank">
+        <thead>
+          <tr>
+            <th data-field="cut">Cut</th>
+            <th class="sq-n" data-field="rank">Rank</th>
+            <th data-field="channel">Channel</th>
+            <th data-field="club">Club</th>
+            <th data-field="language">Commentary</th>
+            <th class="sq-n" data-field="plays_here">Plays here</th>
+            <th class="sq-n" data-field="matches">Matches</th>
+            <th class="sq-n" data-field="posted">Posted</th>
+            <th class="sq-n" data-field="embeddable">Embeddable</th>
+            <th class="sq-n" data-field="minutes_median">Median min</th>
+            <th class="sq-n" data-field="with_chapters">With chapters</th>
+          </tr>
+        </thead>
+        <tbody data-draw="src-body"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="sq-section" id="issues">
+    <h2>Wrong videos still live, <span data-draw="iss-country">—</span></h2>
+    <p class="sq-note">From the latest run. Picked = what plays by default; within reach = a visitor can switch to it. Each one is a labelled case the next change has to fix without breaking another.</p>
+    <p class="sq-empty" id="iss-empty" hidden>No wrong videos in the latest run for this country.</p>
+    <div class="sq-scroll">
+      <table class="sq-table" data-source="issues" data-row-key="country,key,video_id">
+        <thead>
+          <tr>
+            <th data-field="competition_name">Competition</th>
+            <th data-field="match">Match</th>
+            <th data-field="kickoff">Date</th>
+            <th data-field="seen_as">Seen as</th>
+            <th data-field="why">What it is</th>
+            <th data-field="title">Video</th>
+            <th data-field="channel">Channel</th>
+          </tr>
+        </thead>
+        <tbody data-draw="iss-body"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="sq-section" id="runs">
+    <h2>Run log</h2>
+    <div class="sq-scroll">
+      <table class="sq-table" data-source="runlog" data-row-key="run">
+        <thead>
+          <tr>
+            <th class="sq-n" data-field="run_seq">Run</th>
+            <th data-field="run_date">Date</th>
+            <th data-field="run_label">What changed</th>
+            <th data-field="run_note">Details</th>
+            <th class="sq-n" data-field="pairs_on_sources">Pairs on sources</th>
+            <th class="sq-n" data-field="labels">Labels</th>
+            <th data-field="matches_window">Matches</th>
+          </tr>
+        </thead>
+        <tbody data-draw="log-body"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <details class="sq-defs" id="definitions">
+    <summary>What the numbers mean</summary>
+    <dl>
+      <dt>Wrong pick</dt><dd>A video the site would play for a match, in its short or extended slot, that the labels say isn't that match's highlights: an interview, a cam, a women's or youth game, another match.</dd>
+      <dt>Within reach</dt><dd>A wrong video among everything that plays for the match in that country, picked or not: a visitor can switch to it.</dd>
+      <dt>Short cut</dt><dd>A real short cut plays, or the key moments of an extended cut with chapters (auto-condense).</dd>
+      <dt>Extended cut</dt><dd>A real extended cut plays in that country.</dd>
+      <dt>Listed sources</dt><dd>For a competition and country: ranked channels, each with the title format of its highlights. Only titles that fit get in.</dd>
+      <dt>Labels</dt><dd>Videos marked as a match's highlights, or not and why. Most were checked by Claude from titles and descriptions; the rest come from fixes in the site's history.</dd>
+    </dl>
+  </details>
+</div>
+
+<script>
+  const SQ = (window.SQ = window.SQ || {});
+  const num = d3.format(',');
+  const regionName = (() => { try { const n = new Intl.DisplayNames(['en'], { type: 'region' }); return (cc) => n.of(cc) || cc; } catch { return (cc) => cc; } })();
+  const enc = encodeURIComponent;
+
+  dash.calc('totals', {
+    inputs: ['runs'],
+    title: 'Run totals per country',
+    description: 'Each run added up over its competitions for one visitor country, with the change since that country\'s previous run.',
+    fn: (runs) => {
+      const by = new Map();
+      for (const r of runs) {
+        const k = `${r.run}|${r.country}`;
+        if (!by.has(k)) by.set(k, { run: r.run, run_seq: Number(r.run_seq), run_label: r.run_label, run_date: r.run_date, country: r.country, competitions: 0, on_sources: 0, matches: 0, picks: 0, wrong_picks: 0, wrong_in_reach: 0, short_or_condensed: 0, extended_cut: 0 });
+        const t = by.get(k);
+        t.competitions += 1;
+        if (r.method === 'sources') t.on_sources += 1;
+        for (const f of ['matches', 'picks', 'wrong_picks', 'wrong_in_reach', 'short_or_condensed', 'extended_cut']) t[f] += Number(r[f]) || 0;
+      }
+      const rows = [...by.values()].sort((a, b) => a.run_seq - b.run_seq);
+      const last = new Map();
+      for (const t of rows) {
+        t.short_share = t.matches ? Math.round((1000 * t.short_or_condensed) / t.matches) / 10 : null;
+        t.extended_share = t.matches ? Math.round((1000 * t.extended_cut) / t.matches) / 10 : null;
+        const p = last.get(t.country);
+        t.change_wrong = p ? t.wrong_picks - p.wrong_picks : null;
+        t.change_in_reach = p ? t.wrong_in_reach - p.wrong_in_reach : null;
+        t.change_short = p ? Math.round(10 * (t.short_share - p.short_share)) / 10 : null;
+        t.change_extended = p ? Math.round(10 * (t.extended_share - p.extended_share)) / 10 : null;
+        t.change_on_sources = p ? t.on_sources - p.on_sources : null;
+        t.previous_wrong = p ? p.wrong_picks : null;
+        last.set(t.country, t);
+      }
+      return rows;
+    },
+  });
+
+  dash.calc('pairs', {
+    inputs: ['runs'],
+    title: 'Competition × country, with shares',
+    description: 'Each run\'s row for a competition and country, with its short and extended shares of matches and the change in wrong picks since the previous run.',
+    fn: (runs) => {
+      const last = new Map();
+      return [...runs].sort((a, b) => Number(a.run_seq) - Number(b.run_seq)).map((r) => {
+        const k = `${r.competition}|${r.country}`;
+        const p = last.get(k);
+        const row = {
+          run: r.run, run_seq: Number(r.run_seq), competition: r.competition, competition_name: r.competition_name, country: r.country, method: r.method,
+          matches: Number(r.matches), wrong_picks: Number(r.wrong_picks), wrong_in_reach: Number(r.wrong_in_reach),
+          short_share: r.matches ? Math.round((1000 * r.short_or_condensed) / r.matches) / 10 : null,
+          extended_share: r.matches ? Math.round((1000 * r.extended_cut) / r.matches) / 10 : null,
+          change_wrong: p ? Number(r.wrong_picks) - Number(p.wrong_picks) : null,
+        };
+        last.set(k, r);
+        return row;
+      });
+    },
+  });
+
+  SQ.country = () => dash.params().country || 'US';
+  SQ.comp = () => dash.params().comp || 'PL';
+  SQ.totals = () => { const d = dash.data('totals'); return d.status === 'ok' ? d.data.filter((t) => t.country === SQ.country()) : null; };
+  SQ.latest = () => { const t = SQ.totals(); return t && t.length ? t.at(-1) : null; };
+  SQ.where = (o) => Object.entries(o).map(([k, v]) => `${enc(k)}=${enc(v)}`).join('&');
+  SQ.mark = (tag, source, field, where, text) => {
+    const el = document.createElement(tag);
+    el.dataset.source = source;
+    el.dataset.field = field;
+    if (where) el.dataset.where = where;
+    el.textContent = text;
+    return el;
+  };
+  SQ.dashOut = (el) => el.replaceChildren('—');
+
+  // ---- country picker
+  dash.draw('country-select', (sel) => {
+    const d = dash.data('runs');
+    const countries = d.status === 'ok' ? [...new Set(d.data.map((r) => r.country))] : [SQ.country()];
+    sel.replaceChildren(...countries.map((cc) => new Option(regionName(cc), cc)));
+    sel.value = SQ.country();
+    sel.onchange = () => dash.setParams({ country: sel.value });
+  });
+
+  // ---- the sentence under the title
+  // "the United States", "the Netherlands": the countries whose English name takes "the".
+  const THE = new Set(['US', 'GB', 'NL', 'AE', 'PH', 'CZ', 'DO', 'BS', 'GM']);
+  dash.draw('t-country', (el) => { const cc = SQ.country(); el.replaceChildren(`${THE.has(cc) ? 'the ' : ''}${regionName(cc)}`); });
+  dash.draw('t-run', (el) => {
+    const t = SQ.latest();
+    if (!t) return SQ.dashOut(el);
+    el.replaceChildren(`run ${t.run_seq}, `, SQ.mark('span', 'runlog', 'run_label', SQ.where({ run: t.run }), t.run_label));
+  });
+  dash.draw('t-wrong', (el) => {
+    const t = SQ.latest();
+    if (!t) return SQ.dashOut(el);
+    el.replaceChildren(SQ.mark('span', 'totals', 'wrong_picks', SQ.where({ run: t.run, country: t.country }), num(t.wrong_picks)));
+  });
+  dash.draw('t-prev', (el) => {
+    const t = SQ.latest();
+    if (!t || t.previous_wrong == null) return SQ.dashOut(el);
+    el.replaceChildren(SQ.mark('span', 'totals', 'previous_wrong', SQ.where({ run: t.run, country: t.country }), num(t.previous_wrong)));
+  });
+  dash.draw('t-src', (el) => {
+    const t = SQ.latest();
+    if (!t) return SQ.dashOut(el);
+    el.replaceChildren(SQ.mark('span', 'totals', 'on_sources', SQ.where({ run: t.run, country: t.country }), num(t.on_sources)));
+  });
+  dash.draw('t-comps', (el) => {
+    const t = SQ.latest();
+    if (!t) return SQ.dashOut(el);
+    el.replaceChildren(SQ.mark('span', 'totals', 'competitions', SQ.where({ run: t.run, country: t.country }), num(t.competitions)));
+  });
+
+  // ---- headline tiles: latest run, and the change since the run before
+  const tile = (name, field, format, sub) => {
+    dash.draw(name, (el) => {
+      const t = SQ.latest();
+      if (!t) return SQ.dashOut(el);
+      el.replaceChildren(SQ.mark('span', 'totals', field, SQ.where({ run: t.run, country: t.country }), format(t[field])));
+    });
+    dash.draw(`${name}-sub`, (el) => {
+      const t = SQ.latest();
+      if (!t) return SQ.dashOut(el);
+      sub(el, t);
+    });
+  };
+  // The change sits in a mark of its own; the words around it are plain text.
+  const changeLine = (el, t, field, betterWhen, unit, before) => {
+    const v = t[field];
+    const parts = before ? [...before, ' · '] : [];
+    if (v == null) {
+      const s = document.createElement('span'); s.className = 'sq-flat'; s.textContent = 'first run'; parts.push(s);
+    } else if (v === 0) {
+      const s = document.createElement('span'); s.className = 'sq-flat'; s.textContent = `no change since run ${t.run_seq - 1}`; parts.push(s);
+    } else {
+      const good = betterWhen === 'down' ? v < 0 : v > 0;
+      const wrap = document.createElement('span');
+      wrap.className = good ? 'sq-good' : 'sq-bad';
+      wrap.append(SQ.mark('span', 'totals', field, SQ.where({ run: t.run, country: t.country }), `${v > 0 ? '+' : '−'}${num(Math.abs(v))}`), `${unit} since run ${t.run_seq - 1}`);
+      parts.push(wrap);
+    }
+    el.replaceChildren(...parts);
+  };
+  tile('k-wrong', 'wrong_picks', num, (el, t) => changeLine(el, t, 'change_wrong', 'down', '', ['of ', SQ.mark('span', 'totals', 'picks', SQ.where({ run: t.run, country: t.country }), num(t.picks)), ' picks']));
+  tile('k-reach', 'wrong_in_reach', num, (el, t) => changeLine(el, t, 'change_in_reach', 'down', '', null));
+  tile('k-short', 'short_share', (v) => (v == null ? '—' : `${v}%`), (el, t) => changeLine(el, t, 'change_short', 'up', ' pts', [SQ.mark('span', 'totals', 'short_or_condensed', SQ.where({ run: t.run, country: t.country }), num(t.short_or_condensed)), ' of ', SQ.mark('span', 'totals', 'matches', SQ.where({ run: t.run, country: t.country }), num(t.matches))]));
+  tile('k-ext', 'extended_share', (v) => (v == null ? '—' : `${v}%`), (el, t) => changeLine(el, t, 'change_extended', 'up', ' pts', [SQ.mark('span', 'totals', 'extended_cut', SQ.where({ run: t.run, country: t.country }), num(t.extended_cut)), ' of ', SQ.mark('span', 'totals', 'matches', SQ.where({ run: t.run, country: t.country }), num(t.matches))]));
+  tile('k-src', 'on_sources', num, (el, t) => changeLine(el, t, 'change_on_sources', 'up', '', ['of ', SQ.mark('span', 'totals', 'competitions', SQ.where({ run: t.run, country: t.country }), num(t.competitions))]));
+
+  // ---- run-by-run charts
+  const trend = (name, field, opts) => dash.draw(name, {
+    mount: (el) => {
+      el.replaceChildren();
+      const svg = d3.select(el).append('svg').attr('role', 'img').attr('aria-label', opts.label);
+      const tip = d3.select(el).append('div').attr('class', 'sq-tip').style('opacity', 0);
+      return { svg, tip };
+    },
+    update: (el, { svg, tip }) => {
+      const rows = SQ.totals();
+      if (!rows || !rows.length) { svg.selectAll('*').remove(); return; }
+      const w = Math.max(200, el.clientWidth), h = 160, m = { l: 12, r: 12, t: 22, b: 26 };
+      svg.attr('width', '100%').attr('height', h).attr('viewBox', `0 0 ${w} ${h}`);
+      const x = d3.scalePoint().domain(rows.map((r) => r.run)).range([m.l + 18, w - m.r - 18]).padding(rows.length === 1 ? 0.5 : 0.25);
+      const max = opts.max ?? Math.max(1, d3.max(rows, (r) => r[field]) * 1.25);
+      const y = d3.scaleLinear().domain([0, max]).range([h - m.b, m.t]);
+      svg.selectAll('line.sq-base').data([0]).join('line').attr('class', 'sq-base').attr('x1', m.l).attr('x2', w - m.r).attr('y1', y(0)).attr('y2', y(0)).style('stroke', 'var(--cds-chart-axis)');
+      const line = d3.line().x((r) => x(r.run)).y((r) => y(r[field]));
+      svg.selectAll('path.sq-line').data([rows]).join('path').attr('class', 'sq-line').attr('d', line).style('fill', 'none').style('stroke', dash.colors[0]).style('stroke-width', 2);
+      svg.selectAll('circle.sq-dot').data(rows, (r) => r.run).join('circle').attr('class', 'sq-dot').attr('cx', (r) => x(r.run)).attr('cy', (r) => y(r[field])).attr('r', 4.5)
+        .style('fill', dash.colors[0]).style('stroke', 'var(--color-bg)').style('stroke-width', 1.5)
+        .on('pointerenter', (event, r) => {
+          tip.selectAll('*').remove();
+          tip.append('div').text(`Run ${r.run_seq}: ${r.run_label}`);
+          tip.append('span').text(`${opts.format(r[field])} · ${r.run_date}`);
+          const left = Math.min(Math.max(0, x(r.run) - 60), Math.max(0, w - 220));
+          tip.style('left', `${left}px`).style('top', `${Math.max(0, y(r[field]) - 54)}px`).style('opacity', 1);
+        })
+        .on('pointerleave', () => tip.style('opacity', 0));
+      svg.selectAll('text.sq-val').data(rows, (r) => r.run).join('text').attr('class', 'sq-val').attr('x', (r) => x(r.run)).attr('y', (r) => y(r[field]) - 10).attr('text-anchor', 'middle').text((r) => opts.format(r[field]));
+      svg.selectAll('text.sq-x').data(rows, (r) => r.run).join('text').attr('class', 'sq-x').attr('x', (r) => x(r.run)).attr('y', h - 6).attr('text-anchor', 'middle').text((r) => `Run ${r.run_seq}`);
+    },
+  });
+  trend('trend-wrong', 'wrong_picks', { label: 'Wrong picks per run', format: num });
+  trend('trend-reach', 'wrong_in_reach', { label: 'Wrong videos within reach per run', format: num });
+  trend('trend-short', 'short_share', { label: 'Share of matches with a short cut per run', format: (v) => `${v}%`, max: 100 });
+
+  // ---- competition × country grid (latest run)
+  dash.draw('grid', (table) => {
+    const d = dash.data('pairs');
+    if (d.status !== 'ok' || !d.data.length) { table.replaceChildren(); return; }
+    const lastSeq = d3.max(d.data, (r) => r.run_seq);
+    const rows = d.data.filter((r) => r.run_seq === lastSeq);
+    const countries = [...new Set(rows.map((r) => r.country))].sort((a, b) => (a === SQ.country() ? -1 : b === SQ.country() ? 1 : a.localeCompare(b)));
+    const comps = [...new Map(rows.map((r) => [r.competition, r.competition_name])).entries()];
+    const thead = document.createElement('thead');
+    const hr = thead.insertRow();
+    const corner = document.createElement('th');
+    corner.textContent = 'Competition';
+    hr.append(corner, ...countries.map((cc) => { const th = document.createElement('th'); th.textContent = regionName(cc); return th; }));
+    const tbody = document.createElement('tbody');
+    for (const [code, compName] of comps) {
+      const tr = tbody.insertRow();
+      tr.tabIndex = 0;
+      tr.setAttribute('aria-selected', String(code === SQ.comp()));
+      tr.onclick = () => dash.setParams({ comp: code });
+      tr.onkeydown = (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); dash.setParams({ comp: code }); } };
+      const th = document.createElement('th');
+      th.scope = 'row';
+      th.textContent = compName;
+      tr.append(th);
+      for (const cc of countries) {
+        const r = rows.find((x) => x.competition === code && x.country === cc);
+        const td = tr.insertCell();
+        if (!r) { td.textContent = '—'; continue; }
+        const w = SQ.where({ run: r.run, competition: r.competition, country: r.country });
+        const cell = document.createElement('div');
+        cell.className = 'sq-cell';
+        const chip = SQ.mark('span', 'pairs', 'method', w, r.method === 'sources' ? 'Listed sources' : 'Matcher');
+        chip.className = `sq-chip${r.method === 'sources' ? ' sq-on' : ''}`;
+        const l1 = document.createElement('span');
+        l1.className = 'sq-line';
+        const wrong = SQ.mark('b', 'pairs', 'wrong_picks', w, num(r.wrong_picks));
+        if (r.wrong_picks > 0) wrong.className = 'sq-bad';
+        l1.append(wrong, ' wrong · ', SQ.mark('b', 'pairs', 'wrong_in_reach', w, num(r.wrong_in_reach)), ' within reach');
+        if (r.change_wrong) {
+          const c = SQ.mark('span', 'pairs', 'change_wrong', w, ` (${r.change_wrong > 0 ? '+' : '−'}${num(Math.abs(r.change_wrong))})`);
+          c.className = r.change_wrong < 0 ? 'sq-good' : 'sq-bad';
+          l1.append(c);
+        }
+        const l2 = document.createElement('span');
+        l2.className = 'sq-line';
+        l2.append(SQ.mark('b', 'pairs', 'short_share', w, `${r.short_share}%`), ' short · ', SQ.mark('b', 'pairs', 'extended_share', w, `${r.extended_share}%`), ' extended');
+        cell.append(chip, l1, l2);
+        td.append(cell);
+      }
+    }
+    table.replaceChildren(thead, tbody);
+  });
+
+  // ---- listed sources for the picked competition and country
+  const pairSources = () => {
+    const d = dash.data('sources');
+    return d.status === 'ok' ? d.data.filter((r) => r.competition === SQ.comp() && r.country === SQ.country()) : null;
+  };
+  dash.draw('src-pair', (el) => {
+    const p = dash.data('pairs');
+    const r = p.status === 'ok' ? p.data.find((x) => x.competition === SQ.comp()) : null;
+    el.replaceChildren(`${r ? r.competition_name : SQ.comp()} · ${regionName(SQ.country())}`);
+  });
+  dash.onData(() => {
+    const rows = pairSources();
+    const none = rows != null && rows.length === 0;
+    document.querySelectorAll('#src-empty').forEach((el) => { el.hidden = !none; });
+    document.querySelectorAll('#src-wrap').forEach((el) => { el.hidden = none; });
+    const iss = dash.data('issues');
+    const noIssues = iss.status === 'ok' && !iss.data.some((r) => r.country === SQ.country());
+    document.querySelectorAll('#iss-empty').forEach((el) => { el.hidden = !noIssues; });
+  });
+  dash.draw('src-body', (tbody) => {
+    const rows = pairSources();
+    if (!rows) { tbody.replaceChildren(); return; }
+    const cutOrder = { extended: 0, short: 1 };
+    const sorted = [...rows].sort((a, b) => cutOrder[a.cut] - cutOrder[b.cut] || a.rank - b.rank);
+    tbody.replaceChildren(...sorted.map((r) => {
+      const tr = document.createElement('tr');
+      tr.dataset.key = [r.competition, r.country, r.cut, r.rank].map((v) => enc(String(v))).join(',');
+      const cell = (text, cls) => { const td = document.createElement('td'); if (cls) td.className = cls; td.textContent = text; return td; };
+      const ch = document.createElement('td');
+      const a = document.createElement('a');
+      a.className = 'sq-a';
+      a.href = `https://www.youtube.com/${enc(String(r.channel))}`;
+      a.target = '_blank';
+      a.rel = 'noopener';
+      a.textContent = r.channel;
+      ch.append(a);
+      tr.append(
+        cell(r.cut === 'extended' ? 'Extended' : 'Short'),
+        cell(String(r.rank), 'sq-n'),
+        ch,
+        cell(r.club || '—'),
+        cell(r.commentary === 'yes' ? ({ en: 'English', es: 'Spanish', de: 'German', fr: 'French', it: 'Italian' }[r.language] || r.language) : 'None'),
+        cell(num(r.plays_here), 'sq-n'),
+        cell(num(r.matches), 'sq-n'),
+        cell(num(r.posted), 'sq-n'),
+        cell(num(r.embeddable), 'sq-n'),
+        cell(r.minutes_median == null ? '—' : String(r.minutes_median), 'sq-n'),
+        cell(num(r.with_chapters), 'sq-n'),
+      );
+      return tr;
+    }));
+  });
+
+  // ---- wrong videos still live
+  dash.draw('iss-country', (el) => { el.replaceChildren(regionName(SQ.country())); });
+  dash.draw('iss-body', (tbody) => {
+    const d = dash.data('issues');
+    if (d.status !== 'ok') { tbody.replaceChildren(); return; }
+    const rows = d.data.filter((r) => r.country === SQ.country())
+      .sort((a, b) => (a.seen_as === b.seen_as ? 0 : a.seen_as === 'picked' ? -1 : 1) || String(a.competition_name).localeCompare(String(b.competition_name)) || String(a.kickoff).localeCompare(String(b.kickoff)));
+    tbody.replaceChildren(...rows.map((r) => {
+      const tr = document.createElement('tr');
+      tr.dataset.key = [r.country, r.key, r.video_id].map((v) => enc(String(v))).join(',');
+      const cell = (text, cls) => { const td = document.createElement('td'); if (cls) td.className = cls; td.textContent = text; return td; };
+      const seen = cell(r.seen_as === 'picked' ? 'Picked' : 'Within reach');
+      if (r.seen_as === 'picked') seen.className = 'sq-bad';
+      const v = document.createElement('td');
+      const a = document.createElement('a');
+      a.className = 'sq-a';
+      a.href = `https://www.youtube.com/watch?v=${enc(String(r.video_id))}`;
+      a.target = '_blank';
+      a.rel = 'noopener';
+      a.textContent = r.title;
+      v.append(a);
+      tr.append(cell(r.competition_name), cell(r.match), cell(r.kickoff), seen, cell(String(r.why).replace(/-/g, ' ')), v, cell(r.channel));
+      return tr;
+    }));
+  });
+
+  // ---- run log
+  dash.draw('log-body', (tbody) => {
+    const d = dash.data('runlog');
+    if (d.status !== 'ok') { tbody.replaceChildren(); return; }
+    const rows = [...d.data].sort((a, b) => Number(b.run_seq) - Number(a.run_seq));
+    tbody.replaceChildren(...rows.map((r) => {
+      const tr = document.createElement('tr');
+      tr.dataset.key = enc(String(r.run));
+      const cell = (text, cls) => { const td = document.createElement('td'); if (cls) td.className = cls; td.textContent = text; return td; };
+      tr.append(cell(String(r.run_seq), 'sq-n'), cell(r.run_date), cell(r.run_label), cell(r.run_note), cell(num(r.pairs_on_sources), 'sq-n'), cell(num(r.labels), 'sq-n'), cell(r.matches_window));
+      return tr;
+    }));
+  });
+</script>

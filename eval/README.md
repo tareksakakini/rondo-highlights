@@ -26,7 +26,24 @@ npm run eval:snapshot -- --handles=@SomeChannel   # also read a candidate channe
 npm run eval:review                           # unlabelled selected videos, grouped by title pattern
 npm run eval:review -- --ok=g1a2b3 --bad=g4c5d6:interview
 npm run eval:mine                             # known-bad videos from the data branch's history
+npm run eval:sources -- --comp=PL --country=US   # per listed source: coverage, embedding, length
+npm run eval:export -- --run=<id> --label="..."  # record a run for the scorecard dashboard
 ```
+
+## The scorecard dashboard
+
+[Highlight Selection Scorecard](https://claude.ai/artifact/DUENbDSahGvh8Fmwatf1hp) tracks every run:
+latest numbers against the run before, run-by-run charts, the competition × country grid, the
+listed sources, the wrong videos still live and the run log. To record a run after a change:
+
+```bash
+npm run eval:export -- --run=2026-12-01-a --label="La Liga · US on listed sources" --note="What changed, in a sentence"
+```
+
+That rewrites `eval/dashboard/{runs,runlog,issues,sources}.json` (a run id replaces its own rows).
+Then upload the four files to the dashboard as assets and point its four datasets (`runs`,
+`runlog`, `issues`, `sources`) at the new `/_blob/<id>` URLs with a fresh `updated` date.
+`eval/dashboard/page.html` is a copy of the page as stored in the dashboard.
 
 ## Columns
 

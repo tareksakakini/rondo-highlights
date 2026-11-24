@@ -138,6 +138,7 @@ for (const k of sortedKeys) {
   const shares = [...byRound.values()].map((hs) => { const c = new Map(); for (const h of hs) c.set(h, (c.get(h) ?? 0) + 1); return Math.max(...c.values()) / hs.length; });
   const one = shares.length ? shares.reduce((a, b) => a + b, 0) / shares.length : 0;
   if (comp === 'ALL' && cc === COUNTRIES[0]) console.log('─'.repeat(50));
+  Object.assign(summary[k], { knownPicks: known.length, commentaryPicks: known.filter((s) => s.commentary).length, englishPicks: known.filter((s) => s.lang === 'en').length, oneSource: shares.length ? +one.toFixed(3) : null });
   console.log(`${comp.padEnd(5)}${cc.padEnd(4)}${pad(pct(known.filter((s) => s.commentary).length, known.length), 12)}${pad(pct(known.filter((s) => s.lang === 'en').length, known.length), 9)}${pad(shares.length ? `${Math.round(100 * one)}%` : '-', 12)}${pad(picks.length - known.length, 9)}`);
 }
 
@@ -166,7 +167,18 @@ if (args.list) {
 if (args.save) {
   fs.mkdirSync(OUT_DIR, { recursive: true });
   const file = path.join(OUT_DIR, `${args.save}.json`);
-  fs.writeFileSync(file, JSON.stringify({ selector: args.selector ?? 'current', at: new Date().toISOString(), countries: COUNTRIES, summary, matches: perMatch }, null, 1) + '\n');
+  // Wrong videos a visitor meets: picked, or among the cuts they can switch to.
+  const issues = [];
+  for (const r of rows) {
+    const picked = new Set(r.verdicts.map((p) => p.h.videoId));
+    for (const h of [...r.verdicts.map((p) => p.h), ...r.poolWrong.filter((x) => !picked.has(x.videoId))]) {
+      const l = labels.verdict(h.videoId, r.key);
+      if (!l || l.ok) continue;
+      issues.push({ competition: r.comp, country: r.cc, key: r.key, match: r.name, kickoff: r.f.utcDate.slice(0, 10), video_id: h.videoId, title: h.title, channel: handleOf(h) ?? '', why: l.why ?? 'other', seen_as: picked.has(h.videoId) ? 'picked' : 'in reach' });
+    }
+  }
+  const corpusInfo = { uploads: corpus.uploads.length, labels: labels.size, from: day(from), to: day(to) };
+  fs.writeFileSync(file, JSON.stringify({ selector: args.selector ?? 'current', at: new Date().toISOString(), countries: COUNTRIES, corpus: corpusInfo, summary, issues, matches: perMatch }, null, 1) + '\n');
   console.log(`\nSaved ${path.relative(process.cwd(), file)}`);
 }
 
