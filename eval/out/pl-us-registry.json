@@ -1,0 +1,1631 @@
+{
+ "selector": "registry",
+ "at": "2026-11-24T08:15:08.428Z",
+ "countries": [
+  "US"
+ ],
+ "summary": {
+  "PL|US": {
+   "matches": 100,
+   "any": 100,
+   "short": 88,
+   "shortSlot": 94,
+   "ext": 100,
+   "picks": 188,
+   "labelled": 188,
+   "wrong": 0,
+   "poolWrong": 0,
+   "missed": 0
+  },
+  "ALL|US": {
+   "matches": 100,
+   "any": 100,
+   "short": 88,
+   "shortSlot": 94,
+   "ext": 100,
+   "picks": 188,
+   "labelled": 188,
+   "wrong": 0,
+   "poolWrong": 0,
+   "missed": 0
+  }
+ },
+ "matches": {
+  "PL:560542": {
+   "name": "Arsenal 3-0 Coventry City",
+   "kickoff": "2026-08-21T19:00:00Z",
+   "videos": [
+    "W8RdGyfuyS8",
+    "iflBkX_9Igg",
+    "3B8img2AC00",
+    "eev4aa-cCOU"
+   ],
+   "countries": {
+    "US": {
+     "short": "eev4aa-cCOU",
+     "ext": "W8RdGyfuyS8"
+    }
+   }
+  },
+  "PL:560543": {
+   "name": "Hull City 2-0 Man United",
+   "kickoff": "2026-08-22T11:30:00Z",
+   "videos": [
+    "NR74IpnbJNk",
+    "TZKSXKWkVnI",
+    "xHYYKDFBPl4"
+   ],
+   "countries": {
+    "US": {
+     "short": "xHYYKDFBPl4",
+     "ext": "NR74IpnbJNk"
+    }
+   }
+  },
+  "PL:560544": {
+   "name": "Ipswich Town 2-1 Sunderland",
+   "kickoff": "2026-08-22T14:00:00Z",
+   "videos": [
+    "V-tiewVuOuM",
+    "1XTV4jsRmtg",
+    "OaCFl209QX0",
+    "hV1_WIGUvHM"
+   ],
+   "countries": {
+    "US": {
+     "short": "hV1_WIGUvHM",
+     "ext": "V-tiewVuOuM"
+    }
+   }
+  },
+  "PL:560545": {
+   "name": "Nottingham 0-1 Leeds United",
+   "kickoff": "2026-08-22T14:00:00Z",
+   "videos": [
+    "rXJuv_bLLOI",
+    "R2Jhd_CaWPs",
+    "bNt7XL5RA9E"
+   ],
+   "countries": {
+    "US": {
+     "short": "bNt7XL5RA9E",
+     "ext": "rXJuv_bLLOI"
+    }
+   }
+  },
+  "PL:560546": {
+   "name": "Everton 2-0 Crystal Palace",
+   "kickoff": "2026-08-22T14:00:00Z",
+   "videos": [
+    "Fl3b1fK05M0",
+    "rDn1ABcxK-w",
+    "0jQQMttZRoI"
+   ],
+   "countries": {
+    "US": {
+     "short": "0jQQMttZRoI",
+     "ext": "Fl3b1fK05M0"
+    }
+   }
+  },
+  "PL:560547": {
+   "name": "Brentford 3-0 Tottenham",
+   "kickoff": "2026-08-22T16:30:00Z",
+   "videos": [
+    "RoyXhBUFMXg",
+    "z5JFR5ac4UM",
+    "CnXy2ILOXcI",
+    "ys-vIgTcV_Y"
+   ],
+   "countries": {
+    "US": {
+     "short": "CnXy2ILOXcI",
+     "ext": "RoyXhBUFMXg"
+    }
+   }
+  },
+  "PL:560548": {
+   "name": "Man City 2-1 Bournemouth",
+   "kickoff": "2026-08-23T13:00:00Z",
+   "videos": [
+    "8bWcZxr_bKE",
+    "ZR1v8yXeF7o",
+    "hTN7YJy-kx4"
+   ],
+   "countries": {
+    "US": {
+     "short": "hTN7YJy-kx4",
+     "ext": "8bWcZxr_bKE"
+    }
+   }
+  },
+  "PL:560549": {
+   "name": "Brighton Hove 4-0 Aston Villa",
+   "kickoff": "2026-08-23T13:00:00Z",
+   "videos": [
+    "ODz7s3NzaDY",
+    "Z4vvh_gR6Eo"
+   ],
+   "countries": {
+    "US": {
+     "short": "ODz7s3NzaDY~",
+     "ext": "ODz7s3NzaDY"
+    }
+   }
+  },
+  "PL:560550": {
+   "name": "Newcastle 2-2 Liverpool",
+   "kickoff": "2026-08-23T15:30:00Z",
+   "videos": [
+    "j_18Q-ziTKQ",
+    "CXLsE7-kDWM",
+    "1UCwnQ35las"
+   ],
+   "countries": {
+    "US": {
+     "short": "j_18Q-ziTKQ~",
+     "ext": "j_18Q-ziTKQ"
+    }
+   }
+  },
+  "PL:560551": {
+   "name": "Fulham 2-3 Chelsea",
+   "kickoff": "2026-08-24T19:00:00Z",
+   "videos": [
+    "qvNrmj_uNhE",
+    "fQWTm0leehw",
+    "64h02rDQoQ8",
+    "zaqsLc88K98",
+    "yqTDc93HypU",
+    "7g4Gh3SVAeo"
+   ],
+   "countries": {
+    "US": {
+     "short": "yqTDc93HypU",
+     "ext": "qvNrmj_uNhE"
+    }
+   }
+  },
+  "PL:560555": {
+   "name": "Crystal Palace 1-4 Man City",
+   "kickoff": "2026-08-28T19:00:00Z",
+   "videos": [
+    "GUajJBdfOiE",
+    "FBUI4iIpfCk",
+    "LuVCELWM0BM",
+    "knzpiTFfcQw"
+   ],
+   "countries": {
+    "US": {
+     "short": "LuVCELWM0BM",
+     "ext": "GUajJBdfOiE"
+    }
+   }
+  },
+  "PL:560552": {
+   "name": "Liverpool 2-2 Nottingham",
+   "kickoff": "2026-08-29T11:30:00Z",
+   "videos": [
+    "7JhVpSsE9Cg",
+    "7C1iNRMQxKM",
+    "BywIRMYkHiw"
+   ],
+   "countries": {
+    "US": {
+     "short": "7JhVpSsE9Cg",
+     "ext": "7JhVpSsE9Cg"
+    }
+   }
+  },
+  "PL:560560": {
+   "name": "Bournemouth 1-1 Everton",
+   "kickoff": "2026-08-29T14:00:00Z",
+   "videos": [
+    "99hklXmmItA",
+    "lKzyE1PJN3A",
+    "D10x1VG9W04"
+   ],
+   "countries": {
+    "US": {
+     "short": "D10x1VG9W04",
+     "ext": "99hklXmmItA"
+    }
+   }
+  },
+  "PL:560561": {
+   "name": "Coventry City 0-1 Hull City",
+   "kickoff": "2026-08-29T14:00:00Z",
+   "videos": [
+    "xCgwdIGxIAw",
+    "BO_xc4-QpQ8",
+    "bhlTuDxLbmQ"
+   ],
+   "countries": {
+    "US": {
+     "short": "bhlTuDxLbmQ",
+     "ext": "xCgwdIGxIAw"
+    }
+   }
+  },
+  "PL:560558": {
+   "name": "Tottenham 0-2 Newcastle",
+   "kickoff": "2026-08-29T16:30:00Z",
+   "videos": [
+    "MW1Ym7zlqRs",
+    "oahGHT4eTMM",
+    "uwx9nMb_GMA"
+   ],
+   "countries": {
+    "US": {
+     "short": "uwx9nMb_GMA",
+     "ext": "MW1Ym7zlqRs"
+    }
+   }
+  },
+  "PL:560554": {
+   "name": "Sunderland 1-0 Fulham",
+   "kickoff": "2026-08-30T13:00:00Z",
+   "videos": [
+    "Z1y3_Lq4HP0",
+    "uOi8Z2JSBVg",
+    "eYe4knZHuxc",
+    "Prqwcfqzb4Y"
+   ],
+   "countries": {
+    "US": {
+     "short": "Prqwcfqzb4Y",
+     "ext": "Z1y3_Lq4HP0"
+    }
+   }
+  },
+  "PL:560556": {
+   "name": "Chelsea 4-3 Brighton Hove",
+   "kickoff": "2026-08-30T13:00:00Z",
+   "videos": [
+    "mfN4qZtc5sk",
+    "aUfKgWxu9jc",
+    "Lk2SR87K8ss",
+    "1QvHaCXnIWg"
+   ],
+   "countries": {
+    "US": {
+     "short": "1QvHaCXnIWg",
+     "ext": "mfN4qZtc5sk"
+    }
+   }
+  },
+  "PL:560559": {
+   "name": "Leeds United 1-1 Brentford",
+   "kickoff": "2026-08-30T13:00:00Z",
+   "videos": [
+    "-gPHZTkPkW4",
+    "nRl7I7e7o64",
+    "IL2JpncBtTk",
+    "zM8V1S4yEl4"
+   ],
+   "countries": {
+    "US": {
+     "short": "IL2JpncBtTk",
+     "ext": "-gPHZTkPkW4"
+    }
+   }
+  },
+  "PL:560553": {
+   "name": "Man United 5-2 Ipswich Town",
+   "kickoff": "2026-08-30T15:30:00Z",
+   "videos": [
+    "o5IagQpM_kE",
+    "QFnse5BFruM",
+    "AGjLCaifK1Y",
+    "oKtHiXM1KPA"
+   ],
+   "countries": {
+    "US": {
+     "short": "oKtHiXM1KPA",
+     "ext": "o5IagQpM_kE"
+    }
+   }
+  },
+  "PL:560557": {
+   "name": "Aston Villa 0-1 Arsenal",
+   "kickoff": "2026-08-31T19:00:00Z",
+   "videos": [
+    "1sNwH8dNDsk",
+    "q02CEun76VU",
+    "9hzrVUNmThA",
+    "9ogC38l8nTU"
+   ],
+   "countries": {
+    "US": {
+     "short": "9hzrVUNmThA",
+     "ext": "1sNwH8dNDsk"
+    }
+   }
+  },
+  "PL:560566": {
+   "name": "Ipswich Town 0-2 Liverpool",
+   "kickoff": "2026-09-04T19:00:00Z",
+   "videos": [
+    "Bof91dSanf0",
+    "3eDrH3ormuc",
+    "DsblBrOdgC4",
+    "dZgMJj37UNM"
+   ],
+   "countries": {
+    "US": {
+     "short": "dZgMJj37UNM",
+     "ext": "Bof91dSanf0"
+    }
+   }
+  },
+  "PL:560571": {
+   "name": "Newcastle 2-2 Bournemouth",
+   "kickoff": "2026-09-05T11:30:00Z",
+   "videos": [
+    "yBbX4kzQQKE",
+    "lwPDYxBRZAs",
+    "YWgIhrx2_5g"
+   ],
+   "countries": {
+    "US": {
+     "short": "YWgIhrx2_5g",
+     "ext": "yBbX4kzQQKE"
+    }
+   }
+  },
+  "PL:560562": {
+   "name": "Nottingham 0-0 Tottenham",
+   "kickoff": "2026-09-05T14:00:00Z",
+   "videos": [
+    "IKRku-nFmcc",
+    "cS9XorGuOE0",
+    "iij9Gz7Ge2s"
+   ],
+   "countries": {
+    "US": {
+     "short": "iij9Gz7Ge2s",
+     "ext": "IKRku-nFmcc"
+    }
+   }
+  },
+  "PL:560563": {
+   "name": "Man City 1-0 Coventry City",
+   "kickoff": "2026-09-05T14:00:00Z",
+   "videos": [
+    "hPFyxjFj6nI",
+    "BRfslZ17b-8"
+   ],
+   "countries": {
+    "US": {
+     "short": "hPFyxjFj6nI",
+     "ext": "hPFyxjFj6nI"
+    }
+   }
+  },
+  "PL:560564": {
+   "name": "Brighton Hove 1-1 Leeds United",
+   "kickoff": "2026-09-05T14:00:00Z",
+   "videos": [
+    "2AA1Hav2SxY",
+    "A4Od034yuio",
+    "bSAqAlq_QdE",
+    "X5r_zwWT2q0",
+    "LYQGlH7OjpU"
+   ],
+   "countries": {
+    "US": {
+     "short": "X5r_zwWT2q0",
+     "ext": "2AA1Hav2SxY"
+    }
+   }
+  },
+  "PL:560565": {
+   "name": "Brentford 1-1 Sunderland",
+   "kickoff": "2026-09-05T14:00:00Z",
+   "videos": [
+    "LdVvjmqvfeE",
+    "_75KIhUewpI",
+    "vHUjlKnvX5o",
+    "Sb-nKpY3CGw",
+    "UE6khKHN4fg"
+   ],
+   "countries": {
+    "US": {
+     "short": "Sb-nKpY3CGw",
+     "ext": "LdVvjmqvfeE"
+    }
+   }
+  },
+  "PL:560568": {
+   "name": "Fulham 2-3 Crystal Palace",
+   "kickoff": "2026-09-05T14:00:00Z",
+   "videos": [
+    "yCdVWUWsIcQ",
+    "NBweAhWx8pc",
+    "QnB--wXA0qM",
+    "p9tM-hHFmoo"
+   ],
+   "countries": {
+    "US": {
+     "short": "p9tM-hHFmoo",
+     "ext": "yCdVWUWsIcQ"
+    }
+   }
+  },
+  "PL:560569": {
+   "name": "Hull City 0-0 Aston Villa",
+   "kickoff": "2026-09-05T16:30:00Z",
+   "videos": [
+    "BlL9dkAzHFY",
+    "Fqh-UMmeWBA",
+    "dApImyA1xxY",
+    "GQjR6xYOBHE"
+   ],
+   "countries": {
+    "US": {
+     "short": "dApImyA1xxY",
+     "ext": "BlL9dkAzHFY"
+    }
+   }
+  },
+  "PL:560567": {
+   "name": "Everton 2-2 Man United",
+   "kickoff": "2026-09-06T13:00:00Z",
+   "videos": [
+    "cPklX9Z9PWg",
+    "SlAf2H3lJmg",
+    "iVRewJFz2XQ",
+    "kCiARy_xpJw",
+    "lBbYl2vhQ_U",
+    "Qn1UCyqzzBI"
+   ],
+   "countries": {
+    "US": {
+     "short": "lBbYl2vhQ_U",
+     "ext": "cPklX9Z9PWg"
+    }
+   }
+  },
+  "PL:560570": {
+   "name": "Arsenal 2-1 Chelsea",
+   "kickoff": "2026-09-06T15:30:00Z",
+   "videos": [
+    "9UhwBF261BU",
+    "9zUZQsYU474",
+    "WJajsSWvC3M",
+    "zhW2LqTf6D0",
+    "af99CJ4f_yc",
+    "nALnEAhBCY4"
+   ],
+   "countries": {
+    "US": {
+     "short": "af99CJ4f_yc",
+     "ext": "9UhwBF261BU"
+    }
+   }
+  },
+  "PL:560572": {
+   "name": "Crystal Palace 2-3 Ipswich Town",
+   "kickoff": "2026-09-12T14:00:00Z",
+   "videos": [
+    "PZYCxiepQ_o",
+    "kk8lgeVX1vQ",
+    "ojLgWcx1-LQ",
+    "pV10nIjzKlM"
+   ],
+   "countries": {
+    "US": {
+     "short": "ojLgWcx1-LQ",
+     "ext": "PZYCxiepQ_o"
+    }
+   }
+  },
+  "PL:560573": {
+   "name": "Liverpool 0-0 Fulham",
+   "kickoff": "2026-09-12T14:00:00Z",
+   "videos": [
+    "lhlRY_fCebQ",
+    "v_BdOQznk9Y",
+    "tHbec_8qwGs"
+   ],
+   "countries": {
+    "US": {
+     "short": "lhlRY_fCebQ~",
+     "ext": "lhlRY_fCebQ"
+    }
+   }
+  },
+  "PL:560574": {
+   "name": "Aston Villa 1-2 Nottingham",
+   "kickoff": "2026-09-12T14:00:00Z",
+   "videos": [
+    "ZlKJpot0SLY",
+    "KRyuaZDRnw0",
+    "Q9UCBCgrHvk"
+   ],
+   "countries": {
+    "US": {
+     "short": "Q9UCBCgrHvk",
+     "ext": "ZlKJpot0SLY"
+    }
+   }
+  },
+  "PL:560576": {
+   "name": "Bournemouth 2-2 Brentford",
+   "kickoff": "2026-09-12T14:00:00Z",
+   "videos": [
+    "HfX417hSwPM",
+    "TKjue-fOAGg",
+    "l6xGfxVKQRU",
+    "kO_fBTvpJDs"
+   ],
+   "countries": {
+    "US": {
+     "short": "l6xGfxVKQRU",
+     "ext": "HfX417hSwPM"
+    }
+   }
+  },
+  "PL:560581": {
+   "name": "Chelsea 2-2 Hull City",
+   "kickoff": "2026-09-12T14:00:00Z",
+   "videos": [
+    "1-G_ZhydOd4",
+    "_vpJ7BJuWd4",
+    "_YY-NZsX1Y4",
+    "J42n6v_Nhac",
+    "RGDXFGM7MuI"
+   ],
+   "countries": {
+    "US": {
+     "short": "J42n6v_Nhac",
+     "ext": "1-G_ZhydOd4"
+    }
+   }
+  },
+  "PL:560575": {
+   "name": "Tottenham 0-0 Everton",
+   "kickoff": "2026-09-12T16:30:00Z",
+   "videos": [
+    "HQh-DHi2iOY",
+    "9wiRkqg24mw",
+    "gu3MzL9RzoA",
+    "jPWE5tKtKyY"
+   ],
+   "countries": {
+    "US": {
+     "short": "jPWE5tKtKyY",
+     "ext": "HQh-DHi2iOY"
+    }
+   }
+  },
+  "PL:560577": {
+   "name": "Sunderland 0-2 Arsenal",
+   "kickoff": "2026-09-12T19:00:00Z",
+   "videos": [
+    "vH9PRdWxf3Q",
+    "zgNP6J3FRag",
+    "2YCradc6z_g",
+    "FPVdq1Om3JU",
+    "qSCuGCI2eZQ",
+    "5tznQTug9jA"
+   ],
+   "countries": {
+    "US": {
+     "short": "qSCuGCI2eZQ",
+     "ext": "vH9PRdWxf3Q"
+    }
+   }
+  },
+  "PL:560578": {
+   "name": "Coventry City 0-5 Brighton Hove",
+   "kickoff": "2026-09-13T13:00:00Z",
+   "videos": [
+    "HZO6C-XMnp8",
+    "TFqgsUCJj0E"
+   ],
+   "countries": {
+    "US": {
+     "short": "HZO6C-XMnp8~",
+     "ext": "HZO6C-XMnp8"
+    }
+   }
+  },
+  "PL:560580": {
+   "name": "Man United 0-1 Man City",
+   "kickoff": "2026-09-13T15:30:00Z",
+   "videos": [
+    "AIBC0fJMgLA",
+    "QuHzJIkxxsY",
+    "ApTrA1NmMuw",
+    "ETHmJMvNgIY",
+    "De2YdZcJgy0"
+   ],
+   "countries": {
+    "US": {
+     "short": "De2YdZcJgy0",
+     "ext": "AIBC0fJMgLA"
+    }
+   }
+  },
+  "PL:560579": {
+   "name": "Leeds United 4-1 Newcastle",
+   "kickoff": "2026-09-14T19:00:00Z",
+   "videos": [
+    "3o5LJWz8euw",
+    "QFyu7YiOGCc",
+    "T6SVDM4MMK4"
+   ],
+   "countries": {
+    "US": {
+     "short": "T6SVDM4MMK4",
+     "ext": "3o5LJWz8euw"
+    }
+   }
+  },
+  "PL:560591": {
+   "name": "Brentford 3-0 Chelsea",
+   "kickoff": "2026-09-18T19:00:00Z",
+   "videos": [
+    "DGRzyNh7mFQ",
+    "H-Hz2rce4PM",
+    "LDb6YMmesRI",
+    "2kAl18Q69E8",
+    "1wWUI5Kl-N0",
+    "gwrydB4FO_Y"
+   ],
+   "countries": {
+    "US": {
+     "short": "1wWUI5Kl-N0",
+     "ext": "DGRzyNh7mFQ"
+    }
+   }
+  },
+  "PL:560587": {
+   "name": "Tottenham 2-3 Aston Villa",
+   "kickoff": "2026-09-19T11:30:00Z",
+   "videos": [
+    "Yo2o43dM_VM",
+    "Yu1MrcLLVMI",
+    "RjT2bUORnfc",
+    "AgVaYZbzkpE"
+   ],
+   "countries": {
+    "US": {
+     "short": "RjT2bUORnfc",
+     "ext": "Yo2o43dM_VM"
+    }
+   }
+  },
+  "PL:560584": {
+   "name": "Everton 1-0 Ipswich Town",
+   "kickoff": "2026-09-19T14:00:00Z",
+   "videos": [
+    "k_LmgAJILnQ",
+    "pHZ6r-4scag",
+    "4xiaCi2rf78",
+    "eNErRJ9eDUY"
+   ],
+   "countries": {
+    "US": {
+     "short": "4xiaCi2rf78",
+     "ext": "k_LmgAJILnQ"
+    }
+   }
+  },
+  "PL:560586": {
+   "name": "Brighton Hove 3-0 Arsenal",
+   "kickoff": "2026-09-19T14:00:00Z",
+   "videos": [
+    "_dfxDY74ChQ",
+    "VOVOFxbvwfg"
+   ],
+   "countries": {
+    "US": {
+     "short": "_dfxDY74ChQ~",
+     "ext": "_dfxDY74ChQ"
+    }
+   }
+  },
+  "PL:560588": {
+   "name": "Newcastle 2-1 Hull City",
+   "kickoff": "2026-09-19T14:00:00Z",
+   "videos": [
+    "DjQjGiUZ4_U",
+    "Du5R8QLbLZ8",
+    "_PE26PHNNTU",
+    "JUQnxPy1r84",
+    "HeLUhRJBxcE"
+   ],
+   "countries": {
+    "US": {
+     "short": "JUQnxPy1r84",
+     "ext": "DjQjGiUZ4_U"
+    }
+   }
+  },
+  "PL:560589": {
+   "name": "Nottingham 0-1 Coventry City",
+   "kickoff": "2026-09-19T16:30:00Z",
+   "videos": [
+    "HOyQlCRPcEo",
+    "8JqkVE8DSwo"
+   ],
+   "countries": {
+    "US": {
+     "short": "HOyQlCRPcEo~",
+     "ext": "HOyQlCRPcEo"
+    }
+   }
+  },
+  "PL:560582": {
+   "name": "Bournemouth 0-1 Liverpool",
+   "kickoff": "2026-09-20T13:00:00Z",
+   "videos": [
+    "IrhYeweiX2c",
+    "v25fUfsYADM",
+    "AbZx9tk9Ilk",
+    "IlmSPd_LxQI"
+   ],
+   "countries": {
+    "US": {
+     "short": "IlmSPd_LxQI",
+     "ext": "IrhYeweiX2c"
+    }
+   }
+  },
+  "PL:560585": {
+   "name": "Leeds United 0-0 Crystal Palace",
+   "kickoff": "2026-09-20T13:00:00Z",
+   "videos": [
+    "YwD-tz-28tM",
+    "dVvBk5XMfcg",
+    "0py0BrSoADQ",
+    "O2Opp-7ZSYU"
+   ],
+   "countries": {
+    "US": {
+     "short": "0py0BrSoADQ",
+     "ext": "YwD-tz-28tM"
+    }
+   }
+  },
+  "PL:560590": {
+   "name": "Man City 5-3 Sunderland",
+   "kickoff": "2026-09-20T13:00:00Z",
+   "videos": [
+    "JXdEMD3NOOY",
+    "HkVXuMZBOO8",
+    "dVFiXhUKXmI",
+    "7N5AjtrawQc",
+    "hgIaOCoVsDQ",
+    "EZMcMCLLheM"
+   ],
+   "countries": {
+    "US": {
+     "short": "hgIaOCoVsDQ",
+     "ext": "JXdEMD3NOOY"
+    }
+   }
+  },
+  "PL:560583": {
+   "name": "Fulham 1-1 Man United",
+   "kickoff": "2026-09-20T15:30:00Z",
+   "videos": [
+    "Crem8PmPDBw",
+    "qSVVk2qsw9M",
+    "GIS0ZptizO0",
+    "NADibhzO32Y",
+    "SJaly-hj2JU",
+    "Iw-n4AhB960"
+   ],
+   "countries": {
+    "US": {
+     "short": "SJaly-hj2JU",
+     "ext": "Crem8PmPDBw"
+    }
+   }
+  },
+  "PL:560593": {
+   "name": "Arsenal 2-1 Leeds United",
+   "kickoff": "2026-10-10T11:30:00Z",
+   "videos": [
+    "_eUyYvYsGao",
+    "BXZiiCxWUl8",
+    "p2kZ0O4IJg4"
+   ],
+   "countries": {
+    "US": {
+     "short": "p2kZ0O4IJg4",
+     "ext": "_eUyYvYsGao"
+    }
+   }
+  },
+  "PL:560592": {
+   "name": "Sunderland 0-2 Brighton Hove",
+   "kickoff": "2026-10-10T14:00:00Z",
+   "videos": [
+    "0G0OvhzUsW8",
+    "7WodtaD5qt8",
+    "4J0-ApSH9VI",
+    "B6PiVZOGOXc"
+   ],
+   "countries": {
+    "US": {
+     "short": "B6PiVZOGOXc",
+     "ext": "0G0OvhzUsW8"
+    }
+   }
+  },
+  "PL:560595": {
+   "name": "Chelsea 5-1 Bournemouth",
+   "kickoff": "2026-10-10T14:00:00Z",
+   "videos": [
+    "Z6TmNyKHtuU",
+    "oS9Y56A7kUQ",
+    "06dvvp2ORLM",
+    "mL-qGgJf6Ug",
+    "xSEJFhbyzyA"
+   ],
+   "countries": {
+    "US": {
+     "short": "mL-qGgJf6Ug",
+     "ext": "Z6TmNyKHtuU"
+    }
+   }
+  },
+  "PL:560599": {
+   "name": "Ipswich Town 2-1 Fulham",
+   "kickoff": "2026-10-10T14:00:00Z",
+   "videos": [
+    "FUJeXSLgXjU",
+    "EhiHnb-Z484",
+    "TwKOCG7cjWQ"
+   ],
+   "countries": {
+    "US": {
+     "short": "TwKOCG7cjWQ",
+     "ext": "FUJeXSLgXjU"
+    }
+   }
+  },
+  "PL:560601": {
+   "name": "Aston Villa 2-2 Brentford",
+   "kickoff": "2026-10-10T14:00:00Z",
+   "videos": [
+    "LpGP3p1fYlo",
+    "LG_Kv6wTneA",
+    "7JCkPn7J-y4",
+    "XLQm366y_90"
+   ],
+   "countries": {
+    "US": {
+     "short": "7JCkPn7J-y4",
+     "ext": "LpGP3p1fYlo"
+    }
+   }
+  },
+  "PL:560600": {
+   "name": "Man United 1-1 Tottenham",
+   "kickoff": "2026-10-10T16:30:00Z",
+   "videos": [
+    "0Lgb42Yr1Ck",
+    "J7rFOMBxMX4",
+    "F4vNF4rPk_I",
+    "7rjYwH4YiUA",
+    "28S9RO6OhnY",
+    "VbaJwN9teXU"
+   ],
+   "countries": {
+    "US": {
+     "short": "28S9RO6OhnY",
+     "ext": "0Lgb42Yr1Ck"
+    }
+   }
+  },
+  "PL:560594": {
+   "name": "Hull City 2-2 Everton",
+   "kickoff": "2026-10-11T13:00:00Z",
+   "videos": [
+    "B-TtJxQ9W10",
+    "EwBvs3Ir2M8",
+    "3FTZ4IyrVLE",
+    "nSkWXRgkjCI",
+    "J1zrWRGNArs"
+   ],
+   "countries": {
+    "US": {
+     "short": "nSkWXRgkjCI",
+     "ext": "B-TtJxQ9W10"
+    }
+   }
+  },
+  "PL:560596": {
+   "name": "Crystal Palace 3-1 Nottingham",
+   "kickoff": "2026-10-11T13:00:00Z",
+   "videos": [
+    "0XsbXdj3aLk",
+    "cJimHTcMB0A",
+    "2QPAadUED_s",
+    "t6AaXaRAeJQ"
+   ],
+   "countries": {
+    "US": {
+     "short": "t6AaXaRAeJQ",
+     "ext": "0XsbXdj3aLk"
+    }
+   }
+  },
+  "PL:560598": {
+   "name": "Liverpool 0-3 Man City",
+   "kickoff": "2026-10-11T15:30:00Z",
+   "videos": [
+    "3uoy7oVLriY",
+    "RNgNuIFzCp0",
+    "RRH9bdpzZWQ",
+    "RSodWh8pnOc",
+    "i_BqweuiZhg"
+   ],
+   "countries": {
+    "US": {
+     "short": "i_BqweuiZhg",
+     "ext": "3uoy7oVLriY"
+    }
+   }
+  },
+  "PL:560597": {
+   "name": "Coventry City 4-1 Newcastle",
+   "kickoff": "2026-10-12T19:00:00Z",
+   "videos": [
+    "eBNeQHQznNE",
+    "9ijiiv1oYiY"
+   ],
+   "countries": {
+    "US": {
+     "short": "eBNeQHQznNE",
+     "ext": "eBNeQHQznNE"
+    }
+   }
+  },
+  "PL:560603": {
+   "name": "Everton 0-2 Chelsea",
+   "kickoff": "2026-10-17T11:30:00Z",
+   "videos": [
+    "eXsWnTusr2o",
+    "d52xJnVzvAM",
+    "Bht1xOnl6Ik",
+    "tFaw7Qhkh6Q",
+    "xt7v2R-ap_c"
+   ],
+   "countries": {
+    "US": {
+     "short": "tFaw7Qhkh6Q",
+     "ext": "eXsWnTusr2o"
+    }
+   }
+  },
+  "PL:560602": {
+   "name": "Fulham 1-0 Hull City",
+   "kickoff": "2026-10-17T14:00:00Z",
+   "videos": [
+    "Wv2e6iihj0o",
+    "RYMYQ9BQyvY",
+    "ntLrCtVR3pA"
+   ],
+   "countries": {
+    "US": {
+     "short": "ntLrCtVR3pA",
+     "ext": "Wv2e6iihj0o"
+    }
+   }
+  },
+  "PL:560610": {
+   "name": "Man City 3-2 Ipswich Town",
+   "kickoff": "2026-10-17T14:00:00Z",
+   "videos": [
+    "czf2arTi4u4",
+    "VJJV0nLYTAk",
+    "79D4_JhjQ80",
+    "9Bd8gb6k7hE",
+    "vlu2Kt3QHko"
+   ],
+   "countries": {
+    "US": {
+     "short": "9Bd8gb6k7hE",
+     "ext": "czf2arTi4u4"
+    }
+   }
+  },
+  "PL:560611": {
+   "name": "Brentford 1-2 Liverpool",
+   "kickoff": "2026-10-17T14:00:00Z",
+   "videos": [
+    "yivzQLxZgPI",
+    "EzP85ELmK2g",
+    "BORuDyEx8zI",
+    "hPSVl8MxITI"
+   ],
+   "countries": {
+    "US": {
+     "short": "hPSVl8MxITI",
+     "ext": "yivzQLxZgPI"
+    }
+   }
+  },
+  "PL:560607": {
+   "name": "Newcastle 0-1 Aston Villa",
+   "kickoff": "2026-10-17T16:30:00Z",
+   "videos": [
+    "WKz2XqemdLI",
+    "JBBMljNM--g",
+    "vFiNBhiwj38",
+    "gxCAKjl_irk"
+   ],
+   "countries": {
+    "US": {
+     "short": "gxCAKjl_irk",
+     "ext": "WKz2XqemdLI"
+    }
+   }
+  },
+  "PL:560604": {
+   "name": "Bournemouth 2-0 Sunderland",
+   "kickoff": "2026-10-18T13:00:00Z",
+   "videos": [
+    "2vn7-LwP2yc",
+    "cJ3uEdnQLqE",
+    "kiW6y4xlZPY",
+    "5uV-0ZX9KKk",
+    "4jHAWGeAbuk"
+   ],
+   "countries": {
+    "US": {
+     "short": "5uV-0ZX9KKk",
+     "ext": "2vn7-LwP2yc"
+    }
+   }
+  },
+  "PL:560605": {
+   "name": "Leeds United 1-1 Man United",
+   "kickoff": "2026-10-18T13:00:00Z",
+   "videos": [
+    "TksUXmxf2AU",
+    "61FfxlWIpJU",
+    "vZ3d7cuu3rs"
+   ],
+   "countries": {
+    "US": {
+     "short": "vZ3d7cuu3rs",
+     "ext": "TksUXmxf2AU"
+    }
+   }
+  },
+  "PL:560609": {
+   "name": "Brighton Hove 5-0 Crystal Palace",
+   "kickoff": "2026-10-18T13:00:00Z",
+   "videos": [
+    "7xiDxjNX7Cw",
+    "3roUpXisRRQ",
+    "_6xir8xv6bI"
+   ],
+   "countries": {
+    "US": {
+     "short": "_6xir8xv6bI",
+     "ext": "7xiDxjNX7Cw"
+    }
+   }
+  },
+  "PL:560608": {
+   "name": "Nottingham 0-1 Arsenal",
+   "kickoff": "2026-10-18T15:30:00Z",
+   "videos": [
+    "tOg0zFIes84",
+    "-oNszgguYdc"
+   ],
+   "countries": {
+    "US": {
+     "short": "tOg0zFIes84",
+     "ext": "tOg0zFIes84"
+    }
+   }
+  },
+  "PL:560606": {
+   "name": "Tottenham 3-1 Coventry City",
+   "kickoff": "2026-10-19T19:00:00Z",
+   "videos": [
+    "HbOg1KUX7ew",
+    "S4wZjcqRRv0",
+    "r92uvxmxKqs",
+    "pDyaurLPeko"
+   ],
+   "countries": {
+    "US": {
+     "short": "pDyaurLPeko",
+     "ext": "HbOg1KUX7ew"
+    }
+   }
+  },
+  "PL:560620": {
+   "name": "Ipswich Town 1-1 Nottingham",
+   "kickoff": "2026-10-23T19:00:00Z",
+   "videos": [
+    "vYYelAPr07Y",
+    "wfEpbtsv4Lw",
+    "wQAczphZCok"
+   ],
+   "countries": {
+    "US": {
+     "short": "wQAczphZCok",
+     "ext": "vYYelAPr07Y"
+    }
+   }
+  },
+  "PL:560614": {
+   "name": "Aston Villa 2-1 Man City",
+   "kickoff": "2026-10-24T11:30:00Z",
+   "videos": [
+    "MTdJNz3QMzo",
+    "zxapv59RGfA",
+    "acj8Nqr1JZ0",
+    "xac6qY6d9pI",
+    "DceKecuCkKM",
+    "NkqLjSFaKPQ"
+   ],
+   "countries": {
+    "US": {
+     "short": "DceKecuCkKM",
+     "ext": "MTdJNz3QMzo"
+    }
+   }
+  },
+  "PL:560616": {
+   "name": "Arsenal 2-0 Everton",
+   "kickoff": "2026-10-24T14:00:00Z",
+   "videos": [
+    "xKOohD6cYpA",
+    "DNwJJAeVmRY",
+    "i4eXftEkNAc"
+   ],
+   "countries": {
+    "US": {
+     "short": "i4eXftEkNAc",
+     "ext": "xKOohD6cYpA"
+    }
+   }
+  },
+  "PL:560618": {
+   "name": "Coventry City 0-1 Fulham",
+   "kickoff": "2026-10-24T14:00:00Z",
+   "videos": [
+    "yWs2AkhPUTA",
+    "rwesTrUntvQ"
+   ],
+   "countries": {
+    "US": {
+     "short": "yWs2AkhPUTA",
+     "ext": "yWs2AkhPUTA"
+    }
+   }
+  },
+  "PL:560617": {
+   "name": "Chelsea 0-2 Tottenham",
+   "kickoff": "2026-10-24T16:30:00Z",
+   "videos": [
+    "P414ol9Njm8",
+    "IzyMMJJ-u28",
+    "qSmpCizhtkw",
+    "-CorEPR-y1o",
+    "TPKlbCGbDP8",
+    "YD9G7iuZGjw"
+   ],
+   "countries": {
+    "US": {
+     "short": "TPKlbCGbDP8",
+     "ext": "P414ol9Njm8"
+    }
+   }
+  },
+  "PL:560612": {
+   "name": "Liverpool 2-0 Brighton Hove",
+   "kickoff": "2026-10-25T14:00:00Z",
+   "videos": [
+    "z4F8rbxfhSc",
+    "xufYk3ZIojA",
+    "oQ801H0LOT8"
+   ],
+   "countries": {
+    "US": {
+     "short": "z4F8rbxfhSc",
+     "ext": "z4F8rbxfhSc"
+    }
+   }
+  },
+  "PL:560613": {
+   "name": "Crystal Palace 0-2 Newcastle",
+   "kickoff": "2026-10-25T14:00:00Z",
+   "videos": [
+    "lvtqdw2ESLA",
+    "s0FJ-pAk-cE",
+    "KuJ9Gvq0zGA",
+    "kwlvbl7okEE",
+    "SK5ZGFC1EPg"
+   ],
+   "countries": {
+    "US": {
+     "short": "kwlvbl7okEE",
+     "ext": "lvtqdw2ESLA"
+    }
+   }
+  },
+  "PL:560615": {
+   "name": "Man United 0-3 Bournemouth",
+   "kickoff": "2026-10-25T14:00:00Z",
+   "videos": [
+    "Ls05gGknXhg",
+    "2b2OsZhrsEc",
+    "pQF14OXgR9I"
+   ],
+   "countries": {
+    "US": {
+     "short": "pQF14OXgR9I",
+     "ext": "Ls05gGknXhg"
+    }
+   }
+  },
+  "PL:560619": {
+   "name": "Hull City 1-1 Brentford",
+   "kickoff": "2026-10-25T14:00:00Z",
+   "videos": [
+    "uNdEWY_dRGI",
+    "MmHkf19Tglo",
+    "83G0UfSGoXU",
+    "eCK-yWkw_wc"
+   ],
+   "countries": {
+    "US": {
+     "short": "83G0UfSGoXU",
+     "ext": "uNdEWY_dRGI"
+    }
+   }
+  },
+  "PL:560621": {
+   "name": "Sunderland 0-0 Leeds United",
+   "kickoff": "2026-10-25T16:30:00Z",
+   "videos": [
+    "PWIL5ywiiNU",
+    "P7FiOxTN3N0",
+    "XFTsz7uQXfQ",
+    "S7xGnHvT8Vo",
+    "hRkff_TlbRo"
+   ],
+   "countries": {
+    "US": {
+     "short": "S7xGnHvT8Vo",
+     "ext": "PWIL5ywiiNU"
+    }
+   }
+  },
+  "PL:560626": {
+   "name": "Chelsea 2-0 Man United",
+   "kickoff": "2026-10-31T12:30:00Z",
+   "videos": [
+    "tJjZVg5sgRs",
+    "_I8JJCvJuH4",
+    "FsALKPLvE6g",
+    "dTCA1UfrKkY",
+    "OI58_-4ezU8"
+   ],
+   "countries": {
+    "US": {
+     "short": "OI58_-4ezU8",
+     "ext": "tJjZVg5sgRs"
+    }
+   }
+  },
+  "PL:560623": {
+   "name": "Man City 0-1 Brighton Hove",
+   "kickoff": "2026-10-31T15:00:00Z",
+   "videos": [
+    "BtDH-zkXi1A",
+    "uPr-JzROIaA",
+    "ubqfOQUcWAk",
+    "kfkJYSDWNLA"
+   ],
+   "countries": {
+    "US": {
+     "short": "kfkJYSDWNLA",
+     "ext": "BtDH-zkXi1A"
+    }
+   }
+  },
+  "PL:560624": {
+   "name": "Bournemouth 2-0 Leeds United",
+   "kickoff": "2026-10-31T15:00:00Z",
+   "videos": [
+    "gXGrVnf8YoY",
+    "lilcubNbdvk",
+    "RDmurKN7uJo",
+    "tpg1wXI9jJw"
+   ],
+   "countries": {
+    "US": {
+     "short": "RDmurKN7uJo",
+     "ext": "gXGrVnf8YoY"
+    }
+   }
+  },
+  "PL:560625": {
+   "name": "Coventry City 3-1 Sunderland",
+   "kickoff": "2026-10-31T15:00:00Z",
+   "videos": [
+    "0YFKjhtpvZ8",
+    "jytHgO5sCLc",
+    "wBXjAiqeXxM",
+    "PDbclShsYXs"
+   ],
+   "countries": {
+    "US": {
+     "short": "PDbclShsYXs",
+     "ext": "0YFKjhtpvZ8"
+    }
+   }
+  },
+  "PL:560629": {
+   "name": "Hull City 2-2 Ipswich Town",
+   "kickoff": "2026-10-31T15:00:00Z",
+   "videos": [
+    "k8ECgePTd7I",
+    "l1KRrQhujoo",
+    "uY9HSEBuJ98",
+    "3OJyQKPxd9o"
+   ],
+   "countries": {
+    "US": {
+     "short": "uY9HSEBuJ98",
+     "ext": "k8ECgePTd7I"
+    }
+   }
+  },
+  "PL:560630": {
+   "name": "Brentford 2-0 Nottingham",
+   "kickoff": "2026-10-31T15:00:00Z",
+   "videos": [
+    "mmhVBtf66io",
+    "rDI2-lWRQ2U",
+    "JYed_SWxHaQ"
+   ],
+   "countries": {
+    "US": {
+     "short": "JYed_SWxHaQ",
+     "ext": "mmhVBtf66io"
+    }
+   }
+  },
+  "PL:560627": {
+   "name": "Tottenham 2-0 Crystal Palace",
+   "kickoff": "2026-10-31T17:30:00Z",
+   "videos": [
+    "mFBBPpHjje0",
+    "UNWo7WeOEMk",
+    "7vM2tuPCR-M",
+    "-HLgn5JpE6Y",
+    "4-Pq69QJKCU"
+   ],
+   "countries": {
+    "US": {
+     "short": "-HLgn5JpE6Y",
+     "ext": "mFBBPpHjje0"
+    }
+   }
+  },
+  "PL:560628": {
+   "name": "Aston Villa 1-1 Fulham",
+   "kickoff": "2026-10-31T20:00:00Z",
+   "videos": [
+    "bXryk18gs9E",
+    "w4kACgOkHD0",
+    "EtHymllACi0"
+   ],
+   "countries": {
+    "US": {
+     "short": "EtHymllACi0",
+     "ext": "bXryk18gs9E"
+    }
+   }
+  },
+  "PL:560631": {
+   "name": "Liverpool 0-1 Arsenal",
+   "kickoff": "2026-11-01T16:30:00Z",
+   "videos": [
+    "SpFyFlWYs1E",
+    "y-AL6Sh71QA",
+    "0xIV9hDNGvU",
+    "Zt1VugPdwFw"
+   ],
+   "countries": {
+    "US": {
+     "short": "Zt1VugPdwFw",
+     "ext": "SpFyFlWYs1E"
+    }
+   }
+  },
+  "PL:560622": {
+   "name": "Newcastle 0-1 Everton",
+   "kickoff": "2026-11-02T20:00:00Z",
+   "videos": [
+    "mGMS9gUHO9I",
+    "e0IOW4O0lvw",
+    "rj43_peq_2Q",
+    "uy0IsTTSpaA"
+   ],
+   "countries": {
+    "US": {
+     "short": "uy0IsTTSpaA",
+     "ext": "mGMS9gUHO9I"
+    }
+   }
+  },
+  "PL:560634": {
+   "name": "Everton 3-1 Coventry City",
+   "kickoff": "2026-11-06T20:00:00Z",
+   "videos": [
+    "UCYawtueuo0",
+    "w0sm1mW0ypU",
+    "MoHxWs-xB4I",
+    "3fXn8s-SCDc",
+    "I0JRZ49r7Sw",
+    "xETgUcyeKeY"
+   ],
+   "countries": {
+    "US": {
+     "short": "I0JRZ49r7Sw",
+     "ext": "UCYawtueuo0"
+    }
+   }
+  },
+  "PL:560632": {
+   "name": "Leeds United 1-0 Tottenham",
+   "kickoff": "2026-11-07T12:30:00Z",
+   "videos": [
+    "rCdbBWP_dqk",
+    "4sgyZ6Um5Q4",
+    "rTZF9PtcZYE",
+    "7c1KI9a_67g"
+   ],
+   "countries": {
+    "US": {
+     "short": "rTZF9PtcZYE",
+     "ext": "rCdbBWP_dqk"
+    }
+   }
+  },
+  "PL:560640": {
+   "name": "Arsenal 1-0 Hull City",
+   "kickoff": "2026-11-07T15:00:00Z",
+   "videos": [
+    "Zy8QhpA_vNE",
+    "kskCmbDFVXI",
+    "Of5tSXUT9wY"
+   ],
+   "countries": {
+    "US": {
+     "short": "Of5tSXUT9wY",
+     "ext": "Zy8QhpA_vNE"
+    }
+   }
+  },
+  "PL:560633": {
+   "name": "Fulham 1-1 Newcastle",
+   "kickoff": "2026-11-07T15:00:00Z",
+   "videos": [
+    "NceIXFS7vg0",
+    "45X_iY3Ekp8",
+    "iicW3wgicQ8",
+    "WWHdLnBaTuA"
+   ],
+   "countries": {
+    "US": {
+     "short": "WWHdLnBaTuA",
+     "ext": "NceIXFS7vg0"
+    }
+   }
+  },
+  "PL:560641": {
+   "name": "Nottingham 3-1 Man City",
+   "kickoff": "2026-11-07T17:30:00Z",
+   "videos": [
+    "cLsjU81bJ8c",
+    "EvMTNxYCplY",
+    "23ryO7m5jQY",
+    "jGW0vt6rMLM"
+   ],
+   "countries": {
+    "US": {
+     "short": "jGW0vt6rMLM",
+     "ext": "cLsjU81bJ8c"
+    }
+   }
+  },
+  "PL:560635": {
+   "name": "Crystal Palace 1-3 Liverpool",
+   "kickoff": "2026-11-08T14:00:00Z",
+   "videos": [
+    "oCx8clPVY9o",
+    "8dEKsDn6VwE",
+    "jIsMhw4WlW0",
+    "RdejiWAqcBQ"
+   ],
+   "countries": {
+    "US": {
+     "short": "RdejiWAqcBQ",
+     "ext": "oCx8clPVY9o"
+    }
+   }
+  },
+  "PL:560636": {
+   "name": "Sunderland 1-0 Chelsea",
+   "kickoff": "2026-11-08T14:00:00Z",
+   "videos": [
+    "FdjavBJu4SU",
+    "4LSdU1kt1cM",
+    "FGFmgVeudAo",
+    "9v4YjymHBoU",
+    "8jYftFpe_tY",
+    "RU0oJGCgOjQ"
+   ],
+   "countries": {
+    "US": {
+     "short": "8jYftFpe_tY",
+     "ext": "FdjavBJu4SU"
+    }
+   }
+  },
+  "PL:560637": {
+   "name": "Ipswich Town 1-2 Bournemouth",
+   "kickoff": "2026-11-08T14:00:00Z",
+   "videos": [
+    "v7C2i8jKzsc",
+    "kdR0fHyMslA",
+    "NZputnEo6Gs",
+    "4llrYi0YVtY"
+   ],
+   "countries": {
+    "US": {
+     "short": "NZputnEo6Gs",
+     "ext": "v7C2i8jKzsc"
+    }
+   }
+  },
+  "PL:560638": {
+   "name": "Brighton Hove 2-0 Brentford",
+   "kickoff": "2026-11-08T14:00:00Z",
+   "videos": [
+    "syrmsHOA1lE",
+    "SeYhyWipTIY",
+    "UvkMo7NHt2A"
+   ],
+   "countries": {
+    "US": {
+     "short": "UvkMo7NHt2A",
+     "ext": "syrmsHOA1lE"
+    }
+   }
+  },
+  "PL:560639": {
+   "name": "Man United 4-4 Aston Villa",
+   "kickoff": "2026-11-08T16:30:00Z",
+   "videos": [
+    "WH0ziVyTC74",
+    "o_Z_iH-gdBQ",
+    "MVGoix-ambE",
+    "wOLZ_jiQLdw"
+   ],
+   "countries": {
+    "US": {
+     "short": "wOLZ_jiQLdw",
+     "ext": "WH0ziVyTC74"
+    }
+   }
+  }
+ }
+}

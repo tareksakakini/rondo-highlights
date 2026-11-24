@@ -24,6 +24,7 @@ import { SELECTORS } from './lib/select.mjs';
 import { pickCut, playable } from './lib/picks.mjs';
 import { labelIndex } from './lib/labels.mjs';
 import { isExcludedMatch } from '../scripts/lib/excluded.mjs';
+import { SOURCES } from '../scripts/sources.mjs';
 
 const args = Object.fromEntries(process.argv.slice(2).map((a) => { const [k, v] = a.replace(/^--/, '').split('='); return [k, v ?? true]; }));
 const list = (v, d) => (v ? String(v).split(',').map((s) => s.trim()).filter(Boolean) : d);
@@ -45,6 +46,10 @@ const to = args.to ? Date.parse(String(args.to)) : Math.min(...reads) - SETTLE_M
 
 const selection = selector(corpus.fixtures, corpus.uploads, { channelTitles: corpus.channels });
 const titleOf = new Map(corpus.uploads.map((u) => [u.videoId, u]));
+// What we know of a channel (commentary, language), from any source list that names it.
+const FACTS = new Map();
+for (const countries of Object.values(SOURCES)) for (const slots of Object.values(countries)) for (const list of Object.values(slots)) for (const s of list) if (!FACTS.has(s.handle)) FACTS.set(s.handle, s);
+const handleOf = (h) => h.handle ?? titleOf.get(h.videoId)?.handle;
 
 const rows = []; // one per fixture × country
 const perMatch = {}; // saved with --save
@@ -52,13 +57,13 @@ for (const comp of evalComps(COMPS)) {
   const fixtures = (corpus.fixtures.get(comp.code) ?? [])
     .filter((f) => f.status === 'FINISHED' && !isExcludedMatch(f))
     .filter((f) => { const k = Date.parse(f.utcDate); return k >= from && k <= to; });
-  const sel = selection.get(comp.code) ?? new Map();
   for (const f of fixtures) {
     const key = `${comp.code}:${f.id}`;
-    const hl = sel.get(f.id) ?? [];
     const name = `${f.homeTeam.shortName ?? f.homeTeam.name} ${f.score?.fullTime?.home ?? '?'}-${f.score?.fullTime?.away ?? '?'} ${f.awayTeam.shortName ?? f.awayTeam.name}`;
-    perMatch[key] = { name, kickoff: f.utcDate, videos: hl.map((h) => h.videoId), countries: {} };
+    perMatch[key] = { name, kickoff: f.utcDate, videos: [], countries: {} };
     for (const cc of COUNTRIES) {
+      const hl = selection.poolFor(comp.code, f.id, cc);
+      for (const h of hl) if (!perMatch[key].videos.includes(h.videoId)) perMatch[key].videos.push(h.videoId);
       const plays = playable(hl, cc);
       const s = pickCut(hl, 'short', corpus.condensed, cc);
       const e = pickCut(hl, 'extended', null, cc);
@@ -68,7 +73,7 @@ for (const comp of evalComps(COMPS)) {
       const selected = new Set(hl.map((h) => h.videoId));
       const missed = (positives.get(key) ?? []).filter((v) => !selected.has(v) && titleOf.has(v) && playable([titleOf.get(v)], cc).length);
       rows.push({
-        comp: comp.code, cc, key, name, f,
+        comp: comp.code, cc, key, name, f, round: f.matchday ?? f.stage,
         any: plays.length > 0,
         short: plays.some((h) => h.kind === 'short'),
         shortSlot: !!s && (s.h.kind === 'short' || s.condensed),
@@ -112,6 +117,30 @@ for (const k of sortedKeys) {
   console.log(`${comp.padEnd(5)}${cc.padEnd(4)}${pad(s.matches, 8)} │${pad(pct(s.any, s.matches), 6)}${pad(pct(s.short, s.matches), 7)}${pad(pct(s.shortSlot, s.matches), 8)}${pad(pct(s.ext, s.matches), 6)} │${pad(s.picks, 7)}${pad(s.labelled, 10)}${pad(s.wrong, 7)} │${pad(s.poolWrong, 7)}${pad(s.missed, 8)}`);
 }
 
+// ---------------------------------------------------------------- quality of what plays
+// commentary  picks from a channel whose cuts have commentary (as checked for scripts/sources.mjs)
+// one source  extended slot: in each round, the share of matches whose cut comes from that
+//             round's most used channel, averaged over rounds (100% = one channel all season)
+// unknown     picks from channels nobody has checked yet
+console.log(`\n${'comp'.padEnd(5)}${'cc'.padEnd(4)}${pad('commentary', 12)}${pad('english', 9)}${pad('one source', 12)}${pad('unknown', 9)}   sources: ${args.selector ?? 'current'}`);
+for (const k of sortedKeys) {
+  const g = groups.get(k);
+  const [comp, cc] = k.split('|');
+  const picks = g.flatMap((r) => r.verdicts.map((p) => FACTS.get(handleOf(p.h))));
+  const known = picks.filter(Boolean);
+  const byRound = new Map();
+  for (const r of g) {
+    if (!r.extPick || r.extPick.h.kind !== 'extended') continue;
+    const rk = `${r.comp}|${r.round}`;
+    if (!byRound.has(rk)) byRound.set(rk, []);
+    byRound.get(rk).push(handleOf(r.extPick.h));
+  }
+  const shares = [...byRound.values()].map((hs) => { const c = new Map(); for (const h of hs) c.set(h, (c.get(h) ?? 0) + 1); return Math.max(...c.values()) / hs.length; });
+  const one = shares.length ? shares.reduce((a, b) => a + b, 0) / shares.length : 0;
+  if (comp === 'ALL' && cc === COUNTRIES[0]) console.log('─'.repeat(50));
+  console.log(`${comp.padEnd(5)}${cc.padEnd(4)}${pad(pct(known.filter((s) => s.commentary).length, known.length), 12)}${pad(pct(known.filter((s) => s.lang === 'en').length, known.length), 9)}${pad(shares.length ? `${Math.round(100 * one)}%` : '-', 12)}${pad(picks.length - known.length, 9)}`);
+}
+
 // ---------------------------------------------------------------- lists
 const vidLine = (h, extra = '') => {
   const u = titleOf.get(h.videoId) ?? h;
@@ -145,7 +174,7 @@ if (args.against) {
   const base = readJson(path.join(OUT_DIR, `${args.against}.json`));
   if (!base) throw new Error(`No eval/out/${args.against}.json`);
   const verdictOf = (key, pick) => (pick ? labels.verdict(pick.replace(/~$/, ''), key) : null);
-  const changes = { better: [], worse: [], changed: [] };
+  const changes = { better: [], worse: [], swapped: [], unjudged: [] };
   for (const [key, m] of Object.entries(perMatch)) {
     const b = base.matches[key];
     if (!b) continue;
@@ -159,11 +188,15 @@ if (args.against) {
         const good = (v, p) => (p ? (v ? (v.ok ? 2 : 0) : 1) : 0); // labelled ok 2, unlabelled 1, wrong or nothing 0
         const d = good(vn, now) - good(vw, was);
         const line = `${key} ${m.name} ${cc} ${slot}: ${was ?? '—'} → ${now ?? '—'}${now ? `  ${titleOf.get(now.replace(/~$/, ''))?.title ?? ''}` : ''}`;
-        (d > 0 && vn ? changes.better : d < 0 && (vw?.ok || vn?.ok === false || !now) ? changes.worse : changes.changed).push(line);
+        // Worse = the new pick is labelled wrong, or a labelled-good pick gave way to nothing or to a
+        // fallback of the other cut. A new pick nobody has labelled yet is only "changed".
+        const lost = vw?.ok && (!now || vn?.ok === false);
+        // Swapped = one labelled-good cut for another (a different source's).
+        (vn?.ok === false || lost ? changes.worse : d > 0 && vn ? changes.better : vw?.ok && vn?.ok ? changes.swapped : changes.unjudged).push(line);
       }
     }
   }
-  console.log(`\nAgainst "${args.against}": ${changes.better.length} better, ${changes.worse.length} worse, ${changes.changed.length} changed without a label to judge`);
+  console.log(`\nAgainst "${args.against}": ${changes.better.length} better, ${changes.worse.length} worse, ${changes.swapped.length} swapped for another good cut, ${changes.unjudged.length} not yet labelled`);
   for (const [k, l] of Object.entries(changes)) if (l.length) { console.log(`  ${k}:`); for (const x of l.slice(0, 40)) console.log(`    ${x}`); if (l.length > 40) console.log(`    … ${l.length - 40} more`); }
   if (args.gate && changes.worse.length) { console.log('\n✖ Gate: picks got worse.'); process.exit(1); }
 }

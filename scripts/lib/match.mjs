@@ -416,9 +416,11 @@ export function stillBelongs(h, f) {
  * @param videos   [{videoId,title,channel,channelId,durationSec,publishedAt,embeddable,priority}]
  * @param skipped  optional Set: gets the ids of videos that named a fixture but aren't
  *                 highlights of it (goal clips), so they aren't reported as misses
+ * @param trusted  the videos already fit a source's title format (scripts/sources.mjs), so
+ *                 the keyword filters are skipped: only teams, date and score decide
  * @returns Map<matchId, Highlight[]>
  */
-export function matchVideosToFixtures(fixtures, videos, { windowHours = 120, skipped } = {}) {
+export function matchVideosToFixtures(fixtures, videos, { windowHours = 120, skipped, trusted = false } = {}) {
   const teamCache = new Map();
   const aliasesOf = (t) => {
     const key = `${t.id ?? t.name}`;
@@ -430,7 +432,7 @@ export function matchVideosToFixtures(fixtures, videos, { windowHours = 120, ski
   for (const v of videos) {
     if (v.embeddable === false) continue;
     if (!highlightLength(v.durationSec)) continue;
-    if (!looksLikeMatchHighlight(v.title, { fixtures: true, channelId: v.channelId })) continue;
+    if (!trusted && !looksLikeMatchHighlight(v.title, { fixtures: true, channelId: v.channelId })) continue;
     const t = normalize(v.title);
     const published = Date.parse(v.publishedAt);
 
@@ -444,7 +446,7 @@ export function matchVideosToFixtures(fixtures, videos, { windowHours = 120, ski
       if (!h) { h = fuzzyMentions(t, aliasesOf(f.homeTeam)); fuzzy = true; }
       if (h && !a) { a = fuzzyMentions(t, aliasesOf(f.awayTeam)); fuzzy = true; }
       if (!h || !a || h === a) continue;
-      if (!highlightTitleFor(v.title, t, h, a, v.channelId) || unlabelledBroadcast(v)) { skipped?.add(v.videoId); continue; }
+      if (!trusted && (!highlightTitleFor(v.title, t, h, a, v.channelId) || unlabelledBroadcast(v))) { skipped?.add(v.videoId); continue; }
       if (scoreContradicts(t, h, a, f)) continue;
       // Prefer exact name matches over typo-tolerant ones, then the fixture whose names
       // matched most specifically, then the closest kick-off.

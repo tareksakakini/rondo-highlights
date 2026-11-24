@@ -58,13 +58,15 @@ export function pattern(title, f) {
 
 const corpus = loadCorpus();
 const selection = SELECTORS[args.selector ?? 'current'](corpus.fixtures, corpus.uploads, { channelTitles: corpus.channels });
+const COUNTRY = args.country ? String(args.country).toUpperCase() : null; // a registered country's pool (--selector=registry)
 const labels = labelIndex();
 const groups = new Map();
 for (const comp of evalComps(COMPS)) {
   const byId = new Map((corpus.fixtures.get(comp.code) ?? []).map((f) => [f.id, f]));
-  for (const [id, hl] of selection.get(comp.code) ?? []) {
-    const f = byId.get(id);
-    if (f?.status !== 'FINISHED') continue;
+  for (const f of corpus.fixtures.get(comp.code) ?? []) {
+    if (f.status !== 'FINISHED') continue;
+    const id = f.id;
+    const hl = selection.poolFor(comp.code, id, COUNTRY);
     for (const h of hl) {
       const key = `${comp.code}:${id}`;
       if (!args.all && labels.verdict(h.videoId, key)) continue;

@@ -1,10 +1,16 @@
-// Selectors: (fixtures, uploads) -> the highlights each fixture would carry on the data branch.
-// `current` replays today's ingest (scripts/ingest.mjs collectCandidates + the matcher) over the
-// corpus. A new selector goes in SELECTORS with the same signature, so the eval compares like
-// with like.
+// Selectors: (fixtures, uploads) -> for each match and visitor country, the cuts the site can
+// play, in the order it should prefer them. Every selector returns
+//   { poolFor(code, fixtureId, country) -> highlights[], registered(code, country) -> bool }
+// and the eval picks from that pool the way the site does (lib/picks.mjs).
+//
+//   current   today's ingest (scripts/ingest.mjs collectCandidates + the matcher), replayed:
+//             the same pool for every country, ordered short first, then channel priority
+//   registry  scripts/sources.mjs where a competition and country have sources; today's
+//             matcher everywhere else
 
 import { COMPETITIONS, MATCH_WINDOW_HOURS } from '../../scripts/config.mjs';
-import { titleCandidate, withEmbedBlocks, matchVideosToFixtures } from '../../scripts/lib/match.mjs';
+import { SOURCES } from '../../scripts/sources.mjs';
+import { titleCandidate, withEmbedBlocks, matchVideosToFixtures, isFirstTeam, detectComps, normalize, EXTENDED_MIN_SEC } from '../../scripts/lib/match.mjs';
 import { isExcludedMatch } from '../../scripts/lib/excluded.mjs';
 
 const byHandle = (uploads) => {
@@ -17,12 +23,12 @@ const byHandle = (uploads) => {
 };
 
 /**
- * Today's selection. Differences from a live run, all small: the corpus is read in one go
- * rather than 10 days at a time, and details are as of the snapshot (a video deleted since
- * is simply absent).
- * @returns Map code -> Map fixtureId -> highlights (sorted as stored: short first, then priority)
+ * Today's selection, as stored on the data branch. Differences from a live run, all small:
+ * the corpus is read in one go rather than 10 days at a time, and details are as of the
+ * snapshot (a video deleted since is simply absent).
+ * @returns Map code -> Map fixtureId -> highlights (short first, then priority)
  */
-export function selectCurrent(fixturesByComp, uploads, { channelTitles = {} } = {}) {
+export function matchCurrent(fixturesByComp, uploads, { channelTitles = {} } = {}) {
   const uploadsBy = byHandle(uploads);
   const out = new Map();
   for (const comp of COMPETITIONS) {
@@ -40,4 +46,89 @@ export function selectCurrent(fixturesByComp, uploads, { channelTitles = {} } = 
   return out;
 }
 
-export const SELECTORS = { current: selectCurrent };
+export function selectCurrent(fixturesByComp, uploads, opts = {}) {
+  const sel = matchCurrent(fixturesByComp, uploads, opts);
+  return { poolFor: (code, id) => sel.get(code)?.get(id) ?? [], registered: () => false, current: sel };
+}
+
+/** Does this title fit the source's format for its cut? A short-cut format never takes an "extended" title. */
+export const fitsSource = (s, title) => {
+  const t = title.replace(/[\s\p{Extended_Pictographic}\uFE0F\u200D]+$/u, '');
+  return s.format.test(t) && (s.cut === 'extended' || !/\bextended\b/i.test(t));
+};
+
+const sameTeam = (a, b) => normalize(a).trim() === normalize(b ?? '').trim();
+const withAliases = (f, aliases) => {
+  const add = (t) => (aliases[t.name] ? { ...t, extraAliases: [...(t.extraAliases ?? []), ...aliases[t.name]] } : t);
+  return { ...f, homeTeam: add(f.homeTeam), awayTeam: add(f.awayTeam) };
+};
+
+/**
+ * Videos of one source, matched to fixtures: Map fixtureId -> highlights. Only titles that fit
+ * the source's format, name no other competition and aren't a women's, youth or reserve game.
+ * A club's source keeps only that club's matches.
+ */
+export function matchSource(code, s, fixtures, uploads, channelTitles = {}) {
+  const vids = uploads
+    .filter((u) => !u.live && !u.vertical && fitsSource(s, u.title) && isFirstTeam(u.title))
+    .filter((u) => { const hints = detectComps(u.title); return !hints.size || hints.has(code); })
+    .map((u) => withEmbedBlocks({ ...u, channel: channelTitles[s.handle]?.title ?? s.handle, priority: 0 }, u.channelId));
+  if (!vids.length) return new Map();
+  const fx = s.aliases ? fixtures.map((f) => withAliases(f, s.aliases)) : fixtures;
+  const found = matchVideosToFixtures(fx, vids, { windowHours: MATCH_WINDOW_HOURS, trusted: true });
+  if (s.team) {
+    const byId = new Map(fixtures.map((f) => [f.id, f]));
+    for (const [id] of found) {
+      const f = byId.get(id);
+      if (!sameTeam(s.team, f.homeTeam.name) && !sameTeam(s.team, f.awayTeam.name)) found.delete(id);
+    }
+  }
+  return found;
+}
+
+/**
+ * Sources first: for each registered competition and country, every listed source's videos,
+ * each match's pool ordered extended sources by rank then short sources by rank. Club sources
+ * share one rank, the home club's cut before the away club's.
+ */
+export function selectRegistry(fixturesByComp, uploads, opts = {}) {
+  const current = matchCurrent(fixturesByComp, uploads, opts);
+  const uploadsBy = byHandle(uploads);
+  const reg = new Map(); // code -> country -> fixtureId -> highlights
+  for (const [code, countries] of Object.entries(SOURCES)) {
+    const fixtures = (fixturesByComp.get(code) ?? []).filter((f) => !isExcludedMatch(f));
+    const byId = new Map(fixtures.map((f) => [f.id, f]));
+    const perCountry = new Map();
+    for (const [cc, slots] of Object.entries(countries)) {
+      const pools = new Map();
+      for (const cut of ['extended', 'short']) {
+        const list = slots[cut] ?? [];
+        const clubRank = list.findIndex((s) => s.team);
+        for (const [rank, s] of list.entries()) {
+          for (const [id, hs] of matchSource(code, s, fixtures, uploadsBy.get(s.handle) ?? [], opts.channelTitles)) {
+            const f = byId.get(id);
+            const r = s.team ? clubRank + (sameTeam(s.team, f.homeTeam.name) ? 0 : 0.5) : rank;
+            if (!pools.has(id)) pools.set(id, []);
+            // A club that titles its 10-minute cut like its short one ("Highlights: ..."): by length.
+            for (const h of hs) pools.get(id).push({ ...h, kind: cut === 'short' && h.durationSec >= EXTENDED_MIN_SEC ? 'extended' : cut, src: s, rank: r });
+          }
+        }
+      }
+      for (const [id, hs] of pools) {
+        const seen = new Set();
+        pools.set(id, hs
+          .sort((a, b) => (a.kind === b.kind ? 0 : a.kind === 'extended' ? -1 : 1) || a.rank - b.rank || a.publishedAt.localeCompare(b.publishedAt))
+          .filter((h) => !seen.has(h.videoId) && seen.add(h.videoId)));
+      }
+      perCountry.set(cc, pools);
+    }
+    reg.set(code, perCountry);
+  }
+  return {
+    poolFor: (code, id, cc) => (reg.get(code)?.has(cc) ? reg.get(code).get(cc).get(id) ?? [] : current.get(code)?.get(id) ?? []),
+    registered: (code, cc) => !!reg.get(code)?.has(cc),
+    current,
+  };
+}
+
+export const SELECTORS = { current: selectCurrent, registry: selectRegistry };
