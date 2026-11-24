@@ -161,25 +161,31 @@ export function mentions(normTitle, aliases) {
   return best;
 }
 
-/** Levenshtein distance, capped: returns max+1 as soon as it's certain to exceed `max`. */
+/**
+ * Edit distance where swapping two neighbouring letters is one edit ("Bolgona"/"Bologna"),
+ * like a missing, extra or wrong letter. Capped: returns max+1 once it's certain to exceed `max`.
+ */
 function editDistance(a, b, max = 1) {
   if (Math.abs(a.length - b.length) > max) return max + 1;
+  let prev2 = null;
   let prev = Array.from({ length: b.length + 1 }, (_, j) => j);
   for (let i = 1; i <= a.length; i++) {
     const cur = [i];
     let rowMin = i;
     for (let j = 1; j <= b.length; j++) {
       cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+      if (prev2 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) cur[j] = Math.min(cur[j], prev2[j - 2] + 1);
       rowMin = Math.min(rowMin, cur[j]);
     }
     if (rowMin > max) return max + 1;
+    prev2 = prev;
     prev = cur;
   }
   return prev[b.length];
 }
 
 // Words of 6+ letters one typo apart count as the same ("olympiacos"/"olympiakos",
-// "ferencvaros"/"ferencvarosi"); shorter words must match exactly.
+// "ferencvaros"/"ferencvarosi", "bolgona"/"bologna"); shorter words must match exactly.
 const sameWord = (a, b) => a === b || (Math.min(a.length, b.length) >= 6 && editDistance(a, b) <= 1);
 
 /**

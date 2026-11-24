@@ -67,12 +67,12 @@
    "league_code": "SA",
    "cut": "Extended",
    "games_tested": 110,
-   "games_correct": 109,
+   "games_correct": 110,
    "commentary_pct": 100,
    "avg_minutes": 9.5,
    "median_hours_online": 2.4,
    "languages": "English 100%",
-   "with_chapters": 33,
+   "with_chapters": 34,
    "not_checked": "Nothing"
   },
   {
@@ -492,7 +492,7 @@
   },
   {
    "label": "Corpus",
-   "value": "22,041 uploads from 119 channels; 2,969 labelled videos"
+   "value": "22,041 uploads from 119 channels; 2,971 labelled videos"
   },
   {
    "label": "export.mjs",
