@@ -43,7 +43,7 @@
    "median_hours_online": 2.3,
    "languages": "English 64%, Spanish 36%",
    "with_chapters": 30,
-   "not_checked": "Chapters of 4 cuts not read yet (ESPN Deportes): YouTube rate-limited the reads, so with chapters may rise by up to 4"
+   "not_checked": "Nothing"
   },
   {
    "country": "United States",
@@ -66,14 +66,14 @@
    "league": "Serie A",
    "league_code": "SA",
    "cut": "Extended",
-   "games_tested": null,
-   "games_correct": null,
-   "commentary_pct": null,
-   "avg_minutes": null,
-   "median_hours_online": null,
-   "languages": null,
-   "with_chapters": null,
-   "not_checked": null
+   "games_tested": 110,
+   "games_correct": 109,
+   "commentary_pct": 100,
+   "avg_minutes": 9.5,
+   "median_hours_online": 2.4,
+   "languages": "English 100%",
+   "with_chapters": 33,
+   "not_checked": "Nothing"
   },
   {
    "country": "United States",
@@ -81,14 +81,14 @@
    "league": "Serie A",
    "league_code": "SA",
    "cut": "Short",
-   "games_tested": null,
-   "games_correct": null,
-   "commentary_pct": null,
-   "avg_minutes": null,
-   "median_hours_online": null,
-   "languages": null,
+   "games_tested": 110,
+   "games_correct": 110,
+   "commentary_pct": 100,
+   "avg_minutes": 2.5,
+   "median_hours_online": 2.8,
+   "languages": "English 100%",
    "with_chapters": null,
-   "not_checked": null
+   "not_checked": "Nothing"
   },
   {
    "country": "United States",
@@ -492,7 +492,7 @@
   },
   {
    "label": "Corpus",
-   "value": "22,041 uploads from 119 channels; 2,967 labelled videos"
+   "value": "22,041 uploads from 119 channels; 2,969 labelled videos"
   },
   {
    "label": "export.mjs",

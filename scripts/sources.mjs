@@ -109,6 +109,22 @@ export const SOURCES = {
       short: PD_CLUBS,
     },
   },
+  SA: {
+    US: {
+      extended: [
+        // CBS holds the US rights; CBS Sports Golazo posts a ~9 min cut of every match (some titles end "| CBS Golazo").
+        { handle: '@CBSSportsGolazo', cut: 'extended', format: /: Extended Highlights \| Serie A\b/i, lang: 'en', commentary: true },
+        // Serie A's own ~20 min English cut (its Italian "MAXI SINTESI" twin plays in Italy only);
+        // a few short cuts carry the same title, hence the minimum length.
+        { handle: '@seriea', cut: 'extended', format: /^[^|]*\| EXTENDED HIGHLIGHTS \| SERIE A 20\d\d\/\d\d\s*$/i, lang: 'en', commentary: true, minSec: 600 },
+      ],
+      // Serie A's own English short cut, every match, everywhere but Italy (the "SERIE A ENILIVE"
+      // twin is the Italian one, Italy only). Clubs post too few cuts to be worth a fallback.
+      short: [
+        { handle: '@seriea', cut: 'short', format: /\| HIGHLIGHTS \| Serie A 20\d\d\b/i, lang: 'en', commentary: true },
+      ],
+    },
+  },
 };
 
 /** The registered countries of a competition (empty when it has none). */
