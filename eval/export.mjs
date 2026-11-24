@@ -7,8 +7,9 @@
 // Rows whose country and league have listed sources (scripts/sources.mjs) are measured; the
 // rest keep their keys with empty values until they get sources. For a measured row:
 //   games_tested         finished matches the selection was run on
-//   games_correct        of those, matches where the cut it plays (a real cut of that kind,
-//                        playing in that country) is labelled as that match's highlights
+//   games_correct        of those, matches where the cut it plays in that country is labelled as
+//                        that match's highlights (short: a real short cut, or the key moments
+//                        of an extended cut)
 //   commentary_pct       share of those with commentary, as checked on each source channel
 //   avg_minutes          their average length
 //   median_hours_online  how long after kickoff they were published (median)
@@ -22,7 +23,6 @@ import { fileURLToPath } from 'node:url';
 import { loadCorpus, evalComps, EVAL_DIR } from './lib/corpus.mjs';
 import { SOURCES } from '../scripts/sources.mjs';
 import { selectRegistry } from './lib/select.mjs';
-import { pickCut } from './lib/picks.mjs';
 import { labelIndex } from './lib/labels.mjs';
 import { isExcludedMatch } from '../scripts/lib/excluded.mjs';
 
@@ -58,18 +58,19 @@ for (const cc of COUNTRIES) {
         .filter((f) => { const k = Date.parse(f.utcDate); return k >= from && k <= to; });
       const correct = [];
       for (const f of fixtures) {
-        const pick = pickCut(selection.poolFor(comp.code, f.id, cc), cut, null, cc);
-        if (!pick || pick.h.kind !== cut) continue;
+        // Short: a real short cut, or the key moments of an extended cut (auto-condense).
+        const pick = selection.pick(comp.code, f.id, cc, cut, cut === 'short' ? corpus.condensed : null);
+        if (!pick || (pick.h.kind !== cut && !pick.condensed)) continue;
         if (!labels.verdict(pick.h.videoId, `${comp.code}:${f.id}`)?.ok) continue;
-        correct.push({ h: pick.h, f });
+        correct.push({ h: pick.h, f, sec: pick.condensed ? corpus.condensed[pick.h.videoId].s : pick.h.durationSec });
       }
       const langs = new Map();
-      for (const { h } of correct) { const l = LANG[h.src?.lang] ?? 'Unknown'; langs.set(l, (langs.get(l) ?? 0) + 1); }
+      for (const { h } of correct) { const l = h.src?.commentary === false ? 'No commentary' : LANG[h.src?.lang] ?? 'Unknown'; langs.set(l, (langs.get(l) ?? 0) + 1); }
       Object.assign(row, {
         games_tested: fixtures.length,
         games_correct: correct.length,
         commentary_pct: correct.length ? Math.round((100 * correct.filter(({ h }) => h.src?.commentary).length) / correct.length) : null,
-        avg_minutes: correct.length ? round1(correct.reduce((a, { h }) => a + h.durationSec, 0) / correct.length / 60) : null,
+        avg_minutes: correct.length ? round1(correct.reduce((a, { sec }) => a + sec, 0) / correct.length / 60) : null,
         median_hours_online: correct.length ? round1(median(correct.map(({ h, f }) => (Date.parse(h.publishedAt) - Date.parse(f.utcDate)) / 3.6e6))) : null,
         languages: correct.length ? [...langs].sort((a, b) => b[1] - a[1]).map(([l, n]) => `${l} ${Math.round((100 * n) / correct.length)}%`).join(', ') : null,
         with_chapters: cut === 'extended' ? correct.filter(({ h }) => corpus.condensed[h.videoId]).length : null,

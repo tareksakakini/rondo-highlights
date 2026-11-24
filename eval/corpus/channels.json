@@ -5,535 +5,541 @@
    "id": "UCGpf7WX7R1one-NwOvg_PbQ",
    "title": "AFC Ajax",
    "since": "2026-08-14T00:00:00.000Z",
-   "readAt": "2026-11-24T07:59:34.048Z"
+   "readAt": "2026-11-24T17:25:33.599Z"
   },
   "@ASMonaco": {
    "id": "UCHy548EHHX9f-ETJlm18Jiw",
    "title": "AS MONACO",
    "since": "2026-08-14T00:00:00.000Z",
-   "readAt": "2026-11-24T07:59:20.415Z"
+   "readAt": "2026-11-24T17:25:28.152Z"
   },
   "@ASRoma": {
    "id": "UCLttSYJ6kPtlcurY96kXkQw",
    "title": "AS Roma",
    "since": "2026-08-14T00:00:00.000Z",
-   "readAt": "2026-11-24T07:59:30.264Z"
+   "readAt": "2026-11-24T17:25:29.756Z"
   },
   "@AtalantaBC": {
    "id": "UC0R-isVeRhMDe3vFTWP5Spg",
    "title": "Atalanta Bergamasca Calcio",
    "since": "2026-08-14T00:00:00.000Z",
-   "readAt": "2026-11-24T07:59:31.188Z"
+   "readAt": "2026-11-24T17:25:31.161Z"
   },
   "@AthleticClubTV": {
    "id": "UCUiLE_NqFKarAXFhhmXiIFA",
    "title": "Athletic Club",
    "since": "2026-08-14T00:00:00.000Z",
-   "readAt": "2026-11-24T07:59:46.960Z"
+   "readAt": "2026-11-24T17:25:42.816Z"
   },
   "@BVB": {
    "id": "UCK8rTVgp3-MebXkmeJcQb1Q",
    "title": "Borussia Dortmund",
    "since": "2026-08-14T00:00:00.000Z",
-   "readAt": "2026-11-24T07:59:11.097Z"
+   "readAt": "2026-11-24T17:25:22.458Z"
   },
   "@BrentfordFC": {
    "id": "UCAalMUm3LIf504ItA3rqfug",
    "title": "Brentford Football Club",
    "since": "2026-08-14T00:00:00.000Z",
-   "readAt": "2026-11-24T07:58:32.914Z"
+   "readAt": "2026-11-24T17:25:07.412Z"
   },
   "@CAOsasunaTV": {
    "id": "UC2JTagDPIChbcEeiLjypuYA",
    "title": "Club Atlético Osasuna",
    "since": "2026-08-14T00:00:00.000Z",
-   "readAt": "2026-11-24T07:59:48.215Z"
+   "readAt": "2026-11-24T17:25:42.977Z"
   },
   "@CBSSportsGolazo": {
    "id": "UCET00YnetHT7tOpu12v8jxg",
    "title": "CBS Sports Golazo",
    "since": "2026-08-14T00:00:00.000Z",
-   "readAt": "2026-11-24T08:00:14.125Z"
+   "readAt": "2026-11-24T17:25:59.073Z"
   },
   "@CBSSportsGolazoEurope": {
    "id": "UCf8YPuOWXlpTS7RibaJlP4g",
    "title": "CBS Sports Golazo - Europe",
    "since": "2026-08-14T00:00:00.000Z",
-   "readAt": "2026-11-24T08:00:33.365Z"
+   "readAt": "2026-11-24T17:26:02.272Z"
   },
   "@CelticFC": {
    "id": "UCBN-bb-hE7jYlcp4exwXRsQ",
    "title": "Celtic FC",
    "since": "2026-08-14T00:00:00.000Z",
-   "readAt": "2026-11-24T07:59:36.747Z"
+   "readAt": "2026-11-24T17:25:35.364Z"
   },
   "@ClubBrugge": {
    "id": "UCr4sbmZGQY9T4p4KcknxSNw",
    "title": "Club Brugge",
    "since": "2026-08-14T00:00:00.000Z",
-   "readAt": "2026-11-24T07:59:40.438Z"
+   "readAt": "2026-11-24T17:25:39.647Z"
   },
   "@CoventryCityFC": {
    "id": "UCch_NWdo3JWKngAyO9XlycA",
    "title": "Coventry City FC",
    "since": "2026-08-14T00:00:00.000Z",
-   "readAt": "2026-11-24T07:58:35.207Z"
+   "readAt": "2026-11-24T17:25:09.322Z"
   },
   "@DBUTV": {
    "id": "UCdQhkwKtR4mFnFQILvYz-Rg",
    "title": "DBU",
    "since": "2026-08-14T00:00:00.000Z",
-   "readAt": "2026-11-24T07:57:37.813Z"
+   "readAt": "2026-11-24T17:26:29.619Z"
   },
   "@DFB": {
    "id": "UCfMo0xj-sbdzHuzxvKdu1hw",
    "title": "DFB",
    "since": "2026-08-14T00:00:00.000Z",
-   "readAt": "2026-11-24T07:57:30.165Z"
+   "readAt": "2026-11-24T17:26:22.105Z"
+  },
+  "@ESPNDeportes": {
+   "id": "UC08mnbiC4FykqpHqbEWgFcg",
+   "title": "ESPN Deportes",
+   "since": "2026-08-14T00:00:00.000Z",
+   "readAt": "2026-11-24T17:26:54.033Z"
   },
   "@ESPNFC": {
    "id": "UC6c1z7bA__85CIWZ_jpCK-Q",
    "title": "ESPN FC",
    "since": "2026-08-14T00:00:00.000Z",
-   "readAt": "2026-11-24T07:58:52.896Z"
+   "readAt": "2026-11-24T17:25:16.110Z"
   },
   "@ESTAC": {
    "id": "UCAJoyOQBOoLikYtP75cwzqQ",
    "title": "ESTAC Troyes",
    "since": "2026-08-14T00:00:00.000Z",
-   "readAt": "2026-11-24T08:00:32.012Z"
+   "readAt": "2026-11-24T17:26:02.099Z"
   },
   "@Eintracht": {
    "id": "UCDFp4bscTFm8hYxCBx-tIXg",
    "title": "Eintracht Frankfurt",
    "since": "2026-08-14T00:00:00.000Z",
-   "readAt": "2026-11-24T07:59:13.989Z"
+   "readAt": "2026-11-24T17:25:24.407Z"
   },
   "@England": {
    "id": "UCNT2e7Og56vm5_V-yJWvglA",
    "title": "England",
    "since": "2026-08-14T00:00:00.000Z",
-   "readAt": "2026-11-24T07:57:28.835Z"
+   "readAt": "2026-11-24T17:26:21.796Z"
   },
   "@EthnikiOmada": {
    "id": "UC1Y2wf1sefOhOqUEGiesujQ",
    "title": "Εθνική Ομάδα Ποδοσφαίρου",
    "since": "2026-08-14T00:00:00.000Z",
-   "readAt": "2026-11-24T07:57:49.828Z"
+   "readAt": "2026-11-24T17:26:40.507Z"
   },
   "@Everton": {
    "id": "UCtK4QAczAN2mt2ow_jlGinQ",
    "title": "Everton Football Club",
    "since": "2026-08-14T00:00:00.000Z",
-   "readAt": "2026-11-24T07:58:36.637Z"
+   "readAt": "2026-11-24T17:25:09.783Z"
   },
   "@FAITV": {
    "id": "UCVLu65vhESK74_u-6SAXqxg",
    "title": "FAI TV",
    "since": "2026-08-14T00:00:00.000Z",
-   "readAt": "2026-11-24T07:57:43.377Z"
+   "readAt": "2026-11-24T17:26:34.605Z"
   },
   "@FAWales": {
    "id": "UCY5VnOF7zVCP09PKYCqXXuQ",
    "title": "FA Wales",
    "since": "2026-08-14T00:00:00.000Z",
-   "readAt": "2026-11-24T07:57:33.751Z"
+   "readAt": "2026-11-24T17:26:25.539Z"
   },
   "@FFF": {
    "id": "UCeJlXGyEl7kBgQJKADAHM3A",
    "title": "Fédération Française de Football",
    "since": "2026-08-14T00:00:00.000Z",
-   "readAt": "2026-11-24T07:57:32.299Z"
+   "readAt": "2026-11-24T17:26:24.178Z"
   },
   "@FOXSoccer": {
    "id": "UCooTLkxcpnTNx6vfOovfBFA",
    "title": "FOX Soccer",
    "since": "2026-08-14T00:00:00.000Z",
-   "readAt": "2026-11-24T08:00:50.294Z"
+   "readAt": "2026-11-24T17:26:03.153Z"
   },
   "@FOXSports": {
    "id": "UCwNqHDsnBCKT-olwJwIFyfg",
    "title": "FOX Sports",
    "since": "2026-08-14T00:00:00.000Z",
-   "readAt": "2026-11-24T08:00:49.852Z"
+   "readAt": "2026-11-24T17:26:02.989Z"
   },
   "@FPF.Oficial": {
    "id": "UCsIoK3XP-cVcpoCC_SdjZdg",
    "title": "Federação Portuguesa de Futebol",
    "since": "2026-08-14T00:00:00.000Z",
-   "readAt": "2026-11-24T07:57:36.200Z"
+   "readAt": "2026-11-24T17:26:28.132Z"
   },
   "@FRFTVofficial": {
    "id": "UCthNI7cE3k5nTodcga2yBZg",
    "title": "FRF TV",
    "since": "2026-08-14T00:00:00.000Z",
-   "readAt": "2026-11-24T07:57:45.323Z"
+   "readAt": "2026-11-24T17:26:36.298Z"
   },
   "@FSSrbije": {
    "id": "UCZNXXPxDaNbc1mzr7g_nBSg",
    "title": "Fudbalski savez Srbije",
    "since": "2026-08-14T00:00:00.000Z",
-   "readAt": "2026-11-24T07:57:46.140Z"
+   "readAt": "2026-11-24T17:26:37.039Z"
   },
   "@Fenerbahce": {
    "id": "UCgqlho3-8a6FmDqQm7Q6gJw",
    "title": "Fenerbahçe SK",
    "since": "2026-08-14T00:00:00.000Z",
-   "readAt": "2026-11-24T07:59:40.302Z"
+   "readAt": "2026-11-24T17:25:38.995Z"
   },
   "@Feyenoord": {
    "id": "UCg_DGzRRIQlXpHxCrMMiAIQ",
    "title": "Feyenoord",
    "since": "2026-08-14T00:00:00.000Z",
-   "readAt": "2026-11-24T07:59:35.313Z"
+   "readAt": "2026-11-24T17:25:35.118Z"
   },
   "@FulhamFC": {
    "id": "UC2VLfz92cTT8jHIFOecC-LA",
    "title": "Fulham Football Club",
    "since": "2026-08-14T00:00:00.000Z",
-   "readAt": "2026-11-24T07:58:37.808Z"
+   "readAt": "2026-11-24T17:25:10.794Z"
   },
   "@Galatasaray": {
    "id": "UCQpeujIamj2ZOKXZnrxTRhA",
    "title": "Galatasaray",
    "since": "2026-08-14T00:00:00.000Z",
-   "readAt": "2026-11-24T07:59:39.142Z"
+   "readAt": "2026-11-24T17:25:38.230Z"
   },
   "@GetafeCFMedia": {
    "id": "UC34fUqq4rxJc0cj5Hart0zQ",
    "title": "Getafe C.F.",
    "since": "2026-08-14T00:00:00.000Z",
-   "readAt": "2026-11-24T07:59:54.333Z"
+   "readAt": "2026-11-24T17:25:47.093Z"
   },
   "@IpswichTown": {
    "id": "UCjNwxJec96lMWgCXjEDhXgQ",
    "title": "Ipswich Town FC",
    "since": "2026-08-14T00:00:00.000Z",
-   "readAt": "2026-11-24T07:58:38.908Z"
+   "readAt": "2026-11-24T17:25:11.583Z"
   },
   "@LOSC": {
    "id": "UCae9u1pNGzaklyZC8OKkeCQ",
    "title": "LOSC",
    "since": "2026-08-14T00:00:00.000Z",
-   "readAt": "2026-11-24T07:59:19.814Z"
+   "readAt": "2026-11-24T17:25:27.417Z"
   },
   "@LaLiga": {
    "id": "UCTv-XvfzLX3i4IGWAm4sbmA",
    "title": "LALIGA EA SPORTS",
    "since": "2026-08-14T00:00:00.000Z",
-   "readAt": "2026-11-24T07:58:59.049Z"
+   "readAt": "2026-11-24T17:25:16.551Z"
   },
   "@LaczyNasPilka": {
    "id": "UCFlGSuyqfui9DwttuET8MzQ",
    "title": "Łączy nas piłka",
    "since": "2026-08-14T00:00:00.000Z",
-   "readAt": "2026-11-24T07:57:34.137Z"
+   "readAt": "2026-11-24T17:26:26.983Z"
   },
   "@LeedsUnited": {
    "id": "UCyQcJHDN4uYfPa1DHzKVSnw",
    "title": "Leeds United Official",
    "since": "2026-08-14T00:00:00.000Z",
-   "readAt": "2026-11-24T07:58:39.561Z"
+   "readAt": "2026-11-24T17:25:11.794Z"
   },
   "@LevanteUD": {
    "id": "UCvOegN2N1FGPPv4xBNN2F9A",
    "title": "Levante UD",
    "since": "2026-08-14T00:00:00.000Z",
-   "readAt": "2026-11-24T07:59:55.662Z"
+   "readAt": "2026-11-24T17:25:48.637Z"
   },
   "@Ligue1": {
    "id": "UCQsH5XtIc9hONE1BQjucM0g",
    "title": "Ligue 1 McDonald’s",
    "since": "2026-08-14T00:00:00.000Z",
-   "readAt": "2026-11-24T08:00:30.488Z"
+   "readAt": "2026-11-24T17:26:00.311Z"
   },
   "@LiverpoolFC": {
    "id": "UC9LQwHZoucFT94I2h6JOcjw",
    "title": "Liverpool FC",
    "since": "2026-08-14T00:00:00.000Z",
-   "readAt": "2026-11-24T07:58:41.731Z"
+   "readAt": "2026-11-24T17:25:12.104Z"
   },
   "@MLSZTV": {
    "id": "UCwEejTLJklgxrlWce44tL9w",
    "title": "Magyar Labdarúgó Szövetség",
    "since": "2026-08-14T00:00:00.000Z",
-   "readAt": "2026-11-24T07:57:41.868Z"
+   "readAt": "2026-11-24T17:26:32.733Z"
   },
   "@MalagaCF": {
    "id": "UCo_PhWZulZooYfQRo00vU-Q",
    "title": "Málaga CF",
    "since": "2026-08-14T00:00:00.000Z",
-   "readAt": "2026-11-24T07:59:57.619Z"
+   "readAt": "2026-11-24T17:25:49.968Z"
   },
   "@NBCSports": {
    "id": "UCqZQlzSHbVJrwrn5XvzrzcA",
    "title": "NBC Sports",
    "since": "2026-08-14T00:00:00.000Z",
-   "readAt": "2026-11-24T07:58:23.540Z"
+   "readAt": "2026-11-24T17:25:05.002Z"
   },
   "@NUFC": {
    "id": "UCywGl_BPp9QhD0uAcP2HsJw",
    "title": "Newcastle United",
    "since": "2026-08-14T00:00:00.000Z",
-   "readAt": "2026-11-24T07:58:45.720Z"
+   "readAt": "2026-11-24T17:25:12.783Z"
   },
   "@NottinghamForestFC": {
    "id": "UCyAxjuAr8f_BFDGCO3Htbxw",
    "title": "Nottingham Forest FC ",
    "since": "2026-08-14T00:00:00.000Z",
-   "readAt": "2026-11-24T07:58:46.849Z"
+   "readAt": "2026-11-24T17:25:13.021Z"
   },
   "@OEFB": {
    "id": "UCdzz38PI9PKi2JVOPoij0AA",
    "title": "ÖFB ",
    "since": "2026-08-14T00:00:00.000Z",
-   "readAt": "2026-11-24T07:57:34.884Z"
+   "readAt": "2026-11-24T17:26:27.792Z"
   },
   "@OM_Officiel": {
    "id": "UCoKweTwEeA-D9vuSVw_Z_DQ",
    "title": "OM",
    "since": "2026-08-14T00:00:00.000Z",
-   "readAt": "2026-11-24T07:59:16.672Z"
+   "readAt": "2026-11-24T17:25:25.863Z"
   },
   "@OfficialBHAFC": {
    "id": "UCf-cpC9WAdOsas19JHipukA",
    "title": "Official Brighton & Hove Albion FC",
    "since": "2026-08-14T00:00:00.000Z",
-   "readAt": "2026-11-24T07:58:33.710Z"
+   "readAt": "2026-11-24T17:25:07.564Z"
   },
   "@OfficialCPFC": {
    "id": "UCWB9N0012fG6bGyj486Qxmg",
    "title": "Crystal Palace FC",
    "since": "2026-08-14T00:00:00.000Z",
-   "readAt": "2026-11-24T07:58:36.111Z"
+   "readAt": "2026-11-24T17:25:09.535Z"
   },
   "@OfficialIrishFA": {
    "id": "UCZewQrQZcpeShcjY70jBlDw",
    "title": "Irish FA",
    "since": "2026-08-14T00:00:00.000Z",
-   "readAt": "2026-11-24T07:57:44.091Z"
+   "readAt": "2026-11-24T17:26:35.222Z"
   },
   "@OlympiqueLyonnais": {
    "id": "UCzHCZXmqIdjqRnpdp0l_T6g",
    "title": "Olympique Lyonnais",
    "since": "2026-08-14T00:00:00.000Z",
-   "readAt": "2026-11-24T07:59:18.799Z"
+   "readAt": "2026-11-24T17:25:26.782Z"
   },
   "@OnsOranje": {
    "id": "UCpnmJcBhJqKIHFkKvgdkdMQ",
    "title": "OnsOranje",
    "since": "2026-08-14T00:00:00.000Z",
-   "readAt": "2026-11-24T07:57:33.133Z"
+   "readAt": "2026-11-24T17:26:24.942Z"
   },
   "@PSG": {
    "id": "UCt9a_qP9CqHCNwilf-iULag",
    "title": "PSG - Paris Saint-Germain",
    "since": "2026-08-14T00:00:00.000Z",
-   "readAt": "2026-11-24T07:59:15.316Z"
+   "readAt": "2026-11-24T17:25:24.662Z"
   },
   "@PSV": {
    "id": "UC_2ynsXrRrKP8zYrU7Hc06A",
    "title": "PSV",
    "since": "2026-08-14T00:00:00.000Z",
-   "readAt": "2026-11-24T07:59:34.922Z"
+   "readAt": "2026-11-24T17:25:33.906Z"
   },
   "@ParisFC": {
    "id": "UCYh5fX_dsAbmpoh5Ihee45A",
    "title": "Paris FC",
    "since": "2026-08-14T00:00:00.000Z",
-   "readAt": "2026-11-24T08:00:31.876Z"
+   "readAt": "2026-11-24T17:26:01.553Z"
   },
   "@RBLeipzig": {
    "id": "UCkZwB4IGoNBvRmVT2gaO4XA",
    "title": "RB Leipzig",
    "since": "2026-08-14T00:00:00.000Z",
-   "readAt": "2026-11-24T07:59:11.607Z"
+   "readAt": "2026-11-24T17:25:22.656Z"
   },
   "@RCCelta": {
    "id": "UCCJLVZYqRb_85b2Flpg04cg",
    "title": "RC Celta",
    "since": "2026-08-14T00:00:00.000Z",
-   "readAt": "2026-11-24T07:59:49.828Z"
+   "readAt": "2026-11-24T17:25:43.165Z"
   },
   "@RCDEspanyol": {
    "id": "UClywhnD01yUU5kO6OgAeHUQ",
    "title": "RCD Espanyol de Barcelona",
    "since": "2026-08-14T00:00:00.000Z",
-   "readAt": "2026-11-24T07:59:51.752Z"
+   "readAt": "2026-11-24T17:25:46.857Z"
   },
   "@RCDeportivo": {
    "id": "UCY2s1XaPzO60Hu6M_YZCTgA",
    "title": "RC Deportivo",
    "since": "2026-08-14T00:00:00.000Z",
-   "readAt": "2026-11-24T08:00:01.157Z"
+   "readAt": "2026-11-24T17:25:52.536Z"
   },
   "@RRacingClub": {
    "id": "UCPkCdE745MkHLx8YWOwi8ew",
    "title": "Real Racing Club",
    "since": "2026-08-14T00:00:00.000Z",
-   "readAt": "2026-11-24T07:59:58.832Z"
+   "readAt": "2026-11-24T17:25:50.239Z"
   },
   "@RTLSport": {
    "id": "UC8WYi3XQXsf-6FNvqoEvxag",
    "title": "RTL Sport",
    "since": "2026-08-14T00:00:00.000Z",
-   "readAt": "2026-11-24T08:00:42.358Z"
+   "readAt": "2026-11-24T17:26:02.537Z"
   },
   "@RangersFC": {
    "id": "UCVaGyBPoEAZItDjlFPsRcSA",
    "title": "Rangers Football Club (Official)",
    "since": "2026-08-14T00:00:00.000Z",
-   "readAt": "2026-11-24T07:59:38.119Z"
+   "readAt": "2026-11-24T17:25:37.847Z"
   },
   "@RayoVallecanoTV": {
    "id": "UCUTkI-vFAO7BjfpqIDFO8rQ",
    "title": "Rayo Vallecano de Madrid",
    "since": "2026-08-14T00:00:00.000Z",
-   "readAt": "2026-11-24T07:59:59.142Z"
+   "readAt": "2026-11-24T17:25:50.995Z"
   },
   "@RealBetis": {
    "id": "UCeB7JZwcar2fVoK2w2f9OwA",
    "title": "Real Betis Balompié",
    "since": "2026-08-14T00:00:00.000Z",
-   "readAt": "2026-11-24T07:59:08.482Z"
+   "readAt": "2026-11-24T17:25:19.062Z"
   },
   "@RealSociedadTV": {
    "id": "UCfeqewEKWQ8CXY8OiXoMxxw",
    "title": "Real Sociedad TV",
    "since": "2026-08-14T00:00:00.000Z",
-   "readAt": "2026-11-24T08:00:02.981Z"
+   "readAt": "2026-11-24T17:25:52.685Z"
   },
   "@SLBenfica": {
    "id": "UC8zrah5cNf2c3jKKeD_Z3fw",
    "title": "Sport Lisboa e Benfica",
    "since": "2026-08-14T00:00:00.000Z",
-   "readAt": "2026-11-24T07:59:31.649Z"
+   "readAt": "2026-11-24T17:25:31.380Z"
   },
   "@ScotlandNationalTeam": {
    "id": "UCsaS5aZjlJPJCzNwjEc3waw",
    "title": "Scotland National Team",
    "since": "2026-08-14T00:00:00.000Z",
-   "readAt": "2026-11-24T07:57:33.941Z"
+   "readAt": "2026-11-24T17:26:25.976Z"
   },
   "@SeFutbol": {
    "id": "UCJ2F8qpzHRk3RdJZ4YXLbxQ",
    "title": "Selección Española de Fútbol (SeFutbol)",
    "since": "2026-08-14T00:00:00.000Z",
-   "readAt": "2026-11-24T07:57:32.059Z"
+   "readAt": "2026-11-24T17:26:23.934Z"
   },
   "@SevillaFC": {
    "id": "UCLy9lmj_0cqffXUzbGHNmYA",
    "title": "Sevilla FC",
    "since": "2026-08-14T00:00:00.000Z",
-   "readAt": "2026-11-24T08:00:04.167Z"
+   "readAt": "2026-11-24T17:25:55.366Z"
   },
   "@SkySportsPremierLeague": {
    "id": "UCNAf1k0yIjyGu3k9BwAg3lg",
    "title": "Sky Sports Premier League",
    "since": "2026-08-14T00:00:00.000Z",
-   "readAt": "2026-11-24T07:58:26.235Z"
+   "readAt": "2026-11-24T17:25:05.230Z"
   },
   "@SportingCP": {
    "id": "UCnJj6L93JX3Jrhzv81ayywA",
    "title": "Sporting Clube de Portugal",
    "since": "2026-08-14T00:00:00.000Z",
-   "readAt": "2026-11-24T07:59:32.794Z"
+   "readAt": "2026-11-24T17:25:33.401Z"
   },
   "@SunderlandAFC": {
    "id": "UCrw-7k6yJc0EMJdf-0BAkoQ",
    "title": "Sunderland AFC",
    "since": "2026-08-14T00:00:00.000Z",
-   "readAt": "2026-11-24T07:58:47.554Z"
+   "readAt": "2026-11-24T17:25:13.476Z"
   },
   "@TFF": {
    "id": "UCVoNfzLtczc_TV8-xKjcmKg",
    "title": "Türkiye Futbol Federasyonu",
    "since": "2026-08-14T00:00:00.000Z",
-   "readAt": "2026-11-24T07:57:47.789Z"
+   "readAt": "2026-11-24T17:26:38.752Z"
   },
   "@TNTSportsFootball": {
    "id": "UC4i_9WvfPRTuRWEaWyfKuFw",
    "title": "TNT Sports Football",
    "since": "2026-08-14T00:00:00.000Z",
-   "readAt": "2026-11-24T07:58:29.375Z"
+   "readAt": "2026-11-24T17:25:05.431Z"
   },
   "@TottenhamHotspur": {
    "id": "UCEg25rdRZXg32iwai6N6l0w",
    "title": "Tottenham Hotspur",
    "since": "2026-08-14T00:00:00.000Z",
-   "readAt": "2026-11-24T07:58:48.647Z"
+   "readAt": "2026-11-24T17:25:15.887Z"
   },
   "@ToulouseFC": {
    "id": "UCYXs6c0q6Fdlltd5SyrQnjw",
    "title": "Toulouse Football Club",
    "since": "2026-08-14T00:00:00.000Z",
-   "readAt": "2026-11-24T08:00:31.324Z"
+   "readAt": "2026-11-24T17:26:01.068Z"
   },
   "@ValenciaCF": {
    "id": "UCgvyo5x49J8ht5H9imKfxMQ",
    "title": "Valencia CF",
    "since": "2026-08-14T00:00:00.000Z",
-   "readAt": "2026-11-24T08:00:08.053Z"
+   "readAt": "2026-11-24T17:25:58.890Z"
   },
   "@VfB": {
    "id": "UCNjHTx_URHNiZvjW-uzIf4Q",
    "title": "VfB Stuttgart 1893",
    "since": "2026-08-14T00:00:00.000Z",
-   "readAt": "2026-11-24T07:59:12.371Z"
+   "readAt": "2026-11-24T17:25:23.162Z"
   },
   "@VillarrealCF": {
    "id": "UC0MLWyQ0L7uEZY8wbkDSTkw",
    "title": "Villarreal CF",
    "since": "2026-08-14T00:00:00.000Z",
-   "readAt": "2026-11-24T07:59:09.399Z"
+   "readAt": "2026-11-24T17:25:20.505Z"
   },
   "@acmilan": {
    "id": "UCKcx1uK38H4AOkmfv4ywlrg",
    "title": "AC Milan",
    "since": "2026-08-14T00:00:00.000Z",
-   "readAt": "2026-11-24T07:59:29.631Z"
+   "readAt": "2026-11-24T17:25:28.839Z"
   },
   "@afcbournemouth": {
    "id": "UCeOCuVSSweaEj6oVtJZEKQw",
    "title": "AFC Bournemouth",
    "since": "2026-08-14T00:00:00.000Z",
-   "readAt": "2026-11-24T07:58:32.401Z"
+   "readAt": "2026-11-24T17:25:07.200Z"
   },
   "@arsenal": {
    "id": "UCpryVRk_VDudG8SHXgWcG0w",
    "title": "Arsenal",
    "since": "2026-08-14T00:00:00.000Z",
-   "readAt": "2026-11-24T07:58:31.116Z"
+   "readAt": "2026-11-24T17:25:05.609Z"
   },
   "@atleticodemadrid": {
    "id": "UCuzKFwdh7z2GHcIOX_tXgxA",
    "title": "Atlético de Madrid",
    "since": "2026-08-14T00:00:00.000Z",
-   "readAt": "2026-11-24T07:59:05.647Z"
+   "readAt": "2026-11-24T17:25:17.398Z"
   },
   "@avfcofficial": {
    "id": "UCICNP0mvtr0prFwGUQIABfQ",
    "title": "Aston Villa Football Club",
    "since": "2026-08-14T00:00:00.000Z",
-   "readAt": "2026-11-24T07:58:31.962Z"
+   "readAt": "2026-11-24T17:25:06.063Z"
   },
   "@beINSPORTSUSA": {
    "id": "UC0YatYmg5JRYzXJPxIdRd8g",
    "title": "beIN SPORTS USA",
    "since": "2026-08-14T00:00:00.000Z",
-   "readAt": "2026-11-24T08:00:26.796Z"
+   "readAt": "2026-11-24T17:26:00.028Z"
   },
   "@bundesliga": {
    "id": "UC6UL29enLNe4mqwTfAyeNuw",
    "title": "Bundesliga",
    "since": "2026-08-14T00:00:00.000Z",
-   "readAt": "2026-11-24T08:00:19.422Z"
+   "readAt": "2026-11-24T17:25:59.518Z"
   },
   "@chelseafc": {
    "id": "UCU2PacFf99vhb3hNiYDmxww",
    "title": "Chelsea Football Club",
    "since": "2026-08-14T00:00:00.000Z",
-   "readAt": "2026-11-24T07:58:34.610Z"
+   "readAt": "2026-11-24T17:25:09.143Z"
   },
   "@deportes": {
    "id": "UCjZ7QPKb89R-4SxzBoceyOg",
@@ -545,97 +551,103 @@
    "id": "UC5yHOZPDde9RWodH5bn4QgA",
    "title": "Deportivo Alavés",
    "since": "2026-08-14T00:00:00.000Z",
-   "readAt": "2026-11-24T07:59:42.966Z"
+   "readAt": "2026-11-24T17:25:41.020Z"
   },
   "@elchec.f.": {
    "id": "UCeY_BssoWHlT-juP90UcZZg",
    "title": "Elche Club de Fútbol 💚🌴",
    "since": "2026-08-14T00:00:00.000Z",
-   "readAt": "2026-11-24T07:59:50.948Z"
+   "readAt": "2026-11-24T17:25:44.325Z"
+  },
+  "@espndeportes": {
+   "id": "UC08mnbiC4FykqpHqbEWgFcg",
+   "title": "ESPN Deportes",
+   "since": "2026-08-14T00:00:00.000Z",
+   "readAt": "2026-11-24T17:27:05.194Z"
   },
   "@fcbarcelona": {
    "id": "UC14UlmYlSNiQCBe9Eookf_A",
    "title": "FC Barcelona",
    "since": "2026-08-14T00:00:00.000Z",
-   "readAt": "2026-11-24T07:59:03.545Z"
+   "readAt": "2026-11-24T17:25:17.164Z"
   },
   "@fcbayern": {
    "id": "UCZkcxFIsqW5htimoUQKA0iA",
    "title": "FC Bayern München",
    "since": "2026-08-14T00:00:00.000Z",
-   "readAt": "2026-11-24T07:59:10.322Z"
+   "readAt": "2026-11-24T17:25:22.239Z"
   },
   "@fcporto": {
    "id": "UCQegzQwEExHgXvm_yHptzQg",
    "title": "FC Porto",
    "since": "2026-08-14T00:00:00.000Z",
-   "readAt": "2026-11-24T07:59:32.205Z"
+   "readAt": "2026-11-24T17:25:31.634Z"
   },
   "@footballiceland": {
    "id": "UC4gvUo8JWCDIUZPL4f7Go9w",
    "title": "Knattspyrnusamband Íslands",
    "since": "2026-08-14T00:00:00.000Z",
-   "readAt": "2026-11-24T07:57:50.337Z"
+   "readAt": "2026-11-24T17:26:40.990Z"
   },
   "@hns.family": {
    "id": "UCsqWbe1Tp3ZkobTmcKqZmjg",
    "title": "Hrvatski nogometni savez",
    "since": "2026-08-14T00:00:00.000Z",
-   "readAt": "2026-11-24T07:57:37.418Z"
+   "readAt": "2026-11-24T17:26:29.289Z"
   },
   "@hullcityofficial": {
    "id": "UC8MRV5E-Bi5qWomGjOF0ZQg",
    "title": "Hull City",
    "since": "2026-08-14T00:00:00.000Z",
-   "readAt": "2026-11-24T07:58:38.349Z"
+   "readAt": "2026-11-24T17:25:11.313Z"
   },
   "@inter": {
    "id": "UCvXzEblUa0cfny4HAJ_ZOWw",
    "title": "Inter",
    "since": "2026-08-14T00:00:00.000Z",
-   "readAt": "2026-11-24T07:59:26.681Z"
+   "readAt": "2026-11-24T17:25:28.573Z"
   },
   "@juventus": {
    "id": "UCLzKhsxrExAC6yAdtZ-BOWw",
    "title": "Juventus",
    "since": "2026-08-14T00:00:00.000Z",
-   "readAt": "2026-11-24T07:59:23.593Z"
+   "readAt": "2026-11-24T17:25:28.382Z"
   },
   "@mancity": {
    "id": "UCkzCjdRMrW2vXLx8mvPVLdQ",
    "title": "Man City",
    "since": "2026-08-14T00:00:00.000Z",
-   "readAt": "2026-11-24T07:58:42.744Z"
+   "readAt": "2026-11-24T17:25:12.356Z"
   },
   "@manutd": {
    "id": "UC6yW44UGJJBvYTlfC7CRg2Q",
    "title": "Manchester United",
    "since": "2026-08-14T00:00:00.000Z",
-   "readAt": "2026-11-24T07:58:44.730Z"
+   "readAt": "2026-11-24T17:25:12.554Z"
   },
   "@nazionaledicalcio": {
    "id": "UCUnVodBnteAdGONNcUpS_kw",
    "title": "FIGC Azzurri e Azzurre",
    "since": "2026-08-14T00:00:00.000Z",
-   "readAt": "2026-11-24T07:57:35.190Z"
+   "readAt": "2026-11-24T17:26:27.993Z"
   },
   "@norges.fotballforbund": {
    "id": "UCZ3J8SnyqSxY18Km50D3r0Q",
    "title": "FOTBALLANDSLAGET",
    "since": "2026-08-14T00:00:00.000Z",
-   "readAt": "2026-11-24T07:57:38.070Z"
+   "readAt": "2026-11-24T17:26:29.872Z"
   },
   "@nzssi": {
    "id": "UCDSlSv56fTTet6CJvwKFCPg",
    "title": "Nogometna zveza Slovenije",
    "since": "2026-08-14T00:00:00.000Z",
-   "readAt": "2026-11-24T07:57:46.997Z"
+   "readAt": "2026-11-24T17:26:38.009Z"
   },
   "@ogcnice": {
    "id": "UCAvm8jHWe-8K2kZK-7ynIHA",
    "title": "OGC Nice",
    "since": "2026-08-14T00:00:00.000Z",
-   "readAt": "2026-11-24T08:00:30.860Z"
+   "readAt": "2026-11-24T17:26:00.525Z"
   },
   "@premierleague": {
    "id": "UCG5qGWdu8nIRZqJ_GgDwQ-w",
@@ -647,62 +659,61 @@
    "id": "UCWV3obpZVGgJ3j9FVhEjF2Q",
    "title": "Real Madrid",
    "since": "2026-08-14T00:00:00.000Z",
-   "readAt": "2026-11-24T07:59:01.004Z"
+   "readAt": "2026-11-24T17:25:16.828Z"
   },
   "@royalbelgianfa": {
    "id": "UCtH7VXC4kowqhH2-RMq0F-Q",
    "title": "Royal Belgian Football Association",
    "since": "2026-08-14T00:00:00.000Z",
-   "readAt": "2026-11-24T07:57:36.925Z"
+   "readAt": "2026-11-24T17:26:28.863Z"
   },
   "@seriea": {
    "id": "UCBJeMCIeLQos7wacox4hmLQ",
    "title": "Serie A",
    "since": "2026-08-14T00:00:00.000Z",
-   "readAt": "2026-11-24T08:00:17.463Z"
+   "readAt": "2026-11-24T17:25:59.271Z"
   },
   "@sfvasf": {
    "id": "UCQMc_xMoCdug9JggI8hYa5Q",
    "title": "Schweizerischer Fussballverband (SFV / ASF)",
    "since": "2026-08-14T00:00:00.000Z",
-   "readAt": "2026-11-24T07:57:38.702Z"
+   "readAt": "2026-11-24T17:26:30.807Z"
   },
   "@sfzofficial": {
    "id": "UC7ClCWq8jqGOtDUWQyPZidg",
    "title": "Slovenský futbalový zväz",
    "since": "2026-08-14T00:00:00.000Z",
-   "readAt": "2026-11-24T07:57:46.457Z"
+   "readAt": "2026-11-24T17:26:37.358Z"
   },
   "@sportstudiofussball": {
    "id": "UClCIWcZNvq15p0Y-E4ToGOw",
    "title": "sportstudio fußball",
    "since": "2026-08-14T00:00:00.000Z",
-   "readAt": "2026-11-24T08:00:22.498Z"
+   "readAt": "2026-11-24T17:25:59.815Z"
   },
   "@sscnapoli": {
    "id": "UCTnCzHi0P6MH83er5OfZbzQ",
    "title": "SSCNapoli",
    "since": "2026-08-14T00:00:00.000Z",
-   "readAt": "2026-11-24T07:59:29.778Z"
+   "readAt": "2026-11-24T17:25:29.188Z"
   },
   "@svenskfotboll": {
    "id": "UCJvmOfsUHyKa6K7xNR8KjjA",
    "title": "svenskfotboll",
    "since": "2026-08-14T00:00:00.000Z",
-   "readAt": "2026-11-24T07:57:38.452Z"
+   "readAt": "2026-11-24T17:26:30.300Z"
   },
   "@tudn_usa": {
    "id": "UCSo19KhHogXxu3sFsOpqrcQ",
    "title": "TUDN USA",
    "since": "2026-08-14T00:00:00.000Z",
-   "readAt": "2026-11-24T08:01:01.041Z",
-   "partial": true
+   "readAt": "2026-11-24T17:26:21.501Z"
   },
   "@uafukraine": {
    "id": "UC2lzyKjfyh3FN_f_iYmXlCA",
    "title": "Ukrainian Assoсiation of Football",
    "since": "2026-08-14T00:00:00.000Z",
-   "readAt": "2026-11-24T07:57:49.320Z"
+   "readAt": "2026-11-24T17:26:40.042Z"
   }
  }
 }

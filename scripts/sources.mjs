@@ -16,6 +16,9 @@
 //     team        a club channel: its club (football-data name). Club sources rank by the
 //                 club's side in the match: the home club's cut first, then the away club's.
 //     aliases     extra names this channel uses for a club ({ 'Ipswich Town FC': ['town'] })
+//     minSec      shortest length that counts (a channel whose studio clips share the format)
+//   { autoCondense: true } in a short list: the key moments of the best-ranked extended cut that
+//   has chapters, at that rank. Without one, key moments come after every short source.
 //
 // Formats are tested on the title without trailing emoji ("| Premier League Highlights ▶️🔵").
 // A country without an entry keeps today's matcher until it is surveyed.
@@ -53,6 +56,31 @@ const PL_CLUBS = [
   ...club('@TottenhamHotspur', 'Tottenham Hotspur FC', /\| Premier League Highlights\s*$/i, /Extended (Premier League )?Highlights|Premier League Extended Highlights/i),
 ];
 
+// La Liga club channels, checked 2026-11-24: they re-post LALIGA's ~3 min summary WITHOUT
+// commentary (audio measured on Alavés, Getafe, Sevilla, Real Madrid and Real Sociedad; the rest
+// post the same summary). Barcelona and Rayo Vallecano post no La Liga cuts.
+const PD_CLUB = (handle, team, short) => ({ handle, team, cut: 'short', format: short, lang: null, commentary: false });
+const PD_CLUBS = [
+  PD_CLUB('@deportivoalaves1921', 'Deportivo Alavés', /^RESUMEN \|/i),
+  PD_CLUB('@AthleticClubTV', 'Athletic Club', /^Highlights \|/i),
+  PD_CLUB('@atleticodemadrid', 'Club Atlético de Madrid', /\| HIGHLIGHTS[,\s-]+(\d{4}\/\d{2} )?LaLiga/i),
+  PD_CLUB('@CAOsasunaTV', 'CA Osasuna', /\| Resumen \|/i),
+  PD_CLUB('@RCCelta', 'RC Celta de Vigo', /\| (Resumen|Highlights)\b/i),
+  PD_CLUB('@elchec.f.', 'Elche CF', /\| RESUMEN \|/i),
+  PD_CLUB('@RCDEspanyol', 'RCD Espanyol de Barcelona', /RESUM J\d+ .*#LaLigaHighlights/i),
+  PD_CLUB('@GetafeCFMedia', 'Getafe CF', /\| RESUMEN JORNADA \d+ \| LALIGA/i),
+  PD_CLUB('@LevanteUD', 'Levante UD', /^HIGHLIGHTS \|/i),
+  PD_CLUB('@MalagaCF', 'Málaga CF', /^RESUMEN J\d+ \|/i),
+  PD_CLUB('@RRacingClub', 'Real Racing Club de Santander', /Jornada \d+ \| Temporada/i),
+  PD_CLUB('@RCDeportivo', 'RC Deportivo La Coruña', /^Resumen del? /i),
+  PD_CLUB('@RealSociedadTV', 'Real Sociedad de Fútbol', /^HIGHLIGHTS \| LaLiga/i),
+  PD_CLUB('@SevillaFC', 'Sevilla FC', /LALIGA \| Resumen$/i),
+  PD_CLUB('@ValenciaCF', 'Valencia CF', /RESUMEN|^(VICTORIA|DERROTA|EMPATE) (DEL|ENTRE) /i),
+  PD_CLUB('@realmadrid', 'Real Madrid CF', /^HIGHLIGHTS \| .* \| LaLiga$/i),
+  PD_CLUB('@RealBetis', 'Real Betis Balompié', /^Resumen del partido .* \| HIGHLIGHTS \|/i),
+  PD_CLUB('@VillarrealCF', 'Villarreal CF', /^HIGHLIGHTS \| .* \| LALIGA$/i),
+];
+
 export const SOURCES = {
   PL: {
     US: {
@@ -66,6 +94,19 @@ export const SOURCES = {
       // No broadcaster posts a short cut that plays in the US (Sky's and TNT's are UK and
       // Ireland only), so the short slot is the clubs', then an extended cut's key moments.
       short: PL_CLUBS.filter((s) => s.cut === 'short'),
+    },
+  },
+  PD: {
+    US: {
+      extended: [
+        // ESPN holds the US rights; ESPN FC posts an English cut of about 60% of the matches.
+        { handle: '@ESPNFC', cut: 'extended', format: /^(?!.*FIRST \d+ MINUTES).*\| LALIGA Highlights \| ESPN FC/i, lang: 'en', commentary: true },
+        // ESPN Deportes: a ~12-16 min Spanish cut, US and Latin America; its studio shows end "| La Liga al Día".
+        { handle: '@espndeportes', cut: 'extended', format: /\| (Resumen \| )?La ?Liga\s*$/i, lang: 'es', commentary: true, minSec: 360 },
+      ],
+      // The clubs' summaries have no commentary, so the key moments of a commentary cut come first.
+      // LALIGA's own channel (with commentary) refuses embeds in the US.
+      short: [{ autoCondense: true }, ...PD_CLUBS],
     },
   },
 };

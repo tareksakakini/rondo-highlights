@@ -12,6 +12,7 @@ import { COMPETITIONS, MATCH_WINDOW_HOURS } from '../../scripts/config.mjs';
 import { SOURCES } from '../../scripts/sources.mjs';
 import { titleCandidate, withEmbedBlocks, matchVideosToFixtures, isFirstTeam, detectComps, normalize, EXTENDED_MIN_SEC } from '../../scripts/lib/match.mjs';
 import { isExcludedMatch } from '../../scripts/lib/excluded.mjs';
+import { pickCut, availableIn } from './picks.mjs';
 
 const byHandle = (uploads) => {
   const m = new Map();
@@ -48,7 +49,7 @@ export function matchCurrent(fixturesByComp, uploads, { channelTitles = {} } = {
 
 export function selectCurrent(fixturesByComp, uploads, opts = {}) {
   const sel = matchCurrent(fixturesByComp, uploads, opts);
-  return { poolFor: (code, id) => sel.get(code)?.get(id) ?? [], registered: () => false, current: sel };
+  return { poolFor: (code, id) => sel.get(code)?.get(id) ?? [], pick: (code, id, cc, want, condensed) => pickCut(sel.get(code)?.get(id) ?? [], want, condensed, cc), registered: () => false, current: sel };
 }
 
 /** Does this title fit the source's format for its cut? A short-cut format never takes an "extended" title. */
@@ -70,7 +71,7 @@ const withAliases = (f, aliases) => {
  */
 export function matchSource(code, s, fixtures, uploads, channelTitles = {}) {
   const vids = uploads
-    .filter((u) => !u.live && !u.vertical && fitsSource(s, u.title) && isFirstTeam(u.title))
+    .filter((u) => !u.live && !u.vertical && fitsSource(s, u.title) && isFirstTeam(u.title) && !(u.durationSec < (s.minSec ?? 0)))
     .filter((u) => { const hints = detectComps(u.title); return !hints.size || hints.has(code); })
     .map((u) => withEmbedBlocks({ ...u, channel: channelTitles[s.handle]?.title ?? s.handle, priority: 0 }, u.channelId));
   if (!vids.length) return new Map();
@@ -105,6 +106,7 @@ export function selectRegistry(fixturesByComp, uploads, opts = {}) {
         const list = slots[cut] ?? [];
         const clubRank = list.findIndex((s) => s.team);
         for (const [rank, s] of list.entries()) {
+          if (s.autoCondense) continue;
           for (const [id, hs] of matchSource(code, s, fixtures, uploadsBy.get(s.handle) ?? [], opts.channelTitles)) {
             const f = byId.get(id);
             const r = s.team ? clubRank + (sameTeam(s.team, f.homeTeam.name) ? 0 : 0.5) : rank;
@@ -124,11 +126,29 @@ export function selectRegistry(fixturesByComp, uploads, opts = {}) {
     }
     reg.set(code, perCountry);
   }
-  return {
-    poolFor: (code, id, cc) => (reg.get(code)?.has(cc) ? reg.get(code).get(cc).get(id) ?? [] : current.get(code)?.get(id) ?? []),
-    registered: (code, cc) => !!reg.get(code)?.has(cc),
-    current,
+  const poolFor = (code, id, cc) => (reg.get(code)?.has(cc) ? reg.get(code).get(cc).get(id) ?? [] : current.get(code)?.get(id) ?? []);
+  /**
+   * The cut a visitor in `cc` gets for `want`, by the row's ranking: { h, condensed } or null.
+   * Short: short sources ranked above the row's { autoCondense } entry, then the key moments of the
+   * best-ranked extended cut with chapters, then the remaining short sources, then the extended cut.
+   */
+  const pick = (code, id, cc, want, condensed) => {
+    const slots = SOURCES[code]?.[cc];
+    if (!slots) return pickCut(current.get(code)?.get(id) ?? [], want, condensed, cc);
+    const pool = poolFor(code, id, cc).filter((h) => availableIn(h, cc));
+    const ext = pool.filter((h) => h.kind === 'extended');
+    const shorts = pool.filter((h) => h.kind === 'short');
+    if (want === 'extended') { const h = ext[0] ?? pool[0]; return h ? { h, condensed: false } : null; }
+    const ac = slots.short.findIndex((s) => s.autoCondense);
+    const acRank = ac < 0 ? Infinity : ac;
+    const keyMoments = condensed ? ext.find((h) => condensed[h.videoId]) : null;
+    const h = shorts.find((x) => x.rank < acRank);
+    if (h) return { h, condensed: false };
+    if (keyMoments) return { h: keyMoments, condensed: true };
+    const rest = shorts[0] ?? ext[0] ?? pool[0];
+    return rest ? { h: rest, condensed: false } : null;
   };
+  return { poolFor, pick, registered: (code, cc) => !!reg.get(code)?.has(cc), current };
 }
 
 export const SELECTORS = { current: selectCurrent, registry: selectRegistry };

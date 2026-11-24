@@ -25,6 +25,7 @@ import { pickCut, playable } from './lib/picks.mjs';
 import { labelIndex } from './lib/labels.mjs';
 import { isExcludedMatch } from '../scripts/lib/excluded.mjs';
 import { SOURCES } from '../scripts/sources.mjs';
+import { withEmbedBlocks } from '../scripts/lib/match.mjs';
 
 const args = Object.fromEntries(process.argv.slice(2).map((a) => { const [k, v] = a.replace(/^--/, '').split('='); return [k, v ?? true]; }));
 const list = (v, d) => (v ? String(v).split(',').map((s) => s.trim()).filter(Boolean) : d);
@@ -65,13 +66,13 @@ for (const comp of evalComps(COMPS)) {
       const hl = selection.poolFor(comp.code, f.id, cc);
       for (const h of hl) if (!perMatch[key].videos.includes(h.videoId)) perMatch[key].videos.push(h.videoId);
       const plays = playable(hl, cc);
-      const s = pickCut(hl, 'short', corpus.condensed, cc);
-      const e = pickCut(hl, 'extended', null, cc);
+      const s = selection.pick(comp.code, f.id, cc, 'short', corpus.condensed);
+      const e = selection.pick(comp.code, f.id, cc, 'extended', null);
       const picks = [...new Map([s, e].filter(Boolean).map((c) => [c.h.videoId, c.h])).values()];
       const verdicts = picks.map((h) => ({ h, l: labels.verdict(h.videoId, key) }));
       const poolWrong = plays.filter((h) => labels.verdict(h.videoId, key)?.ok === false);
       const selected = new Set(hl.map((h) => h.videoId));
-      const missed = (positives.get(key) ?? []).filter((v) => !selected.has(v) && titleOf.has(v) && playable([titleOf.get(v)], cc).length);
+      const missed = (positives.get(key) ?? []).filter((v) => !selected.has(v) && titleOf.has(v) && playable([withEmbedBlocks(titleOf.get(v), titleOf.get(v).channelId)], cc).length);
       rows.push({
         comp: comp.code, cc, key, name, f, round: f.matchday ?? f.stage,
         any: plays.length > 0,

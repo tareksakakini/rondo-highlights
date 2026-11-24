@@ -12,7 +12,6 @@
 import { loadCorpus, evalComps } from './lib/corpus.mjs';
 import { SOURCES } from '../scripts/sources.mjs';
 import { selectRegistry } from './lib/select.mjs';
-import { pickCut } from './lib/picks.mjs';
 import { labelIndex } from './lib/labels.mjs';
 import { isExcludedMatch } from '../scripts/lib/excluded.mjs';
 
@@ -36,10 +35,9 @@ for (const cc of COUNTRIES) {
         .filter((f) => f.status === 'FINISHED' && !isExcludedMatch(f) && Date.parse(f.utcDate) >= from && Date.parse(f.utcDate) <= to)
         .sort((a, b) => a.utcDate.localeCompare(b.utcDate) || a.homeTeam.name.localeCompare(b.homeTeam.name));
       const rows = games.map((f) => {
-        const pool = sel.poolFor(comp.code, f.id, cc);
-        let pick = pickCut(pool, cut, cut === 'short' ? corpus.condensed : null, cc);
+        const pick = sel.pick(comp.code, f.id, cc, cut, cut === 'short' ? corpus.condensed : null);
         const ok = pick && labels.verdict(pick.h.videoId, `${comp.code}:${f.id}`)?.ok;
-        const result = !pick ? 'No video' : pick.condensed ? 'Fallback: key moments of the extended cut' : pick.h.kind !== cut ? `Fallback: the ${pick.h.kind} cut` : ok ? 'Correct' : 'Wrong';
+        const result = !pick ? 'No video' : !ok ? 'Wrong' : pick.condensed ? 'Correct: key moments' : pick.h.kind !== cut ? `Fallback: the ${pick.h.kind} cut` : 'Correct';
         const h = pick?.h;
         return {
           home: f.homeTeam.shortName ?? f.homeTeam.name, away: f.awayTeam.shortName ?? f.awayTeam.name,
@@ -47,7 +45,7 @@ for (const cc of COUNTRIES) {
           matchday: f.matchday ?? '', date: f.utcDate.slice(0, 10), result,
           url: h ? `https://www.youtube.com/watch?v=${h.videoId}` : '', title: h?.title ?? '',
           minutes: h ? (pick.condensed ? `${Math.round(corpus.condensed[h.videoId].s / 6) / 10}` : `${Math.round(h.durationSec / 6) / 10}`) : '',
-          commentary: h ? (h.src?.commentary ? 'Y' : h.src ? 'N' : '?') : '', language: h ? (LANG[h.src?.lang] ?? '') : '',
+          commentary: h ? (h.src?.commentary ? 'Y' : h.src ? 'N' : '?') : '', language: h ? (h.src?.commentary === false ? 'None' : LANG[h.src?.lang] ?? '') : '',
           hours_online: h ? Math.round((Date.parse(h.publishedAt) - Date.parse(f.utcDate)) / 3.6e5) / 10 : '',
           chapters: h ? (corpus.condensed[h.videoId] ? 'Y' : 'N') : '',
         };
@@ -61,7 +59,7 @@ if (args.json) { console.log(JSON.stringify(sections, null, 1)); }
 else {
   const esc = (s) => String(s).replace(/\\/g, '\\\\').replace(/\|/g, '\\|').replace(/([[\]*_`<>])/g, '\\$1');
   for (const s of sections) {
-    const correct = s.rows.filter((r) => r.result === 'Correct').length;
+    const correct = s.rows.filter((r) => r.result.startsWith('Correct')).length;
     console.log(`=== ${s.country} · ${s.league} · ${s.cut}\n`);
     console.log(`${s.rows.length} games tested, ${correct} with a correct ${s.cut.toLowerCase()} cut.\n`);
     console.log('| Home | Away | Season | MD | Date | Result | Video | Min | Commentary | Language | Online after kickoff (h) | Chapters |');

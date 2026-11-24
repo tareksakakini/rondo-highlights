@@ -26,7 +26,8 @@
     "eval:review": "node eval/review.mjs",
     "eval:sources": "node eval/sources-report.mjs",
     "eval:export": "node eval/export.mjs",
-    "eval:details": "node eval/details.mjs"
+    "eval:details": "node eval/details.mjs",
+    "eval:chapters": "node eval/chapters.mjs"
   },
   "devDependencies": {
     "@preact/preset-vite": "^2.10.6",
