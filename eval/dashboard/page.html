@@ -35,6 +35,7 @@
           <th data-field="cut">Cut</th>
           <th class="hs-n" data-field="games_tested">Games tested</th>
           <th class="hs-n" data-field="games_correct">With a correct highlight</th>
+          <th class="hs-n" data-field="commentary_pct">With commentary (%)</th>
           <th class="hs-n" data-field="avg_minutes">Average length (min)</th>
           <th class="hs-n" data-field="median_hours_online">Online after kickoff (hours, median)</th>
           <th data-field="languages">Commentary languages</th>
@@ -50,6 +51,7 @@
     <dl>
       <dt>Games tested</dt><dd>Finished matches of the season so far that the selection was run on.</dd>
       <dt>With a correct highlight</dt><dd>Matches where the cut the site plays, a real cut of that kind that plays in that country, is labelled as that match's highlights.</dd>
+      <dt>With commentary</dt><dd>Share of the correct cuts that have commentary, as checked on each source channel.</dd>
       <dt>Average length</dt><dd>Of those correct cuts, in minutes.</dd>
       <dt>Online after kickoff</dt><dd>Hours from kickoff until the cut was published, the median over the correct cuts. A match lasts about 2 hours.</dd>
       <dt>Commentary languages</dt><dd>Share of the correct cuts by commentary language, as checked on each source channel.</dd>
@@ -97,6 +99,7 @@
         cell(r.country), cell(r.league), cell(r.cut),
         cell(show(r.games_tested, num), 'hs-n'),
         cell(show(r.games_correct, num), 'hs-n'),
+        cell(show(r.commentary_pct, (v) => `${v}%`), 'hs-n'),
         cell(show(r.avg_minutes), 'hs-n'),
         cell(show(r.median_hours_online), 'hs-n'),
         cell(show(r.languages)),

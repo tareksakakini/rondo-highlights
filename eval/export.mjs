@@ -9,6 +9,7 @@
 //   games_tested         finished matches the selection was run on
 //   games_correct        of those, matches where the cut it plays (a real cut of that kind,
 //                        playing in that country) is labelled as that match's highlights
+//   commentary_pct       share of those with commentary, as checked on each source channel
 //   avg_minutes          their average length
 //   median_hours_online  how long after kickoff they were published (median)
 //   languages            commentary languages of those cuts, as shares
@@ -47,7 +48,7 @@ for (const cc of COUNTRIES) {
     for (const cut of ['extended', 'short']) {
       const row = {
         country: COUNTRY[cc] ?? cc, country_code: cc, league: comp.short, league_code: comp.code, cut: cut === 'extended' ? 'Extended' : 'Short',
-        games_tested: null, games_correct: null, avg_minutes: null, median_hours_online: null, languages: null, with_chapters: null,
+        games_tested: null, games_correct: null, commentary_pct: null, avg_minutes: null, median_hours_online: null, languages: null, with_chapters: null,
       };
       rows.push(row);
       if (!SOURCES[comp.code]?.[cc]) continue; // no listed sources yet: keys only
@@ -67,6 +68,7 @@ for (const cc of COUNTRIES) {
       Object.assign(row, {
         games_tested: fixtures.length,
         games_correct: correct.length,
+        commentary_pct: correct.length ? Math.round((100 * correct.filter(({ h }) => h.src?.commentary).length) / correct.length) : null,
         avg_minutes: correct.length ? round1(correct.reduce((a, { h }) => a + h.durationSec, 0) / correct.length / 60) : null,
         median_hours_online: correct.length ? round1(median(correct.map(({ h, f }) => (Date.parse(h.publishedAt) - Date.parse(f.utcDate)) / 3.6e6))) : null,
         languages: correct.length ? [...langs].sort((a, b) => b[1] - a[1]).map(([l, n]) => `${l} ${Math.round((100 * n) / correct.length)}%`).join(', ') : null,
