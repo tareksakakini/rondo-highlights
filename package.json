@@ -25,7 +25,8 @@
     "eval:mine": "node eval/mine-history.mjs",
     "eval:review": "node eval/review.mjs",
     "eval:sources": "node eval/sources-report.mjs",
-    "eval:export": "node eval/export.mjs"
+    "eval:export": "node eval/export.mjs",
+    "eval:details": "node eval/details.mjs"
   },
   "devDependencies": {
     "@preact/preset-vite": "^2.10.6",
