@@ -27,23 +27,24 @@ npm run eval:review                           # unlabelled selected videos, grou
 npm run eval:review -- --ok=g1a2b3 --bad=g4c5d6:interview
 npm run eval:mine                             # known-bad videos from the data branch's history
 npm run eval:sources -- --comp=PL --country=US   # per listed source: coverage, embedding, length
-npm run eval:export -- --run=<id> --label="..."  # record a run for the scorecard dashboard
+npm run eval:export                           # the scorecard table: one row per country, league and cut
 ```
 
-## The scorecard dashboard
+## The scorecard and the rules doc
 
-[Highlight Selection Scorecard](https://claude.ai/artifact/DUENbDSahGvh8Fmwatf1hp) tracks every run:
-latest numbers against the run before, run-by-run charts, the competition × country grid, the
-listed sources, the wrong videos still live and the run log. To record a run after a change:
+Two views, both keyed by country, league and cut:
 
-```bash
-npm run eval:export -- --run=2026-12-01-a --label="La Liga · US on listed sources" --note="What changed, in a sentence"
-```
+- [Highlight Selection Scorecard](https://claude.ai/artifact/DUENbDSahGvh8Fmwatf1hp): per row, games
+  tested, games with a correct highlight, and those highlights' average length, median time online
+  after kickoff, commentary languages and chapters (auto-condense). Rows without listed sources
+  keep their keys with empty values.
+- [Highlight Selection Rules](https://claude.ai/artifact/3796RnskxsoU7mLPvR5fMx): the selection
+  per row, sources in rank order with their title formats.
 
-That rewrites `eval/dashboard/{runs,runlog,issues,sources}.json` (a run id replaces its own rows).
-Then upload the four files to the dashboard as assets and point its four datasets (`runs`,
-`runlog`, `issues`, `sources`) at the new `/_blob/<id>` URLs with a fresh `updated` date.
-`eval/dashboard/page.html` is a copy of the page as stored in the dashboard.
+After a change to `scripts/sources.mjs`, run `npm run eval:export`, upload
+`eval/dashboard/selection.json` to the scorecard as an asset, point its `selection` dataset at the
+new `/_blob/<id>` with a fresh `updated` date, and update the rows in the rules doc.
+`eval/dashboard/page.html` is a copy of the scorecard's page.
 
 ## Columns
 

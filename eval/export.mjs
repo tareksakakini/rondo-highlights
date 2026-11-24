@@ -1,102 +1,91 @@
 #!/usr/bin/env node
-// Record an eval run for the Highlight Selection Scorecard dashboard.
+// The table behind the Highlight Selection Scorecard: one row per country, league and cut.
 //
-//   npm run eval:export -- --run=2026-11-24-b --label="Premier League · US on listed sources" \
-//     --note="NBC, then Telemundo, for extended; clubs, home first, for short" --selector=registry
+//   npm run eval:export                       # US and Germany, every league, both cuts
+//   npm run eval:export -- --countries=US,DE,GB
 //
-// Measures every competition for --countries (default US,DE) with --selector (default
-// registry: listed sources where a competition and country have them, today's matcher
-// elsewhere), then writes four files in eval/dashboard/, each {rows, meta}:
-//   runs.json      one row per run × competition × country (kept: a run id replaces its own rows)
-//   runlog.json    one row per run
-//   issues.json    wrong videos a visitor meets in the latest run, picked or within reach
-//   sources.json   the listed sources of every competition and country that has them
-// Upload them to the dashboard afterwards (see eval/README.md).
+// Rows whose country and league have listed sources (scripts/sources.mjs) are measured; the
+// rest keep their keys with empty values until they get sources. For a measured row:
+//   games_tested         finished matches the selection was run on
+//   games_correct        of those, matches where the cut it plays (a real cut of that kind,
+//                        playing in that country) is labelled as that match's highlights
+//   avg_minutes          their average length
+//   median_hours_online  how long after kickoff they were published (median)
+//   languages            commentary languages of those cuts, as shares
+//   with_chapters        extended rows: how many have chapters, so the site can auto-condense them
+// Writes eval/dashboard/selection.json as {rows, meta}; upload it to the dashboard afterwards.
 
 import fs from 'node:fs';
 import path from 'node:path';
-import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
-import { EVAL_DIR, readJson } from './lib/corpus.mjs';
-import { COMPETITIONS } from '../scripts/config.mjs';
+import { loadCorpus, evalComps, EVAL_DIR } from './lib/corpus.mjs';
 import { SOURCES } from '../scripts/sources.mjs';
+import { selectRegistry } from './lib/select.mjs';
+import { pickCut } from './lib/picks.mjs';
+import { labelIndex } from './lib/labels.mjs';
+import { isExcludedMatch } from '../scripts/lib/excluded.mjs';
 
 const args = Object.fromEntries(process.argv.slice(2).map((a) => { const i = a.indexOf('='); return i < 0 ? [a.replace(/^--/, ''), true] : [a.slice(2, i), a.slice(i + 1)]; }));
-if (!args.run || !args.label) throw new Error('Give --run=<id> and --label="<what changed>"');
-const SELECTOR = String(args.selector ?? 'registry');
-const COUNTRIES = String(args.countries ?? 'US,DE');
-const DIR = path.join(EVAL_DIR, 'dashboard');
-const tmp = `_export-${process.pid}`;
+const COUNTRIES = String(args.countries ?? 'US,DE').split(',').map((s) => s.trim().toUpperCase());
+const LANG = { en: 'English', es: 'Spanish', de: 'German', fr: 'French', it: 'Italian', pt: 'Portuguese' };
+const COUNTRY = { US: 'United States', DE: 'Germany', GB: 'United Kingdom', CA: 'Canada', FR: 'France', ES: 'Spain', IT: 'Italy', MX: 'Mexico' };
 
-const node = (script, extra) => {
-  const r = spawnSync(process.execPath, [path.join(EVAL_DIR, script), ...extra], { encoding: 'utf8', maxBuffer: 1 << 26 });
-  if (r.status !== 0) throw new Error(`${script} failed: ${r.stderr || r.stdout}`);
-  return r.stdout;
-};
-node('run.mjs', [`--selector=${SELECTOR}`, `--countries=${COUNTRIES}`, `--save=${tmp}`]);
-const out = readJson(path.join(EVAL_DIR, 'out', `${tmp}.json`));
-fs.rmSync(path.join(EVAL_DIR, 'out', `${tmp}.json`));
+const corpus = loadCorpus();
+const labels = labelIndex();
+const selection = selectRegistry(corpus.fixtures, corpus.uploads, { channelTitles: corpus.channels });
+const starts = Object.values(corpus.channels).map((c) => Date.parse(c.since)).filter(Number.isFinite);
+const reads = Object.values(corpus.channels).map((c) => Date.parse(c.readAt)).filter(Number.isFinite);
+const from = Math.max(...starts);
+const to = Math.min(...reads) - 3 * 86400e3; // a match counts once its cuts have had three days to come
+const handleOf = new Map(corpus.uploads.map((u) => [u.videoId, u.handle]));
+const median = (xs) => { const s = [...xs].sort((a, b) => a - b); const m = s.length >> 1; return s.length % 2 ? s.at(m) : (s.at(m - 1) + s.at(m)) / 2; };
+const round1 = (x) => Math.round(x * 10) / 10;
 
-const prev = (name) => readJson(path.join(DIR, `${name}.json`), { rows: [] }).rows;
-const runs = prev('runs').filter((r) => r.run !== args.run);
-const log = prev('runlog').filter((r) => r.run !== args.run);
-const seq = Number(args.seq ?? Math.max(0, ...log.map((r) => r.run_seq)) + 1);
-const date = String(args.date ?? new Date().toISOString().slice(0, 10));
-const usesSources = (code, cc) => SELECTOR === 'registry' && !!SOURCES[code]?.[cc];
-const nameOf = (code) => COMPETITIONS.find((c) => c.code === code)?.short ?? code;
+const rows = [];
+for (const cc of COUNTRIES) {
+  for (const comp of evalComps()) {
+    for (const cut of ['extended', 'short']) {
+      const row = {
+        country: COUNTRY[cc] ?? cc, country_code: cc, league: comp.short, league_code: comp.code, cut: cut === 'extended' ? 'Extended' : 'Short',
+        games_tested: null, games_correct: null, avg_minutes: null, median_hours_online: null, languages: null, with_chapters: null,
+      };
+      rows.push(row);
+      if (!SOURCES[comp.code]?.[cc]) continue; // no listed sources yet: keys only
 
-const fresh = [];
-for (const [k, s] of Object.entries(out.summary)) {
-  const [code, cc] = k.split('|');
-  if (code === 'ALL') continue;
-  fresh.push({
-    run: args.run, run_seq: seq, run_date: date, run_label: args.label,
-    competition: code, competition_name: nameOf(code), country: cc, method: usesSources(code, cc) ? 'sources' : 'matcher',
-    matches: s.matches, any_cut: s.any, short_cut: s.short, short_or_condensed: s.shortSlot, extended_cut: s.ext,
-    picks: s.picks, labelled_picks: s.labelled, wrong_picks: s.wrong, wrong_in_reach: s.poolWrong, good_not_offered: s.missed,
-    picks_checked: s.knownPicks, picks_commentary: s.commentaryPicks, picks_english: s.englishPicks, one_channel_share: s.oneSource,
-  });
-}
-const order = (a, b) => a.run_seq - b.run_seq || COMPETITIONS.findIndex((c) => c.code === a.competition) - COMPETITIONS.findIndex((c) => c.code === b.competition) || a.country.localeCompare(b.country);
-runs.push(...fresh);
-runs.sort(order);
-
-const pairs = fresh.length;
-log.push({
-  run: args.run, run_seq: seq, run_date: date, run_label: args.label, run_note: String(args.note ?? ''), selector: SELECTOR,
-  countries: COUNTRIES, pairs_measured: pairs, pairs_on_sources: fresh.filter((r) => r.method === 'sources').length,
-  matches_window: `${out.corpus.from} to ${out.corpus.to}`, corpus_uploads: out.corpus.uploads, labels: out.corpus.labels,
-});
-log.sort((a, b) => a.run_seq - b.run_seq);
-
-const sources = [];
-for (const [code, countries] of Object.entries(SOURCES)) {
-  for (const cc of Object.keys(countries)) {
-    const rep = JSON.parse(node('sources-report.mjs', [`--comp=${code}`, `--country=${cc}`, '--json']));
-    for (const r of rep.rows) {
-      sources.push({
-        competition: code, competition_name: nameOf(code), country: cc, cut: r.cut, rank: r.rank, channel: r.handle,
-        club: r.team ?? '', language: r.lang ?? '', commentary: r.commentary ? 'yes' : 'no',
-        posted: r.posted, embeddable: r.embeds, plays_here: r.plays, matches: r.of,
-        minutes_median: r.minMedian, minutes_low: r.minLow, minutes_high: r.minHigh, with_chapters: r.chapters, cuts: r.cuts,
+      const fixtures = (corpus.fixtures.get(comp.code) ?? [])
+        .filter((f) => f.status === 'FINISHED' && !isExcludedMatch(f))
+        .filter((f) => { const k = Date.parse(f.utcDate); return k >= from && k <= to; });
+      const correct = [];
+      for (const f of fixtures) {
+        const pick = pickCut(selection.poolFor(comp.code, f.id, cc), cut, null, cc);
+        if (!pick || pick.h.kind !== cut) continue;
+        if (!labels.verdict(pick.h.videoId, `${comp.code}:${f.id}`)?.ok) continue;
+        correct.push({ h: pick.h, f });
+      }
+      const langs = new Map();
+      for (const { h } of correct) { const l = LANG[h.src?.lang] ?? 'Unknown'; langs.set(l, (langs.get(l) ?? 0) + 1); }
+      Object.assign(row, {
+        games_tested: fixtures.length,
+        games_correct: correct.length,
+        avg_minutes: correct.length ? round1(correct.reduce((a, { h }) => a + h.durationSec, 0) / correct.length / 60) : null,
+        median_hours_online: correct.length ? round1(median(correct.map(({ h, f }) => (Date.parse(h.publishedAt) - Date.parse(f.utcDate)) / 3.6e6))) : null,
+        languages: correct.length ? [...langs].sort((a, b) => b[1] - a[1]).map(([l, n]) => `${l} ${Math.round((100 * n) / correct.length)}%`).join(', ') : null,
+        with_chapters: cut === 'extended' ? correct.filter(({ h }) => corpus.condensed[h.videoId]).length : null,
       });
     }
   }
 }
 
-const issues = out.issues.map((i) => ({ run: args.run, ...i, competition_name: nameOf(i.competition) }));
-
+const day = (ms) => new Date(ms).toISOString().slice(0, 10);
 const code = fs.readFileSync(fileURLToPath(import.meta.url), 'utf8');
-const meta = (what) => [
-  { label: 'Made by', value: `npm run eval:export (eval/export.mjs, branch selection-v2), run ${args.run}` },
-  { label: 'Measures', value: what },
-  { label: 'Corpus', value: `${out.corpus.uploads.toLocaleString('en-US')} uploads; matches ${out.corpus.from} to ${out.corpus.to}; ${out.corpus.labels.toLocaleString('en-US')} labels` },
+const meta = [
+  { label: 'Made by', value: 'npm run eval:export (eval/export.mjs, branch selection-v2)' },
+  { label: 'Matches', value: `Finished matches that kicked off ${day(from)} to ${day(to)}` },
+  { label: 'Corpus', value: `${corpus.uploads.length.toLocaleString('en-US')} uploads from ${Object.keys(corpus.channels).length} channels; ${labels.size.toLocaleString('en-US')} labelled videos` },
   { label: 'export.mjs', value: code, type: 'code', lang: 'javascript' },
 ];
-fs.mkdirSync(DIR, { recursive: true });
-const write = (name, rows, what) => fs.writeFileSync(path.join(DIR, `${name}.json`), JSON.stringify({ rows, meta: meta(what) }, null, 1) + '\n');
-write('runs', runs, 'Every run, per competition and visitor country: coverage, wrong picks, wrong cuts within reach, commentary');
-write('runlog', log, 'One row per run: what changed and how much was measured');
-write('issues', issues, 'Wrong videos a visitor meets in the latest run: picked, or among the cuts they can switch to');
-write('sources', sources, 'Listed sources per competition and country, with coverage, embedding, length and chapters');
-console.log(`Run ${args.run} (#${seq}): ${fresh.length} competition × country rows, ${issues.length} live wrong videos, ${sources.length} sources → eval/dashboard/`);
+const out = path.join(EVAL_DIR, 'dashboard', 'selection.json');
+fs.mkdirSync(path.dirname(out), { recursive: true });
+fs.writeFileSync(out, JSON.stringify({ rows, meta }, null, 1) + '\n');
+for (const r of rows.filter((x) => x.games_tested != null)) console.log(`${r.country} · ${r.league} · ${r.cut}: ${r.games_correct}/${r.games_tested} correct, ${r.avg_minutes} min, ${r.median_hours_online} h after kickoff, ${r.languages}${r.with_chapters != null ? `, ${r.with_chapters} with chapters` : ''}`);
+console.log(`${rows.length} rows (${rows.filter((x) => x.games_tested != null).length} measured) → ${path.relative(process.cwd(), out)}`);
