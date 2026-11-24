@@ -198,15 +198,15 @@
    "league": "Europa League",
    "league_code": "EL",
    "cut": "Extended",
-   "games_tested": null,
-   "games_correct": null,
-   "embeddable": null,
-   "commentary_pct": null,
-   "avg_minutes": null,
-   "median_hours_online": null,
-   "languages": null,
-   "with_chapters": null,
-   "not_checked": null
+   "games_tested": 68,
+   "games_correct": 68,
+   "embeddable": 68,
+   "commentary_pct": 100,
+   "avg_minutes": 9.5,
+   "median_hours_online": 2.3,
+   "languages": "English 100%",
+   "with_chapters": 15,
+   "not_checked": "Nothing"
   },
   {
    "country": "United States",
@@ -214,15 +214,15 @@
    "league": "Europa League",
    "league_code": "EL",
    "cut": "Short",
-   "games_tested": null,
-   "games_correct": null,
-   "embeddable": null,
-   "commentary_pct": null,
-   "avg_minutes": null,
-   "median_hours_online": null,
-   "languages": null,
+   "games_tested": 68,
+   "games_correct": 31,
+   "embeddable": 31,
+   "commentary_pct": 94,
+   "avg_minutes": 2.1,
+   "median_hours_online": 14.1,
+   "languages": "English 77%, Italian 13%, No commentary 6%, French 3%",
    "with_chapters": null,
-   "not_checked": null
+   "not_checked": "Nothing"
   },
   {
    "country": "United States",
@@ -524,7 +524,7 @@
   },
   {
    "label": "Corpus",
-   "value": "22,041 uploads from 119 channels; 3,088 labelled videos"
+   "value": "22,041 uploads from 119 channels; 3,159 labelled videos"
   },
   {
    "label": "export.mjs",
