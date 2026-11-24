@@ -92,6 +92,43 @@ const PD_CLUBS = [
   PD_CLUB('@VillarrealCF', 'Villarreal CF', /^HIGHLIGHTS \| .* \| LALIGA$/i),
 ];
 
+// Champions League club channels whose own short cuts play in the US (formats from their
+// 2026/27 league-phase uploads; Dortmund's aren't embeddable). Commentary checked on the watch
+// page 2026-11-24 (transcript, or audio flux where there is none): English on the English clubs,
+// Inter's English twin and Villarreal; Dutch on Brugge and Feyenoord, Portuguese on Sporting;
+// none on the rest (music, crowd, sometimes a player interview at the end). The English ones rank
+// first as club sources (home club's cut first); the others carry no `team`, so each ranks by its
+// place in the list, after every English cut (a club rank is shared, and Real Madrid's silent cut
+// would otherwise beat Inter's English one at the Bernabéu).
+const CL_CLUB = (handle, team, short, { lang = null, commentary = false, ...extra } = {}) => ({ handle, ...(lang === 'en' ? { team } : {}), cut: 'short', format: short, lang, commentary, ...extra });
+const EN = { lang: 'en', commentary: true };
+const CL_CLUBS = [
+  CL_CLUB('@arsenal', 'Arsenal FC', /\| HIGHLIGHTS \||\(\d{1,2}-\d{1,2}\)\s*[|l]\s*(UCL|Champions League)\s*$/i, EN),
+  CL_CLUB('@avfcofficial', 'Aston Villa FC', /\| UEFA Champions League Highlights\s*$/i, EN),
+  CL_CLUB('@LiverpoolFC', 'Liverpool FC', /^Highlights: /, EN),
+  CL_CLUB('@mancity', 'Manchester City FC', /^HIGHLIGHTS \|/i, EN),
+  CL_CLUB('@manutd', 'Manchester United FC', /\| Highlights( \| UEFA Champions League)?\s*$/i, EN),
+  // Inter posts each cut twice: Italian (blocked in the US) and English.
+  CL_CLUB('@inter', 'FC Internazionale Milano', /^[^|]+\|[^|]*\d+-\d+[^|]*\| UEFA CHAMPIONS LEAGUE\s*$/i, EN),
+  CL_CLUB('@VillarrealCF', 'Villarreal CF', /^HIGHLIGHTS \| .* \| CHAMPIONS LEAGUE\s*$/i, EN),
+  CL_CLUB('@ClubBrugge', 'Club Brugge KV', /\| HIGHLIGHTS \| CHAMPIONS LEAGUE\b/i, { lang: 'nl', commentary: true }),
+  CL_CLUB('@Feyenoord', 'Feyenoord Rotterdam', /\bHighlights [^|]+ \| Champions League\b/i, { lang: 'nl', commentary: true }),
+  CL_CLUB('@SportingCP', 'Sporting Clube de Portugal', /^Highlights \| UEFA Champions League:/i, { lang: 'pt', commentary: true }),
+  CL_CLUB('@realmadrid', 'Real Madrid CF', /^HIGHLIGHTS \| .* \| Champions League\s*$/i),
+  CL_CLUB('@fcbarcelona', 'FC Barcelona', /^HIGHLIGHTS \| .*\bCHAMPIONS LEAGUE\b/i),
+  CL_CLUB('@atleticodemadrid', 'Club Atlético de Madrid', /\| HIGHLIGHTS[,\s-]+(\d{4}\/\d{2} )?UCL\b/i),
+  CL_CLUB('@RealBetis', 'Real Betis Balompié', /^Resumen del partido .* \| HIGHLIGHTS \|/i),
+  CL_CLUB('@fcbayern', 'FC Bayern München', /\| (Champions League|UCL) Highlights\s*$/i),
+  CL_CLUB('@RBLeipzig', 'RB Leipzig', /\| Highlights \| UEFA Champions League\s*$/i),
+  CL_CLUB('@ASRoma', 'AS Roma', /\| UCL HIGHLIGHTS\b/i),
+  // "Le résumé vidéo de LOSC - Real Betis en Champions League (2-3)", "Le LOSC battu par Galatasaray (2-4) ... en Champions League".
+  CL_CLUB('@LOSC', 'Lille OSC', /^(?=.*\bChampions League\b).*\(\d{1,2}-\d{1,2}\)/i),
+  // "📺 ÖZET | Lille 2-4 Galatasaray (Spikersiz Doğal Ambiyans) #LOSCvGS #UCL": no commentator, by its own title.
+  CL_CLUB('@Galatasaray', 'Galatasaray SK', /ÖZET \|.*#UCL\b/i),
+];
+
+const TUDN_NAMES = { 'Club Brugge KV': ['brujas', 'club brujas'], 'SK Slavia Praha': ['slavia praga'] };
+
 export const SOURCES = {
   PL: {
     US: {
@@ -165,6 +202,23 @@ export const SOURCES = {
       // Ligue 1's own English summary refuses embeds in the US (error 150, checked 2026-11-24), so
       // the short slot is the clubs' French summaries, then an English beIN cut's key moments.
       short: FL1_CLUBS,
+    },
+  },
+  CL: {
+    US: {
+      extended: [
+        // CBS holds the US rights: a ~9-12 min English cut of every match ("Club Brugge vs. Aston
+        // Villa: Extended Highlights | UCL League Phase MD 1 | CBS Sports Golazo").
+        { handle: '@CBSSportsGolazo', cut: 'extended', format: /: Extended Highlights \| (UCL|UEFA Champions League|Champions League)\b/i, lang: 'en', commentary: true },
+        // TUDN (Univision, US Spanish rights): ~15 min of every match, and a ~25 min "SUPER EXTENDED"
+        // cut of most. Its goal clips never start with "HIGHLIGHTS". Spanish names: Brujas, Slavia Praga.
+        { handle: '@tudn_usa', cut: 'extended', format: /^HIGHLIGH?TS\b.*\bChampions League\b/i, lang: 'es', commentary: true, aliases: TUDN_NAMES },
+        { handle: '@tudn_usa', cut: 'extended', format: /^SUPER EXTENDED HIGHLIGH?TS\b.*\bChampions League\b/i, lang: 'es', commentary: true, aliases: TUDN_NAMES },
+      ],
+      // No broadcaster posts a short cut that plays in the US (TNT's are UK and Ireland only; UEFA's
+      // own channel posts goal compilations, not match cuts), so the short slot is the clubs' (most
+      // go up about a day after kickoff), then a CBS cut's key moments.
+      short: CL_CLUBS,
     },
   },
 };
