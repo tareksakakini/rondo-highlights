@@ -301,8 +301,8 @@
    "avg_minutes": 8.3,
    "median_hours_online": 2.5,
    "languages": "English 97%, French 3%",
-   "with_chapters": 0,
-   "not_checked": "Chapters of 35 cuts not read yet (Premier Sports, DAZN France), so with chapters may rise by up to 35; Commentary not yet verified for DAZN France (assumed from the broadcaster)"
+   "with_chapters": 25,
+   "not_checked": "Commentary not yet verified for DAZN France (assumed from the broadcaster)"
   },
   {
    "country": "United Kingdom",
@@ -318,7 +318,7 @@
    "median_hours_online": 3.3,
    "languages": "English 55%, No commentary 45%",
    "with_chapters": null,
-   "not_checked": "1 game fall back to an extended cut whose chapters aren't read yet: key moments may be possible"
+   "not_checked": "Nothing"
   },
   {
    "country": "United Kingdom",
@@ -365,8 +365,8 @@
    "avg_minutes": 8.9,
    "median_hours_online": 32.5,
    "languages": "German 56%, No commentary 33%, English 11%",
-   "with_chapters": 0,
-   "not_checked": "Chapters of 7 cuts not read yet (HSV, Werder Bremen), so with chapters may rise by up to 7; Commentary not yet verified for sportstudio fußball (assumed from the broadcaster)"
+   "with_chapters": 1,
+   "not_checked": "Commentary not yet verified for sportstudio fußball (assumed from the broadcaster)"
   },
   {
    "country": "United Kingdom",
@@ -375,14 +375,14 @@
    "league_code": "BL1",
    "cut": "Short",
    "games_tested": 82,
-   "games_correct": 22,
-   "embeddable": 22,
-   "commentary_pct": 23,
-   "avg_minutes": 4.3,
+   "games_correct": 23,
+   "embeddable": 23,
+   "commentary_pct": 26,
+   "avg_minutes": 4.1,
    "median_hours_online": 29.5,
-   "languages": "No commentary 77%, English 23%",
+   "languages": "No commentary 74%, English 22%, German 4%",
    "with_chapters": null,
-   "not_checked": "6 games fall back to an extended cut whose chapters aren't read yet: key moments may be possible"
+   "not_checked": "Nothing"
   },
   {
    "country": "United Kingdom",
@@ -398,7 +398,7 @@
    "median_hours_online": 27.3,
    "languages": "French 59%, No commentary 41%",
    "with_chapters": 0,
-   "not_checked": "Chapters of 8 cuts not read yet (FC Lorient), so with chapters may rise by up to 8"
+   "not_checked": "Nothing"
   },
   {
    "country": "United Kingdom",
@@ -414,7 +414,7 @@
    "median_hours_online": 18.1,
    "languages": "No commentary 70%, French 30%",
    "with_chapters": null,
-   "not_checked": "3 games fall back to an extended cut whose chapters aren't read yet: key moments may be possible"
+   "not_checked": "Nothing"
   },
   {
    "country": "United Kingdom",
@@ -558,7 +558,7 @@
    "median_hours_online": 2,
    "languages": "Spanish 97%, French 3%",
    "with_chapters": 0,
-   "not_checked": "Chapters of 3 cuts not read yet (DAZN France), so with chapters may rise by up to 3; Embedding not test-played in CA for 2 of 2 channels (ESPN Deportes, DAZN France); Commentary not yet verified for DAZN France (assumed from the broadcaster)"
+   "not_checked": "Embedding not test-played in CA for 2 of 2 channels (ESPN Deportes, DAZN France); Commentary not yet verified for DAZN France (assumed from the broadcaster)"
   },
   {
    "country": "Canada",
@@ -621,8 +621,8 @@
    "avg_minutes": 8.9,
    "median_hours_online": 32.5,
    "languages": "German 56%, No commentary 33%, English 11%",
-   "with_chapters": 0,
-   "not_checked": "Chapters of 7 cuts not read yet (HSV, Werder Bremen), so with chapters may rise by up to 7; Embedding not test-played in CA for 4 of 4 channels (RB Leipzig, HSV, Werder Bremen, sportstudio fußball); Commentary not yet verified for sportstudio fußball (assumed from the broadcaster)"
+   "with_chapters": 1,
+   "not_checked": "Embedding not test-played in CA for 4 of 4 channels (RB Leipzig, HSV, Werder Bremen, sportstudio fußball); Commentary not yet verified for sportstudio fußball (assumed from the broadcaster)"
   },
   {
    "country": "Canada",
@@ -814,7 +814,7 @@
    "median_hours_online": 16.2,
    "languages": "French 100%",
    "with_chapters": 0,
-   "not_checked": "Chapters of 3 cuts not read yet (DAZN France), so with chapters may rise by up to 3; Embedding not test-played in MX for 1 of 1 channels (DAZN France); Commentary not yet verified for DAZN France (assumed from the broadcaster)"
+   "not_checked": "Embedding not test-played in MX for 1 of 1 channels (DAZN France); Commentary not yet verified for DAZN France (assumed from the broadcaster)"
   },
   {
    "country": "Mexico",
@@ -877,8 +877,8 @@
    "avg_minutes": 8.9,
    "median_hours_online": 32.5,
    "languages": "German 56%, No commentary 33%, English 11%",
-   "with_chapters": 0,
-   "not_checked": "Chapters of 7 cuts not read yet (HSV, Werder Bremen), so with chapters may rise by up to 7; Embedding not test-played in MX for 4 of 4 channels (RB Leipzig, HSV, Werder Bremen, sportstudio fußball); Commentary not yet verified for sportstudio fußball (assumed from the broadcaster)"
+   "with_chapters": 1,
+   "not_checked": "Embedding not test-played in MX for 4 of 4 channels (RB Leipzig, HSV, Werder Bremen, sportstudio fußball); Commentary not yet verified for sportstudio fußball (assumed from the broadcaster)"
   },
   {
    "country": "Mexico",
@@ -910,7 +910,7 @@
    "median_hours_online": 27.3,
    "languages": "French 59%, No commentary 41%",
    "with_chapters": 0,
-   "not_checked": "Chapters of 8 cuts not read yet (FC Lorient), so with chapters may rise by up to 8; Embedding not test-played in MX for 5 of 5 channels (FC Lorient, LOSC, AS MONACO, Olympique Lyonnais, OGC Nice)"
+   "not_checked": "Embedding not test-played in MX for 5 of 5 channels (FC Lorient, LOSC, AS MONACO, Olympique Lyonnais, OGC Nice)"
   },
   {
    "country": "Mexico",
@@ -1070,7 +1070,7 @@
    "median_hours_online": 16.2,
    "languages": "French 100%",
    "with_chapters": 0,
-   "not_checked": "Chapters of 3 cuts not read yet (DAZN France), so with chapters may rise by up to 3; Embedding not test-played in DE for 1 of 1 channels (DAZN France); Commentary not yet verified for DAZN France (assumed from the broadcaster)"
+   "not_checked": "Embedding not test-played in DE for 1 of 1 channels (DAZN France); Commentary not yet verified for DAZN France (assumed from the broadcaster)"
   },
   {
    "country": "Germany",
@@ -1143,14 +1143,14 @@
    "league_code": "BL1",
    "cut": "Short",
    "games_tested": 82,
-   "games_correct": 18,
+   "games_correct": 19,
    "embeddable": 0,
-   "commentary_pct": 33,
-   "avg_minutes": 4.8,
+   "commentary_pct": 37,
+   "avg_minutes": 4.6,
    "median_hours_online": 32.5,
-   "languages": "No commentary 67%, English 33%",
+   "languages": "No commentary 63%, English 32%, German 5%",
    "with_chapters": null,
-   "not_checked": "Embedding not test-played in DE for 4 of 4 channels (Borussia Dortmund, FC Bayern München, RB Leipzig, Bundesliga)"
+   "not_checked": "Embedding not test-played in DE for 5 of 5 channels (Borussia Dortmund, FC Bayern München, RB Leipzig, Bundesliga, HSV)"
   },
   {
    "country": "Germany",
@@ -1166,7 +1166,7 @@
    "median_hours_online": 27.3,
    "languages": "French 59%, No commentary 41%",
    "with_chapters": 0,
-   "not_checked": "Chapters of 8 cuts not read yet (FC Lorient), so with chapters may rise by up to 8; Embedding not test-played in DE for 5 of 5 channels (FC Lorient, LOSC, AS MONACO, Olympique Lyonnais, OGC Nice)"
+   "not_checked": "Embedding not test-played in DE for 5 of 5 channels (FC Lorient, LOSC, AS MONACO, Olympique Lyonnais, OGC Nice)"
   },
   {
    "country": "Germany",
@@ -1182,7 +1182,7 @@
    "median_hours_online": 27.3,
    "languages": "No commentary 64%, French 36%",
    "with_chapters": null,
-   "not_checked": "3 games fall back to an extended cut whose chapters aren't read yet: key moments may be possible; Embedding not test-played in DE for 9 of 9 channels (OM, Stade Brestois 29, ESTAC Troyes, OGC Nice, Toulouse Football Club, Paris FC, and 3 more)"
+   "not_checked": "Embedding not test-played in DE for 9 of 9 channels (OM, Stade Brestois 29, ESTAC Troyes, OGC Nice, Toulouse Football Club, Paris FC, and 3 more)"
   },
   {
    "country": "Germany",
@@ -1326,7 +1326,7 @@
    "median_hours_online": 2.7,
    "languages": "French 100%",
    "with_chapters": 0,
-   "not_checked": "Chapters of 103 cuts not read yet (DAZN France), so with chapters may rise by up to 103; Embedding not test-played in FR for 1 of 1 channels (DAZN France); Commentary not yet verified for DAZN France (assumed from the broadcaster)"
+   "not_checked": "Chapters of 100 cuts not read yet (DAZN France), so with chapters may rise by up to 100; Embedding not test-played in FR for 1 of 1 channels (DAZN France); Commentary not yet verified for DAZN France (assumed from the broadcaster)"
   },
   {
    "country": "France",
@@ -1390,7 +1390,7 @@
    "median_hours_online": 2.2,
    "languages": "French 90%, No commentary 8%, German 3%",
    "with_chapters": 0,
-   "not_checked": "Chapters of 39 cuts not read yet (beIN SPORTS France, Werder Bremen), so with chapters may rise by up to 39; Embedding not test-played in FR for 3 of 3 channels (beIN SPORTS France, Werder Bremen, sportstudio fußball); Commentary not yet verified for beIN SPORTS France, sportstudio fußball (assumed from the broadcaster)"
+   "not_checked": "Chapters of 36 cuts not read yet (beIN SPORTS France), so with chapters may rise by up to 36; Embedding not test-played in FR for 3 of 3 channels (beIN SPORTS France, Werder Bremen, sportstudio fußball); Commentary not yet verified for beIN SPORTS France, sportstudio fußball (assumed from the broadcaster)"
   },
   {
    "country": "France",
@@ -1582,7 +1582,7 @@
    "median_hours_online": 16.2,
    "languages": "French 100%",
    "with_chapters": 0,
-   "not_checked": "Chapters of 3 cuts not read yet (DAZN France), so with chapters may rise by up to 3; Embedding not test-played in ES for 1 of 1 channels (DAZN France); Commentary not yet verified for DAZN France (assumed from the broadcaster)"
+   "not_checked": "Embedding not test-played in ES for 1 of 1 channels (DAZN France); Commentary not yet verified for DAZN France (assumed from the broadcaster)"
   },
   {
    "country": "Spain",
@@ -1645,8 +1645,8 @@
    "avg_minutes": 8.9,
    "median_hours_online": 32.5,
    "languages": "German 56%, No commentary 33%, English 11%",
-   "with_chapters": 0,
-   "not_checked": "Chapters of 7 cuts not read yet (HSV, Werder Bremen), so with chapters may rise by up to 7; Embedding not test-played in ES for 4 of 4 channels (RB Leipzig, HSV, Werder Bremen, sportstudio fußball); Commentary not yet verified for sportstudio fußball (assumed from the broadcaster)"
+   "with_chapters": 1,
+   "not_checked": "Embedding not test-played in ES for 4 of 4 channels (RB Leipzig, HSV, Werder Bremen, sportstudio fußball); Commentary not yet verified for sportstudio fußball (assumed from the broadcaster)"
   },
   {
    "country": "Spain",
@@ -1678,7 +1678,7 @@
    "median_hours_online": 27.3,
    "languages": "French 59%, No commentary 41%",
    "with_chapters": 0,
-   "not_checked": "Chapters of 8 cuts not read yet (FC Lorient), so with chapters may rise by up to 8; Embedding not test-played in ES for 5 of 5 channels (FC Lorient, LOSC, AS MONACO, Olympique Lyonnais, OGC Nice)"
+   "not_checked": "Embedding not test-played in ES for 5 of 5 channels (FC Lorient, LOSC, AS MONACO, Olympique Lyonnais, OGC Nice)"
   },
   {
    "country": "Spain",
@@ -1838,7 +1838,7 @@
    "median_hours_online": 3.6,
    "languages": "French 60%, Italian 40%",
    "with_chapters": 0,
-   "not_checked": "Chapters of 5 cuts not read yet (DAZN France, DAZN Italia), so with chapters may rise by up to 5; Embedding not test-played in IT for 2 of 2 channels (DAZN France, DAZN Italia); Commentary not yet verified for DAZN France, DAZN Italia (assumed from the broadcaster)"
+   "not_checked": "Chapters of 2 cuts not read yet (DAZN Italia), so with chapters may rise by up to 2; Embedding not test-played in IT for 2 of 2 channels (DAZN France, DAZN Italia); Commentary not yet verified for DAZN France, DAZN Italia (assumed from the broadcaster)"
   },
   {
    "country": "Italy",
@@ -1901,8 +1901,8 @@
    "avg_minutes": 8.9,
    "median_hours_online": 32.5,
    "languages": "German 56%, No commentary 33%, English 11%",
-   "with_chapters": 0,
-   "not_checked": "Chapters of 7 cuts not read yet (HSV, Werder Bremen), so with chapters may rise by up to 7; Embedding not test-played in IT for 4 of 4 channels (RB Leipzig, HSV, Werder Bremen, sportstudio fußball); Commentary not yet verified for sportstudio fußball (assumed from the broadcaster)"
+   "with_chapters": 1,
+   "not_checked": "Embedding not test-played in IT for 4 of 4 channels (RB Leipzig, HSV, Werder Bremen, sportstudio fußball); Commentary not yet verified for sportstudio fußball (assumed from the broadcaster)"
   },
   {
    "country": "Italy",
@@ -1934,7 +1934,7 @@
    "median_hours_online": 27.3,
    "languages": "French 59%, No commentary 41%",
    "with_chapters": 0,
-   "not_checked": "Chapters of 8 cuts not read yet (FC Lorient), so with chapters may rise by up to 8; Embedding not test-played in IT for 5 of 5 channels (FC Lorient, LOSC, AS MONACO, Olympique Lyonnais, OGC Nice)"
+   "not_checked": "Embedding not test-played in IT for 5 of 5 channels (FC Lorient, LOSC, AS MONACO, Olympique Lyonnais, OGC Nice)"
   },
   {
    "country": "Italy",
