@@ -129,6 +129,26 @@ const CL_CLUBS = [
 
 const TUDN_NAMES = { 'Club Brugge KV': ['brujas', 'club brujas'], 'SK Slavia Praha': ['slavia praga'] };
 
+// Europa League club channels whose own short cuts play in the US, checked 2026-11-24. Sunderland,
+// Bournemouth, Crystal Palace and Celta post the English world-feed commentary; Juventus and Milan
+// their own Italian, Lyon its French (and mostly only in France, Belgium and Algeria), Real Sociedad
+// none (audio measured). The English ones rank first as club sources (home club's cut first); the
+// others carry no `team`, so each ranks by its place in the list, after every English cut: a
+// club rank is shared, and Real Sociedad's silent cut would otherwise beat Bournemouth's at Anoeta.
+const EL_CLUB = (handle, team, short, { lang = 'en', commentary = true } = {}) => ({ handle, ...(team ? { team } : {}), cut: 'short', format: short, lang, commentary });
+const EL_CLUBS = [
+  EL_CLUB('@SunderlandAFC', 'Sunderland', /\| Europa League Highlights\s*$/i),
+  // "<storyline> | AFC Bournemouth 3-0 Sturm Graz", no "highlights".
+  EL_CLUB('@afcbournemouth', 'Bournemouth', /^[^|]+\| [^|]*\d+-\d+[^|]*$/),
+  EL_CLUB('@OfficialCPFC', 'Crystal Palace', /\d+-\d+[^|]*\| (UEFA )?Europa League\b/i),
+  EL_CLUB('@RCCelta', 'Celta de Vigo', /highlights \|? ?UEFA Europa League/i),
+  EL_CLUB('@juventus', null, /HIGHLIGHTS EUROPA LEAGUE|Europa League Highlights/i, { lang: 'it' }),
+  EL_CLUB('@acmilan', null, /^Highlights Europa League \|/i, { lang: 'it' }),
+  EL_CLUB('@OlympiqueLyonnais', null, /^[^:|]+ - [^:|]+ : .*\(\d+-\d+\)\s*$/, { lang: 'fr' }),
+  // "Europa Cup" is the women's competition.
+  EL_CLUB('@RealSociedadTV', null, /^HIGHLIGHTS \| Europa League\b/i, { lang: null, commentary: false }),
+];
+
 export const SOURCES = {
   PL: {
     US: {
@@ -219,6 +239,22 @@ export const SOURCES = {
       // own channel posts goal compilations, not match cuts), so the short slot is the clubs' (most
       // go up about a day after kickoff), then a CBS cut's key moments.
       short: CL_CLUBS,
+    },
+  },
+  EL: {
+    US: {
+      // CBS (Paramount+) holds the US rights: CBS Sports Golazo - Europe posts a ~9 min English
+      // cut of nearly every match, US only. TUDN, the Spanish-language rights holder, posts a
+      // ~15 min cut and a ~25 min "SUPER EXTENDED" one, US and Puerto Rico only.
+      extended: [
+        { handle: '@CBSSportsGolazoEurope', cut: 'extended', format: /: Extended Highlights \| UEL\b/i, lang: 'en', commentary: true },
+        { handle: '@tudn_usa', cut: 'extended', format: /^(?!.*SUPER EXTENDED)\s*HIGHLIGHTS\s*[-:|].*Europa League/i, lang: 'es', commentary: true, minSec: 480 },
+        { handle: '@tudn_usa', cut: 'extended', format: /SUPER EXTENDED HIGHLIGHTS\b.*Europa League/i, lang: 'es', commentary: true, minSec: 480 },
+      ],
+      // No broadcaster posts a short cut that plays in the US (TNT's are UK and Ireland only, RTL's
+      // Germany only, TUDN's "MINI RESUMEN" are vertical Shorts), so the short slot is the clubs',
+      // then a CBS cut's key moments.
+      short: EL_CLUBS,
     },
   },
 };
