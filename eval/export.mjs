@@ -37,7 +37,7 @@ import { isExcludedMatch } from '../scripts/lib/excluded.mjs';
 
 const args = Object.fromEntries(process.argv.slice(2).map((a) => { const i = a.indexOf('='); return i < 0 ? [a.replace(/^--/, ''), true] : [a.slice(2, i), a.slice(i + 1)]; }));
 const COUNTRIES = String(args.countries ?? 'US,DE').split(',').map((s) => s.trim().toUpperCase());
-const LANG = { en: 'English', es: 'Spanish', de: 'German', fr: 'French', it: 'Italian', pt: 'Portuguese' };
+const LANG = { en: 'English', es: 'Spanish', de: 'German', fr: 'French', it: 'Italian', pt: 'Portuguese', nl: 'Dutch' };
 const COUNTRY = { US: 'United States', DE: 'Germany', GB: 'United Kingdom', CA: 'Canada', FR: 'France', ES: 'Spain', IT: 'Italy', MX: 'Mexico' };
 
 const corpus = loadCorpus();
