@@ -54,7 +54,8 @@ export function selectCurrent(fixturesByComp, uploads, opts = {}) {
 
 /** Does this title fit the source's format for its cut? A short-cut format never takes an "extended" title. */
 export const fitsSource = (s, title) => {
-  const t = title.replace(/[\s\p{Extended_Pictographic}\uFE0F\u200D]+$/u, '');
+  // Non-breaking and other odd spaces read as plain ones ("|\u00A0Highlights" on Sweden's channel).
+  const t = title.replace(/[\s\p{Extended_Pictographic}\uFE0F\u200D]+$/u, '').replace(/\s/g, ' ');
   return s.format.test(t) && (s.cut === 'extended' || !/\bextended\b/i.test(t));
 };
 
