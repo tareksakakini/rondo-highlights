@@ -9,7 +9,7 @@
 // Run the list with eval/embed-check.browser.js on the live site, from that country.
 
 import { loadCorpus } from './lib/corpus.mjs';
-import { SOURCES } from '../scripts/sources.mjs';
+import { SOURCES, slotsFor } from '../scripts/sources.mjs';
 import { selectRegistry } from './lib/select.mjs';
 import { embedChecks } from './lib/embeds.mjs';
 
@@ -22,8 +22,8 @@ const handleOf = new Map(c.uploads.map((u) => [u.videoId, u.handle]));
 const checked = embedChecks();
 
 const byChannel = new Map();
-for (const [code, countries] of Object.entries(SOURCES)) {
-  if (!countries[CC]) continue;
+for (const code of Object.keys(SOURCES)) {
+  if (!slotsFor(code, CC)) continue;
   for (const f of c.fixtures.get(code) ?? []) {
     if (f.status !== 'FINISHED') continue;
     for (const cut of ['extended', 'short']) {

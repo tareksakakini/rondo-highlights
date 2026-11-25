@@ -9,7 +9,7 @@
 //             matcher everywhere else
 
 import { COMPETITIONS, MATCH_WINDOW_HOURS } from '../../scripts/config.mjs';
-import { SOURCES } from '../../scripts/sources.mjs';
+import { SOURCES, COUNTRIES, slotsFor } from '../../scripts/sources.mjs';
 import { titleCandidate, withEmbedBlocks, matchVideosToFixtures, isFirstTeam, detectComps, normalize, EXTENDED_MIN_SEC } from '../../scripts/lib/match.mjs';
 import { isExcludedMatch } from '../../scripts/lib/excluded.mjs';
 import { pickCut, availableIn } from './picks.mjs';
@@ -100,16 +100,27 @@ export function selectRegistry(fixturesByComp, uploads, opts = {}) {
     const fixtures = (fixturesByComp.get(code) ?? []).filter((f) => !isExcludedMatch(f));
     const byId = new Map(fixtures.map((f) => [f.id, f]));
     const perCountry = new Map();
-    for (const [cc, slots] of Object.entries(countries)) {
+    const ccs = [...new Set([...Object.keys(countries), ...(opts.countries ?? COUNTRIES)])];
+    const matched = new Map(); // a source's matches are the same in every country
+    const matchesOf = (s) => {
+      if (!matched.has(s)) matched.set(s, matchSource(code, s, fixtures, uploadsBy.get(s.handle) ?? [], opts.channelTitles));
+      return matched.get(s);
+    };
+    for (const cc of ccs) {
+      const slots = slotsFor(code, cc);
+      if (!slots) continue;
       const pools = new Map();
       for (const cut of ['extended', 'short']) {
         const list = slots[cut] ?? [];
-        const clubRank = list.findIndex((s) => s.team);
+        // Club sources with the same commentary (on or off, and language) share one rank, the home
+        // club's cut first; a group with commentary ranks above one without.
+        const group = (s) => `${!!s.commentary}|${s.lang ?? ''}`;
+        const clubRank = (s) => list.findIndex((x) => x.team && group(x) === group(s));
         for (const [rank, s] of list.entries()) {
           if (s.autoCondense) continue;
-          for (const [id, hs] of matchSource(code, s, fixtures, uploadsBy.get(s.handle) ?? [], opts.channelTitles)) {
+          for (const [id, hs] of matchesOf(s)) {
             const f = byId.get(id);
-            const r = s.team ? clubRank + (sameTeam(s.team, f.homeTeam.name) ? 0 : 0.5) : rank;
+            const r = s.team ? clubRank(s) + (sameTeam(s.team, f.homeTeam.name) ? 0 : 0.5) : rank;
             if (!pools.has(id)) pools.set(id, []);
             // A club that titles its 10-minute cut like its short one ("Highlights: ..."): by length.
             for (const h of hs) pools.get(id).push({ ...h, kind: cut === 'short' && h.durationSec >= EXTENDED_MIN_SEC ? 'extended' : cut, src: s, rank: r });
@@ -133,7 +144,7 @@ export function selectRegistry(fixturesByComp, uploads, opts = {}) {
    * best-ranked extended cut with chapters, then the remaining short sources, then the extended cut.
    */
   const pick = (code, id, cc, want, condensed) => {
-    const slots = SOURCES[code]?.[cc];
+    const slots = reg.get(code)?.has(cc) ? slotsFor(code, cc) : null;
     if (!slots) return pickCut(current.get(code)?.get(id) ?? [], want, condensed, cc);
     const pool = poolFor(code, id, cc).filter((h) => availableIn(h, cc));
     const ext = pool.filter((h) => h.kind === 'extended');

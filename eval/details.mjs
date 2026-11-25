@@ -10,14 +10,14 @@
 // chapters (Y/N: the site can auto-condense it; "Not read yet" where YouTube rate-limited the read).
 
 import { loadCorpus, evalComps, corpusFile, readJson, dataBranchFile } from './lib/corpus.mjs';
-import { SOURCES } from '../scripts/sources.mjs';
+import { COUNTRIES as SERVED, slotsFor } from '../scripts/sources.mjs';
 import { selectRegistry } from './lib/select.mjs';
 import { labelIndex } from './lib/labels.mjs';
 import { isExcludedMatch } from '../scripts/lib/excluded.mjs';
 
 const args = Object.fromEntries(process.argv.slice(2).map((a) => { const [k, v] = a.replace(/^--/, '').split('='); return [k, v ?? true]; }));
-const COUNTRIES = String(args.countries ?? 'US,DE').split(',');
-const COUNTRY = { US: 'United States', DE: 'Germany' };
+const COUNTRIES = String(args.countries ?? SERVED.join(',')).split(',');
+const COUNTRY = { US: 'United States', DE: 'Germany', GB: 'United Kingdom', CA: 'Canada', FR: 'France', ES: 'Spain', IT: 'Italy', MX: 'Mexico' };
 const LANG = { en: 'English', es: 'Spanish', de: 'German', fr: 'French', it: 'Italian', pt: 'Portuguese', nl: 'Dutch', sv: 'Swedish', da: 'Danish', tr: 'Turkish', ro: 'Romanian', hr: 'Croatian', sk: 'Slovak', sl: 'Slovenian' };
 
 const corpus = loadCorpus();
@@ -30,7 +30,7 @@ const chaptersRead = { ...JSON.parse(dataBranchFile('cache/chapters.json') ?? '{
 const sections = [];
 for (const cc of COUNTRIES) {
   for (const comp of evalComps()) {
-    if (!SOURCES[comp.code]?.[cc]) continue;
+    if (!slotsFor(comp.code, cc)) continue;
     for (const cut of ['extended', 'short']) {
       const games = (corpus.fixtures.get(comp.code) ?? [])
         .filter((f) => f.status === 'FINISHED' && !isExcludedMatch(f) && Date.parse(f.utcDate) >= from && Date.parse(f.utcDate) <= to)

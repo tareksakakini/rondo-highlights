@@ -29,14 +29,14 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { loadCorpus, evalComps, EVAL_DIR, corpusFile, readJson, dataBranchFile } from './lib/corpus.mjs';
-import { SOURCES } from '../scripts/sources.mjs';
+import { SOURCES, COUNTRIES as SERVED, slotsFor } from '../scripts/sources.mjs';
 import { selectRegistry } from './lib/select.mjs';
 import { labelIndex } from './lib/labels.mjs';
 import { embedChecks } from './lib/embeds.mjs';
 import { isExcludedMatch } from '../scripts/lib/excluded.mjs';
 
 const args = Object.fromEntries(process.argv.slice(2).map((a) => { const i = a.indexOf('='); return i < 0 ? [a.replace(/^--/, ''), true] : [a.slice(2, i), a.slice(i + 1)]; }));
-const COUNTRIES = String(args.countries ?? 'US,DE').split(',').map((s) => s.trim().toUpperCase());
+const COUNTRIES = String(args.countries ?? SERVED.join(',')).split(',').map((s) => s.trim().toUpperCase());
 const LANG = { en: 'English', es: 'Spanish', de: 'German', fr: 'French', it: 'Italian', pt: 'Portuguese', nl: 'Dutch', sv: 'Swedish', da: 'Danish', tr: 'Turkish', ro: 'Romanian', hr: 'Croatian', sk: 'Slovak', sl: 'Slovenian' };
 const COUNTRY = { US: 'United States', DE: 'Germany', GB: 'United Kingdom', CA: 'Canada', FR: 'France', ES: 'Spain', IT: 'Italy', MX: 'Mexico' };
 
@@ -63,7 +63,7 @@ for (const cc of COUNTRIES) {
         games_tested: null, games_correct: null, embeddable: null, commentary_pct: null, avg_minutes: null, median_hours_online: null, languages: null, with_chapters: null, not_checked: null,
       };
       rows.push(row);
-      if (!SOURCES[comp.code]?.[cc]) continue; // no listed sources yet: keys only
+      if (!slotsFor(comp.code, cc)) continue; // no listed sources yet: keys only
 
       const fixtures = (corpus.fixtures.get(comp.code) ?? [])
         .filter((f) => f.status === 'FINISHED' && !isExcludedMatch(f))
@@ -95,15 +95,19 @@ for (const cc of COUNTRIES) {
           if (open) {
             const chans = [...new Set(correct.map(({ h }) => h).filter((h) => unread(h.videoId)).map((h) => corpus.channels[handleOf.get(h.videoId)]?.title ?? handleOf.get(h.videoId)).filter(Boolean))];
             parts.push(cut === 'extended'
-              ? `Chapters of ${open} cut${open > 1 ? 's' : ''} not read yet${chans.length ? ` (${chans.join(', ')})` : ''}: YouTube rate-limited the reads, so with chapters may rise by up to ${open}`
+              ? `Chapters of ${open} cut${open > 1 ? 's' : ''} not read yet${chans.length ? ` (${chans.join(', ')})` : ''}, so with chapters may rise by up to ${open}`
               : `${open} game${open > 1 ? 's' : ''} fall back to an extended cut whose chapters aren't read yet: key moments may be possible`);
           }
           const handles = [...new Set(correct.map(({ h }) => handleOf.get(h.videoId)))];
           const untested = handles.filter((x) => !embeds.get(`${cc} ${x}`)?.plays && !embeds.get(`${cc} ${x}`)?.refused);
           const refused = handles.filter((x) => embeds.get(`${cc} ${x}`)?.refused);
           const name = (x) => corpus.channels[x]?.title ?? x;
-          if (refused.length) parts.push(`Embedding refused on the site in ${cc} for ${refused.map(name).join(', ')}`);
-          if (untested.length) parts.push(`Embedding not test-played in ${cc} for ${untested.length} of ${handles.length} channels (${untested.map(name).join(', ')})`);
+          const few = (xs) => xs.slice(0, 6).map(name).join(', ') + (xs.length > 6 ? `, and ${xs.length - 6} more` : '');
+          if (refused.length) parts.push(`Embedding refused on the site in ${cc} for ${few(refused)}`);
+          if (untested.length) parts.push(`Embedding not test-played in ${cc} for ${untested.length} of ${handles.length} channels (${few(untested)})`);
+          // Commentary taken from the broadcaster but not yet heard on one of its videos.
+          const unheard = [...new Set(correct.filter(({ h }) => h.src?.checked === false).map(({ h }) => handleOf.get(h.videoId)))];
+          if (unheard.length) parts.push(`Commentary not yet verified for ${few(unheard)} (assumed from the broadcaster)`);
           return parts.length ? parts.join('; ') : 'Nothing';
         })(),
       });

@@ -9,7 +9,7 @@
 // channel. Chapters come from the corpus's condensed.json (cuts the condense step has read).
 
 import { loadCorpus } from './lib/corpus.mjs';
-import { SOURCES } from '../scripts/sources.mjs';
+import { slotsFor } from '../scripts/sources.mjs';
 import { matchSource } from './lib/select.mjs';
 import { availableIn } from './lib/picks.mjs';
 import { isExcludedMatch } from '../scripts/lib/excluded.mjs';
@@ -17,7 +17,7 @@ import { isExcludedMatch } from '../scripts/lib/excluded.mjs';
 const args = Object.fromEntries(process.argv.slice(2).map((a) => { const [k, v] = a.replace(/^--/, '').split('='); return [k, v ?? true]; }));
 const CODE = String(args.comp ?? 'PL').toUpperCase();
 const CC = String(args.country ?? 'US').toUpperCase();
-const slots = SOURCES[CODE]?.[CC];
+const slots = slotsFor(CODE, CC);
 if (!slots) throw new Error(`No sources for ${CODE} in ${CC} in scripts/sources.mjs`);
 
 const c = loadCorpus();

@@ -298,5 +298,106 @@ export const SOURCES = {
   },
 };
 
+/**
+ * Shared candidates: sources no country lists itself yet, for every country without its own list
+ * (see slotsFor). Each only counts where its videos play, so country-locked broadcasters (ZDF and
+ * RTL in Germany, Sky and TNT in Britain, Ligue 1's French cut in France, Serie A's Italian ones in
+ * Italy) and channels that refuse embeds somewhere (LALIGA and Ligue 1 in the US) sort themselves out.
+ * `checked: false` = commentary taken from the broadcaster, not yet verified on a video (they don't
+ * play from the US); the scorecard lists them as not yet checked.
+ */
+const ZDF = (comp, cut, extra = {}) => ({ handle: '@sportstudiofussball', cut, format: new RegExp(`\\| ${comp}, \\d+\\. Spieltag .*ZDFsportstudio`, 'i'), lang: 'de', commentary: true, checked: false, ...extra });
+const RTL = (comp) => ({ handle: '@RTLSport', cut: 'short', format: new RegExp(`\\bHighlights \\| ${comp} \\| RTL Sport`, 'i'), lang: 'de', commentary: true, checked: false });
+const TNT = (comp) => ({ handle: '@TNTSportsFootball', cut: 'short', format: new RegExp(`\\| ${comp} Highlights\\s*$`, 'i'), lang: 'en', commentary: true, checked: false });
+const SHARED = {
+  PL: { extended: [], short: [{ handle: '@SkySportsPremierLeague', cut: 'short', format: /\| Premier League Highlights\s*$/i, lang: 'en', commentary: true, checked: false }] },
+  PD: { extended: [], short: [{ handle: '@LaLiga', cut: 'short', format: /\| RESUMEN LALIGA\b/i, lang: 'es', commentary: true }] },
+  SA: {
+    extended: [{ handle: '@seriea', cut: 'extended', format: /^MAXI SINTESI .*EXTENDED HIGHLIGHTS/i, lang: 'it', commentary: true, checked: false, minSec: 600 }],
+    short: [
+      { handle: '@seriea', cut: 'short', format: /\| HIGHLIGHTS \| SERIE A ENILIVE/i, lang: 'it', commentary: true, checked: false },
+      // Clubs' extended cuts (Italian commentary, checked 2026-11-25); they play everywhere.
+      { handle: '@acmilan', team: 'AC Milan', cut: 'short', format: /\bExtended Highlights\b/i, lang: 'it', commentary: true },
+      { handle: '@juventus', team: 'Juventus FC', cut: 'short', format: /\bEXTENDED HIGHLIGHTS\b/i, lang: 'it', commentary: true },
+      { handle: '@inter', team: 'FC Internazionale Milano', cut: 'short', format: /\| EXTENDED HIGHLIGHTS\b/i, lang: 'it', commentary: true },
+    ],
+  },
+  // The Bundesliga's own cuts are blocked in Germany, so its clubs' cuts matter there. Commentary
+  // checked 2026-11-25: English on Leipzig; none on Dortmund (crowd, a short interview) and Bayern.
+  BL1: {
+    extended: [ZDF('Bundesliga', 'extended', { minSec: 300 })],
+    short: [
+      { handle: '@RBLeipzig', team: 'RB Leipzig', cut: 'short', format: /\| Bundesliga Highlights\s*$/i, lang: 'en', commentary: true },
+      { handle: '@BVB', team: 'Borussia Dortmund', cut: 'short', format: /^(?!.*\b(Pokal|Champions League|UCL|Europa|Supercup)\b).*\|\s*Highlights\b/i, lang: null, commentary: false },
+      { handle: '@fcbayern', team: 'FC Bayern München', cut: 'short', format: /\| Highlights Bundesliga\s*$/i, lang: null, commentary: false },
+    ],
+  },
+  FL1: {
+    extended: [{ handle: '@Ligue1', cut: 'extended', format: /^(?!R[ée]sum[ée] \d).*\|\s*\d+(?:[èe]re|[èe]me|e)\s+journ[ée]e\s*-\s*Ligue 1/i, lang: 'fr', commentary: true, checked: false, minSec: 420 }],
+    short: [
+      { handle: '@Ligue1', cut: 'short', format: /\(\d+-\d+\)\s*\|\s*Week \d+\s*-\s*Ligue 1\b/i, lang: 'en', commentary: true },
+      // Clubs' 8-13 min cuts (they count as extended). French commentary on Lyon and PSG; none on
+      // Lille; Monaco's measured borderline, so counted as none.
+      { handle: '@OlympiqueLyonnais', team: 'Olympique Lyonnais', cut: 'short', format: /^[^:|]+ - [^:|]+ : .*\(\d+-\d+\)\s*!?\s*$/, lang: 'fr', commentary: true },
+      { handle: '@PSG', team: 'Paris Saint-Germain FC', cut: 'short', format: /\bLE R[ÉE]SUM[ÉE] DE\b/i, lang: 'fr', commentary: true },
+      { handle: '@ASMonaco', team: 'AS Monaco FC', cut: 'short', format: /^(R[ée]sum[ée]|HIGHLIGHTS),/i, lang: null, commentary: false },
+      { handle: '@LOSC', team: 'Lille OSC', cut: 'short', format: /^HIGHLIGHTS I /i, lang: null, commentary: false },
+    ],
+  },
+  CL: { extended: [], short: [ZDF('UEFA Champions League', 'short'), TNT('UEFA Champions League')] },
+  EL: { extended: [], short: [RTL('UEFA Europa League'), TNT('UEFA Europa League')] },
+  UNL: {
+    extended: [],
+    short: [ZDF('UEFA Nations League', 'short'), RTL('UEFA Nations League'),
+      { handle: '@OnsOranje', team: 'Netherlands', cut: 'short', format: /\| Highlights (?!Jong)/i, lang: 'nl', commentary: true, checked: false }],
+  },
+};
+
 /** The registered countries of a competition (empty when it has none). */
 export const sourceCountries = (code) => Object.keys(SOURCES[code] ?? {});
+
+/**
+ * Countries the selection is measured for, and the commentary languages their visitors prefer,
+ * best first. A country without its own list in SOURCES reuses every other country's sources
+ * for that competition (see slotsFor); which of them play there is then down to each video's
+ * country restrictions and the embed checks.
+ */
+export const COUNTRIES = ['US', 'GB', 'CA', 'MX', 'DE', 'FR', 'ES', 'IT'];
+export const LANG_PREF = {
+  US: ['en', 'es'], GB: ['en'], CA: ['en', 'fr'], MX: ['es', 'en'],
+  DE: ['de', 'en'], FR: ['fr', 'en'], ES: ['es', 'en'], IT: ['it', 'en'],
+};
+
+/** Commentary tier of a source for a country: preferred languages in order, then any other commentary, then none. */
+export const commentaryTier = (s, cc) => {
+  const pref = LANG_PREF[cc] ?? ['en'];
+  if (!s.commentary) return pref.length + 1;
+  const i = pref.indexOf(s.lang);
+  return i < 0 ? pref.length : i;
+};
+
+/**
+ * The ranked sources for a competition in a country: its own list when it has one, otherwise
+ * the union of the other countries' lists, re-ranked by the country's commentary preferences
+ * (stable, so the original order breaks ties). `inherited` marks a derived list.
+ */
+export function slotsFor(code, cc) {
+  const own = SOURCES[code]?.[cc];
+  if (own) return own;
+  const lists = [...Object.values(SOURCES[code] ?? {}), ...(SHARED[code] ? [SHARED[code]] : [])];
+  if (!Object.keys(SOURCES[code] ?? {}).length) return null;
+  const build = (cut) => {
+    const seen = new Set();
+    const all = [];
+    for (const l of lists) {
+      for (const src of l[cut] ?? []) {
+        if (src.autoCondense) continue;
+        const key = `${src.handle}|${src.format}|${src.team ?? ''}`;
+        if (!seen.has(key)) { seen.add(key); all.push(src); }
+      }
+    }
+    return all.map((src, i) => [src, i]).sort((a, b) => commentaryTier(a[0], cc) - commentaryTier(b[0], cc) || a[1] - b[1]).map(([src]) => src);
+  };
+  return { extended: build('extended'), short: build('short'), inherited: true };
+}
+

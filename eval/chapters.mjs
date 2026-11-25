@@ -9,9 +9,14 @@
 
 import fs from 'node:fs';
 import { loadCorpus, corpusFile, readJsonGz, writeJsonGz, readJson, dataBranchFile } from './lib/corpus.mjs';
-import { SOURCES } from '../scripts/sources.mjs';
+import { SOURCES, COUNTRIES, slotsFor } from '../scripts/sources.mjs';
 import { selectRegistry } from './lib/select.mjs';
 import { parseChapters, momentsFor } from '../scripts/lib/condense.mjs';
+import { availableIn } from './lib/picks.mjs';
+
+// Watch pages only carry chapters where the video plays, so cuts that don't play in HERE (the
+// country this runs from; --here=DE over a German VPN) are skipped and left for that country.
+const HERE = String(process.argv.find((a) => a.startsWith('--here='))?.slice(7) ?? 'US').toUpperCase();
 
 const args = Object.fromEntries(process.argv.slice(2).map((a) => { const [k, v] = a.replace(/^--/, '').split('='); return [k, v ?? true]; }));
 const MAX = Number(args.max ?? 200);
@@ -23,11 +28,12 @@ const read = readJson(readFile, {});
 const condensed = readJsonGz(corpusFile('condensed.json.gz'), {});
 
 const todo = new Map();
-for (const [code, countries] of Object.entries(SOURCES)) {
-  for (const cc of Object.keys(countries)) {
+for (const code of Object.keys(SOURCES)) {
+  for (const cc of COUNTRIES.filter((x) => slotsFor(code, x))) {
     for (const f of corpus.fixtures.get(code) ?? []) {
       for (const h of sel.poolFor(code, f.id, cc)) {
         if (h.kind !== 'extended' || condensed[h.videoId] || read[h.videoId] || siteRead[h.videoId]) continue;
+        if (!availableIn(h, HERE)) continue;
         todo.set(h.videoId, h);
       }
     }
