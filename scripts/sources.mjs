@@ -308,9 +308,10 @@ export const SOURCES = {
  */
 const ZDF = (comp, cut, extra = {}) => ({ handle: '@sportstudiofussball', cut, format: new RegExp(`\\| ${comp}, \\d+\\. Spieltag .*ZDFsportstudio`, 'i'), lang: 'de', commentary: true, checked: false, ...extra });
 const RTL = (comp) => ({ handle: '@RTLSport', cut: 'short', format: new RegExp(`\\bHighlights \\| ${comp} \\| RTL Sport`, 'i'), lang: 'de', commentary: true, checked: false });
-const TNT = (comp) => ({ handle: '@TNTSportsFootball', cut: 'short', format: new RegExp(`\\| ${comp} Highlights\\s*$`, 'i'), lang: 'en', commentary: true, checked: false });
+// TNT and Sky: English commentary, heard 2026-11-25 over a UK VPN.
+const TNT = (comp) => ({ handle: '@TNTSportsFootball', cut: 'short', format: new RegExp(`\\| ${comp} Highlights\\s*$`, 'i'), lang: 'en', commentary: true });
 const SHARED = {
-  PL: { extended: [], short: [{ handle: '@SkySportsPremierLeague', cut: 'short', format: /\| Premier League Highlights\s*$/i, lang: 'en', commentary: true, checked: false }] },
+  PL: { extended: [], short: [{ handle: '@SkySportsPremierLeague', cut: 'short', format: /\| Premier League Highlights\s*$/i, lang: 'en', commentary: true }] },
   PD: { extended: [], short: [{ handle: '@LaLiga', cut: 'short', format: /\| RESUMEN LALIGA\b/i, lang: 'es', commentary: true }] },
   SA: {
     extended: [{ handle: '@seriea', cut: 'extended', format: /^MAXI SINTESI .*EXTENDED HIGHLIGHTS/i, lang: 'it', commentary: true, checked: false, minSec: 600 }],
@@ -349,7 +350,7 @@ const SHARED = {
   UNL: {
     extended: [],
     short: [ZDF('UEFA Nations League', 'short'), RTL('UEFA Nations League'),
-      { handle: '@OnsOranje', team: 'Netherlands', cut: 'short', format: /\| Highlights (?!Jong)/i, lang: 'nl', commentary: true, checked: false }],
+      { handle: '@OnsOranje', team: 'Netherlands', cut: 'short', format: /\| Highlights (?!Jong)/i, lang: 'nl', commentary: true }],
   },
 };
 

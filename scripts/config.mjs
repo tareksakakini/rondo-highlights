@@ -167,6 +167,8 @@ export const MAX_PAGES_PER_CHANNEL = 12;
  */
 export const EMBED_BLOCKED = {
   UCpcTrCXblq78GZrTUTLWeBw: ['US'], // FIFA: World Cup 2026 highlights (checked 2026-09-28)
-  'UCTv-XvfzLX3i4IGWAm4sbmA': ['US'], // LALIGA EA SPORTS: every match summary (checked 2026-10-27)
-  UCQsH5XtIc9hONE1BQjucM0g: ['DE', 'US'], // Ligue 1 McDonald's: every match summary (DE and US checked 2026-11-24)
+  'UCTv-XvfzLX3i4IGWAm4sbmA': ['US', 'GB'], // LALIGA EA SPORTS: every match summary (US 2026-10-27, GB 2026-11-25)
+  UCQsH5XtIc9hONE1BQjucM0g: ['DE', 'US', 'GB'], // Ligue 1 McDonald's: every match summary (DE, US 2026-11-24; GB 2026-11-25)
+  UCBJeMCIeLQos7wacox4hmLQ: ['GB'], // Serie A: every cut (GB checked 2026-11-25)
+  UC6UL29enLNe4mqwTfAyeNuw: ['GB'], // Bundesliga: every cut (GB checked 2026-11-25)
 };
