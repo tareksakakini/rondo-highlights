@@ -296,13 +296,13 @@
    "cut": "Extended",
    "games_tested": 120,
    "games_correct": 36,
-   "embeddable": 1,
+   "embeddable": 36,
    "commentary_pct": 100,
    "avg_minutes": 8.3,
    "median_hours_online": 2.5,
    "languages": "English 97%, French 3%",
    "with_chapters": 0,
-   "not_checked": "Chapters of 35 cuts not read yet (Premier Sports, DAZN France), so with chapters may rise by up to 35; Embedding not test-played in GB for 2 of 3 channels (Premier Sports, DAZN France); Commentary not yet verified for DAZN France (assumed from the broadcaster)"
+   "not_checked": "Chapters of 35 cuts not read yet (Premier Sports, DAZN France), so with chapters may rise by up to 35; Commentary not yet verified for DAZN France (assumed from the broadcaster)"
   },
   {
    "country": "United Kingdom",
@@ -312,13 +312,13 @@
    "cut": "Short",
    "games_tested": 120,
    "games_correct": 119,
-   "embeddable": 53,
+   "embeddable": 119,
    "commentary_pct": 55,
    "avg_minutes": 4.2,
    "median_hours_online": 3.3,
    "languages": "English 55%, No commentary 45%",
    "with_chapters": null,
-   "not_checked": "1 game fall back to an extended cut whose chapters aren't read yet: key moments may be possible; Embedding not test-played in GB for 2 of 20 channels (Premier Sports, Sky Sports Football)"
+   "not_checked": "1 game fall back to an extended cut whose chapters aren't read yet: key moments may be possible"
   },
   {
    "country": "United Kingdom",
@@ -343,14 +343,14 @@
    "league_code": "SA",
    "cut": "Short",
    "games_tested": 110,
-   "games_correct": 90,
-   "embeddable": 0,
-   "commentary_pct": 53,
+   "games_correct": 89,
+   "embeddable": 89,
+   "commentary_pct": 54,
    "avg_minutes": 3,
    "median_hours_online": 6,
-   "languages": "Italian 53%, No commentary 47%",
+   "languages": "Italian 54%, No commentary 46%",
    "with_chapters": null,
-   "not_checked": "Embedding not test-played in GB for 13 of 13 channels (Udinese Calcio, AC Monza, Genoa Cfc - Official, Parma Calcio 1913, U.S. Sassuolo Calcio, Torino FC, and 7 more)"
+   "not_checked": "Nothing"
   },
   {
    "country": "United Kingdom",
@@ -360,13 +360,13 @@
    "cut": "Extended",
    "games_tested": 82,
    "games_correct": 9,
-   "embeddable": 2,
+   "embeddable": 9,
    "commentary_pct": 67,
    "avg_minutes": 8.9,
    "median_hours_online": 32.5,
    "languages": "German 56%, No commentary 33%, English 11%",
    "with_chapters": 0,
-   "not_checked": "Chapters of 7 cuts not read yet (HSV, Werder Bremen), so with chapters may rise by up to 7; Embedding not test-played in GB for 2 of 4 channels (HSV, Werder Bremen); Commentary not yet verified for sportstudio fußball (assumed from the broadcaster)"
+   "not_checked": "Chapters of 7 cuts not read yet (HSV, Werder Bremen), so with chapters may rise by up to 7; Commentary not yet verified for sportstudio fußball (assumed from the broadcaster)"
   },
   {
    "country": "United Kingdom",
@@ -376,13 +376,13 @@
    "cut": "Short",
    "games_tested": 82,
    "games_correct": 22,
-   "embeddable": 17,
+   "embeddable": 22,
    "commentary_pct": 23,
    "avg_minutes": 4.3,
    "median_hours_online": 29.5,
    "languages": "No commentary 77%, English 23%",
    "with_chapters": null,
-   "not_checked": "6 games fall back to an extended cut whose chapters aren't read yet: key moments may be possible; Embedding not test-played in GB for 1 of 4 channels (Sky Sports Football)"
+   "not_checked": "6 games fall back to an extended cut whose chapters aren't read yet: key moments may be possible"
   },
   {
    "country": "United Kingdom",
@@ -392,13 +392,13 @@
    "cut": "Extended",
    "games_tested": 91,
    "games_correct": 34,
-   "embeddable": 26,
+   "embeddable": 34,
    "commentary_pct": 59,
    "avg_minutes": 9.7,
    "median_hours_online": 27.3,
    "languages": "French 59%, No commentary 41%",
    "with_chapters": 0,
-   "not_checked": "Chapters of 8 cuts not read yet (FC Lorient), so with chapters may rise by up to 8; Embedding not test-played in GB for 1 of 5 channels (FC Lorient)"
+   "not_checked": "Chapters of 8 cuts not read yet (FC Lorient), so with chapters may rise by up to 8"
   },
   {
    "country": "United Kingdom",
@@ -408,13 +408,13 @@
    "cut": "Short",
    "games_tested": 91,
    "games_correct": 44,
-   "embeddable": 27,
+   "embeddable": 44,
    "commentary_pct": 30,
    "avg_minutes": 4.6,
    "median_hours_online": 18.1,
    "languages": "No commentary 70%, French 30%",
    "with_chapters": null,
-   "not_checked": "3 games fall back to an extended cut whose chapters aren't read yet: key moments may be possible; Embedding not test-played in GB for 3 of 10 channels (Stade Brestois 29, Sky Sports Football, FC Lorient)"
+   "not_checked": "3 games fall back to an extended cut whose chapters aren't read yet: key moments may be possible"
   },
   {
    "country": "United Kingdom",

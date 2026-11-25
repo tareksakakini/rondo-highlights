@@ -171,4 +171,5 @@ export const EMBED_BLOCKED = {
   UCQsH5XtIc9hONE1BQjucM0g: ['DE', 'US', 'GB'], // Ligue 1 McDonald's: every match summary (DE, US 2026-11-24; GB 2026-11-25)
   UCBJeMCIeLQos7wacox4hmLQ: ['GB'], // Serie A: every cut (GB checked 2026-11-25)
   UC6UL29enLNe4mqwTfAyeNuw: ['GB'], // Bundesliga: every cut (GB checked 2026-11-25)
+  'UC0R-isVeRhMDe3vFTWP5Spg': ['GB'], // Atalanta: its match cuts (GB checked 2026-11-25)
 };
