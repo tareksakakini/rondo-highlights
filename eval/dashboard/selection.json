@@ -77,7 +77,7 @@
    "avg_minutes": 9.5,
    "median_hours_online": 2.4,
    "languages": "English 100%",
-   "with_chapters": 34,
+   "with_chapters": 33,
    "not_checked": "Nothing"
   },
   {
@@ -295,14 +295,14 @@
    "league_code": "PD",
    "cut": "Extended",
    "games_tested": 120,
-   "games_correct": 1,
+   "games_correct": 36,
    "embeddable": 1,
    "commentary_pct": 100,
-   "avg_minutes": 12.9,
-   "median_hours_online": 2.2,
-   "languages": "English 100%",
+   "avg_minutes": 8.3,
+   "median_hours_online": 2.5,
+   "languages": "English 97%, French 3%",
    "with_chapters": 0,
-   "not_checked": "Nothing"
+   "not_checked": "Chapters of 35 cuts not read yet (Premier Sports, DAZN France), so with chapters may rise by up to 35; Embedding not test-played in GB for 2 of 3 channels (Premier Sports, DAZN France); Commentary not yet verified for DAZN France (assumed from the broadcaster)"
   },
   {
    "country": "United Kingdom",
@@ -311,110 +311,110 @@
    "league_code": "PD",
    "cut": "Short",
    "games_tested": 120,
-   "games_correct": 118,
-   "embeddable": 118,
-   "commentary_pct": 0,
-   "avg_minutes": 3,
-   "median_hours_online": 4.5,
-   "languages": "No commentary 100%",
-   "with_chapters": null,
-   "not_checked": "Nothing"
-  },
-  {
-   "country": "United Kingdom",
-   "country_code": "GB",
-   "league": "Serie A",
-   "league_code": "SA",
-   "cut": "Extended",
-   "games_tested": 110,
-   "games_correct": 0,
-   "embeddable": 0,
-   "commentary_pct": null,
-   "avg_minutes": null,
-   "median_hours_online": null,
-   "languages": null,
-   "with_chapters": 0,
-   "not_checked": "Nothing"
-  },
-  {
-   "country": "United Kingdom",
-   "country_code": "GB",
-   "league": "Serie A",
-   "league_code": "SA",
-   "cut": "Short",
-   "games_tested": 110,
-   "games_correct": 0,
-   "embeddable": 0,
-   "commentary_pct": null,
-   "avg_minutes": null,
-   "median_hours_online": null,
-   "languages": null,
-   "with_chapters": null,
-   "not_checked": "Nothing"
-  },
-  {
-   "country": "United Kingdom",
-   "country_code": "GB",
-   "league": "Bundesliga",
-   "league_code": "BL1",
-   "cut": "Extended",
-   "games_tested": 82,
-   "games_correct": 2,
-   "embeddable": 2,
-   "commentary_pct": 100,
-   "avg_minutes": 7.5,
-   "median_hours_online": 32.5,
-   "languages": "English 50%, German 50%",
-   "with_chapters": 0,
-   "not_checked": "Commentary not yet verified for sportstudio fußball (assumed from the broadcaster)"
-  },
-  {
-   "country": "United Kingdom",
-   "country_code": "GB",
-   "league": "Bundesliga",
-   "league_code": "BL1",
-   "cut": "Short",
-   "games_tested": 82,
-   "games_correct": 17,
-   "embeddable": 17,
-   "commentary_pct": 29,
-   "avg_minutes": 4.9,
-   "median_hours_online": 32.5,
-   "languages": "No commentary 71%, English 29%",
-   "with_chapters": null,
-   "not_checked": "Nothing"
-  },
-  {
-   "country": "United Kingdom",
-   "country_code": "GB",
-   "league": "Ligue 1",
-   "league_code": "FL1",
-   "cut": "Extended",
-   "games_tested": 91,
-   "games_correct": 26,
-   "embeddable": 26,
-   "commentary_pct": 46,
-   "avg_minutes": 9.5,
-   "median_hours_online": 19.9,
-   "languages": "No commentary 54%, French 46%",
-   "with_chapters": 0,
-   "not_checked": "Nothing"
-  },
-  {
-   "country": "United Kingdom",
-   "country_code": "GB",
-   "league": "Ligue 1",
-   "league_code": "FL1",
-   "cut": "Short",
-   "games_tested": 91,
-   "games_correct": 28,
-   "embeddable": 28,
-   "commentary_pct": 39,
+   "games_correct": 119,
+   "embeddable": 53,
+   "commentary_pct": 55,
    "avg_minutes": 4.2,
-   "median_hours_online": 27.3,
-   "languages": "No commentary 61%, French 39%",
+   "median_hours_online": 3.3,
+   "languages": "English 55%, No commentary 45%",
    "with_chapters": null,
+   "not_checked": "1 game fall back to an extended cut whose chapters aren't read yet: key moments may be possible; Embedding not test-played in GB for 2 of 20 channels (Premier Sports, Sky Sports Football)"
+  },
+  {
+   "country": "United Kingdom",
+   "country_code": "GB",
+   "league": "Serie A",
+   "league_code": "SA",
+   "cut": "Extended",
+   "games_tested": 110,
+   "games_correct": 0,
+   "embeddable": 0,
+   "commentary_pct": null,
+   "avg_minutes": null,
+   "median_hours_online": null,
+   "languages": null,
+   "with_chapters": 0,
    "not_checked": "Nothing"
+  },
+  {
+   "country": "United Kingdom",
+   "country_code": "GB",
+   "league": "Serie A",
+   "league_code": "SA",
+   "cut": "Short",
+   "games_tested": 110,
+   "games_correct": 90,
+   "embeddable": 0,
+   "commentary_pct": 53,
+   "avg_minutes": 3,
+   "median_hours_online": 6,
+   "languages": "Italian 53%, No commentary 47%",
+   "with_chapters": null,
+   "not_checked": "Embedding not test-played in GB for 13 of 13 channels (Udinese Calcio, AC Monza, Genoa Cfc - Official, Parma Calcio 1913, U.S. Sassuolo Calcio, Torino FC, and 7 more)"
+  },
+  {
+   "country": "United Kingdom",
+   "country_code": "GB",
+   "league": "Bundesliga",
+   "league_code": "BL1",
+   "cut": "Extended",
+   "games_tested": 82,
+   "games_correct": 9,
+   "embeddable": 2,
+   "commentary_pct": 67,
+   "avg_minutes": 8.9,
+   "median_hours_online": 32.5,
+   "languages": "German 56%, No commentary 33%, English 11%",
+   "with_chapters": 0,
+   "not_checked": "Chapters of 7 cuts not read yet (HSV, Werder Bremen), so with chapters may rise by up to 7; Embedding not test-played in GB for 2 of 4 channels (HSV, Werder Bremen); Commentary not yet verified for sportstudio fußball (assumed from the broadcaster)"
+  },
+  {
+   "country": "United Kingdom",
+   "country_code": "GB",
+   "league": "Bundesliga",
+   "league_code": "BL1",
+   "cut": "Short",
+   "games_tested": 82,
+   "games_correct": 22,
+   "embeddable": 17,
+   "commentary_pct": 23,
+   "avg_minutes": 4.3,
+   "median_hours_online": 29.5,
+   "languages": "No commentary 77%, English 23%",
+   "with_chapters": null,
+   "not_checked": "6 games fall back to an extended cut whose chapters aren't read yet: key moments may be possible; Embedding not test-played in GB for 1 of 4 channels (Sky Sports Football)"
+  },
+  {
+   "country": "United Kingdom",
+   "country_code": "GB",
+   "league": "Ligue 1",
+   "league_code": "FL1",
+   "cut": "Extended",
+   "games_tested": 91,
+   "games_correct": 34,
+   "embeddable": 26,
+   "commentary_pct": 59,
+   "avg_minutes": 9.7,
+   "median_hours_online": 27.3,
+   "languages": "French 59%, No commentary 41%",
+   "with_chapters": 0,
+   "not_checked": "Chapters of 8 cuts not read yet (FC Lorient), so with chapters may rise by up to 8; Embedding not test-played in GB for 1 of 5 channels (FC Lorient)"
+  },
+  {
+   "country": "United Kingdom",
+   "country_code": "GB",
+   "league": "Ligue 1",
+   "league_code": "FL1",
+   "cut": "Short",
+   "games_tested": 91,
+   "games_correct": 44,
+   "embeddable": 27,
+   "commentary_pct": 30,
+   "avg_minutes": 4.6,
+   "median_hours_online": 18.1,
+   "languages": "No commentary 70%, French 30%",
+   "with_chapters": null,
+   "not_checked": "3 games fall back to an extended cut whose chapters aren't read yet: key moments may be possible; Embedding not test-played in GB for 3 of 10 channels (Stade Brestois 29, Sky Sports Football, FC Lorient)"
   },
   {
    "country": "United Kingdom",
@@ -551,14 +551,14 @@
    "league_code": "PD",
    "cut": "Extended",
    "games_tested": 120,
-   "games_correct": 95,
+   "games_correct": 96,
    "embeddable": 0,
    "commentary_pct": 100,
-   "avg_minutes": 13.9,
+   "avg_minutes": 13.7,
    "median_hours_online": 2,
-   "languages": "Spanish 100%",
+   "languages": "Spanish 97%, French 3%",
    "with_chapters": 0,
-   "not_checked": "Embedding not test-played in CA for 1 of 1 channels (ESPN Deportes)"
+   "not_checked": "Chapters of 3 cuts not read yet (DAZN France), so with chapters may rise by up to 3; Embedding not test-played in CA for 2 of 2 channels (ESPN Deportes, DAZN France); Commentary not yet verified for DAZN France (assumed from the broadcaster)"
   },
   {
    "country": "Canada",
@@ -615,14 +615,14 @@
    "league_code": "BL1",
    "cut": "Extended",
    "games_tested": 82,
-   "games_correct": 2,
+   "games_correct": 9,
    "embeddable": 0,
-   "commentary_pct": 100,
-   "avg_minutes": 7.5,
+   "commentary_pct": 67,
+   "avg_minutes": 8.9,
    "median_hours_online": 32.5,
-   "languages": "English 50%, German 50%",
+   "languages": "German 56%, No commentary 33%, English 11%",
    "with_chapters": 0,
-   "not_checked": "Embedding not test-played in CA for 2 of 2 channels (RB Leipzig, sportstudio fußball); Commentary not yet verified for sportstudio fußball (assumed from the broadcaster)"
+   "not_checked": "Chapters of 7 cuts not read yet (HSV, Werder Bremen), so with chapters may rise by up to 7; Embedding not test-played in CA for 4 of 4 channels (RB Leipzig, HSV, Werder Bremen, sportstudio fußball); Commentary not yet verified for sportstudio fußball (assumed from the broadcaster)"
   },
   {
    "country": "Canada",
@@ -807,14 +807,14 @@
    "league_code": "PD",
    "cut": "Extended",
    "games_tested": 120,
-   "games_correct": 0,
+   "games_correct": 3,
    "embeddable": 0,
-   "commentary_pct": null,
-   "avg_minutes": null,
-   "median_hours_online": null,
-   "languages": null,
+   "commentary_pct": 100,
+   "avg_minutes": 6.4,
+   "median_hours_online": 16.2,
+   "languages": "French 100%",
    "with_chapters": 0,
-   "not_checked": "Nothing"
+   "not_checked": "Chapters of 3 cuts not read yet (DAZN France), so with chapters may rise by up to 3; Embedding not test-played in MX for 1 of 1 channels (DAZN France); Commentary not yet verified for DAZN France (assumed from the broadcaster)"
   },
   {
    "country": "Mexico",
@@ -839,14 +839,14 @@
    "league_code": "SA",
    "cut": "Extended",
    "games_tested": 110,
-   "games_correct": 35,
+   "games_correct": 55,
    "embeddable": 0,
    "commentary_pct": 100,
-   "avg_minutes": 20.3,
-   "median_hours_online": 43,
-   "languages": "English 100%",
-   "with_chapters": 12,
-   "not_checked": "Embedding not test-played in MX for 1 of 1 channels (Serie A)"
+   "avg_minutes": 13.5,
+   "median_hours_online": 3.2,
+   "languages": "Spanish 78%, English 22%",
+   "with_chapters": 4,
+   "not_checked": "Chapters of 43 cuts not read yet (ESPN MX), so with chapters may rise by up to 43; Embedding not test-played in MX for 2 of 2 channels (ESPN MX, Serie A); Commentary not yet verified for ESPN MX (assumed from the broadcaster)"
   },
   {
    "country": "Mexico",
@@ -871,14 +871,14 @@
    "league_code": "BL1",
    "cut": "Extended",
    "games_tested": 82,
-   "games_correct": 2,
+   "games_correct": 9,
    "embeddable": 0,
-   "commentary_pct": 100,
-   "avg_minutes": 7.5,
+   "commentary_pct": 67,
+   "avg_minutes": 8.9,
    "median_hours_online": 32.5,
-   "languages": "English 50%, German 50%",
+   "languages": "German 56%, No commentary 33%, English 11%",
    "with_chapters": 0,
-   "not_checked": "Embedding not test-played in MX for 2 of 2 channels (RB Leipzig, sportstudio fußball); Commentary not yet verified for sportstudio fußball (assumed from the broadcaster)"
+   "not_checked": "Chapters of 7 cuts not read yet (HSV, Werder Bremen), so with chapters may rise by up to 7; Embedding not test-played in MX for 4 of 4 channels (RB Leipzig, HSV, Werder Bremen, sportstudio fußball); Commentary not yet verified for sportstudio fußball (assumed from the broadcaster)"
   },
   {
    "country": "Mexico",
@@ -903,14 +903,14 @@
    "league_code": "FL1",
    "cut": "Extended",
    "games_tested": 91,
-   "games_correct": 26,
+   "games_correct": 34,
    "embeddable": 0,
-   "commentary_pct": 46,
-   "avg_minutes": 9.5,
-   "median_hours_online": 19.9,
-   "languages": "No commentary 54%, French 46%",
+   "commentary_pct": 59,
+   "avg_minutes": 9.7,
+   "median_hours_online": 27.3,
+   "languages": "French 59%, No commentary 41%",
    "with_chapters": 0,
-   "not_checked": "Embedding not test-played in MX for 4 of 4 channels (LOSC, AS MONACO, Olympique Lyonnais, OGC Nice)"
+   "not_checked": "Chapters of 8 cuts not read yet (FC Lorient), so with chapters may rise by up to 8; Embedding not test-played in MX for 5 of 5 channels (FC Lorient, LOSC, AS MONACO, Olympique Lyonnais, OGC Nice)"
   },
   {
    "country": "Mexico",
@@ -967,14 +967,14 @@
    "league_code": "EL",
    "cut": "Extended",
    "games_tested": 68,
-   "games_correct": 0,
+   "games_correct": 10,
    "embeddable": 0,
-   "commentary_pct": null,
-   "avg_minutes": null,
-   "median_hours_online": null,
-   "languages": null,
+   "commentary_pct": 100,
+   "avg_minutes": 11.5,
+   "median_hours_online": 2.9,
+   "languages": "Spanish 100%",
    "with_chapters": 0,
-   "not_checked": "Nothing"
+   "not_checked": "Chapters of 10 cuts not read yet (ESPN MX), so with chapters may rise by up to 10; Embedding not test-played in MX for 1 of 1 channels (ESPN MX); Commentary not yet verified for ESPN MX (assumed from the broadcaster)"
   },
   {
    "country": "Mexico",
@@ -990,7 +990,7 @@
    "median_hours_online": 26,
    "languages": "English 70%, Italian 17%, No commentary 9%, French 4%",
    "with_chapters": null,
-   "not_checked": "Embedding not test-played in MX for 8 of 8 channels (Sunderland AFC, RC Celta, Juventus, AFC Bournemouth, Crystal Palace FC, AC Milan, and 2 more)"
+   "not_checked": "4 games fall back to an extended cut whose chapters aren't read yet: key moments may be possible; Embedding not test-played in MX for 8 of 8 channels (Sunderland AFC, RC Celta, Juventus, AFC Bournemouth, Crystal Palace FC, AC Milan, and 2 more)"
   },
   {
    "country": "Mexico",
@@ -1063,14 +1063,14 @@
    "league_code": "PD",
    "cut": "Extended",
    "games_tested": 120,
-   "games_correct": 0,
+   "games_correct": 3,
    "embeddable": 0,
-   "commentary_pct": null,
-   "avg_minutes": null,
-   "median_hours_online": null,
-   "languages": null,
+   "commentary_pct": 100,
+   "avg_minutes": 6.4,
+   "median_hours_online": 16.2,
+   "languages": "French 100%",
    "with_chapters": 0,
-   "not_checked": "Nothing"
+   "not_checked": "Chapters of 3 cuts not read yet (DAZN France), so with chapters may rise by up to 3; Embedding not test-played in DE for 1 of 1 channels (DAZN France); Commentary not yet verified for DAZN France (assumed from the broadcaster)"
   },
   {
    "country": "Germany",
@@ -1159,14 +1159,14 @@
    "league_code": "FL1",
    "cut": "Extended",
    "games_tested": 91,
-   "games_correct": 26,
+   "games_correct": 34,
    "embeddable": 0,
-   "commentary_pct": 46,
-   "avg_minutes": 9.5,
-   "median_hours_online": 19.9,
-   "languages": "No commentary 54%, French 46%",
+   "commentary_pct": 59,
+   "avg_minutes": 9.7,
+   "median_hours_online": 27.3,
+   "languages": "French 59%, No commentary 41%",
    "with_chapters": 0,
-   "not_checked": "Embedding not test-played in DE for 4 of 4 channels (LOSC, AS MONACO, Olympique Lyonnais, OGC Nice)"
+   "not_checked": "Chapters of 8 cuts not read yet (FC Lorient), so with chapters may rise by up to 8; Embedding not test-played in DE for 5 of 5 channels (FC Lorient, LOSC, AS MONACO, Olympique Lyonnais, OGC Nice)"
   },
   {
    "country": "Germany",
@@ -1175,14 +1175,14 @@
    "league_code": "FL1",
    "cut": "Short",
    "games_tested": 91,
-   "games_correct": 28,
+   "games_correct": 36,
    "embeddable": 0,
-   "commentary_pct": 39,
-   "avg_minutes": 4.2,
+   "commentary_pct": 36,
+   "avg_minutes": 4.5,
    "median_hours_online": 27.3,
-   "languages": "No commentary 61%, French 39%",
+   "languages": "No commentary 64%, French 36%",
    "with_chapters": null,
-   "not_checked": "Embedding not test-played in DE for 7 of 7 channels (OM, ESTAC Troyes, OGC Nice, Toulouse Football Club, Paris FC, AS MONACO, and 1 more)"
+   "not_checked": "3 games fall back to an extended cut whose chapters aren't read yet: key moments may be possible; Embedding not test-played in DE for 9 of 9 channels (OM, Stade Brestois 29, ESTAC Troyes, OGC Nice, Toulouse Football Club, Paris FC, and 3 more)"
   },
   {
    "country": "Germany",
@@ -1287,14 +1287,14 @@
    "league_code": "PL",
    "cut": "Extended",
    "games_tested": 100,
-   "games_correct": 53,
+   "games_correct": 56,
    "embeddable": 0,
    "commentary_pct": 100,
-   "avg_minutes": 10.2,
-   "median_hours_online": 32,
-   "languages": "English 100%",
-   "with_chapters": 16,
-   "not_checked": "Embedding not test-played in FR for 15 of 15 channels (Coventry City FC, Sunderland AFC, Newcastle United, Fulham Football Club, Liverpool FC, Chelsea Football Club, and 9 more)"
+   "avg_minutes": 10.7,
+   "median_hours_online": 31.5,
+   "languages": "English 79%, French 21%",
+   "with_chapters": 10,
+   "not_checked": "Chapters of 12 cuts not read yet (CANAL+ Sport), so with chapters may rise by up to 12; Embedding not test-played in FR for 15 of 15 channels (CANAL+ Sport, Sunderland AFC, Newcastle United, Liverpool FC, Official Brighton & Hove Albion FC, Crystal Palace FC, and 9 more); Commentary not yet verified for CANAL+ Sport (assumed from the broadcaster)"
   },
   {
    "country": "France",
@@ -1310,7 +1310,7 @@
    "median_hours_online": 7,
    "languages": "English 100%",
    "with_chapters": null,
-   "not_checked": "Embedding not test-played in FR for 19 of 19 channels (Coventry City FC, Hull City, Sunderland AFC, Leeds United Official, Crystal Palace FC, Brentford Football Club, and 13 more)"
+   "not_checked": "1 game fall back to an extended cut whose chapters aren't read yet: key moments may be possible; Embedding not test-played in FR for 19 of 19 channels (Coventry City FC, Hull City, Sunderland AFC, Leeds United Official, Crystal Palace FC, Brentford Football Club, and 13 more)"
   },
   {
    "country": "France",
@@ -1319,14 +1319,14 @@
    "league_code": "PD",
    "cut": "Extended",
    "games_tested": 120,
-   "games_correct": 0,
+   "games_correct": 103,
    "embeddable": 0,
-   "commentary_pct": null,
-   "avg_minutes": null,
-   "median_hours_online": null,
-   "languages": null,
+   "commentary_pct": 100,
+   "avg_minutes": 10.3,
+   "median_hours_online": 2.7,
+   "languages": "French 100%",
    "with_chapters": 0,
-   "not_checked": "Nothing"
+   "not_checked": "Chapters of 103 cuts not read yet (DAZN France), so with chapters may rise by up to 103; Embedding not test-played in FR for 1 of 1 channels (DAZN France); Commentary not yet verified for DAZN France (assumed from the broadcaster)"
   },
   {
    "country": "France",
@@ -1351,14 +1351,14 @@
    "league_code": "SA",
    "cut": "Extended",
    "games_tested": 110,
-   "games_correct": 35,
+   "games_correct": 84,
    "embeddable": 0,
    "commentary_pct": 100,
-   "avg_minutes": 20.3,
-   "median_hours_online": 43,
-   "languages": "English 100%",
-   "with_chapters": 12,
-   "not_checked": "Embedding not test-played in FR for 1 of 1 channels (Serie A)"
+   "avg_minutes": 11.1,
+   "median_hours_online": 3.5,
+   "languages": "French 82%, English 18%",
+   "with_chapters": 8,
+   "not_checked": "Chapters of 69 cuts not read yet (DAZN France), so with chapters may rise by up to 69; Embedding not test-played in FR for 2 of 2 channels (DAZN France, Serie A); Commentary not yet verified for DAZN France (assumed from the broadcaster)"
   },
   {
    "country": "France",
@@ -1383,14 +1383,14 @@
    "league_code": "BL1",
    "cut": "Extended",
    "games_tested": 82,
-   "games_correct": 2,
+   "games_correct": 40,
    "embeddable": 0,
-   "commentary_pct": 100,
-   "avg_minutes": 7.5,
-   "median_hours_online": 32.5,
-   "languages": "English 50%, German 50%",
+   "commentary_pct": 93,
+   "avg_minutes": 12.1,
+   "median_hours_online": 2.2,
+   "languages": "French 90%, No commentary 8%, German 3%",
    "with_chapters": 0,
-   "not_checked": "Embedding not test-played in FR for 2 of 2 channels (RB Leipzig, sportstudio fußball); Commentary not yet verified for sportstudio fußball (assumed from the broadcaster)"
+   "not_checked": "Chapters of 39 cuts not read yet (beIN SPORTS France, Werder Bremen), so with chapters may rise by up to 39; Embedding not test-played in FR for 3 of 3 channels (beIN SPORTS France, Werder Bremen, sportstudio fußball); Commentary not yet verified for beIN SPORTS France, sportstudio fußball (assumed from the broadcaster)"
   },
   {
    "country": "France",
@@ -1406,7 +1406,7 @@
    "median_hours_online": 32.5,
    "languages": "English 100%",
    "with_chapters": null,
-   "not_checked": "Embedding not test-played in FR for 1 of 1 channels (Bundesliga)"
+   "not_checked": "3 games fall back to an extended cut whose chapters aren't read yet: key moments may be possible; Embedding not test-played in FR for 1 of 1 channels (Bundesliga)"
   },
   {
    "country": "France",
@@ -1421,7 +1421,7 @@
    "avg_minutes": 10.9,
    "median_hours_online": 27.3,
    "languages": "French 97%, No commentary 3%",
-   "with_chapters": 9,
+   "with_chapters": 0,
    "not_checked": "Chapters of 47 cuts not read yet (Ligue 1 McDonald’s), so with chapters may rise by up to 47; Embedding not test-played in FR for 5 of 5 channels (Ligue 1 McDonald’s, Olympique Lyonnais, AS MONACO, LOSC, OGC Nice); Commentary not yet verified for Ligue 1 McDonald’s (assumed from the broadcaster)"
   },
   {
@@ -1431,14 +1431,14 @@
    "league_code": "FL1",
    "cut": "Short",
    "games_tested": 91,
-   "games_correct": 35,
+   "games_correct": 36,
    "embeddable": 0,
-   "commentary_pct": 51,
-   "avg_minutes": 3.5,
+   "commentary_pct": 36,
+   "avg_minutes": 4.5,
    "median_hours_online": 27.3,
-   "languages": "French 51%, No commentary 49%",
+   "languages": "No commentary 64%, French 36%",
    "with_chapters": null,
-   "not_checked": "33 games fall back to an extended cut whose chapters aren't read yet: key moments may be possible; Embedding not test-played in FR for 8 of 8 channels (OM, Ligue 1 McDonald’s, ESTAC Troyes, OGC Nice, Toulouse Football Club, Paris FC, and 2 more); Commentary not yet verified for Ligue 1 McDonald’s (assumed from the broadcaster)"
+   "not_checked": "29 games fall back to an extended cut whose chapters aren't read yet: key moments may be possible; Embedding not test-played in FR for 9 of 9 channels (OM, Stade Brestois 29, ESTAC Troyes, OGC Nice, Toulouse Football Club, Paris FC, and 3 more)"
   },
   {
    "country": "France",
@@ -1575,14 +1575,14 @@
    "league_code": "PD",
    "cut": "Extended",
    "games_tested": 120,
-   "games_correct": 0,
+   "games_correct": 3,
    "embeddable": 0,
-   "commentary_pct": null,
-   "avg_minutes": null,
-   "median_hours_online": null,
-   "languages": null,
+   "commentary_pct": 100,
+   "avg_minutes": 6.4,
+   "median_hours_online": 16.2,
+   "languages": "French 100%",
    "with_chapters": 0,
-   "not_checked": "Nothing"
+   "not_checked": "Chapters of 3 cuts not read yet (DAZN France), so with chapters may rise by up to 3; Embedding not test-played in ES for 1 of 1 channels (DAZN France); Commentary not yet verified for DAZN France (assumed from the broadcaster)"
   },
   {
    "country": "Spain",
@@ -1626,11 +1626,11 @@
    "games_correct": 110,
    "embeddable": 0,
    "commentary_pct": 100,
-   "avg_minutes": 2.5,
+   "avg_minutes": 2.9,
    "median_hours_online": 2.8,
-   "languages": "English 100%",
+   "languages": "Spanish 61%, English 39%",
    "with_chapters": null,
-   "not_checked": "Embedding not test-played in ES for 1 of 1 channels (Serie A)"
+   "not_checked": "Embedding not test-played in ES for 2 of 2 channels (DAZN ES, Serie A); Commentary not yet verified for DAZN ES (assumed from the broadcaster)"
   },
   {
    "country": "Spain",
@@ -1639,14 +1639,14 @@
    "league_code": "BL1",
    "cut": "Extended",
    "games_tested": 82,
-   "games_correct": 2,
+   "games_correct": 9,
    "embeddable": 0,
-   "commentary_pct": 100,
-   "avg_minutes": 7.5,
+   "commentary_pct": 67,
+   "avg_minutes": 8.9,
    "median_hours_online": 32.5,
-   "languages": "English 50%, German 50%",
+   "languages": "German 56%, No commentary 33%, English 11%",
    "with_chapters": 0,
-   "not_checked": "Embedding not test-played in ES for 2 of 2 channels (RB Leipzig, sportstudio fußball); Commentary not yet verified for sportstudio fußball (assumed from the broadcaster)"
+   "not_checked": "Chapters of 7 cuts not read yet (HSV, Werder Bremen), so with chapters may rise by up to 7; Embedding not test-played in ES for 4 of 4 channels (RB Leipzig, HSV, Werder Bremen, sportstudio fußball); Commentary not yet verified for sportstudio fußball (assumed from the broadcaster)"
   },
   {
    "country": "Spain",
@@ -1658,11 +1658,11 @@
    "games_correct": 75,
    "embeddable": 0,
    "commentary_pct": 100,
-   "avg_minutes": 3.6,
-   "median_hours_online": 32.5,
-   "languages": "English 100%",
+   "avg_minutes": 3.4,
+   "median_hours_online": 20.2,
+   "languages": "English 64%, Spanish 36%",
    "with_chapters": null,
-   "not_checked": "Embedding not test-played in ES for 1 of 1 channels (Bundesliga)"
+   "not_checked": "Embedding not test-played in ES for 2 of 2 channels (DAZN ES, Bundesliga); Commentary not yet verified for DAZN ES (assumed from the broadcaster)"
   },
   {
    "country": "Spain",
@@ -1671,14 +1671,14 @@
    "league_code": "FL1",
    "cut": "Extended",
    "games_tested": 91,
-   "games_correct": 26,
+   "games_correct": 34,
    "embeddable": 0,
-   "commentary_pct": 46,
-   "avg_minutes": 9.5,
-   "median_hours_online": 19.9,
-   "languages": "No commentary 54%, French 46%",
+   "commentary_pct": 59,
+   "avg_minutes": 9.7,
+   "median_hours_online": 27.3,
+   "languages": "French 59%, No commentary 41%",
    "with_chapters": 0,
-   "not_checked": "Embedding not test-played in ES for 4 of 4 channels (LOSC, AS MONACO, Olympique Lyonnais, OGC Nice)"
+   "not_checked": "Chapters of 8 cuts not read yet (FC Lorient), so with chapters may rise by up to 8; Embedding not test-played in ES for 5 of 5 channels (FC Lorient, LOSC, AS MONACO, Olympique Lyonnais, OGC Nice)"
   },
   {
    "country": "Spain",
@@ -1690,11 +1690,11 @@
    "games_correct": 91,
    "embeddable": 0,
    "commentary_pct": 100,
-   "avg_minutes": 4.5,
+   "avg_minutes": 4.4,
    "median_hours_online": 27.3,
-   "languages": "English 100%",
+   "languages": "English 96%, Spanish 4%",
    "with_chapters": null,
-   "not_checked": "Embedding not test-played in ES for 1 of 1 channels (Ligue 1 McDonald’s)"
+   "not_checked": "Embedding not test-played in ES for 2 of 2 channels (Ligue 1 McDonald’s, DAZN ES); Commentary not yet verified for DAZN ES (assumed from the broadcaster)"
   },
   {
    "country": "Spain",
@@ -1783,14 +1783,14 @@
    "league_code": "UNL",
    "cut": "Short",
    "games_tested": 150,
-   "games_correct": 41,
+   "games_correct": 47,
    "embeddable": 0,
-   "commentary_pct": 71,
+   "commentary_pct": 74,
    "avg_minutes": 3.3,
-   "median_hours_online": 28.5,
-   "languages": "English 32%, No commentary 29%, Italian 15%, German 10%, Swedish 7%, Danish 5%, Turkish 2%",
+   "median_hours_online": 27.3,
+   "languages": "No commentary 26%, English 26%, Spanish 15%, Italian 13%, German 9%, Swedish 6%, Danish 4%, Turkish 2%",
    "with_chapters": null,
-   "not_checked": "Embedding not test-played in ES for 12 of 12 channels (FRF TV, svenskfotboll, Nogometna zveza Slovenije, Scotland National Team, England, FIGC Azzurri e Azzurre, and 6 more)"
+   "not_checked": "Embedding not test-played in ES for 13 of 13 channels (FRF TV, svenskfotboll, Nogometna zveza Slovenije, Scotland National Team, England, FIGC Azzurri e Azzurre, and 7 more); Commentary not yet verified for DAZN ES (assumed from the broadcaster)"
   },
   {
    "country": "Italy",
@@ -1815,14 +1815,14 @@
    "league_code": "PL",
    "cut": "Short",
    "games_tested": 100,
-   "games_correct": 90,
+   "games_correct": 97,
    "embeddable": 0,
    "commentary_pct": 100,
-   "avg_minutes": 2.4,
-   "median_hours_online": 7,
-   "languages": "English 100%",
+   "avg_minutes": 3.2,
+   "median_hours_online": 2.7,
+   "languages": "Italian 90%, English 10%",
    "with_chapters": null,
-   "not_checked": "Embedding not test-played in IT for 19 of 19 channels (Coventry City FC, Hull City, Sunderland AFC, Leeds United Official, Crystal Palace FC, Brentford Football Club, and 13 more)"
+   "not_checked": "Embedding not test-played in IT for 8 of 8 channels (Sky Sport, Brentford Football Club, Leeds United Official, Sunderland AFC, Ipswich Town FC, Man City, and 2 more); Commentary not yet verified for Sky Sport (assumed from the broadcaster)"
   },
   {
    "country": "Italy",
@@ -1831,14 +1831,14 @@
    "league_code": "PD",
    "cut": "Extended",
    "games_tested": 120,
-   "games_correct": 0,
+   "games_correct": 5,
    "embeddable": 0,
-   "commentary_pct": null,
-   "avg_minutes": null,
-   "median_hours_online": null,
-   "languages": null,
+   "commentary_pct": 100,
+   "avg_minutes": 6.7,
+   "median_hours_online": 3.6,
+   "languages": "French 60%, Italian 40%",
    "with_chapters": 0,
-   "not_checked": "Nothing"
+   "not_checked": "Chapters of 5 cuts not read yet (DAZN France, DAZN Italia), so with chapters may rise by up to 5; Embedding not test-played in IT for 2 of 2 channels (DAZN France, DAZN Italia); Commentary not yet verified for DAZN France, DAZN Italia (assumed from the broadcaster)"
   },
   {
    "country": "Italy",
@@ -1850,11 +1850,11 @@
    "games_correct": 120,
    "embeddable": 0,
    "commentary_pct": 100,
-   "avg_minutes": 3.2,
+   "avg_minutes": 3.4,
    "median_hours_online": 2.2,
-   "languages": "Spanish 100%",
+   "languages": "Spanish 84%, Italian 16%",
    "with_chapters": null,
-   "not_checked": "Embedding not test-played in IT for 1 of 1 channels (LALIGA EA SPORTS)"
+   "not_checked": "Embedding not test-played in IT for 2 of 2 channels (LALIGA EA SPORTS, DAZN Italia); Commentary not yet verified for DAZN Italia (assumed from the broadcaster)"
   },
   {
    "country": "Italy",
@@ -1879,14 +1879,14 @@
    "league_code": "SA",
    "cut": "Short",
    "games_tested": 110,
-   "games_correct": 109,
+   "games_correct": 110,
    "embeddable": 0,
    "commentary_pct": 100,
    "avg_minutes": 3.2,
    "median_hours_online": 6,
    "languages": "Italian 100%",
    "with_chapters": null,
-   "not_checked": "Embedding not test-played in IT for 1 of 1 channels (Serie A); Commentary not yet verified for Serie A (assumed from the broadcaster)"
+   "not_checked": "Embedding not test-played in IT for 2 of 2 channels (Serie A, Sky Sport); Commentary not yet verified for Serie A, Sky Sport (assumed from the broadcaster)"
   },
   {
    "country": "Italy",
@@ -1895,14 +1895,14 @@
    "league_code": "BL1",
    "cut": "Extended",
    "games_tested": 82,
-   "games_correct": 2,
+   "games_correct": 9,
    "embeddable": 0,
-   "commentary_pct": 100,
-   "avg_minutes": 7.5,
+   "commentary_pct": 67,
+   "avg_minutes": 8.9,
    "median_hours_online": 32.5,
-   "languages": "English 50%, German 50%",
+   "languages": "German 56%, No commentary 33%, English 11%",
    "with_chapters": 0,
-   "not_checked": "Embedding not test-played in IT for 2 of 2 channels (RB Leipzig, sportstudio fußball); Commentary not yet verified for sportstudio fußball (assumed from the broadcaster)"
+   "not_checked": "Chapters of 7 cuts not read yet (HSV, Werder Bremen), so with chapters may rise by up to 7; Embedding not test-played in IT for 4 of 4 channels (RB Leipzig, HSV, Werder Bremen, sportstudio fußball); Commentary not yet verified for sportstudio fußball (assumed from the broadcaster)"
   },
   {
    "country": "Italy",
@@ -1914,11 +1914,11 @@
    "games_correct": 75,
    "embeddable": 0,
    "commentary_pct": 100,
-   "avg_minutes": 3.6,
+   "avg_minutes": 3.5,
    "median_hours_online": 32.5,
-   "languages": "English 100%",
+   "languages": "English 89%, Italian 11%",
    "with_chapters": null,
-   "not_checked": "Embedding not test-played in IT for 1 of 1 channels (Bundesliga)"
+   "not_checked": "Embedding not test-played in IT for 2 of 2 channels (Bundesliga, Sky Sport); Commentary not yet verified for Sky Sport (assumed from the broadcaster)"
   },
   {
    "country": "Italy",
@@ -1927,14 +1927,14 @@
    "league_code": "FL1",
    "cut": "Extended",
    "games_tested": 91,
-   "games_correct": 26,
+   "games_correct": 34,
    "embeddable": 0,
-   "commentary_pct": 46,
-   "avg_minutes": 9.5,
-   "median_hours_online": 19.9,
-   "languages": "No commentary 54%, French 46%",
+   "commentary_pct": 59,
+   "avg_minutes": 9.7,
+   "median_hours_online": 27.3,
+   "languages": "French 59%, No commentary 41%",
    "with_chapters": 0,
-   "not_checked": "Embedding not test-played in IT for 4 of 4 channels (LOSC, AS MONACO, Olympique Lyonnais, OGC Nice)"
+   "not_checked": "Chapters of 8 cuts not read yet (FC Lorient), so with chapters may rise by up to 8; Embedding not test-played in IT for 5 of 5 channels (FC Lorient, LOSC, AS MONACO, Olympique Lyonnais, OGC Nice)"
   },
   {
    "country": "Italy",
@@ -1959,14 +1959,14 @@
    "league_code": "CL",
    "cut": "Extended",
    "games_tested": 72,
-   "games_correct": 1,
+   "games_correct": 13,
    "embeddable": 0,
    "commentary_pct": 100,
-   "avg_minutes": 7.2,
-   "median_hours_online": 29.3,
-   "languages": "Portuguese 100%",
+   "avg_minutes": 13.1,
+   "median_hours_online": 21.1,
+   "languages": "Italian 92%, Portuguese 8%",
    "with_chapters": 0,
-   "not_checked": "Embedding not test-played in IT for 1 of 1 channels (Sporting Clube de Portugal)"
+   "not_checked": "Chapters of 12 cuts not read yet (Sky Sport), so with chapters may rise by up to 12; Embedding not test-played in IT for 2 of 2 channels (Sky Sport, Sporting Clube de Portugal); Commentary not yet verified for Sky Sport (assumed from the broadcaster)"
   },
   {
    "country": "Italy",
@@ -1975,14 +1975,14 @@
    "league_code": "CL",
    "cut": "Short",
    "games_tested": 72,
-   "games_correct": 50,
+   "games_correct": 67,
    "embeddable": 0,
-   "commentary_pct": 62,
-   "avg_minutes": 2.4,
-   "median_hours_online": 22,
-   "languages": "English 46%, No commentary 38%, Dutch 10%, Portuguese 6%",
+   "commentary_pct": 93,
+   "avg_minutes": 3.3,
+   "median_hours_online": 2.7,
+   "languages": "Italian 90%, No commentary 7%, English 3%",
    "with_chapters": null,
-   "not_checked": "Embedding not test-played in IT for 19 of 19 channels (Aston Villa Football Club, Inter, Man City, Villarreal CF, Real Betis Balompié, Feyenoord, and 13 more)"
+   "not_checked": "Embedding not test-played in IT for 7 of 7 channels (Sky Sport, RB Leipzig, Atlético de Madrid, Real Madrid, Galatasaray, Man City, and 1 more); Commentary not yet verified for Sky Sport (assumed from the broadcaster)"
   },
   {
    "country": "Italy",
@@ -2007,14 +2007,14 @@
    "league_code": "EL",
    "cut": "Short",
    "games_tested": 68,
-   "games_correct": 23,
+   "games_correct": 25,
    "embeddable": 0,
-   "commentary_pct": 91,
+   "commentary_pct": 92,
    "avg_minutes": 2,
-   "median_hours_online": 26,
-   "languages": "English 61%, Italian 26%, No commentary 9%, French 4%",
+   "median_hours_online": 15.5,
+   "languages": "English 56%, Italian 32%, No commentary 8%, French 4%",
    "with_chapters": null,
-   "not_checked": "Embedding not test-played in IT for 8 of 8 channels (Sunderland AFC, RC Celta, Juventus, AFC Bournemouth, Crystal Palace FC, AC Milan, and 2 more)"
+   "not_checked": "Embedding not test-played in IT for 9 of 9 channels (Sunderland AFC, RC Celta, Juventus, AFC Bournemouth, Crystal Palace FC, AC Milan, and 3 more); Commentary not yet verified for Sky Sport (assumed from the broadcaster)"
   },
   {
    "country": "Italy",
@@ -2039,14 +2039,14 @@
    "league_code": "UNL",
    "cut": "Short",
    "games_tested": 150,
-   "games_correct": 41,
+   "games_correct": 67,
    "embeddable": 0,
-   "commentary_pct": 71,
-   "avg_minutes": 3.3,
-   "median_hours_online": 28.5,
-   "languages": "English 32%, No commentary 29%, Italian 15%, German 10%, Swedish 7%, Danish 5%, Turkish 2%",
+   "commentary_pct": 87,
+   "avg_minutes": 3,
+   "median_hours_online": 21.3,
+   "languages": "Italian 64%, No commentary 13%, English 9%, German 6%, Swedish 4%, Danish 3%",
    "with_chapters": null,
-   "not_checked": "Embedding not test-played in IT for 12 of 12 channels (FRF TV, svenskfotboll, Nogometna zveza Slovenije, Scotland National Team, England, FIGC Azzurri e Azzurre, and 6 more)"
+   "not_checked": "Embedding not test-played in IT for 10 of 10 channels (FRF TV, svenskfotboll, Sky Sport, Nogometna zveza Slovenije, Scotland National Team, FIGC Azzurri e Azzurre, and 4 more); Commentary not yet verified for Sky Sport (assumed from the broadcaster)"
   }
  ],
  "meta": [
@@ -2060,7 +2060,7 @@
   },
   {
    "label": "Corpus",
-   "value": "22,041 uploads from 119 channels; 3,415 labelled videos"
+   "value": "32,757 uploads from 178 channels; 4,333 labelled videos"
   },
   {
    "label": "export.mjs",

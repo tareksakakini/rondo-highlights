@@ -180,7 +180,9 @@ async function main() {
     }
     const newest = newestByHandle.get(handle);
     const from = since ?? (newest && !meta[handle]?.partial ? Date.parse(newest) - OVERLAP_MS : Date.parse(book.since));
-    const { uploads, complete } = await readUploads(info, from, YT);
+    let read;
+    try { read = await readUploads(info, from, YT); } catch (e) { log(`  ! ${handle}: ${String(e.message).slice(0, 80)}`); continue; }
+    const { uploads, complete } = read;
     const keep = uploads.filter((u) => !byId.has(u.videoId) && (namesTeam(u.title) || looksLikeMatchHighlight(u.title, { fixtures: true, channelId: info.id })));
     for (const u of keep) fresh.push({ ...u, handle, channelId: info.id });
     const covered = complete ? new Date(from).toISOString() : (uploads.at(-1)?.publishedAt ?? new Date().toISOString());
