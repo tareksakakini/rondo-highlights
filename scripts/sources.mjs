@@ -149,6 +149,30 @@ const EL_CLUBS = [
   EL_CLUB('@RealSociedadTV', null, /^HIGHLIGHTS \| Europa League\b/i, { lang: null, commentary: false }),
 ];
 
+// Nations League federations whose own cuts play in the US. As in the club competitions, cuts
+// rank by commentary: English federations first (home side's cut first), then the others in list
+// order (no `team`, so each ranks by its place), commentary before none. Commentary checked 2026-11-25
+// (transcript or audio flux): English on England, Scotland, Ireland; Italian narration; Swedish,
+// German, Danish and Turkish commentary; none on Romania, Croatia, Slovakia and Slovenia.
+// Wales' cuts aren't embeddable; Serbia's channel posts only youth-team cuts and interviews.
+const UNL_FED = (handle, team, short, { lang = null, commentary = false } = {}) => ({ handle, ...(lang === 'en' ? { team } : {}), cut: 'short', format: short, lang, commentary });
+const UNL_EN = { lang: 'en', commentary: true };
+const UNL_FEDS = [
+  UNL_FED('@England', 'England', /Nations League.*Highlights|Highlights.*Nations League/i, UNL_EN),
+  UNL_FED('@ScotlandNationalTeam', 'Scotland', /Nations League Highlights|Highlights \| UEFA Nations League/i, UNL_EN),
+  UNL_FED('@FAITV', 'Republic of Ireland', /^HIGHLIGHTS \|.*Nations League/i, UNL_EN),
+  UNL_FED('@nazionaledicalcio', 'Italy', /\bHighlights\b.*Nations League/i, { lang: 'it', commentary: true }),
+  UNL_FED('@svenskfotboll', 'Sweden', /\| Highlights\b/i, { lang: 'sv', commentary: true }),
+  UNL_FED('@OEFB', 'Austria', /^Nationalteam \|.*\| Highlights\s*$/i, { lang: 'de', commentary: true }),
+  UNL_FED('@DBUTV', 'Denmark', /^Highlights: /i, { lang: 'da', commentary: true }),
+  UNL_FED('@TFF', 'Turkey', /^Ma[çc] [ÖO]zeti \|.*Uluslar/i, { lang: 'tr', commentary: true }),
+  // No commentary (audio measured like crowd noise only): ranked last.
+  UNL_FED('@FRFTVofficial', 'Romania', /Liga Na[țt]iunilor:.*rezumat/i),
+  UNL_FED('@hns.family', 'Croatia', /SA[ŽZ]ECI \| HIGHLIGHTS/i),
+  UNL_FED('@sfzofficial', 'Slovakia', /ZOSTRIH G[ÓO]LOV.*Liga N[áa]rodov/i),
+  { ...UNL_FED('@nzssi', 'Slovenia', /#NationsLeague \| Vrhunci/i), aliases: { Slovenia: ['slovenija'], 'North Macedonia': ['severna makedonija'], Scotland: ['skotska'] } },
+];
+
 export const SOURCES = {
   PL: {
     US: {
@@ -255,6 +279,21 @@ export const SOURCES = {
       // Germany only, TUDN's "MINI RESUMEN" are vertical Shorts), so the short slot is the clubs',
       // then a CBS cut's key moments.
       short: EL_CLUBS,
+    },
+  },
+  UNL: {
+    US: {
+      // Fox holds the US English rights but posts only some matches ("Denmark vs Norway Highlights |
+      // UEFA Nations League", ~12 min); TUDN, the Spanish rights holder, posts ~15 min of almost every
+      // match and a ~25 min "SUPER EXTENDED" cut of some.
+      extended: [
+        { handle: '@FOXSports', cut: 'extended', format: /^(?!.*#).*\bvs\.? .*\bHighlights\b.*Nations League/i, lang: 'en', commentary: true, minSec: 300 },
+        { handle: '@tudn_usa', cut: 'extended', format: /^(?!.*SUPER EXTENDED)\s*HIGHLIGH?TS\s*[-:|].*Nations League/i, lang: 'es', commentary: true, minSec: 480 },
+        { handle: '@tudn_usa', cut: 'extended', format: /SUPER EXTENDED HIGHLIGH?TS\b.*Nations League/i, lang: 'es', commentary: true, minSec: 480 },
+      ],
+      // No broadcaster posts a short cut that plays in the US, so the short slot is the
+      // federations' own cuts, then an extended cut's key moments.
+      short: UNL_FEDS,
     },
   },
 };
