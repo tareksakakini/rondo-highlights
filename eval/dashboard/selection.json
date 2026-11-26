@@ -376,13 +376,13 @@
    "cut": "Short",
    "games_tested": 82,
    "games_correct": 24,
-   "embeddable": 23,
+   "embeddable": 24,
    "commentary_pct": 29,
    "avg_minutes": 4.2,
    "median_hours_online": 29.5,
    "languages": "No commentary 71%, English 25%, German 4%",
    "with_chapters": null,
-   "not_checked": "Embedding not test-played in GB for 1 of 6 channels (Bayer 04 Leverkusen)"
+   "not_checked": "Nothing"
   },
   {
    "country": "United Kingdom",
@@ -392,13 +392,13 @@
    "cut": "Extended",
    "games_tested": 91,
    "games_correct": 38,
-   "embeddable": 33,
+   "embeddable": 38,
    "commentary_pct": 63,
    "avg_minutes": 9.7,
    "median_hours_online": 27.3,
    "languages": "French 63%, No commentary 37%",
    "with_chapters": 0,
-   "not_checked": "Embedding not test-played in GB for 1 of 6 channels (LE MANS FC)"
+   "not_checked": "Nothing"
   },
   {
    "country": "United Kingdom",
@@ -408,13 +408,13 @@
    "cut": "Short",
    "games_tested": 91,
    "games_correct": 45,
-   "embeddable": 43,
+   "embeddable": 45,
    "commentary_pct": 33,
    "avg_minutes": 4.7,
    "median_hours_online": 18.3,
    "languages": "No commentary 67%, French 33%",
    "with_chapters": null,
-   "not_checked": "Embedding not test-played in GB for 1 of 11 channels (LE MANS FC)"
+   "not_checked": "Nothing"
   },
   {
    "country": "United Kingdom",
@@ -488,13 +488,13 @@
    "cut": "Extended",
    "games_tested": 150,
    "games_correct": 18,
-   "embeddable": 12,
+   "embeddable": 18,
    "commentary_pct": 67,
    "avg_minutes": 10.6,
    "median_hours_online": 15.5,
    "languages": "No commentary 33%, Dutch 28%, Turkish 22%, English 17%",
    "with_chapters": 0,
-   "not_checked": "Embedding not test-played in GB for 1 of 4 channels (Royal Belgian Football Association)"
+   "not_checked": "Nothing"
   },
   {
    "country": "United Kingdom",
