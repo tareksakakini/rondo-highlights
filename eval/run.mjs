@@ -17,6 +17,7 @@
 //   pool✗    labelled-wrong videos anywhere in what plays there (a visitor can switch cuts)
 //   missed   labelled highlights of the match that play there but weren't selected (recall)
 
+import { embedChecks, refusalProne } from './lib/embeds.mjs';
 import { EMBED_BLOCKED } from '../scripts/config.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -189,7 +190,13 @@ if (args.against) {
   if (!base) throw new Error(`No eval/out/${args.against}.json`);
   const channelOf = new Map(corpus.uploads.map((u) => [u.videoId, u.channelId]));
   const verdictOf = (key, pick) => (pick ? labels.verdict(pick.replace(/~$/, ''), key) : null);
-  const changes = { better: [], worse: [], swapped: [], unjudged: [] };
+  const changes = { better: [], worse: [], swapped: [], unjudged: [], awaitingEmbedTest: [] };
+  // A pick from a channel that can refuse embeds and isn't test-played in that country yet counts as
+  // refusing there (lib/select.mjs). Losing it waits on that test; it isn't a selection regression.
+  const checks = embedChecks();
+  const prone = refusalProne(checks);
+  const handleOfVideo = new Map(corpus.uploads.map((u) => [u.videoId, u.handle]));
+  const untestedHere = (pick, cc) => { const h = pick && handleOfVideo.get(pick.replace(/~$/, '')); return !!h && prone.has(h) && !checks.get(`${cc} ${h}`)?.plays; };
   for (const [key, m] of Object.entries(perMatch)) {
     const b = base.matches[key];
     if (!b) continue;
@@ -209,11 +216,11 @@ if (args.against) {
         // fallback of the other cut. A new pick nobody has labelled yet is only "changed".
         const lost = vw?.ok && (!now || vn?.ok === false);
         // Swapped = one labelled-good cut for another (a different source's).
-        (vn?.ok === false || lost ? changes.worse : d > 0 && vn ? changes.better : vw?.ok && vn?.ok ? changes.swapped : changes.unjudged).push(line);
+        (lost && !now && untestedHere(was, cc) ? changes.awaitingEmbedTest : vn?.ok === false || lost ? changes.worse : d > 0 && vn ? changes.better : vw?.ok && vn?.ok ? changes.swapped : changes.unjudged).push(line);
       }
     }
   }
-  console.log(`\nAgainst "${args.against}": ${changes.better.length} better, ${changes.worse.length} worse, ${changes.swapped.length} swapped for another good cut, ${changes.unjudged.length} not yet labelled`);
+  console.log(`\nAgainst "${args.against}": ${changes.better.length} better, ${changes.worse.length} worse, ${changes.swapped.length} swapped for another good cut, ${changes.unjudged.length} not yet labelled, ${changes.awaitingEmbedTest.length} waiting on an embed test`);
   for (const [k, l] of Object.entries(changes)) if (l.length) { console.log(`  ${k}:`); for (const x of l.slice(0, 40)) console.log(`    ${x}`); if (l.length > 40) console.log(`    … ${l.length - 40} more`); }
   if (args.gate && changes.worse.length) { console.log('\n✖ Gate: picks got worse.'); process.exit(1); }
 }
