@@ -56,7 +56,8 @@ export function selectCurrent(fixturesByComp, uploads, opts = {}) {
 export const fitsSource = (s, title) => {
   // Non-breaking and other odd spaces read as plain ones ("|\u00A0Highlights" on Sweden's channel).
   const t = title.replace(/[\s\p{Extended_Pictographic}\uFE0F\u200D]+$/u, '').replace(/\s/g, ' ');
-  return s.format.test(t) && (s.cut === 'extended' || !/\bextended\b/i.test(t));
+  // Titles in styled letters ("𝐥𝐞 𝐫𝐞́𝐬𝐮𝐦𝐞́") are tried NFKC-folded too (not only: that folds "ª" to "a").
+  return (s.format.test(t) || s.format.test(t.normalize('NFKC'))) && (s.cut === 'extended' || !/\bextended\b/i.test(t));
 };
 
 const sameTeam = (a, b) => normalize(a).trim() === normalize(b ?? '').trim();

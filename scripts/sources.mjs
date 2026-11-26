@@ -68,6 +68,9 @@ const FL1_CLUBS = [
   FL1_CLUB('@ToulouseFC', 'Toulouse FC', /^Le r[ée]sum[ée] vid[ée]o de/i),
   FL1_CLUB('@ParisFC', 'Paris FC', /r[ée]sum[ée]/i),
   FL1_CLUB('@ESTAC', 'ES Troyes AC', /:\s*R[ée]sum[ée] (?:du match|de la rencontre)/i),
+  // "PSG-Le Mans FC (3-1) : 𝐥𝐞 𝐫𝐞́𝐬𝐮𝐦𝐞́ ⏪" in bold math letters (fitsSource also reads titles NFKC-folded);
+  // French commentary (transcript checked 2026-11-25). Most run 9-12 min, so count as extended.
+  FL1_CLUB('@le_mans_fc', 'Le Mans FC', /^(?!.*\bapr[èe]s\b).*\(\d+-\d+\)\s*:\s*le r[ée]sum[ée]/i, { lang: 'fr', commentary: true }),
 ];
 
 const PD_CLUB = (handle, team, short) => ({ handle, team, cut: 'short', format: short, lang: null, commentary: false });
@@ -194,7 +197,9 @@ export const SOURCES = {
         // ESPN holds the US rights; ESPN FC posts an English cut of about 60% of the matches.
         { handle: '@ESPNFC', cut: 'extended', format: /^(?!.*FIRST \d+ MINUTES).*\| LALIGA Highlights \| ESPN FC/i, lang: 'en', commentary: true },
         // ESPN Deportes: a ~12-16 min Spanish cut, US and Latin America; its studio shows end "| La Liga al Día".
-        { handle: '@espndeportes', cut: 'extended', format: /\| (Resumen \| )?La ?Liga\s*$/i, lang: 'es', commentary: true, minSec: 360 },
+        // Some cuts end "| Resumen" only ("ESPANYOL arrancó temporada de LA LIGA con GOLEADA vs LEVANTE... | Resumen"):
+        // taken when the title names La Liga.
+        { handle: '@espndeportes', cut: 'extended', format: /\| (Resumen \| )?La ?Liga\s*$|\bLA ?LIGA\b(?!\s*MX\b).*\| Resumen\s*$/i, lang: 'es', commentary: true, minSec: 360 },
       ],
       // The clubs' summaries have no commentary (LALIGA's own, with commentary, refuses embeds in
       // the US). A real short cut still beats key moments, which fill in for Barcelona and Rayo.
@@ -290,6 +295,8 @@ export const SOURCES = {
         { handle: '@FOXSports', cut: 'extended', format: /^(?!.*#).*\bvs\.? .*\bHighlights\b.*Nations League/i, lang: 'en', commentary: true, minSec: 300 },
         { handle: '@tudn_usa', cut: 'extended', format: /^(?!.*SUPER EXTENDED)\s*HIGHLIGH?TS\s*[-:|].*Nations League/i, lang: 'es', commentary: true, minSec: 480 },
         { handle: '@tudn_usa', cut: 'extended', format: /SUPER EXTENDED HIGHLIGH?TS\b.*Nations League/i, lang: 'es', commentary: true, minSec: 480 },
+        // Belgium's federation: ~11 min of its own matches, everywhere; no commentary (no speech track, 2026-11-25).
+        { handle: '@royalbelgianfa', team: 'Belgium', cut: 'extended', format: /^[^|]*\d+-\d+[^|]*\|.*#REDDEVILS\s*$/i, lang: null, commentary: false, minSec: 420 },
       ],
       // No broadcaster posts a short cut that plays in the US, so the short slot is the
       // federations' own cuts, then an extended cut's key moments.
@@ -381,6 +388,8 @@ const SHARED = {
       { handle: '@acmilan', team: 'AC Milan', cut: 'extended', format: /\bExtended Highlights\b/i, lang: 'it', commentary: true },
       { handle: '@juventus', team: 'Juventus FC', cut: 'extended', format: /\bEXTENDED HIGHLIGHTS\b/i, lang: 'it', commentary: true },
       { handle: '@inter', team: 'FC Internazionale Milano', cut: 'extended', format: /\| EXTENDED HIGHLIGHTS\b/i, lang: 'it', commentary: true },
+      // Torino's own ~7-10 min cut ("FIORENTINA-TORINO 1-2 | EXTENDED HIGHLIGHTS"): no commentary (no speech track, 2026-11-25).
+      { ...CLUB('@TorinoFCOfficial', 'Torino FC', /\| EXTENDED HIGHLIGHTS\b/i), cut: 'extended', minSec: 420 },
     ],
     short: [
       { handle: '@seriea', cut: 'short', format: /\| HIGHLIGHTS \| SERIE A ENILIVE/i, lang: 'it', commentary: true, checked: false },
@@ -405,7 +414,11 @@ const SHARED = {
       { handle: '@BVB', team: 'Borussia Dortmund', cut: 'short', format: /^(?!.*\b(Pokal|Champions League|UCL|Europa|Supercup)\b).*\|\s*Highlights\b/i, lang: null, commentary: false },
       { handle: '@fcbayern', team: 'FC Bayern München', cut: 'short', format: /\| Highlights Bundesliga\s*$/i, lang: null, commentary: false },
       DAZN_ES('Bundesliga'), SKY_IT('Bundesliga'), SKY_UK('Bundesliga'),
-      CLUB('@HSV', 'Hamburger SV', /^HIGHLIGHTS: |\| Highlights \|/i, 'de'),
+      CLUB('@HSV', 'Hamburger SV', /^HIGHLIGHTS: |\| Highlights(?: \||\s*$)/i, 'de'),
+      // English commentary (speech track, 2026-11-25); "Highlights: ..." also titles its cup games, which name the cup.
+      CLUB('@bayerleverkusen', 'Bayer 04 Leverkusen', /^Highlights: /i, 'en'),
+      // DAZN's occasional cut under 5 min (the longer ones are in the extended list).
+      DAZN_EN(/\| 20\d\d-\d\d Bundesliga Highlights\s*$/i, { when: (u) => u.durationSec < 300 }),
       CLUB('@werderbremen', 'SV Werder Bremen', /\bHighlights (und|&) Stimmen\b/i),
     ],
   },
