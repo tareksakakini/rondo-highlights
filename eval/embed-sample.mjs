@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 // Videos to test embedding with: for each channel the selection plays in a country (rows with
 // listed sources), up to --per selected videos spread over the season (first, middle, last).
-// Channels already checked for that country are left out unless --all.
+// Only channels that can refuse (lib/embeds.mjs refusalProne) and aren't checked for that country yet,
+// unless --all.
 //
 //   npm run eval:embed -- --country=US            # [[handle, videoId], ...] for the browser harness
 //   npm run eval:embed -- --country=US --all
@@ -11,7 +12,7 @@
 import { loadCorpus } from './lib/corpus.mjs';
 import { SOURCES, slotsFor } from '../scripts/sources.mjs';
 import { selectRegistry } from './lib/select.mjs';
-import { embedChecks } from './lib/embeds.mjs';
+import { embedChecks, refusalProne } from './lib/embeds.mjs';
 
 const args = Object.fromEntries(process.argv.slice(2).map((a) => { const [k, v] = a.replace(/^--/, '').split('='); return [k, v ?? true]; }));
 const CC = String(args.country ?? 'US').toUpperCase();
@@ -20,6 +21,7 @@ const c = loadCorpus();
 const sel = selectRegistry(c.fixtures, c.uploads, { channelTitles: c.channels });
 const handleOf = new Map(c.uploads.map((u) => [u.videoId, u.handle]));
 const checked = embedChecks();
+const prone = refusalProne(checked);
 
 const byChannel = new Map();
 for (const code of Object.keys(SOURCES)) {
@@ -37,7 +39,7 @@ for (const code of Object.keys(SOURCES)) {
 }
 const list = [];
 for (const [h, vids] of byChannel) {
-  if (!args.all && checked.get(`${CC} ${h}`)?.plays) continue;
+  if (!args.all && (checked.get(`${CC} ${h}`)?.plays || checked.get(`${CC} ${h}`)?.refused || !prone.has(h))) continue;
   const v = [...vids].sort((a, b) => a[1].localeCompare(b[1])).map(([id]) => id);
   const idx = [...new Set([0, v.length >> 1, v.length - 1])].slice(0, PER);
   for (const i of idx) list.push([h, v[i]]);

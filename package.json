@@ -29,7 +29,8 @@
     "eval:embed": "node eval/embed-sample.mjs",
     "eval:details": "node eval/details.mjs",
     "eval:chapters": "node eval/chapters.mjs",
-    "eval:survey": "node eval/survey.mjs"
+    "eval:survey": "node eval/survey.mjs",
+    "eval:commentary": "node eval/commentary-probe.mjs"
   },
   "devDependencies": {
     "@preact/preset-vite": "^2.10.6",

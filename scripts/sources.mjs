@@ -70,6 +70,10 @@ const FL1_CLUBS = [
   FL1_CLUB('@ESTAC', 'ES Troyes AC', /:\s*R[ée]sum[ée] (?:du match|de la rencontre)/i),
   // "PSG-Le Mans FC (3-1) : 𝐥𝐞 𝐫𝐞́𝐬𝐮𝐦𝐞́ ⏪" in bold math letters (fitsSource also reads titles NFKC-folded);
   // French commentary (transcript checked 2026-11-25). Most run 9-12 min, so count as extended.
+  // Monaco (none), Lorient (French) and Brest (none): 4-7 min cuts, moved here from the shared list so the US gets them too.
+  FL1_CLUB('@ASMonaco', 'AS Monaco FC', /^(R[ée]sum[ée]|HIGHLIGHTS),/i),
+  FL1_CLUB('@FCLorientOfficiel', 'FC Lorient', /^Le r[ée]sum[ée] de la rencontre/i, { lang: 'fr', commentary: true }),
+  FL1_CLUB('@SB29officiel', 'Stade Brestois 29', /: Le r[ée]sum[ée](?![a-z])/i),
   FL1_CLUB('@le_mans_fc', 'Le Mans FC', /^(?!.*\bapr[èe]s\b).*\(\d+-\d+\)\s*:\s*le r[ée]sum[ée]/i, { lang: 'fr', commentary: true }),
 ];
 
@@ -374,14 +378,15 @@ const SHARED = {
     short: [
       { handle: '@LaLiga', cut: 'short', format: /\| RESUMEN LALIGA\b/i, lang: 'es', commentary: true },
       { handle: '@PremSportsTV', cut: 'short', format: /^HIGHLIGHTS \| /i, lang: 'en', commentary: true },
-      SKY_UK('La ?Liga'), DAZN_ES('LALIGA'), BC('@DAZNIT', /\| LaLiga \| DAZN Highlights/i, 'it'), DAZN_DE('LALIGA'),
+      SKY_UK('La ?Liga'), DAZN_ES('LALIGA'), BC('@DAZNIT', /\| La ?Liga \| DAZN Highlights/i, 'it'), DAZN_DE('LALIGA'),
     ],
   },
   SA: {
     extended: [
       { handle: '@seriea', cut: 'extended', format: /^MAXI SINTESI .*EXTENDED HIGHLIGHTS/i, lang: 'it', commentary: true, checked: false, minSec: 600 },
-      BC('@DAZNFrance', /\bSerie A \d\d-\d\d\b.*\bDAZN\b|\bDAZN\b.*\bSerie A \d\d-\d\d\b/i, 'fr', { cut: 'extended', minSec: 420 }),
-      BC('@ESPNMX', /\| RESUMEN\s*$/i, 'es', { cut: 'extended', minSec: 420 }),
+      BC('@DAZNFrance', /\bSerie A (\d\d-\d\d|20\d\d - 20\d\d)\b.*\bDAZN\b|\bDAZN\b.*\bSerie A (\d\d-\d\d|20\d\d - 20\d\d)\b/i, 'fr', { cut: 'extended', minSec: 420 }),
+      // ESPN MX: Spanish commentary (speech track on 7 of 8 sampled, 2026-11-26).
+      BC('@ESPNMX', /\| RESUMEN\s*$|\| Resumen( \|)? Serie A\s*$/i, 'es', { cut: 'extended', minSec: 420, checked: true }),
       // From matchday 9 DAZN's cuts run 12 minutes; titles are the same as its 4-minute ones.
       DAZN_EN(/\| Matchday \d+ \| 20\d\d-\d\d Serie A( Highlights)?\s*$/i, { cut: 'extended', minSec: 420 }),
       // Clubs' extended cuts (Italian commentary, checked 2026-11-25); they play everywhere, the UK included.
@@ -430,19 +435,16 @@ const SHARED = {
       // Lille; Monaco's measured borderline, so counted as none.
       { handle: '@OlympiqueLyonnais', team: 'Olympique Lyonnais', cut: 'short', format: /^[^:|]+ - [^:|]+ : .*\(\d+-\d+\)\s*!?\s*$/, lang: 'fr', commentary: true },
       { handle: '@PSG', team: 'Paris Saint-Germain FC', cut: 'short', format: /\bLE R[ÉE]SUM[ÉE] DE\b/i, lang: 'fr', commentary: true },
-      { handle: '@ASMonaco', team: 'AS Monaco FC', cut: 'short', format: /^(R[ée]sum[ée]|HIGHLIGHTS),/i, lang: null, commentary: false },
       { handle: '@LOSC', team: 'Lille OSC', cut: 'short', format: /^HIGHLIGHTS I /i, lang: null, commentary: false },
-      CLUB('@FCLorientOfficiel', 'FC Lorient', /^Le r[ée]sum[ée] de la rencontre/i, 'fr'),
-      CLUB('@SB29officiel', 'Stade Brestois 29', /: Le r[ée]sum[ée] et les buts/i),
       DAZN_ES('Ligue 1'), SKY_UK('Ligue 1'), DAZN_DE('Ligue 1'),
     ],
   },
   CL: {
-    extended: [BC('@skysport', /: gli extended highlights \| Champions League\s*$/i, 'it', { cut: 'extended' }), DAZN_EN(/\| UEFA Champions League Highlights \| Matchday/i, { cut: 'extended' })],
+    extended: [BC('@skysport', /[:,] gli extended highlights \| Champions League\s*$/i, 'it', { cut: 'extended' }), DAZN_EN(/\| UEFA Champions League Highlights \| Matchday/i, { cut: 'extended' })],
     short: [ZDF('UEFA Champions League', 'short'), TNT('UEFA Champions League'), SKY_IT('Champions League')],
   },
   EL: {
-    extended: [BC('@ESPNMX', /\| (UEL|Europa League) \| Resumen\s*$|\| RESUMEN\s*$/i, 'es', { cut: 'extended', minSec: 420 }), DAZN_EN(/\| UEFA Europa League Highlights \| Matchday/i, { cut: 'extended' })],
+    extended: [BC('@ESPNMX', /\| (UEL|Europa League) \| Resumen\s*$|\| RESUMEN\s*$|^[^|]*\d+-\d+[^|]*\|.*\| Europa League\s*$/i, 'es', { cut: 'extended', minSec: 420, checked: true }), DAZN_EN(/\| UEFA Europa League Highlights \| Matchday/i, { cut: 'extended' })],
     short: [RTL('UEFA Europa League'), TNT('UEFA Europa League'), SKY_IT('Europa League')],
   },
   UNL: {

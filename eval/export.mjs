@@ -11,9 +11,10 @@
 //                        that match's highlights (short: a real short cut, or the key moments
 //                        of an extended cut)
 //   embeddable           of those, how many we expect to play smoothly on our site in that country:
-//                        YouTube allows the embed there and the video's channel was test-played on
-//                        rondohighlights.com from that country (eval/embed-checks.jsonl). Videos from
-//                        untested or refusing channels don't count.
+//                        YouTube allows the video there, and its channel either was test-played on
+//                        rondohighlights.com from that country (eval/embed-checks.jsonl) or can't refuse
+//                        (not a league channel and never refused anywhere: lib/embeds.mjs). Refusing and
+//                        untested refusal-prone channels don't count.
 //   commentary_pct       share of those with commentary, as checked on each source channel
 //   avg_minutes          their average length
 //   median_hours_online  how long after kickoff they were published (median)
@@ -32,7 +33,7 @@ import { loadCorpus, evalComps, EVAL_DIR, corpusFile, readJson, dataBranchFile }
 import { SOURCES, COUNTRIES as SERVED, slotsFor } from '../scripts/sources.mjs';
 import { selectRegistry } from './lib/select.mjs';
 import { labelIndex } from './lib/labels.mjs';
-import { embedChecks } from './lib/embeds.mjs';
+import { embedChecks, refusalProne, embedStatus } from './lib/embeds.mjs';
 import { isExcludedMatch } from '../scripts/lib/excluded.mjs';
 
 const args = Object.fromEntries(process.argv.slice(2).map((a) => { const i = a.indexOf('='); return i < 0 ? [a.replace(/^--/, ''), true] : [a.slice(2, i), a.slice(i + 1)]; }));
@@ -51,6 +52,8 @@ const handleOf = new Map(corpus.uploads.map((u) => [u.videoId, u.handle]));
 const chaptersRead = { ...JSON.parse(dataBranchFile('cache/chapters.json') ?? '{}'), ...readJson(corpusFile('chapters-read.json'), {}) };
 const unread = (id) => !corpus.condensed[id] && !chaptersRead[id];
 const embeds = embedChecks();
+const prone = refusalProne(embeds);
+const status = (cc, h) => embedStatus(embeds, prone, cc, h);
 const median = (xs) => { const s = [...xs].sort((a, b) => a - b); const m = s.length >> 1; return s.length % 2 ? s.at(m) : (s.at(m - 1) + s.at(m)) / 2; };
 const round1 = (x) => Math.round(x * 10) / 10;
 
@@ -83,7 +86,7 @@ for (const cc of COUNTRIES) {
       Object.assign(row, {
         games_tested: fixtures.length,
         games_correct: correct.length,
-        embeddable: correct.filter(({ h }) => { const e = embeds.get(`${cc} ${handleOf.get(h.videoId)}`); return e?.plays && !e.refused; }).length,
+        embeddable: correct.filter(({ h }) => ['plays', 'presumed'].includes(status(cc, handleOf.get(h.videoId)))).length,
         commentary_pct: correct.length ? Math.round((100 * correct.filter(({ h }) => h.src?.commentary).length) / correct.length) : null,
         avg_minutes: correct.length ? round1(correct.reduce((a, { sec }) => a + sec, 0) / correct.length / 60) : null,
         median_hours_online: correct.length ? round1(median(correct.map(({ h, f }) => (Date.parse(h.publishedAt) - Date.parse(f.utcDate)) / 3.6e6))) : null,
@@ -99,12 +102,12 @@ for (const cc of COUNTRIES) {
               : `${open} game${open > 1 ? 's' : ''} fall back to an extended cut whose chapters aren't read yet: key moments may be possible`);
           }
           const handles = [...new Set(correct.map(({ h }) => handleOf.get(h.videoId)))];
-          const untested = handles.filter((x) => !embeds.get(`${cc} ${x}`)?.plays && !embeds.get(`${cc} ${x}`)?.refused);
-          const refused = handles.filter((x) => embeds.get(`${cc} ${x}`)?.refused);
+          const untested = handles.filter((x) => status(cc, x) === 'untested');
+          const refused = handles.filter((x) => status(cc, x) === 'refused');
           const name = (x) => corpus.channels[x]?.title ?? x;
           const few = (xs) => xs.slice(0, 6).map(name).join(', ') + (xs.length > 6 ? `, and ${xs.length - 6} more` : '');
           if (refused.length) parts.push(`Embedding refused on the site in ${cc} for ${few(refused)}`);
-          if (untested.length) parts.push(`Embedding not test-played in ${cc} for ${untested.length} of ${handles.length} channels (${few(untested)})`);
+          if (untested.length) parts.push(`Embedding not test-played in ${cc} for ${few(untested)} (a league channel, or one that refused elsewhere)`);
           // Commentary taken from the broadcaster but not yet heard on one of its videos.
           const unheard = [...new Set(correct.filter(({ h }) => h.src?.checked === false).map(({ h }) => handleOf.get(h.videoId)))];
           if (unheard.length) parts.push(`Commentary not yet verified for ${few(unheard)} (assumed from the broadcaster)`);
