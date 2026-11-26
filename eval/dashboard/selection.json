@@ -152,13 +152,13 @@
    "cut": "Short",
    "games_tested": 91,
    "games_correct": 47,
-   "embeddable": 45,
+   "embeddable": 47,
    "commentary_pct": 72,
    "avg_minutes": 3.4,
    "median_hours_online": 5.9,
    "languages": "English 45%, French 28%, No commentary 28%",
    "with_chapters": null,
-   "not_checked": "Embedding not test-played in US for 1 of 7 channels (LE MANS FC)"
+   "not_checked": "Nothing"
   },
   {
    "country": "United States",
