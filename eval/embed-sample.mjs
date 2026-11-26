@@ -18,7 +18,8 @@ const args = Object.fromEntries(process.argv.slice(2).map((a) => { const [k, v] 
 const CC = String(args.country ?? 'US').toUpperCase();
 const PER = Number(args.per ?? 3);
 const c = loadCorpus();
-const sel = selectRegistry(c.fixtures, c.uploads, { channelTitles: c.channels });
+// As if untested channels played, so channels that can refuse show up to be tested.
+const sel = selectRegistry(c.fixtures, c.uploads, { channelTitles: c.channels, assumeRefusals: false });
 const handleOf = new Map(c.uploads.map((u) => [u.videoId, u.handle]));
 const checked = embedChecks();
 const prone = refusalProne(checked);

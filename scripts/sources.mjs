@@ -332,6 +332,13 @@ const BC = (handle, format, lang, extra = {}) => ({ handle, cut: 'short', format
 // and a 12-min cut; plays on the site from the UK); its other competitions play only in Canada (English
 // commentary heard there 2026-11-25 on Champions League and Nations League cuts, speech tracks on the rest).
 const DAZN_EN = (format, extra = {}) => ({ handle: '@DAZNFootball', cut: 'short', format, lang: 'en', commentary: true, ...extra });
+// India (2026-11-26): Sony holds the UEFA rights and posts each cut on two channels, SonyLIV and Sony Sports
+// Network ("Real Madrid vs Inter | Key Moments | UEFA Champions League 2026", ~9-10 min, India and its
+// neighbours only, English commentary). Star Sports (JioStar) holds Ligue 1 and the Premier League there.
+const SONY = (format, extra = {}) => [
+  { handle: '@SonyLIV', cut: 'short', format, lang: 'en', commentary: true, ...extra },
+  { handle: '@SonySportsNetwork', cut: 'short', format, lang: 'en', commentary: true, ...extra },
+];
 const SKY_UK = (comp) => ({ handle: '@SkySportsFootball', cut: 'short', format: new RegExp(`\\| ${comp} Highlights\\s*$`, 'i'), lang: null, commentary: false });
 const DAZN_ES = (comp) => BC('@DAZNES', new RegExp(`\\| Resumen( y goles)? \\|\\s*(Highlights )?${comp}`, 'i'), 'es');
 const SKY_IT = (comp) => BC('@skysport', new RegExp(`^(?!.*extended).*: (gol e |gli )?highlights \\| ${comp}\\s*$`, 'i'), 'it');
@@ -439,20 +446,22 @@ const SHARED = {
       { handle: '@PSG', team: 'Paris Saint-Germain FC', cut: 'short', format: /\bLE R[ÉE]SUM[ÉE] DE\b/i, lang: 'fr', commentary: true },
       { handle: '@LOSC', team: 'Lille OSC', cut: 'short', format: /^HIGHLIGHTS I /i, lang: null, commentary: false },
       DAZN_ES('Ligue 1'), SKY_UK('Ligue 1'), DAZN_DE('Ligue 1'),
+      // Star Sports, India: 3-14 min, English commentary (the long ones count as extended).
+      { handle: '@starsports', cut: 'short', format: /\| Match Highlights \|.*#Ligue1onJioStar/i, lang: 'en', commentary: true },
     ],
   },
   CL: {
     extended: [BC('@skysport', /[:,] gli extended highlights \| Champions League\s*$/i, 'it', { cut: 'extended' }), DAZN_EN(/\| UEFA Champions League Highlights \| Matchday/i, { cut: 'extended' })],
-    short: [ZDF('UEFA Champions League', 'short'), TNT('UEFA Champions League'), SKY_IT('Champions League')],
+    short: [ZDF('UEFA Champions League', 'short'), TNT('UEFA Champions League'), SKY_IT('Champions League'), ...SONY(/\| Key Moments \| UEFA Champions League 20\d\d\s*$/i)],
   },
   EL: {
     extended: [BC('@ESPNMX', /\| (UEL|Europa League) \| Resumen\s*$|\| RESUMEN\s*$|^[^|]*\d+-\d+[^|]*\|.*\| Europa League\s*$/i, 'es', { cut: 'extended', minSec: 420, checked: true }), DAZN_EN(/\| UEFA Europa League Highlights \| Matchday/i, { cut: 'extended' })],
-    short: [RTL('UEFA Europa League'), TNT('UEFA Europa League'), SKY_IT('Europa League')],
+    short: [RTL('UEFA Europa League'), TNT('UEFA Europa League'), SKY_IT('Europa League'), ...SONY(/\| Key Moments \| UEFA Europa League 20\d\d\s*$/i)],
   },
   UNL: {
     extended: [],
     short: [ZDF('UEFA Nations League', 'short'), RTL('UEFA Nations League'), SKY_IT('Nations League'), BC('@DAZNES', /\| Resumen( y goles)? \| UEFA Nations League/i, 'es'),
-      DAZN_EN(/\| UEFA Nations League \| Highlights\s*$/i),
+      DAZN_EN(/\| UEFA Nations League \| Highlights\s*$/i), ...SONY(/\| Highlights \| UEFA Nations League 20\d\d\s*$/i),
       { handle: '@OnsOranje', team: 'Netherlands', cut: 'short', format: /\| Highlights (?!Jong)/i, lang: 'nl', commentary: true }],
   },
 };

@@ -521,12 +521,12 @@ Bhutan,791000,Bundesliga,Extended,82,11,13%,34%,28,11,73%,8.6,32.5,"German 64%, 
 Bhutan,791000,Bundesliga,Short,82,19,23%,34%,28,19,37%,4.8,32.5,"No commentary 63%, English 32%, German 5%",,"63 more games if Bundesliga embeds in BT: not test-played there, so counted as refusing",BT,BL1
 Bhutan,791000,Ligue 1,Extended,91,38,42%,73%,66,38,63%,9.7,27.3,"French 63%, No commentary 37%",0,Nothing,BT,FL1
 Bhutan,791000,Ligue 1,Short,91,38,42%,73%,66,38,39%,4.6,27.3,"No commentary 61%, French 39%",,"53 more games if Ligue 1 McDonald’s embeds in BT: not test-played there, so counted as refusing",BT,FL1
-Bhutan,791000,Champions League,Extended,72,1,1%,71%,51,1,100%,7.2,29.3,Portuguese 100%,0,Nothing,BT,CL
-Bhutan,791000,Champions League,Short,72,50,69%,71%,51,50,62%,2.4,22.7,"English 46%, No commentary 38%, Dutch 10%, Portuguese 6%",,Nothing,BT,CL
-Bhutan,791000,Europa League,Extended,68,0,0%,34%,23,0,,,,,0,Nothing,BT,EL
+Bhutan,791000,Champions League,Extended,72,15,21%,75%,54,15,100%,9.2,10.2,"English 93%, Portuguese 7%",14,Nothing,BT,CL
+Bhutan,791000,Champions League,Short,72,53,74%,75%,54,53,64%,2.5,22.1,"English 49%, No commentary 36%, Dutch 9%, Portuguese 6%",,Nothing,BT,CL
+Bhutan,791000,Europa League,Extended,68,3,4%,34%,23,3,100%,8.9,10.4,English 100%,3,Nothing,BT,EL
 Bhutan,791000,Europa League,Short,68,23,34%,34%,23,23,91%,2,26,"English 65%, Italian 22%, No commentary 9%, French 4%",,Nothing,BT,EL
-Bhutan,791000,Nations League,Extended,150,18,12%,35%,53,18,67%,10.6,15.5,"No commentary 33%, Dutch 28%, Turkish 22%, English 17%",0,Nothing,BT,UNL
-Bhutan,791000,Nations League,Short,150,42,28%,35%,53,42,71%,3.3,29.2,"English 31%, No commentary 29%, Italian 14%, Swedish 10%, German 10%, Danish 5%, Turkish 2%",,Nothing,BT,UNL
+Bhutan,791000,Nations League,Extended,150,31,21%,42%,63,31,81%,10.1,14.7,"English 61%, No commentary 19%, Dutch 13%, Turkish 6%",16,Nothing,BT,UNL
+Bhutan,791000,Nations League,Short,150,55,37%,42%,63,55,78%,3.3,27.3,"English 49%, No commentary 22%, Italian 9%, Swedish 7%, German 7%, Danish 4%, Turkish 2%",,Nothing,BT,UNL
 Bouvet Island,0,Premier League,Extended,100,53,53%,92%,92,53,100%,10.2,32,English 100%,16,Nothing,BV,PL
 Bouvet Island,0,Premier League,Short,100,90,90%,92%,92,90,100%,2.4,7,English 100%,,Nothing,BV,PL
 Bouvet Island,0,La Liga,Extended,120,1,1%,98%,118,1,0%,8.4,3.6,No commentary 100%,0,Nothing,BV,PD
@@ -1073,8 +1073,8 @@ Eritrea,3540000,Nations League,Extended,150,18,12%,35%,53,18,67%,10.6,15.5,"No c
 Eritrea,3540000,Nations League,Short,150,42,28%,35%,53,42,71%,3.3,29.2,"English 31%, No commentary 29%, Italian 14%, Swedish 10%, German 10%, Danish 5%, Turkish 2%",,Nothing,ER,UNL
 Spain,47910000,Premier League,Extended,100,53,53%,92%,92,53,100%,10.2,32,English 100%,16,Nothing,ES,PL
 Spain,47910000,Premier League,Short,100,90,90%,92%,92,90,100%,2.4,7,English 100%,,Nothing,ES,PL
-Spain,47910000,La Liga,Extended,120,1,1%,1%,1,1,0%,8.4,3.6,No commentary 100%,0,Nothing,ES,PD
-Spain,47910000,La Liga,Short,120,0,0%,1%,1,0,,,,,,"120 more games if LALIGA EA SPORTS embeds in ES: not test-played there, so counted as refusing",ES,PD
+Spain,47910000,La Liga,Extended,120,1,1%,100%,120,1,0%,8.4,3.6,No commentary 100%,0,Nothing,ES,PD
+Spain,47910000,La Liga,Short,120,120,100%,100%,120,120,100%,3.3,4.5,Spanish 100%,,Commentary not yet verified for DAZN ES (assumed from the broadcaster),ES,PD
 Spain,47910000,Serie A,Extended,110,32,29%,99%,109,32,88%,8.7,18.5,"Italian 88%, No commentary 13%",0,"15 more games if Serie A embeds in ES: not test-played there, so counted as refusing",ES,SA
 Spain,47910000,Serie A,Short,110,109,99%,99%,109,109,86%,3.1,3.2,"Spanish 61%, Italian 25%, No commentary 14%",,"1 more game if Serie A embeds in ES: not test-played there, so counted as refusing; Commentary not yet verified for DAZN ES (assumed from the broadcaster)",ES,SA
 Spain,47910000,Bundesliga,Extended,82,11,13%,51%,42,11,73%,8.6,32.5,"German 64%, No commentary 27%, English 9%",1,Nothing,ES,BL1
@@ -1283,8 +1283,8 @@ Guernsey,64000,Premier League,Extended,100,53,53%,100%,100,53,100%,10.2,32,Engli
 Guernsey,64000,Premier League,Short,100,100,100%,100%,100,100,100%,2.4,7,English 100%,,Nothing,GG,PL
 Guernsey,64000,La Liga,Extended,120,1,1%,99%,119,1,0%,8.4,3.6,No commentary 100%,0,Nothing,GG,PD
 Guernsey,64000,La Liga,Short,120,119,99%,99%,119,119,0%,3,4.5,No commentary 100%,,"1 more game if LALIGA EA SPORTS embeds in GG: not test-played there, so counted as refusing",GG,PD
-Guernsey,64000,Serie A,Extended,110,32,29%,94%,103,32,88%,8.7,18.5,"Italian 88%, No commentary 13%",0,"15 more games if Serie A embeds in GG: not test-played there, so counted as refusing",GG,SA
-Guernsey,64000,Serie A,Short,110,97,88%,94%,103,97,72%,3,6,"Italian 57%, No commentary 28%, English 15%",,"13 more games if Serie A embeds in GG: not test-played there, so counted as refusing",GG,SA
+Guernsey,64000,Serie A,Extended,110,32,29%,98%,108,32,88%,8.7,18.5,"Italian 88%, No commentary 13%",0,"15 more games if Serie A embeds in GG: not test-played there, so counted as refusing",GG,SA
+Guernsey,64000,Serie A,Short,110,108,98%,98%,108,108,75%,3.1,6,"Italian 51%, No commentary 25%, English 24%",,"2 more games if Serie A embeds in GG: not test-played there, so counted as refusing",GG,SA
 Guernsey,64000,Bundesliga,Extended,82,11,13%,40%,33,11,73%,8.6,32.5,"German 64%, No commentary 27%, English 9%",1,Nothing,GG,BL1
 Guernsey,64000,Bundesliga,Short,82,24,29%,40%,33,24,29%,4.2,29.5,"No commentary 71%, English 25%, German 4%",,"58 more games if Bundesliga embeds in GG: not test-played there, so counted as refusing",GG,BL1
 Guernsey,64000,Ligue 1,Extended,91,38,42%,78%,71,38,63%,9.7,27.3,"French 63%, No commentary 37%",0,Nothing,GG,FL1
@@ -1315,8 +1315,8 @@ Gibraltar,33000,Premier League,Extended,100,53,53%,100%,100,53,100%,10.2,32,Engl
 Gibraltar,33000,Premier League,Short,100,100,100%,100%,100,100,100%,2.4,7,English 100%,,Nothing,GI,PL
 Gibraltar,33000,La Liga,Extended,120,1,1%,99%,119,1,0%,8.4,3.6,No commentary 100%,0,Nothing,GI,PD
 Gibraltar,33000,La Liga,Short,120,119,99%,99%,119,119,0%,3,4.5,No commentary 100%,,"1 more game if LALIGA EA SPORTS embeds in GI: not test-played there, so counted as refusing",GI,PD
-Gibraltar,33000,Serie A,Extended,110,32,29%,94%,103,32,88%,8.7,18.5,"Italian 88%, No commentary 13%",0,"15 more games if Serie A embeds in GI: not test-played there, so counted as refusing",GI,SA
-Gibraltar,33000,Serie A,Short,110,97,88%,94%,103,97,72%,3,6,"Italian 57%, No commentary 28%, English 15%",,"13 more games if Serie A embeds in GI: not test-played there, so counted as refusing",GI,SA
+Gibraltar,33000,Serie A,Extended,110,32,29%,98%,108,32,88%,8.7,18.5,"Italian 88%, No commentary 13%",0,"15 more games if Serie A embeds in GI: not test-played there, so counted as refusing",GI,SA
+Gibraltar,33000,Serie A,Short,110,108,98%,98%,108,108,75%,3.1,6,"Italian 51%, No commentary 25%, English 24%",,"2 more games if Serie A embeds in GI: not test-played there, so counted as refusing",GI,SA
 Gibraltar,33000,Bundesliga,Extended,82,11,13%,40%,33,11,73%,8.6,32.5,"German 64%, No commentary 27%, English 9%",1,Nothing,GI,BL1
 Gibraltar,33000,Bundesliga,Short,82,24,29%,40%,33,24,29%,4.2,29.5,"No commentary 71%, English 25%, German 4%",,"58 more games if Bundesliga embeds in GI: not test-played there, so counted as refusing",GI,BL1
 Gibraltar,33000,Ligue 1,Extended,91,38,42%,78%,71,38,63%,9.7,27.3,"French 63%, No commentary 37%",0,Nothing,GI,FL1
@@ -1651,8 +1651,8 @@ Isle of Man,84000,Premier League,Extended,100,53,53%,100%,100,53,100%,10.2,32,En
 Isle of Man,84000,Premier League,Short,100,100,100%,100%,100,100,100%,2.4,7,English 100%,,Nothing,IM,PL
 Isle of Man,84000,La Liga,Extended,120,1,1%,99%,119,1,0%,8.4,3.6,No commentary 100%,0,Nothing,IM,PD
 Isle of Man,84000,La Liga,Short,120,119,99%,99%,119,119,0%,3,4.5,No commentary 100%,,"1 more game if LALIGA EA SPORTS embeds in IM: not test-played there, so counted as refusing",IM,PD
-Isle of Man,84000,Serie A,Extended,110,32,29%,94%,103,32,88%,8.7,18.5,"Italian 88%, No commentary 13%",0,"15 more games if Serie A embeds in IM: not test-played there, so counted as refusing",IM,SA
-Isle of Man,84000,Serie A,Short,110,97,88%,94%,103,97,72%,3,6,"Italian 57%, No commentary 28%, English 15%",,"13 more games if Serie A embeds in IM: not test-played there, so counted as refusing",IM,SA
+Isle of Man,84000,Serie A,Extended,110,32,29%,98%,108,32,88%,8.7,18.5,"Italian 88%, No commentary 13%",0,"15 more games if Serie A embeds in IM: not test-played there, so counted as refusing",IM,SA
+Isle of Man,84000,Serie A,Short,110,108,98%,98%,108,108,75%,3.1,6,"Italian 51%, No commentary 25%, English 24%",,"2 more games if Serie A embeds in IM: not test-played there, so counted as refusing",IM,SA
 Isle of Man,84000,Bundesliga,Extended,82,11,13%,40%,33,11,73%,8.6,32.5,"German 64%, No commentary 27%, English 9%",1,Nothing,IM,BL1
 Isle of Man,84000,Bundesliga,Short,82,24,29%,40%,33,24,29%,4.2,29.5,"No commentary 71%, English 25%, German 4%",,"58 more games if Bundesliga embeds in IM: not test-played there, so counted as refusing",IM,BL1
 Isle of Man,84000,Ligue 1,Extended,91,38,42%,78%,71,38,63%,9.7,27.3,"French 63%, No commentary 37%",0,Nothing,IM,FL1
@@ -1666,19 +1666,19 @@ Isle of Man,84000,Nations League,Short,150,42,28%,35%,53,42,71%,3.3,29.2,"Englis
 India,1450940000,Premier League,Extended,100,53,53%,92%,92,53,100%,10.2,32,English 100%,16,Nothing,IN,PL
 India,1450940000,Premier League,Short,100,90,90%,92%,92,90,100%,2.4,7,English 100%,,Nothing,IN,PL
 India,1450940000,La Liga,Extended,120,1,1%,98%,118,1,0%,8.4,3.6,No commentary 100%,0,Nothing,IN,PD
-India,1450940000,La Liga,Short,120,118,98%,98%,118,118,0%,3,4.5,No commentary 100%,,"2 more games if LALIGA EA SPORTS embeds in IN: not test-played there, so counted as refusing",IN,PD
-India,1450940000,Serie A,Extended,110,32,29%,97%,107,32,88%,8.7,18.5,"Italian 88%, No commentary 13%",0,"15 more games if Serie A embeds in IN: not test-played there, so counted as refusing",IN,SA
-India,1450940000,Serie A,Short,110,107,97%,97%,107,107,71%,2.8,6,"Italian 61%, No commentary 29%, English 10%",,"3 more games if Serie A embeds in IN: not test-played there, so counted as refusing",IN,SA
+India,1450940000,La Liga,Short,120,118,98%,98%,118,118,0%,3,4.5,No commentary 100%,,Nothing,IN,PD
+India,1450940000,Serie A,Extended,110,32,29%,97%,107,32,88%,8.7,18.5,"Italian 88%, No commentary 13%",0,Nothing,IN,SA
+India,1450940000,Serie A,Short,110,107,97%,97%,107,107,71%,2.8,6,"Italian 61%, No commentary 29%, English 10%",,Nothing,IN,SA
 India,1450940000,Bundesliga,Extended,82,11,13%,34%,28,11,73%,8.6,32.5,"German 64%, No commentary 27%, English 9%",1,Nothing,IN,BL1
-India,1450940000,Bundesliga,Short,82,19,23%,34%,28,19,37%,4.8,32.5,"No commentary 63%, English 32%, German 5%",,"63 more games if Bundesliga embeds in IN: not test-played there, so counted as refusing",IN,BL1
-India,1450940000,Ligue 1,Extended,91,38,42%,73%,66,38,63%,9.7,27.3,"French 63%, No commentary 37%",0,Nothing,IN,FL1
-India,1450940000,Ligue 1,Short,91,38,42%,73%,66,38,39%,4.6,27.3,"No commentary 61%, French 39%",,"53 more games if Ligue 1 McDonald’s embeds in IN: not test-played there, so counted as refusing",IN,FL1
-India,1450940000,Champions League,Extended,72,1,1%,71%,51,1,100%,7.2,29.3,Portuguese 100%,0,Nothing,IN,CL
-India,1450940000,Champions League,Short,72,50,69%,71%,51,50,62%,2.4,22.7,"English 46%, No commentary 38%, Dutch 10%, Portuguese 6%",,Nothing,IN,CL
-India,1450940000,Europa League,Extended,68,0,0%,34%,23,0,,,,,0,Nothing,IN,EL
+India,1450940000,Bundesliga,Short,82,19,23%,34%,28,19,37%,4.8,32.5,"No commentary 63%, English 32%, German 5%",,Nothing,IN,BL1
+India,1450940000,Ligue 1,Extended,91,44,48%,80%,73,44,70%,10.2,18,"French 52%, No commentary 30%, English 18%",5,Nothing,IN,FL1
+India,1450940000,Ligue 1,Short,91,51,56%,80%,73,51,63%,4.4,27.3,"English 39%, No commentary 37%, French 24%",,Nothing,IN,FL1
+India,1450940000,Champions League,Extended,72,24,33%,78%,56,24,100%,9.3,10,"English 96%, Portuguese 4%",23,Nothing,IN,CL
+India,1450940000,Champions League,Short,72,55,76%,78%,56,55,65%,2.5,22,"English 51%, No commentary 35%, Dutch 9%, Portuguese 5%",,Nothing,IN,CL
+India,1450940000,Europa League,Extended,68,3,4%,34%,23,3,100%,8.9,10.4,English 100%,3,Nothing,IN,EL
 India,1450940000,Europa League,Short,68,23,34%,34%,23,23,91%,2,26,"English 65%, Italian 22%, No commentary 9%, French 4%",,Nothing,IN,EL
-India,1450940000,Nations League,Extended,150,18,12%,35%,53,18,67%,10.6,15.5,"No commentary 33%, Dutch 28%, Turkish 22%, English 17%",0,Nothing,IN,UNL
-India,1450940000,Nations League,Short,150,42,28%,35%,53,42,71%,3.3,29.2,"English 31%, No commentary 29%, Italian 14%, Swedish 10%, German 10%, Danish 5%, Turkish 2%",,Nothing,IN,UNL
+India,1450940000,Nations League,Extended,150,31,21%,42%,63,31,81%,10.1,14.7,"English 61%, No commentary 19%, Dutch 13%, Turkish 6%",16,Nothing,IN,UNL
+India,1450940000,Nations League,Short,150,55,37%,42%,63,55,78%,3.3,27.3,"English 49%, No commentary 22%, Italian 9%, Swedish 7%, German 7%, Danish 4%, Turkish 2%",,Nothing,IN,UNL
 British Indian Ocean Territory,0,Premier League,Extended,100,53,53%,92%,92,53,100%,10.2,32,English 100%,16,Nothing,IO,PL
 British Indian Ocean Territory,0,Premier League,Short,100,90,90%,92%,92,90,100%,2.4,7,English 100%,,Nothing,IO,PL
 British Indian Ocean Territory,0,La Liga,Extended,120,1,1%,98%,118,1,0%,8.4,3.6,No commentary 100%,0,Nothing,IO,PD
@@ -1747,8 +1747,8 @@ Italy,59340000,Premier League,Extended,100,53,53%,97%,97,53,100%,10.2,32,English
 Italy,59340000,Premier League,Short,100,97,97%,97%,97,97,100%,3.2,2.7,"Italian 90%, English 10%",,Commentary not yet verified for Sky Sport (assumed from the broadcaster),IT,PL
 Italy,59340000,La Liga,Extended,120,6,5%,100%,120,6,83%,7.6,3.1,"Italian 83%, No commentary 17%",0,"Chapters of 5 cuts not read yet (DAZN Italia), so with chapters may rise by up to 5; Commentary not yet verified for DAZN Italia (assumed from the broadcaster)",IT,PD
 Italy,59340000,La Liga,Short,120,119,99%,100%,120,119,18%,3.3,4.4,"No commentary 82%, Italian 18%",,"1 game fall back to an extended cut whose chapters aren't read yet: key moments may be possible; 1 more game if LALIGA EA SPORTS embeds in IT: not test-played there, so counted as refusing; Commentary not yet verified for DAZN Italia (assumed from the broadcaster)",IT,PD
-Italy,59340000,Serie A,Extended,110,32,29%,30%,33,32,88%,8.7,18.5,"Italian 88%, No commentary 13%",0,"15 more games if Serie A embeds in IT: not test-played there, so counted as refusing",IT,SA
-Italy,59340000,Serie A,Short,110,1,1%,30%,33,1,100%,3.1,5,Italian 100%,,"109 more games if Serie A embeds in IT: not test-played there, so counted as refusing; Commentary not yet verified for Sky Sport (assumed from the broadcaster)",IT,SA
+Italy,59340000,Serie A,Extended,110,32,29%,100%,110,32,88%,8.7,18.5,"Italian 88%, No commentary 13%",0,"15 more games if Serie A embeds in IT: not test-played there, so counted as refusing",IT,SA
+Italy,59340000,Serie A,Short,110,110,100%,100%,110,110,100%,3.7,5,Italian 100%,,"Commentary not yet verified for DAZN Italia, Sky Sport (assumed from the broadcaster)",IT,SA
 Italy,59340000,Bundesliga,Extended,82,11,13%,37%,30,11,73%,8.6,32.5,"German 64%, No commentary 27%, English 9%",1,Nothing,IT,BL1
 Italy,59340000,Bundesliga,Short,82,21,26%,37%,30,21,71%,4,29.5,"Italian 38%, No commentary 29%, English 29%, German 5%",,"61 more games if Bundesliga embeds in IT: not test-played there, so counted as refusing; Commentary not yet verified for Sky Sport (assumed from the broadcaster)",IT,BL1
 Italy,59340000,Ligue 1,Extended,91,38,42%,73%,66,38,63%,9.7,27.3,"French 63%, No commentary 37%",0,Nothing,IT,FL1
@@ -1763,8 +1763,8 @@ Jersey,103000,Premier League,Extended,100,53,53%,100%,100,53,100%,10.2,32,Englis
 Jersey,103000,Premier League,Short,100,100,100%,100%,100,100,100%,2.4,7,English 100%,,Nothing,JE,PL
 Jersey,103000,La Liga,Extended,120,1,1%,99%,119,1,0%,8.4,3.6,No commentary 100%,0,Nothing,JE,PD
 Jersey,103000,La Liga,Short,120,119,99%,99%,119,119,0%,3,4.5,No commentary 100%,,"1 more game if LALIGA EA SPORTS embeds in JE: not test-played there, so counted as refusing",JE,PD
-Jersey,103000,Serie A,Extended,110,32,29%,94%,103,32,88%,8.7,18.5,"Italian 88%, No commentary 13%",0,"15 more games if Serie A embeds in JE: not test-played there, so counted as refusing",JE,SA
-Jersey,103000,Serie A,Short,110,97,88%,94%,103,97,72%,3,6,"Italian 57%, No commentary 28%, English 15%",,"13 more games if Serie A embeds in JE: not test-played there, so counted as refusing",JE,SA
+Jersey,103000,Serie A,Extended,110,32,29%,98%,108,32,88%,8.7,18.5,"Italian 88%, No commentary 13%",0,"15 more games if Serie A embeds in JE: not test-played there, so counted as refusing",JE,SA
+Jersey,103000,Serie A,Short,110,108,98%,98%,108,108,75%,3.1,6,"Italian 51%, No commentary 25%, English 24%",,"2 more games if Serie A embeds in JE: not test-played there, so counted as refusing",JE,SA
 Jersey,103000,Bundesliga,Extended,82,11,13%,40%,33,11,73%,8.6,32.5,"German 64%, No commentary 27%, English 9%",1,Nothing,JE,BL1
 Jersey,103000,Bundesliga,Short,82,24,29%,40%,33,24,29%,4.2,29.5,"No commentary 71%, English 25%, German 4%",,"58 more games if Bundesliga embeds in JE: not test-played there, so counted as refusing",JE,BL1
 Jersey,103000,Ligue 1,Extended,91,38,42%,78%,71,38,63%,9.7,27.3,"French 63%, No commentary 37%",0,Nothing,JE,FL1
@@ -2073,12 +2073,12 @@ Sri Lanka,23100000,Bundesliga,Extended,82,11,13%,34%,28,11,73%,8.6,32.5,"German 
 Sri Lanka,23100000,Bundesliga,Short,82,19,23%,34%,28,19,37%,4.8,32.5,"No commentary 63%, English 32%, German 5%",,"63 more games if Bundesliga embeds in LK: not test-played there, so counted as refusing",LK,BL1
 Sri Lanka,23100000,Ligue 1,Extended,91,38,42%,73%,66,38,63%,9.7,27.3,"French 63%, No commentary 37%",0,Nothing,LK,FL1
 Sri Lanka,23100000,Ligue 1,Short,91,38,42%,73%,66,38,39%,4.6,27.3,"No commentary 61%, French 39%",,"53 more games if Ligue 1 McDonald’s embeds in LK: not test-played there, so counted as refusing",LK,FL1
-Sri Lanka,23100000,Champions League,Extended,72,1,1%,71%,51,1,100%,7.2,29.3,Portuguese 100%,0,Nothing,LK,CL
-Sri Lanka,23100000,Champions League,Short,72,50,69%,71%,51,50,62%,2.4,22.7,"English 46%, No commentary 38%, Dutch 10%, Portuguese 6%",,Nothing,LK,CL
-Sri Lanka,23100000,Europa League,Extended,68,0,0%,34%,23,0,,,,,0,Nothing,LK,EL
+Sri Lanka,23100000,Champions League,Extended,72,15,21%,75%,54,15,100%,9.2,10.2,"English 93%, Portuguese 7%",14,Nothing,LK,CL
+Sri Lanka,23100000,Champions League,Short,72,53,74%,75%,54,53,64%,2.5,22.1,"English 49%, No commentary 36%, Dutch 9%, Portuguese 6%",,Nothing,LK,CL
+Sri Lanka,23100000,Europa League,Extended,68,3,4%,34%,23,3,100%,8.9,10.4,English 100%,3,Nothing,LK,EL
 Sri Lanka,23100000,Europa League,Short,68,23,34%,34%,23,23,91%,2,26,"English 65%, Italian 22%, No commentary 9%, French 4%",,Nothing,LK,EL
-Sri Lanka,23100000,Nations League,Extended,150,18,12%,35%,53,18,67%,10.6,15.5,"No commentary 33%, Dutch 28%, Turkish 22%, English 17%",0,Nothing,LK,UNL
-Sri Lanka,23100000,Nations League,Short,150,42,28%,35%,53,42,71%,3.3,29.2,"English 31%, No commentary 29%, Italian 14%, Swedish 10%, German 10%, Danish 5%, Turkish 2%",,Nothing,LK,UNL
+Sri Lanka,23100000,Nations League,Extended,150,31,21%,42%,63,31,81%,10.1,14.7,"English 61%, No commentary 19%, Dutch 13%, Turkish 6%",16,Nothing,LK,UNL
+Sri Lanka,23100000,Nations League,Short,150,55,37%,42%,63,55,78%,3.3,27.3,"English 49%, No commentary 22%, Italian 9%, Swedish 7%, German 7%, Danish 4%, Turkish 2%",,Nothing,LK,UNL
 Liberia,5610000,Premier League,Extended,100,53,53%,92%,92,53,100%,10.2,32,English 100%,16,Nothing,LR,PL
 Liberia,5610000,Premier League,Short,100,90,90%,92%,92,90,100%,2.4,7,English 100%,,Nothing,LR,PL
 Liberia,5610000,La Liga,Extended,120,1,1%,98%,118,1,0%,8.4,3.6,No commentary 100%,0,Nothing,LR,PD
@@ -2473,12 +2473,12 @@ Maldives,527000,Bundesliga,Extended,82,11,13%,34%,28,11,73%,8.6,32.5,"German 64%
 Maldives,527000,Bundesliga,Short,82,19,23%,34%,28,19,37%,4.8,32.5,"No commentary 63%, English 32%, German 5%",,"63 more games if Bundesliga embeds in MV: not test-played there, so counted as refusing",MV,BL1
 Maldives,527000,Ligue 1,Extended,91,38,42%,73%,66,38,63%,9.7,27.3,"French 63%, No commentary 37%",0,Nothing,MV,FL1
 Maldives,527000,Ligue 1,Short,91,38,42%,73%,66,38,39%,4.6,27.3,"No commentary 61%, French 39%",,"53 more games if Ligue 1 McDonald’s embeds in MV: not test-played there, so counted as refusing",MV,FL1
-Maldives,527000,Champions League,Extended,72,1,1%,71%,51,1,100%,7.2,29.3,Portuguese 100%,0,Nothing,MV,CL
-Maldives,527000,Champions League,Short,72,50,69%,71%,51,50,62%,2.4,22.7,"English 46%, No commentary 38%, Dutch 10%, Portuguese 6%",,Nothing,MV,CL
-Maldives,527000,Europa League,Extended,68,0,0%,34%,23,0,,,,,0,Nothing,MV,EL
+Maldives,527000,Champions League,Extended,72,15,21%,75%,54,15,100%,9.2,10.2,"English 93%, Portuguese 7%",14,Nothing,MV,CL
+Maldives,527000,Champions League,Short,72,53,74%,75%,54,53,64%,2.5,22.1,"English 49%, No commentary 36%, Dutch 9%, Portuguese 6%",,Nothing,MV,CL
+Maldives,527000,Europa League,Extended,68,3,4%,34%,23,3,100%,8.9,10.4,English 100%,3,Nothing,MV,EL
 Maldives,527000,Europa League,Short,68,23,34%,34%,23,23,91%,2,26,"English 65%, Italian 22%, No commentary 9%, French 4%",,Nothing,MV,EL
-Maldives,527000,Nations League,Extended,150,18,12%,35%,53,18,67%,10.6,15.5,"No commentary 33%, Dutch 28%, Turkish 22%, English 17%",0,Nothing,MV,UNL
-Maldives,527000,Nations League,Short,150,42,28%,35%,53,42,71%,3.3,29.2,"English 31%, No commentary 29%, Italian 14%, Swedish 10%, German 10%, Danish 5%, Turkish 2%",,Nothing,MV,UNL
+Maldives,527000,Nations League,Extended,150,31,21%,42%,63,31,81%,10.1,14.7,"English 61%, No commentary 19%, Dutch 13%, Turkish 6%",16,Nothing,MV,UNL
+Maldives,527000,Nations League,Short,150,55,37%,42%,63,55,78%,3.3,27.3,"English 49%, No commentary 22%, Italian 9%, Swedish 7%, German 7%, Danish 4%, Turkish 2%",,Nothing,MV,UNL
 Malawi,21660000,Premier League,Extended,100,53,53%,92%,92,53,100%,10.2,32,English 100%,16,Nothing,MW,PL
 Malawi,21660000,Premier League,Short,100,90,90%,92%,92,90,100%,2.4,7,English 100%,,Nothing,MW,PL
 Malawi,21660000,La Liga,Extended,120,1,1%,98%,118,1,0%,8.4,3.6,No commentary 100%,0,Nothing,MW,PD
@@ -2681,12 +2681,12 @@ Nepal,29650000,Bundesliga,Extended,82,11,13%,34%,28,11,73%,8.6,32.5,"German 64%,
 Nepal,29650000,Bundesliga,Short,82,19,23%,34%,28,19,37%,4.8,32.5,"No commentary 63%, English 32%, German 5%",,"63 more games if Bundesliga embeds in NP: not test-played there, so counted as refusing",NP,BL1
 Nepal,29650000,Ligue 1,Extended,91,38,42%,73%,66,38,63%,9.7,27.3,"French 63%, No commentary 37%",0,Nothing,NP,FL1
 Nepal,29650000,Ligue 1,Short,91,38,42%,73%,66,38,39%,4.6,27.3,"No commentary 61%, French 39%",,"53 more games if Ligue 1 McDonald’s embeds in NP: not test-played there, so counted as refusing",NP,FL1
-Nepal,29650000,Champions League,Extended,72,1,1%,71%,51,1,100%,7.2,29.3,Portuguese 100%,0,Nothing,NP,CL
-Nepal,29650000,Champions League,Short,72,50,69%,71%,51,50,62%,2.4,22.7,"English 46%, No commentary 38%, Dutch 10%, Portuguese 6%",,Nothing,NP,CL
-Nepal,29650000,Europa League,Extended,68,0,0%,34%,23,0,,,,,0,Nothing,NP,EL
+Nepal,29650000,Champions League,Extended,72,15,21%,75%,54,15,100%,9.2,10.2,"English 93%, Portuguese 7%",14,Nothing,NP,CL
+Nepal,29650000,Champions League,Short,72,53,74%,75%,54,53,64%,2.5,22.1,"English 49%, No commentary 36%, Dutch 9%, Portuguese 6%",,Nothing,NP,CL
+Nepal,29650000,Europa League,Extended,68,3,4%,34%,23,3,100%,8.9,10.4,English 100%,3,Nothing,NP,EL
 Nepal,29650000,Europa League,Short,68,23,34%,34%,23,23,91%,2,26,"English 65%, Italian 22%, No commentary 9%, French 4%",,Nothing,NP,EL
-Nepal,29650000,Nations League,Extended,150,18,12%,35%,53,18,67%,10.6,15.5,"No commentary 33%, Dutch 28%, Turkish 22%, English 17%",0,Nothing,NP,UNL
-Nepal,29650000,Nations League,Short,150,42,28%,35%,53,42,71%,3.3,29.2,"English 31%, No commentary 29%, Italian 14%, Swedish 10%, German 10%, Danish 5%, Turkish 2%",,Nothing,NP,UNL
+Nepal,29650000,Nations League,Extended,150,31,21%,42%,63,31,81%,10.1,14.7,"English 61%, No commentary 19%, Dutch 13%, Turkish 6%",16,Nothing,NP,UNL
+Nepal,29650000,Nations League,Short,150,55,37%,42%,63,55,78%,3.3,27.3,"English 49%, No commentary 22%, Italian 9%, Swedish 7%, German 7%, Danish 4%, Turkish 2%",,Nothing,NP,UNL
 Nauru,12000,Premier League,Extended,100,53,53%,92%,92,53,100%,10.2,32,English 100%,16,Nothing,NR,PL
 Nauru,12000,Premier League,Short,100,90,90%,92%,92,90,100%,2.4,7,English 100%,,Nothing,NR,PL
 Nauru,12000,La Liga,Extended,120,1,1%,98%,118,1,0%,8.4,3.6,No commentary 100%,0,Nothing,NR,PD
