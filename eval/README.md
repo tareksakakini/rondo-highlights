@@ -36,7 +36,8 @@ npm run eval:embed -- --country=US            # selected videos to test-play on 
 
 Two views, both keyed by country, league and cut:
 
-- [Highlight Selection Scorecard](https://claude.ai/artifact/DUENbDSahGvh8Fmwatf1hp): per row, games
+- [Highlight Selection Scorecard](https://claude.ai/artifact/DeAVe1GMaeZsoE3pqWTUhS) (a spreadsheet, one row per
+  country, league and cut, for all 249 countries): per row, games
   tested, games with a correct highlight, and those highlights' average length, median time online
   after kickoff, commentary languages and chapters (auto-condense). Rows without listed sources
   keep their keys with empty values.
@@ -44,8 +45,9 @@ Two views, both keyed by country, league and cut:
   per row, sources in rank order with their title formats.
 
 After a change to `scripts/sources.mjs`, run `npm run eval:export`, upload
-`eval/dashboard/selection.json` to the scorecard as an asset, point its `selection` dataset at the
-new `/_blob/<id>` with a fresh `updated` date, and update the rows in the rules doc.
+`eval/dashboard/selection.csv` to the scorecard spreadsheet as an asset and import it as a new sheet
+(then delete the old one), and update the rules doc. A league's own channel, or any channel that
+refused embeds somewhere, counts as refusing in a country until it is test-played there.
 `eval/dashboard/page.html` is a copy of the scorecard's page. The scorecard's "Not yet checked" column (and "Not read yet" in the test results doc) shows
 checks that haven't run yet, such as chapter reads YouTube rate-limited; rerun `eval:chapters` later to clear them.
 

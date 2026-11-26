@@ -35,15 +35,18 @@ import { selectRegistry } from './lib/select.mjs';
 import { labelIndex } from './lib/labels.mjs';
 import { embedChecks, refusalProne, embedStatus } from './lib/embeds.mjs';
 import { isExcludedMatch } from '../scripts/lib/excluded.mjs';
+import { countryName } from '../scripts/lib/countries.mjs';
 
 const args = Object.fromEntries(process.argv.slice(2).map((a) => { const i = a.indexOf('='); return i < 0 ? [a.replace(/^--/, ''), true] : [a.slice(2, i), a.slice(i + 1)]; }));
 const COUNTRIES = String(args.countries ?? SERVED.join(',')).split(',').map((s) => s.trim().toUpperCase());
 const LANG = { en: 'English', es: 'Spanish', de: 'German', fr: 'French', it: 'Italian', pt: 'Portuguese', nl: 'Dutch', sv: 'Swedish', da: 'Danish', tr: 'Turkish', ro: 'Romanian', hr: 'Croatian', sk: 'Slovak', sl: 'Slovenian' };
-const COUNTRY = { US: 'United States', DE: 'Germany', GB: 'United Kingdom', CA: 'Canada', FR: 'France', ES: 'Spain', IT: 'Italy', MX: 'Mexico' };
+
 
 const corpus = loadCorpus();
 const labels = labelIndex();
 const selection = selectRegistry(corpus.fixtures, corpus.uploads, { channelTitles: corpus.channels });
+// The same selection if channels that can refuse embeds played everywhere they aren't tested: what a row would gain.
+const ifUntestedPlay = selectRegistry(corpus.fixtures, corpus.uploads, { channelTitles: corpus.channels, assumeRefusals: false });
 const starts = Object.values(corpus.channels).map((c) => Date.parse(c.since)).filter(Number.isFinite);
 const reads = Object.values(corpus.channels).map((c) => Date.parse(c.readAt)).filter(Number.isFinite);
 const from = Math.max(...starts);
@@ -62,7 +65,7 @@ for (const cc of COUNTRIES) {
   for (const comp of evalComps()) {
     for (const cut of ['extended', 'short']) {
       const row = {
-        country: COUNTRY[cc] ?? cc, country_code: cc, league: comp.short, league_code: comp.code, cut: cut === 'extended' ? 'Extended' : 'Short',
+        country: countryName(cc), country_code: cc, league: comp.short, league_code: comp.code, cut: cut === 'extended' ? 'Extended' : 'Short',
         games_tested: null, games_correct: null, embeddable: null, commentary_pct: null, avg_minutes: null, median_hours_online: null, languages: null, with_chapters: null, not_checked: null,
       };
       rows.push(row);
@@ -72,11 +75,18 @@ for (const cc of COUNTRIES) {
         .filter((f) => f.status === 'FINISHED' && !isExcludedMatch(f))
         .filter((f) => { const k = Date.parse(f.utcDate); return k >= from && k <= to; });
       const correct = [];
+      const couldGain = new Map(); // untested refusal-prone channel -> games it would add
       let open = 0; // extended: correct cuts with chapters unread; short: games on an extended fallback whose chapters are unread
       for (const f of fixtures) {
         // Short: a real short cut, or the key moments of an extended cut (auto-condense).
         const pick = selection.pick(comp.code, f.id, cc, cut, cut === 'short' ? corpus.condensed : null);
         if (cut === 'short' && pick && pick.h.kind === 'extended' && !pick.condensed && unread(pick.h.videoId)) open++;
+        const isGood = (p) => p && (p.h.kind === cut || p.condensed) && labels.verdict(p.h.videoId, `${comp.code}:${f.id}`)?.ok;
+        if (!isGood(pick)) {
+          const alt = ifUntestedPlay.pick(comp.code, f.id, cc, cut, cut === 'short' ? corpus.condensed : null);
+          const x = alt && handleOf.get(alt.h.videoId);
+          if (isGood(alt) && status(cc, x) === 'untested') couldGain.set(x, (couldGain.get(x) ?? 0) + 1);
+        }
         if (!pick || (pick.h.kind !== cut && !pick.condensed)) continue;
         if (!labels.verdict(pick.h.videoId, `${comp.code}:${f.id}`)?.ok) continue;
         correct.push({ h: pick.h, f, sec: pick.condensed ? corpus.condensed[pick.h.videoId].s : pick.h.durationSec });
@@ -107,6 +117,7 @@ for (const cc of COUNTRIES) {
           const name = (x) => corpus.channels[x]?.title ?? x;
           const few = (xs) => xs.slice(0, 6).map(name).join(', ') + (xs.length > 6 ? `, and ${xs.length - 6} more` : '');
           if (refused.length) parts.push(`Embedding refused on the site in ${cc} for ${few(refused)}`);
+          for (const [x, n] of couldGain) parts.push(`${n} more game${n > 1 ? 's' : ''} if ${name(x)} embeds in ${cc}: not test-played there, so counted as refusing`);
           if (untested.length) parts.push(`Embedding not test-played in ${cc} for ${few(untested)} (a league channel, or one that refused elsewhere)`);
           // Commentary taken from the broadcaster but not yet heard on one of its videos.
           const unheard = [...new Set(correct.filter(({ h }) => h.src?.checked === false).map(({ h }) => handleOf.get(h.videoId)))];
@@ -129,5 +140,12 @@ const meta = [
 const out = path.join(EVAL_DIR, 'dashboard', 'selection.json');
 fs.mkdirSync(path.dirname(out), { recursive: true });
 fs.writeFileSync(out, JSON.stringify({ rows, meta }, null, 1) + '\n');
+// The same rows as a CSV for the scorecard spreadsheet (one row per country, league and cut).
+const COLS = [['Country', 'country'], ['League', 'league'], ['Cut', 'cut'], ['Games tested', 'games_tested'], ['Games correct', 'games_correct'],
+  ['Correct %', (r) => (r.games_tested ? `${Math.round((100 * r.games_correct) / r.games_tested)}%` : '')], ['Embeddable', 'embeddable'],
+  ['Commentary %', (r) => (r.commentary_pct == null ? '' : `${r.commentary_pct}%`)], ['Avg minutes', 'avg_minutes'], ['Median hours online', 'median_hours_online'],
+  ['Languages', 'languages'], ['With chapters', 'with_chapters'], ['Not checked', 'not_checked'], ['Country code', 'country_code'], ['League code', 'league_code']];
+const cell = (v) => { const t = v == null ? '' : String(v); return /[",\n]/.test(t) ? `"${t.replace(/"/g, '""')}"` : t; };
+fs.writeFileSync(out.replace(/\.json$/, '.csv'), [COLS.map(([h]) => h), ...rows.map((r) => COLS.map(([, k]) => (typeof k === 'function' ? k(r) : r[k])))].map((r) => r.map(cell).join(',')).join('\n') + '\n');
 for (const r of rows.filter((x) => x.games_tested != null)) console.log(`${r.country} · ${r.league} · ${r.cut}: ${r.games_correct}/${r.games_tested} correct, ${r.avg_minutes} min, ${r.median_hours_online} h after kickoff, ${r.languages}${r.with_chapters != null ? `, ${r.with_chapters} with chapters` : ''}`);
 console.log(`${rows.length} rows (${rows.filter((x) => x.games_tested != null).length} measured) → ${path.relative(process.cwd(), out)}`);

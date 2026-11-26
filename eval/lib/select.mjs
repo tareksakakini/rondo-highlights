@@ -13,6 +13,7 @@ import { SOURCES, COUNTRIES, slotsFor } from '../../scripts/sources.mjs';
 import { titleCandidate, withEmbedBlocks, matchVideosToFixtures, isFirstTeam, detectComps, normalize, EXTENDED_MIN_SEC } from '../../scripts/lib/match.mjs';
 import { isExcludedMatch } from '../../scripts/lib/excluded.mjs';
 import { pickCut, availableIn } from './picks.mjs';
+import { embedChecks, refusalProne } from './embeds.mjs';
 
 const byHandle = (uploads) => {
   const m = new Map();
@@ -96,6 +97,12 @@ export function matchSource(code, s, fixtures, uploads, channelTitles = {}) {
  */
 export function selectRegistry(fixturesByComp, uploads, opts = {}) {
   const current = matchCurrent(fixturesByComp, uploads, opts);
+  // A channel that can refuse embeds (a league's own, or one refused somewhere) counts as refusing in a
+  // country until it was test-played there (eval/embed-checks.jsonl). Off with { assumeRefusals: false }.
+  const checks = embedChecks();
+  const prone = refusalProne(checks);
+  const handleOf = new Map(uploads.map((u) => [u.videoId, u.handle]));
+  const untestedHere = (h, cc) => { const x = handleOf.get(h.videoId); return opts.assumeRefusals !== false && prone.has(x) && !checks.get(`${cc} ${x}`)?.plays; };
   const uploadsBy = byHandle(uploads);
   const reg = new Map(); // code -> country -> fixtureId -> highlights
   for (const [code, countries] of Object.entries(SOURCES)) {
@@ -148,7 +155,7 @@ export function selectRegistry(fixturesByComp, uploads, opts = {}) {
   const pick = (code, id, cc, want, condensed) => {
     const slots = reg.get(code)?.has(cc) ? slotsFor(code, cc) : null;
     if (!slots) return pickCut(current.get(code)?.get(id) ?? [], want, condensed, cc);
-    const pool = poolFor(code, id, cc).filter((h) => availableIn(h, cc));
+    const pool = poolFor(code, id, cc).filter((h) => availableIn(h, cc) && !untestedHere(h, cc));
     const ext = pool.filter((h) => h.kind === 'extended');
     const shorts = pool.filter((h) => h.kind === 'short');
     if (want === 'extended') { const h = ext[0] ?? pool[0]; return h ? { h, condensed: false } : null; }

@@ -23,6 +23,8 @@
 // Formats are tested on the title without trailing emoji ("| Premier League Highlights ▶️🔵").
 // A country without an entry keeps today's matcher until it is surveyed.
 
+import { ALL_COUNTRIES, langPrefFor } from './lib/countries.mjs';
+
 const club = (handle, team, short, extended, extra = {}) => [
   { handle, team, cut: 'short', format: short, lang: 'en', commentary: true, ...extra },
   { handle, team, cut: 'extended', format: extended, lang: 'en', commentary: true, ...extra },
@@ -464,11 +466,9 @@ export const sourceCountries = (code) => Object.keys(SOURCES[code] ?? {});
  * for that competition (see slotsFor); which of them play there is then down to each video's
  * country restrictions and the embed checks.
  */
-export const COUNTRIES = ['US', 'GB', 'CA', 'MX', 'DE', 'FR', 'ES', 'IT'];
-export const LANG_PREF = {
-  US: ['en', 'es'], GB: ['en'], CA: ['en', 'fr'], MX: ['es', 'en'],
-  DE: ['de', 'en'], FR: ['fr', 'en'], ES: ['es', 'en'], IT: ['it', 'en'],
-};
+// Every country (2026-11-26); the first eight were measured one by one before that.
+export const COUNTRIES = ALL_COUNTRIES;
+export const LANG_PREF = Object.fromEntries(ALL_COUNTRIES.map((cc) => [cc, langPrefFor(cc)]));
 
 /** Commentary tier of a source for a country: preferred languages in order, then any other commentary, then none. */
 export const commentaryTier = (s, cc) => {
