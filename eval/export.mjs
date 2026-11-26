@@ -23,6 +23,8 @@
 //   median_hours_online  how long after kickoff they were published (median)
 //   languages            commentary languages of those cuts, as shares
 //   with_chapters        extended rows: how many have chapters, so the site can auto-condense them
+//   caveats              how far to trust the row: picks from sources matched on weaker evidence (a source's
+//                        `caveat`), and channels whose embedding is presumed rather than test-played
 //   not_checked          what is still open for the row: cuts whose chapters haven't been read yet
 //                        (YouTube rate-limits the reads; npm run eval:chapters picks them up), and
 //                        channels whose videos haven't been test-played on the site from that country
@@ -71,7 +73,7 @@ for (const cc of COUNTRIES) {
     for (const cut of ['extended', 'short']) {
       const row = {
         country: countryName(cc), population: population(cc), country_code: cc, league: comp.short, league_code: comp.code, cut: cut === 'extended' ? 'Extended' : 'Short',
-        games_tested: null, games_correct: null, embeddable: null, commentary_pct: null, avg_minutes: null, median_hours_online: null, languages: null, with_chapters: null, not_checked: null,
+        games_tested: null, games_correct: null, embeddable: null, commentary_pct: null, avg_minutes: null, median_hours_online: null, languages: null, with_chapters: null, not_checked: null, caveats: null,
       };
       rows.push(row);
       pair.push(row);
@@ -109,6 +111,15 @@ for (const cc of COUNTRIES) {
         median_hours_online: correct.length ? round1(median(correct.map(({ h, f }) => (Date.parse(h.publishedAt) - Date.parse(f.utcDate)) / 3.6e6))) : null,
         languages: correct.length ? [...langs].sort((a, b) => b[1] - a[1]).map(([l, n]) => `${l} ${Math.round((100 * n) / correct.length)}%`).join(', ') : null,
         with_chapters: cut === 'extended' ? correct.filter(({ h }) => corpus.condensed[h.videoId]).length : null,
+        // How far to trust the row: sources whose cuts are matched or judged on weaker evidence.
+        caveats: (() => {
+          const by = new Map();
+          for (const { h } of correct) if (h.src?.caveat) by.set(h.src.caveat, (by.get(h.src.caveat) ?? 0) + 1);
+          const parts = [...by].map(([t, n]) => `${n} of ${correct.length} correct games: ${t}`);
+          const presumed = new Set(correct.map(({ h }) => handleOf.get(h.videoId)).filter((x) => status(cc, x) === 'presumed'));
+          if (presumed.size) parts.push(`Embedding presumed, not test-played, for ${presumed.size} channel${presumed.size > 1 ? 's' : ''}`);
+          return parts.length ? parts.join('; ') : null;
+        })(),
         not_checked: (() => {
           const parts = [];
           if (cut === 'extended') open = correct.filter(({ h }) => unread(h.videoId)).length;
@@ -154,7 +165,7 @@ const COLS = [['Country', 'country'], ['Population', 'population'], ['League', '
   ['Correct %', (r) => (r.games_tested ? `${Math.round((100 * r.games_correct) / r.games_tested)}%` : '')],
   ['Any cut %', (r) => (r.any_cut_pct == null ? '' : `${r.any_cut_pct}%`)], ['Games with any cut', 'games_any_cut'], ['Embeddable', 'embeddable'],
   ['Commentary %', (r) => (r.commentary_pct == null ? '' : `${r.commentary_pct}%`)], ['Avg minutes', 'avg_minutes'], ['Median hours online', 'median_hours_online'],
-  ['Languages', 'languages'], ['With chapters', 'with_chapters'], ['Not checked', 'not_checked'], ['Country code', 'country_code'], ['League code', 'league_code']];
+  ['Languages', 'languages'], ['With chapters', 'with_chapters'], ['Not checked', 'not_checked'], ['Caveats', 'caveats'], ['Country code', 'country_code'], ['League code', 'league_code']];
 const cell = (v) => { const t = v == null ? '' : String(v); return /[",\n]/.test(t) ? `"${t.replace(/"/g, '""')}"` : t; };
 fs.writeFileSync(out.replace(/\.json$/, '.csv'), [COLS.map(([h]) => h), ...rows.map((r) => COLS.map(([, k]) => (typeof k === 'function' ? k(r) : r[k])))].map((r) => r.map(cell).join(',')).join('\n') + '\n');
 for (const r of rows.filter((x) => x.games_tested != null)) console.log(`${r.country} · ${r.league} · ${r.cut}: ${r.games_correct}/${r.games_tested} correct, ${r.avg_minutes} min, ${r.median_hours_online} h after kickoff, ${r.languages}${r.with_chapters != null ? `, ${r.with_chapters} with chapters` : ''}`);

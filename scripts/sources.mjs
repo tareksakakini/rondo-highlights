@@ -335,6 +335,12 @@ const DAZN_EN = (format, extra = {}) => ({ handle: '@DAZNFootball', cut: 'short'
 // India (2026-11-26): Sony holds the UEFA rights and posts each cut on two channels, SonyLIV and Sony Sports
 // Network ("Real Madrid vs Inter | Key Moments | UEFA Champions League 2026", ~9-10 min, India and its
 // neighbours only, English commentary). Star Sports (JioStar) holds Ligue 1 and the Premier League there.
+const FANCODE = {
+  handle: '@fancode', cut: 'extended', minSec: 360,
+  format: /^(?!.*\b(Copa|Supercopa|Cup|Friendly|Pre-?season|Trophy)\b).*\|\s*(LALIGA )?(Extended )?Highlights\s*$/i,
+  caveat: "FanCode's titles rarely name the competition, so its cuts are matched by teams and date alone",
+};
+const FANCODE_SILENT = (u) => u.durationSec >= 728 && u.durationSec <= 745;
 const SONY = (format, extra = {}) => [
   { handle: '@SonyLIV', cut: 'short', format, lang: 'en', commentary: true, ...extra },
   { handle: '@SonySportsNetwork', cut: 'short', format, lang: 'en', commentary: true, ...extra },
@@ -378,12 +384,20 @@ const SA_CLUBS = [
 const SHARED = {
   PL: {
     extended: [BC('@CANALPLUSSPORT', /^Le r[ée]sum[ée] de .* - Premier League/i, 'fr', { cut: 'extended' })],
-    short: [{ handle: '@SkySportsPremierLeague', cut: 'short', format: /\| Premier League Highlights\s*$/i, lang: 'en', commentary: true }, TNT('Premier League'), SKY_IT('Premier League')],
+    short: [{ handle: '@SkySportsPremierLeague', cut: 'short', format: /\| Premier League Highlights\s*$/i, lang: 'en', commentary: true }, TNT('Premier League'), SKY_IT('Premier League'),
+      // Star Sports, India: ~3 min, English commentary. Last, so it only fills games nothing else covers.
+      { handle: '@starsports', cut: 'short', format: /\| Match Highlights \|.*#PLonJioStar/i, lang: 'en', commentary: true }],
   },
   PD: {
     // DAZN France's La Liga cuts carry stadium sound, not commentary: 141 of 145 have no speech track
     // (checked 2026-11-25 from Canada; one has French commentary). Its 4-6 minute and teaser cuts aren't extended.
-    extended: [BC('@DAZNFrance', /\bLALIGA \d\d-\d\d\b.*\bDAZN\b|\bDAZN\b.*\bLALIGA \d\d-\d\d\b/i, null, { commentary: false, checked: true, cut: 'extended', minSec: 420, aliases: { 'FC Barcelona': ['fc barcelone', 'barcelone'], 'Sevilla FC': ['fc seville', 'seville'] } })],
+    extended: [BC('@DAZNFrance', /\bLALIGA \d\d-\d\d\b.*\bDAZN\b|\bDAZN\b.*\bLALIGA \d\d-\d\d\b/i, null, { commentary: false, checked: true, cut: 'extended', minSec: 420, aliases: { 'FC Barcelona': ['fc barcelone', 'barcelone'], 'Sevilla FC': ['fc seville', 'seville'] } }),
+      // FanCode, India (2026-11-26): 7-17 min cuts. Its titles rarely name the competition ("Getafe Edge Racing
+      // Santander 1-0 After Salinas Misses Penalty | Extended Highlights"), and it also posts friendlies and other
+      // leagues, so these are matched by teams and date alone. Commentary by length: the 12.2-12.4 min cuts have no
+      // speech track (14 of 14 sampled), the others English (6 of 6).
+      { ...FANCODE, lang: 'en', commentary: true, when: (u) => !FANCODE_SILENT(u) },
+      { ...FANCODE, lang: null, commentary: false, when: FANCODE_SILENT }],
     short: [
       { handle: '@LaLiga', cut: 'short', format: /\| RESUMEN LALIGA\b/i, lang: 'es', commentary: true },
       { handle: '@PremSportsTV', cut: 'short', format: /^HIGHLIGHTS \| /i, lang: 'en', commentary: true },

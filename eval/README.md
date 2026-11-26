@@ -48,6 +48,9 @@ After a change to `scripts/sources.mjs`, run `npm run eval:export`, upload
 `eval/dashboard/selection.csv` to the scorecard spreadsheet as an asset and import it as a new sheet
 (then delete the old one), and update the rules doc. A league's own channel, or any channel that
 refused embeds somewhere, counts as refusing in a country until it is test-played there.
+The spreadsheet's "About the numbers" tab explains how far to trust each column (labels by title,
+presumed embedding, untested league channels); keep it in step by hand when the method changes.
+Per row, the Caveats column comes from a source's `caveat` and from presumed-embedding channels.
 `eval/dashboard/page.html` is a copy of the scorecard's page. The scorecard's "Not yet checked" column (and "Not read yet" in the test results doc) shows
 checks that haven't run yet, such as chapter reads YouTube rate-limited; rerun `eval:chapters` later to clear them.
 
