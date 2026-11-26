@@ -297,12 +297,12 @@
    "games_tested": 120,
    "games_correct": 36,
    "embeddable": 36,
-   "commentary_pct": 100,
+   "commentary_pct": 97,
    "avg_minutes": 8.3,
    "median_hours_online": 2.5,
-   "languages": "English 97%, French 3%",
+   "languages": "English 97%, No commentary 3%",
    "with_chapters": 25,
-   "not_checked": "Commentary not yet verified for DAZN France (assumed from the broadcaster)"
+   "not_checked": "Nothing"
   },
   {
    "country": "United Kingdom",
@@ -366,7 +366,7 @@
    "median_hours_online": 32.5,
    "languages": "German 56%, No commentary 33%, English 11%",
    "with_chapters": 1,
-   "not_checked": "Commentary not yet verified for sportstudio fußball (assumed from the broadcaster)"
+   "not_checked": "Nothing"
   },
   {
    "country": "United Kingdom",
@@ -520,13 +520,13 @@
    "cut": "Extended",
    "games_tested": 100,
    "games_correct": 53,
-   "embeddable": 0,
+   "embeddable": 53,
    "commentary_pct": 100,
    "avg_minutes": 10.2,
    "median_hours_online": 32,
    "languages": "English 100%",
    "with_chapters": 16,
-   "not_checked": "Embedding not test-played in CA for 15 of 15 channels (Coventry City FC, Sunderland AFC, Newcastle United, Fulham Football Club, Liverpool FC, Chelsea Football Club, and 9 more)"
+   "not_checked": "Nothing"
   },
   {
    "country": "Canada",
@@ -536,13 +536,13 @@
    "cut": "Short",
    "games_tested": 100,
    "games_correct": 90,
-   "embeddable": 0,
+   "embeddable": 90,
    "commentary_pct": 100,
    "avg_minutes": 2.4,
    "median_hours_online": 7,
    "languages": "English 100%",
    "with_chapters": null,
-   "not_checked": "Embedding not test-played in CA for 19 of 19 channels (Coventry City FC, Hull City, Sunderland AFC, Leeds United Official, Crystal Palace FC, Brentford Football Club, and 13 more)"
+   "not_checked": "Nothing"
   },
   {
    "country": "Canada",
@@ -551,14 +551,14 @@
    "league_code": "PD",
    "cut": "Extended",
    "games_tested": 120,
-   "games_correct": 96,
-   "embeddable": 0,
+   "games_correct": 95,
+   "embeddable": 95,
    "commentary_pct": 100,
-   "avg_minutes": 13.7,
+   "avg_minutes": 13.9,
    "median_hours_online": 2,
-   "languages": "Spanish 97%, French 3%",
+   "languages": "Spanish 100%",
    "with_chapters": 0,
-   "not_checked": "Embedding not test-played in CA for 2 of 2 channels (ESPN Deportes, DAZN France); Commentary not yet verified for DAZN France (assumed from the broadcaster)"
+   "not_checked": "Nothing"
   },
   {
    "country": "Canada",
@@ -567,14 +567,14 @@
    "league_code": "PD",
    "cut": "Short",
    "games_tested": 120,
-   "games_correct": 120,
-   "embeddable": 0,
-   "commentary_pct": 100,
-   "avg_minutes": 3.2,
-   "median_hours_online": 2.2,
-   "languages": "Spanish 100%",
+   "games_correct": 118,
+   "embeddable": 118,
+   "commentary_pct": 0,
+   "avg_minutes": 3,
+   "median_hours_online": 4.5,
+   "languages": "No commentary 100%",
    "with_chapters": null,
-   "not_checked": "Embedding not test-played in CA for 1 of 1 channels (LALIGA EA SPORTS)"
+   "not_checked": "Nothing"
   },
   {
    "country": "Canada",
@@ -583,14 +583,14 @@
    "league_code": "SA",
    "cut": "Extended",
    "games_tested": 110,
-   "games_correct": 45,
-   "embeddable": 0,
+   "games_correct": 34,
+   "embeddable": 34,
    "commentary_pct": 100,
-   "avg_minutes": 16.2,
-   "median_hours_online": 38.3,
-   "languages": "English 89%, Italian 11%",
-   "with_chapters": 20,
-   "not_checked": "Embedding not test-played in CA for 4 of 4 channels (Serie A, AC Milan, Juventus, DAZN Football)"
+   "avg_minutes": 9.8,
+   "median_hours_online": 16.1,
+   "languages": "Italian 59%, English 41%",
+   "with_chapters": 8,
+   "not_checked": "Nothing"
   },
   {
    "country": "Canada",
@@ -599,14 +599,14 @@
    "league_code": "SA",
    "cut": "Short",
    "games_tested": 110,
-   "games_correct": 110,
-   "embeddable": 0,
-   "commentary_pct": 100,
-   "avg_minutes": 2.5,
-   "median_hours_online": 2.8,
-   "languages": "English 100%",
+   "games_correct": 109,
+   "embeddable": 109,
+   "commentary_pct": 80,
+   "avg_minutes": 3.3,
+   "median_hours_online": 6,
+   "languages": "Italian 41%, English 39%, No commentary 20%",
    "with_chapters": null,
-   "not_checked": "Embedding not test-played in CA for 1 of 1 channels (Serie A)"
+   "not_checked": "Nothing"
   },
   {
    "country": "Canada",
@@ -616,13 +616,13 @@
    "cut": "Extended",
    "games_tested": 82,
    "games_correct": 21,
-   "embeddable": 0,
+   "embeddable": 21,
    "commentary_pct": 86,
    "avg_minutes": 8.9,
    "median_hours_online": 27.6,
    "languages": "English 67%, German 19%, No commentary 14%",
-   "with_chapters": 1,
-   "not_checked": "Chapters of 13 cuts not read yet (DAZN Football), so with chapters may rise by up to 13; Embedding not test-played in CA for 5 of 5 channels (DAZN Football, RB Leipzig, Werder Bremen, HSV, sportstudio fußball); Commentary not yet verified for DAZN Football, sportstudio fußball (assumed from the broadcaster)"
+   "with_chapters": 9,
+   "not_checked": "Nothing"
   },
   {
    "country": "Canada",
@@ -631,14 +631,14 @@
    "league_code": "BL1",
    "cut": "Short",
    "games_tested": 82,
-   "games_correct": 82,
-   "embeddable": 0,
-   "commentary_pct": 100,
-   "avg_minutes": 3.4,
-   "median_hours_online": 32.5,
-   "languages": "English 100%",
+   "games_correct": 20,
+   "embeddable": 20,
+   "commentary_pct": 40,
+   "avg_minutes": 4.6,
+   "median_hours_online": 31.5,
+   "languages": "No commentary 60%, English 35%, German 5%",
    "with_chapters": null,
-   "not_checked": "Embedding not test-played in CA for 1 of 1 channels (Bundesliga)"
+   "not_checked": "Nothing"
   },
   {
    "country": "Canada",
@@ -648,13 +648,13 @@
    "cut": "Extended",
    "games_tested": 91,
    "games_correct": 89,
-   "embeddable": 0,
+   "embeddable": 89,
    "commentary_pct": 100,
    "avg_minutes": 11.9,
    "median_hours_online": 2.9,
    "languages": "English 100%",
    "with_chapters": 27,
-   "not_checked": "Embedding not test-played in CA for 1 of 1 channels (beIN SPORTS USA)"
+   "not_checked": "Nothing"
   },
   {
    "country": "Canada",
@@ -663,14 +663,14 @@
    "league_code": "FL1",
    "cut": "Short",
    "games_tested": 91,
-   "games_correct": 91,
-   "embeddable": 0,
-   "commentary_pct": 100,
-   "avg_minutes": 4.5,
-   "median_hours_online": 27.3,
-   "languages": "English 100%",
+   "games_correct": 56,
+   "embeddable": 56,
+   "commentary_pct": 59,
+   "avg_minutes": 3.8,
+   "median_hours_online": 9,
+   "languages": "No commentary 41%, English 36%, French 23%",
    "with_chapters": null,
-   "not_checked": "Embedding not test-played in CA for 1 of 1 channels (Ligue 1 McDonald’s)"
+   "not_checked": "Nothing"
   },
   {
    "country": "Canada",
@@ -680,13 +680,13 @@
    "cut": "Extended",
    "games_tested": 72,
    "games_correct": 64,
-   "embeddable": 0,
+   "embeddable": 64,
    "commentary_pct": 100,
    "avg_minutes": 12.9,
    "median_hours_online": 4.4,
    "languages": "English 98%, Portuguese 2%",
-   "with_chapters": 0,
-   "not_checked": "Chapters of 63 cuts not read yet (DAZN Football), so with chapters may rise by up to 63; Embedding not test-played in CA for 2 of 2 channels (DAZN Football, Sporting Clube de Portugal); Commentary not yet verified for DAZN Football (assumed from the broadcaster)"
+   "with_chapters": 62,
+   "not_checked": "Nothing"
   },
   {
    "country": "Canada",
@@ -695,14 +695,14 @@
    "league_code": "CL",
    "cut": "Short",
    "games_tested": 72,
-   "games_correct": 50,
-   "embeddable": 0,
-   "commentary_pct": 62,
-   "avg_minutes": 2.4,
-   "median_hours_online": 22.7,
-   "languages": "English 46%, No commentary 38%, Dutch 10%, Portuguese 6%",
+   "games_correct": 66,
+   "embeddable": 66,
+   "commentary_pct": 71,
+   "avg_minutes": 2.8,
+   "median_hours_online": 22,
+   "languages": "English 59%, No commentary 29%, Dutch 8%, Portuguese 5%",
    "with_chapters": null,
-   "not_checked": "16 games fall back to an extended cut whose chapters aren't read yet: key moments may be possible; Embedding not test-played in CA for 19 of 19 channels (Aston Villa Football Club, Inter, Man City, Villarreal CF, Real Betis Balompié, Feyenoord, and 13 more)"
+   "not_checked": "Nothing"
   },
   {
    "country": "Canada",
@@ -712,13 +712,13 @@
    "cut": "Extended",
    "games_tested": 68,
    "games_correct": 36,
-   "embeddable": 0,
+   "embeddable": 36,
    "commentary_pct": 100,
    "avg_minutes": 14.1,
    "median_hours_online": 4,
    "languages": "English 100%",
-   "with_chapters": 0,
-   "not_checked": "Chapters of 36 cuts not read yet (DAZN Football), so with chapters may rise by up to 36; Embedding not test-played in CA for 1 of 1 channels (DAZN Football); Commentary not yet verified for DAZN Football (assumed from the broadcaster)"
+   "with_chapters": 34,
+   "not_checked": "Nothing"
   },
   {
    "country": "Canada",
@@ -727,14 +727,14 @@
    "league_code": "EL",
    "cut": "Short",
    "games_tested": 68,
-   "games_correct": 23,
-   "embeddable": 0,
-   "commentary_pct": 91,
-   "avg_minutes": 2,
-   "median_hours_online": 26,
-   "languages": "English 65%, Italian 22%, No commentary 9%, French 4%",
+   "games_correct": 41,
+   "embeddable": 41,
+   "commentary_pct": 95,
+   "avg_minutes": 2.5,
+   "median_hours_online": 5.3,
+   "languages": "English 80%, Italian 12%, No commentary 5%, French 2%",
    "with_chapters": null,
-   "not_checked": "19 games fall back to an extended cut whose chapters aren't read yet: key moments may be possible; Embedding not test-played in CA for 8 of 8 channels (Sunderland AFC, RC Celta, Juventus, AFC Bournemouth, Crystal Palace FC, AC Milan, and 2 more)"
+   "not_checked": "Nothing"
   },
   {
    "country": "Canada",
@@ -744,13 +744,13 @@
    "cut": "Extended",
    "games_tested": 150,
    "games_correct": 13,
-   "embeddable": 0,
+   "embeddable": 13,
    "commentary_pct": 100,
    "avg_minutes": 10.2,
    "median_hours_online": 14.2,
    "languages": "Dutch 38%, Turkish 38%, English 23%",
    "with_chapters": 0,
-   "not_checked": "Embedding not test-played in CA for 3 of 3 channels (FAI TV, OnsOranje, Türkiye Futbol Federasyonu)"
+   "not_checked": "Nothing"
   },
   {
    "country": "Canada",
@@ -760,13 +760,13 @@
    "cut": "Short",
    "games_tested": 150,
    "games_correct": 58,
-   "embeddable": 0,
+   "embeddable": 58,
    "commentary_pct": 81,
    "avg_minutes": 2.9,
    "median_hours_online": 26.9,
    "languages": "English 62%, No commentary 19%, Swedish 7%, German 7%, Danish 3%, Italian 2%",
    "with_chapters": null,
-   "not_checked": "Embedding not test-played in CA for 12 of 12 channels (FRF TV, svenskfotboll, Nogometna zveza Slovenije, Scotland National Team, England, DAZN Football, and 6 more); Commentary not yet verified for DAZN Football (assumed from the broadcaster)"
+   "not_checked": "Nothing"
   },
   {
    "country": "Mexico",
@@ -807,14 +807,14 @@
    "league_code": "PD",
    "cut": "Extended",
    "games_tested": 120,
-   "games_correct": 3,
+   "games_correct": 1,
    "embeddable": 0,
-   "commentary_pct": 100,
-   "avg_minutes": 6.4,
-   "median_hours_online": 16.2,
-   "languages": "French 100%",
+   "commentary_pct": 0,
+   "avg_minutes": 8.4,
+   "median_hours_online": 3.6,
+   "languages": "No commentary 100%",
    "with_chapters": 0,
-   "not_checked": "Embedding not test-played in MX for 1 of 1 channels (DAZN France); Commentary not yet verified for DAZN France (assumed from the broadcaster)"
+   "not_checked": "Embedding not test-played in MX for 1 of 1 channels (DAZN France)"
   },
   {
    "country": "Mexico",
@@ -878,7 +878,7 @@
    "median_hours_online": 32.5,
    "languages": "German 56%, No commentary 33%, English 11%",
    "with_chapters": 1,
-   "not_checked": "Embedding not test-played in MX for 4 of 4 channels (RB Leipzig, HSV, Werder Bremen, sportstudio fußball); Commentary not yet verified for sportstudio fußball (assumed from the broadcaster)"
+   "not_checked": "Embedding not test-played in MX for 4 of 4 channels (RB Leipzig, HSV, Werder Bremen, sportstudio fußball)"
   },
   {
    "country": "Mexico",
@@ -1063,14 +1063,14 @@
    "league_code": "PD",
    "cut": "Extended",
    "games_tested": 120,
-   "games_correct": 3,
+   "games_correct": 1,
    "embeddable": 0,
-   "commentary_pct": 100,
-   "avg_minutes": 6.4,
-   "median_hours_online": 16.2,
-   "languages": "French 100%",
+   "commentary_pct": 0,
+   "avg_minutes": 8.4,
+   "median_hours_online": 3.6,
+   "languages": "No commentary 100%",
    "with_chapters": 0,
-   "not_checked": "Embedding not test-played in DE for 1 of 1 channels (DAZN France); Commentary not yet verified for DAZN France (assumed from the broadcaster)"
+   "not_checked": "Embedding not test-played in DE for 1 of 1 channels (DAZN France)"
   },
   {
    "country": "Germany",
@@ -1134,7 +1134,7 @@
    "median_hours_online": 32.5,
    "languages": "German 100%",
    "with_chapters": 0,
-   "not_checked": "Embedding not test-played in DE for 1 of 1 channels (sportstudio fußball); Commentary not yet verified for sportstudio fußball (assumed from the broadcaster)"
+   "not_checked": "Embedding not test-played in DE for 1 of 1 channels (sportstudio fußball)"
   },
   {
    "country": "Germany",
@@ -1214,7 +1214,7 @@
    "median_hours_online": 22,
    "languages": "German 40%, English 29%, No commentary 16%, Dutch 9%, Portuguese 5%",
    "with_chapters": null,
-   "not_checked": "Embedding not test-played in DE for 16 of 16 channels (Aston Villa Football Club, Inter, Man City, sportstudio fußball, Real Betis Balompié, Feyenoord, and 10 more); Commentary not yet verified for sportstudio fußball (assumed from the broadcaster)"
+   "not_checked": "Embedding not test-played in DE for 16 of 16 channels (Aston Villa Football Club, Inter, Man City, sportstudio fußball, Real Betis Balompié, Feyenoord, and 10 more)"
   },
   {
    "country": "Germany",
@@ -1262,7 +1262,7 @@
    "median_hours_online": 6.9,
    "languages": "German 29%, Turkish 29%, Dutch 24%, English 18%",
    "with_chapters": 0,
-   "not_checked": "Chapters of 5 cuts not read yet (sportstudio fußball, RTL Sport), so with chapters may rise by up to 5; Embedding not test-played in DE for 5 of 5 channels (FAI TV, sportstudio fußball, Türkiye Futbol Federasyonu, OnsOranje, RTL Sport); Commentary not yet verified for sportstudio fußball, RTL Sport (assumed from the broadcaster)"
+   "not_checked": "Chapters of 5 cuts not read yet (sportstudio fußball, RTL Sport), so with chapters may rise by up to 5; Embedding not test-played in DE for 5 of 5 channels (FAI TV, sportstudio fußball, Türkiye Futbol Federasyonu, OnsOranje, RTL Sport); Commentary not yet verified for RTL Sport (assumed from the broadcaster)"
   },
   {
    "country": "Germany",
@@ -1278,7 +1278,7 @@
    "median_hours_online": 3.8,
    "languages": "German 66%, No commentary 15%, English 10%, Swedish 6%, Danish 3%",
    "with_chapters": null,
-   "not_checked": "Embedding not test-played in DE for 11 of 11 channels (FRF TV, svenskfotboll, Nogometna zveza Slovenije, Scotland National Team, sportstudio fußball, RTL Sport, and 5 more); Commentary not yet verified for sportstudio fußball, RTL Sport (assumed from the broadcaster)"
+   "not_checked": "Embedding not test-played in DE for 11 of 11 channels (FRF TV, svenskfotboll, Nogometna zveza Slovenije, Scotland National Team, sportstudio fußball, RTL Sport, and 5 more); Commentary not yet verified for RTL Sport (assumed from the broadcaster)"
   },
   {
    "country": "France",
@@ -1319,14 +1319,14 @@
    "league_code": "PD",
    "cut": "Extended",
    "games_tested": 120,
-   "games_correct": 103,
+   "games_correct": 99,
    "embeddable": 0,
-   "commentary_pct": 100,
-   "avg_minutes": 10.3,
+   "commentary_pct": 0,
+   "avg_minutes": 10.5,
    "median_hours_online": 2.7,
-   "languages": "French 100%",
+   "languages": "No commentary 100%",
    "with_chapters": 0,
-   "not_checked": "Chapters of 100 cuts not read yet (DAZN France), so with chapters may rise by up to 100; Embedding not test-played in FR for 1 of 1 channels (DAZN France); Commentary not yet verified for DAZN France (assumed from the broadcaster)"
+   "not_checked": "Chapters of 98 cuts not read yet (DAZN France), so with chapters may rise by up to 98; Embedding not test-played in FR for 1 of 1 channels (DAZN France)"
   },
   {
    "country": "France",
@@ -1390,7 +1390,7 @@
    "median_hours_online": 2.2,
    "languages": "French 90%, No commentary 8%, German 3%",
    "with_chapters": 0,
-   "not_checked": "Chapters of 36 cuts not read yet (beIN SPORTS France), so with chapters may rise by up to 36; Embedding not test-played in FR for 3 of 3 channels (beIN SPORTS France, Werder Bremen, sportstudio fußball); Commentary not yet verified for beIN SPORTS France, sportstudio fußball (assumed from the broadcaster)"
+   "not_checked": "Chapters of 36 cuts not read yet (beIN SPORTS France), so with chapters may rise by up to 36; Embedding not test-played in FR for 3 of 3 channels (beIN SPORTS France, Werder Bremen, sportstudio fußball); Commentary not yet verified for beIN SPORTS France (assumed from the broadcaster)"
   },
   {
    "country": "France",
@@ -1575,14 +1575,14 @@
    "league_code": "PD",
    "cut": "Extended",
    "games_tested": 120,
-   "games_correct": 3,
+   "games_correct": 1,
    "embeddable": 0,
-   "commentary_pct": 100,
-   "avg_minutes": 6.4,
-   "median_hours_online": 16.2,
-   "languages": "French 100%",
+   "commentary_pct": 0,
+   "avg_minutes": 8.4,
+   "median_hours_online": 3.6,
+   "languages": "No commentary 100%",
    "with_chapters": 0,
-   "not_checked": "Embedding not test-played in ES for 1 of 1 channels (DAZN France); Commentary not yet verified for DAZN France (assumed from the broadcaster)"
+   "not_checked": "Embedding not test-played in ES for 1 of 1 channels (DAZN France)"
   },
   {
    "country": "Spain",
@@ -1646,7 +1646,7 @@
    "median_hours_online": 32.5,
    "languages": "German 56%, No commentary 33%, English 11%",
    "with_chapters": 1,
-   "not_checked": "Embedding not test-played in ES for 4 of 4 channels (RB Leipzig, HSV, Werder Bremen, sportstudio fußball); Commentary not yet verified for sportstudio fußball (assumed from the broadcaster)"
+   "not_checked": "Embedding not test-played in ES for 4 of 4 channels (RB Leipzig, HSV, Werder Bremen, sportstudio fußball)"
   },
   {
    "country": "Spain",
@@ -1831,14 +1831,14 @@
    "league_code": "PD",
    "cut": "Extended",
    "games_tested": 120,
-   "games_correct": 5,
+   "games_correct": 3,
    "embeddable": 0,
-   "commentary_pct": 100,
-   "avg_minutes": 6.7,
-   "median_hours_online": 3.6,
-   "languages": "French 60%, Italian 40%",
+   "commentary_pct": 67,
+   "avg_minutes": 7.6,
+   "median_hours_online": 3.1,
+   "languages": "Italian 67%, No commentary 33%",
    "with_chapters": 0,
-   "not_checked": "Chapters of 2 cuts not read yet (DAZN Italia), so with chapters may rise by up to 2; Embedding not test-played in IT for 2 of 2 channels (DAZN France, DAZN Italia); Commentary not yet verified for DAZN France, DAZN Italia (assumed from the broadcaster)"
+   "not_checked": "Chapters of 2 cuts not read yet (DAZN Italia), so with chapters may rise by up to 2; Embedding not test-played in IT for 2 of 2 channels (DAZN France, DAZN Italia); Commentary not yet verified for DAZN Italia (assumed from the broadcaster)"
   },
   {
    "country": "Italy",
@@ -1902,7 +1902,7 @@
    "median_hours_online": 32.5,
    "languages": "German 56%, No commentary 33%, English 11%",
    "with_chapters": 1,
-   "not_checked": "Embedding not test-played in IT for 4 of 4 channels (RB Leipzig, HSV, Werder Bremen, sportstudio fußball); Commentary not yet verified for sportstudio fußball (assumed from the broadcaster)"
+   "not_checked": "Embedding not test-played in IT for 4 of 4 channels (RB Leipzig, HSV, Werder Bremen, sportstudio fußball)"
   },
   {
    "country": "Italy",

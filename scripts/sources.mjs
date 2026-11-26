@@ -306,7 +306,8 @@ export const SOURCES = {
  * `checked: false` = commentary taken from the broadcaster, not yet verified on a video (they don't
  * play from the US); the scorecard lists them as not yet checked.
  */
-const ZDF = (comp, cut, extra = {}) => ({ handle: '@sportstudiofussball', cut, format: new RegExp(`\\| ${comp}, \\d+\\. Spieltag .*ZDFsportstudio`, 'i'), lang: 'de', commentary: true, checked: false, ...extra });
+// ZDF: German commentary (speech track checked 2026-11-25 from Canada).
+const ZDF = (comp, cut, extra = {}) => ({ handle: '@sportstudiofussball', cut, format: new RegExp(`\\| ${comp}, \\d+\\. Spieltag .*ZDFsportstudio`, 'i'), lang: 'de', commentary: true, ...extra });
 const RTL = (comp) => ({ handle: '@RTLSport', cut: 'short', format: new RegExp(`\\bHighlights \\| ${comp} \\| RTL Sport`, 'i'), lang: 'de', commentary: true, checked: false });
 // TNT and Sky: English commentary, heard 2026-11-25 over a UK VPN.
 const TNT = (comp) => ({ handle: '@TNTSportsFootball', cut: 'short', format: new RegExp(`\\| ${comp} Highlights\\s*$`, 'i'), lang: 'en', commentary: true });
@@ -315,7 +316,8 @@ const TNT = (comp) => ({ handle: '@TNTSportsFootball', cut: 'short', format: new
 // measured like crowd noise only; Premier Sports (UK) has English commentary.
 const BC = (handle, format, lang, extra = {}) => ({ handle, cut: 'short', format, lang, commentary: true, checked: false, ...extra });
 // DAZN's English channel: Serie A in the UK, Ireland and Canada (English commentary heard 2026-11-25 on a 4-min
-// and a 12-min cut; plays on the site from the UK); its other competitions play only in Canada (commentary assumed).
+// and a 12-min cut; plays on the site from the UK); its other competitions play only in Canada (English
+// commentary heard there 2026-11-25 on Champions League and Nations League cuts, speech tracks on the rest).
 const DAZN_EN = (format, extra = {}) => ({ handle: '@DAZNFootball', cut: 'short', format, lang: 'en', commentary: true, ...extra });
 const SKY_UK = (comp) => ({ handle: '@SkySportsFootball', cut: 'short', format: new RegExp(`\\| ${comp} Highlights\\s*$`, 'i'), lang: null, commentary: false });
 const DAZN_ES = (comp) => BC('@DAZNES', new RegExp(`\\| Resumen( y goles)? \\|\\s*(Highlights )?${comp}`, 'i'), 'es');
@@ -359,7 +361,9 @@ const SHARED = {
     short: [{ handle: '@SkySportsPremierLeague', cut: 'short', format: /\| Premier League Highlights\s*$/i, lang: 'en', commentary: true }, TNT('Premier League'), SKY_IT('Premier League')],
   },
   PD: {
-    extended: [BC('@DAZNFrance', /\bLALIGA \d\d-\d\d\b.*\bDAZN\b|\bDAZN\b.*\bLALIGA \d\d-\d\d\b/i, 'fr', { cut: 'extended', aliases: { 'FC Barcelona': ['fc barcelone', 'barcelone'], 'Sevilla FC': ['fc seville', 'seville'] } })],
+    // DAZN France's La Liga cuts carry stadium sound, not commentary: 141 of 145 have no speech track
+    // (checked 2026-11-25 from Canada; one has French commentary). Its 4-6 minute and teaser cuts aren't extended.
+    extended: [BC('@DAZNFrance', /\bLALIGA \d\d-\d\d\b.*\bDAZN\b|\bDAZN\b.*\bLALIGA \d\d-\d\d\b/i, null, { commentary: false, checked: true, cut: 'extended', minSec: 420, aliases: { 'FC Barcelona': ['fc barcelone', 'barcelone'], 'Sevilla FC': ['fc seville', 'seville'] } })],
     short: [
       { handle: '@LaLiga', cut: 'short', format: /\| RESUMEN LALIGA\b/i, lang: 'es', commentary: true },
       { handle: '@PremSportsTV', cut: 'short', format: /^HIGHLIGHTS \| /i, lang: 'en', commentary: true },
@@ -369,7 +373,7 @@ const SHARED = {
   SA: {
     extended: [
       { handle: '@seriea', cut: 'extended', format: /^MAXI SINTESI .*EXTENDED HIGHLIGHTS/i, lang: 'it', commentary: true, checked: false, minSec: 600 },
-      BC('@DAZNFrance', /\bSerie A \d\d-\d\d\b.*\bDAZN\b|\bDAZN\b.*\bSerie A \d\d-\d\d\b/i, 'fr', { cut: 'extended' }),
+      BC('@DAZNFrance', /\bSerie A \d\d-\d\d\b.*\bDAZN\b|\bDAZN\b.*\bSerie A \d\d-\d\d\b/i, 'fr', { cut: 'extended', minSec: 420 }),
       BC('@ESPNMX', /\| RESUMEN\s*$/i, 'es', { cut: 'extended', minSec: 420 }),
       // From matchday 9 DAZN's cuts run 12 minutes; titles are the same as its 4-minute ones.
       DAZN_EN(/\| Matchday \d+ \| 20\d\d-\d\d Serie A( Highlights)?\s*$/i, { cut: 'extended', minSec: 420 }),
@@ -395,7 +399,7 @@ const SHARED = {
   // checked 2026-11-25: English on Leipzig; none on Dortmund (crowd, a short interview) and Bayern.
   BL1: {
     extended: [ZDF('Bundesliga', 'extended', { minSec: 300 }), BC('@beINSPORTSFRANCE', /^R[ée]sum[ée] ?: /i, 'fr', { cut: 'extended', minSec: 300 }),
-      DAZN_EN(/\| 20\d\d-\d\d Bundesliga Highlights\s*$/i, { cut: 'extended', checked: false, minSec: 300 })],
+      DAZN_EN(/\| 20\d\d-\d\d Bundesliga Highlights\s*$/i, { cut: 'extended', minSec: 300 })],
     short: [
       { handle: '@RBLeipzig', team: 'RB Leipzig', cut: 'short', format: /\| Bundesliga Highlights\s*$/i, lang: 'en', commentary: true },
       { handle: '@BVB', team: 'Borussia Dortmund', cut: 'short', format: /^(?!.*\b(Pokal|Champions League|UCL|Europa|Supercup)\b).*\|\s*Highlights\b/i, lang: null, commentary: false },
@@ -421,17 +425,17 @@ const SHARED = {
     ],
   },
   CL: {
-    extended: [BC('@skysport', /: gli extended highlights \| Champions League\s*$/i, 'it', { cut: 'extended' }), DAZN_EN(/\| UEFA Champions League Highlights \| Matchday/i, { cut: 'extended', checked: false })],
+    extended: [BC('@skysport', /: gli extended highlights \| Champions League\s*$/i, 'it', { cut: 'extended' }), DAZN_EN(/\| UEFA Champions League Highlights \| Matchday/i, { cut: 'extended' })],
     short: [ZDF('UEFA Champions League', 'short'), TNT('UEFA Champions League'), SKY_IT('Champions League')],
   },
   EL: {
-    extended: [BC('@ESPNMX', /\| (UEL|Europa League) \| Resumen\s*$|\| RESUMEN\s*$/i, 'es', { cut: 'extended', minSec: 420 }), DAZN_EN(/\| UEFA Europa League Highlights \| Matchday/i, { cut: 'extended', checked: false })],
+    extended: [BC('@ESPNMX', /\| (UEL|Europa League) \| Resumen\s*$|\| RESUMEN\s*$/i, 'es', { cut: 'extended', minSec: 420 }), DAZN_EN(/\| UEFA Europa League Highlights \| Matchday/i, { cut: 'extended' })],
     short: [RTL('UEFA Europa League'), TNT('UEFA Europa League'), SKY_IT('Europa League')],
   },
   UNL: {
     extended: [],
     short: [ZDF('UEFA Nations League', 'short'), RTL('UEFA Nations League'), SKY_IT('Nations League'), BC('@DAZNES', /\| Resumen( y goles)? \| UEFA Nations League/i, 'es'),
-      DAZN_EN(/\| UEFA Nations League \| Highlights\s*$/i, { checked: false }),
+      DAZN_EN(/\| UEFA Nations League \| Highlights\s*$/i),
       { handle: '@OnsOranje', team: 'Netherlands', cut: 'short', format: /\| Highlights (?!Jong)/i, lang: 'nl', commentary: true }],
   },
 };
