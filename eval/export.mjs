@@ -6,6 +6,7 @@
 //
 // Rows whose country and league have listed sources (scripts/sources.mjs) are measured; the
 // rest keep their keys with empty values until they get sources. For a measured row:
+//   population           the country's approximate population (UN 2024 estimate, scripts/lib/countries.mjs)
 //   games_tested         finished matches the selection was run on
 //   games_correct        of those, matches where the cut it plays in that country is labelled as
 //                        that match's highlights (short: a real short cut, or the key moments
@@ -35,7 +36,7 @@ import { selectRegistry } from './lib/select.mjs';
 import { labelIndex } from './lib/labels.mjs';
 import { embedChecks, refusalProne, embedStatus } from './lib/embeds.mjs';
 import { isExcludedMatch } from '../scripts/lib/excluded.mjs';
-import { countryName } from '../scripts/lib/countries.mjs';
+import { countryName, population } from '../scripts/lib/countries.mjs';
 
 const args = Object.fromEntries(process.argv.slice(2).map((a) => { const i = a.indexOf('='); return i < 0 ? [a.replace(/^--/, ''), true] : [a.slice(2, i), a.slice(i + 1)]; }));
 const COUNTRIES = String(args.countries ?? SERVED.join(',')).split(',').map((s) => s.trim().toUpperCase());
@@ -65,7 +66,7 @@ for (const cc of COUNTRIES) {
   for (const comp of evalComps()) {
     for (const cut of ['extended', 'short']) {
       const row = {
-        country: countryName(cc), country_code: cc, league: comp.short, league_code: comp.code, cut: cut === 'extended' ? 'Extended' : 'Short',
+        country: countryName(cc), population: population(cc), country_code: cc, league: comp.short, league_code: comp.code, cut: cut === 'extended' ? 'Extended' : 'Short',
         games_tested: null, games_correct: null, embeddable: null, commentary_pct: null, avg_minutes: null, median_hours_online: null, languages: null, with_chapters: null, not_checked: null,
       };
       rows.push(row);
@@ -141,7 +142,7 @@ const out = path.join(EVAL_DIR, 'dashboard', 'selection.json');
 fs.mkdirSync(path.dirname(out), { recursive: true });
 fs.writeFileSync(out, JSON.stringify({ rows, meta }, null, 1) + '\n');
 // The same rows as a CSV for the scorecard spreadsheet (one row per country, league and cut).
-const COLS = [['Country', 'country'], ['League', 'league'], ['Cut', 'cut'], ['Games tested', 'games_tested'], ['Games correct', 'games_correct'],
+const COLS = [['Country', 'country'], ['Population', 'population'], ['League', 'league'], ['Cut', 'cut'], ['Games tested', 'games_tested'], ['Games correct', 'games_correct'],
   ['Correct %', (r) => (r.games_tested ? `${Math.round((100 * r.games_correct) / r.games_tested)}%` : '')], ['Embeddable', 'embeddable'],
   ['Commentary %', (r) => (r.commentary_pct == null ? '' : `${r.commentary_pct}%`)], ['Avg minutes', 'avg_minutes'], ['Median hours online', 'median_hours_online'],
   ['Languages', 'languages'], ['With chapters', 'with_chapters'], ['Not checked', 'not_checked'], ['Country code', 'country_code'], ['League code', 'league_code']];
