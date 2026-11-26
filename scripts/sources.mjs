@@ -314,6 +314,9 @@ const TNT = (comp) => ({ handle: '@TNTSportsFootball', cut: 'short', format: new
 // assumed from the broadcaster until heard over a VPN there). Sky Sports Football's cuts (UK)
 // measured like crowd noise only; Premier Sports (UK) has English commentary.
 const BC = (handle, format, lang, extra = {}) => ({ handle, cut: 'short', format, lang, commentary: true, checked: false, ...extra });
+// DAZN's English channel: Serie A in the UK, Ireland and Canada (English commentary heard 2026-11-25 on a 4-min
+// and a 12-min cut; plays on the site from the UK); its other competitions play only in Canada (commentary assumed).
+const DAZN_EN = (format, extra = {}) => ({ handle: '@DAZNFootball', cut: 'short', format, lang: 'en', commentary: true, ...extra });
 const SKY_UK = (comp) => ({ handle: '@SkySportsFootball', cut: 'short', format: new RegExp(`\\| ${comp} Highlights\\s*$`, 'i'), lang: null, commentary: false });
 const DAZN_ES = (comp) => BC('@DAZNES', new RegExp(`\\| Resumen( y goles)? \\|\\s*(Highlights )?${comp}`, 'i'), 'es');
 const SKY_IT = (comp) => BC('@skysport', new RegExp(`^(?!.*extended).*: (gol e |gli )?highlights \\| ${comp}\\s*$`, 'i'), 'it');
@@ -342,12 +345,18 @@ const SA_CLUBS = [
   CLUB('@SiamoBolognaTv', 'Bologna FC 1909', /\bHighlights\b/i),
   CLUB('@ASRoma', 'AS Roma', /\| SERIE A HIGHLIGHTS\b/i),
   CLUB('@AtalantaBC', 'Atalanta BC', /\| Highlights \d+ª Serie A/i),
+  // Added 2026-11-25 for the games no UK-playable cut covered. Italian commentary on Frosinone and on
+  // Lecce's 3-minute cuts; none on Lecce's newer 1.6-minute cuts or on Venezia's (no speech track).
+  CLUB('@FrosinoneCalcio1928', 'Frosinone Calcio', /^SERIE A '\d\d\/'\d\d'? \|[^|]*\d+-\d+\s*$/i, 'it'),
+  { ...CLUB('@uslecceofficial', 'US Lecce', /\| HL Serie A\b/i, 'it'), minSec: 150 },
+  { ...CLUB('@uslecceofficial', 'US Lecce', /\| HL Serie A\b/i), when: (u) => u.durationSec < 150 },
+  CLUB('@veneziafootballclub', 'Venezia FC', /^Serie A Enilive \| Giornata \d+ \|/i),
 ];
 
 const SHARED = {
   PL: {
     extended: [BC('@CANALPLUSSPORT', /^Le r[ée]sum[ée] de .* - Premier League/i, 'fr', { cut: 'extended' })],
-    short: [{ handle: '@SkySportsPremierLeague', cut: 'short', format: /\| Premier League Highlights\s*$/i, lang: 'en', commentary: true }, SKY_IT('Premier League')],
+    short: [{ handle: '@SkySportsPremierLeague', cut: 'short', format: /\| Premier League Highlights\s*$/i, lang: 'en', commentary: true }, TNT('Premier League'), SKY_IT('Premier League')],
   },
   PD: {
     extended: [BC('@DAZNFrance', /\bLALIGA \d\d-\d\d\b.*\bDAZN\b|\bDAZN\b.*\bLALIGA \d\d-\d\d\b/i, 'fr', { cut: 'extended', aliases: { 'FC Barcelona': ['fc barcelone', 'barcelone'], 'Sevilla FC': ['fc seville', 'seville'] } })],
@@ -362,21 +371,31 @@ const SHARED = {
       { handle: '@seriea', cut: 'extended', format: /^MAXI SINTESI .*EXTENDED HIGHLIGHTS/i, lang: 'it', commentary: true, checked: false, minSec: 600 },
       BC('@DAZNFrance', /\bSerie A \d\d-\d\d\b.*\bDAZN\b|\bDAZN\b.*\bSerie A \d\d-\d\d\b/i, 'fr', { cut: 'extended' }),
       BC('@ESPNMX', /\| RESUMEN\s*$/i, 'es', { cut: 'extended', minSec: 420 }),
+      // From matchday 9 DAZN's cuts run 12 minutes; titles are the same as its 4-minute ones.
+      DAZN_EN(/\| Matchday \d+ \| 20\d\d-\d\d Serie A( Highlights)?\s*$/i, { cut: 'extended', minSec: 420 }),
+      // Clubs' extended cuts (Italian commentary, checked 2026-11-25); they play everywhere, the UK included.
+      { handle: '@acmilan', team: 'AC Milan', cut: 'extended', format: /\bExtended Highlights\b/i, lang: 'it', commentary: true },
+      { handle: '@juventus', team: 'Juventus FC', cut: 'extended', format: /\bEXTENDED HIGHLIGHTS\b/i, lang: 'it', commentary: true },
+      { handle: '@inter', team: 'FC Internazionale Milano', cut: 'extended', format: /\| EXTENDED HIGHLIGHTS\b/i, lang: 'it', commentary: true },
     ],
     short: [
       { handle: '@seriea', cut: 'short', format: /\| HIGHLIGHTS \| SERIE A ENILIVE/i, lang: 'it', commentary: true, checked: false },
       BC('@DAZNIT', /\| Serie A( Enilive)? \| DAZN Highlights/i, 'it'), SKY_IT('Serie A'), DAZN_ES('Serie A'), SKY_UK('Serie A'), DAZN_DE('Serie A'),
+      DAZN_EN(/\| Matchday \d+ \| 20\d\d-\d\d Serie A( Highlights)?\s*$/i), TNT('Serie A'),
       ...SA_CLUBS,
-      // Clubs' extended cuts (Italian commentary, checked 2026-11-25); they play everywhere.
-      { handle: '@acmilan', team: 'AC Milan', cut: 'short', format: /\bExtended Highlights\b/i, lang: 'it', commentary: true },
-      { handle: '@juventus', team: 'Juventus FC', cut: 'short', format: /\bEXTENDED HIGHLIGHTS\b/i, lang: 'it', commentary: true },
-      { handle: '@inter', team: 'FC Internazionale Milano', cut: 'short', format: /\| EXTENDED HIGHLIGHTS\b/i, lang: 'it', commentary: true },
+      // The big clubs' 2-minute cuts (commentary heard 2026-11-25): Italian on Milan and Juventus.
+      // Inter posts each twice: an English-commentary version everywhere but Italy, an Italian one in Italy only.
+      CLUB('@acmilan', 'AC Milan', /\bHighlights\b/i, 'it'),
+      CLUB('@juventus', 'Juventus FC', /\bHighlights\b/i, 'it'),
+      { handle: '@inter', team: 'FC Internazionale Milano', cut: 'short', format: /\| HIGHLIGHTS\b/i, lang: 'en', commentary: true, when: (u) => !u.allow?.includes('IT') },
+      { handle: '@inter', team: 'FC Internazionale Milano', cut: 'short', format: /\| HIGHLIGHTS\b/i, lang: 'it', commentary: true, when: (u) => !!u.allow?.includes('IT') },
     ],
   },
   // The Bundesliga's own cuts are blocked in Germany, so its clubs' cuts matter there. Commentary
   // checked 2026-11-25: English on Leipzig; none on Dortmund (crowd, a short interview) and Bayern.
   BL1: {
-    extended: [ZDF('Bundesliga', 'extended', { minSec: 300 }), BC('@beINSPORTSFRANCE', /^R[ée]sum[ée] ?: /i, 'fr', { cut: 'extended', minSec: 300 })],
+    extended: [ZDF('Bundesliga', 'extended', { minSec: 300 }), BC('@beINSPORTSFRANCE', /^R[ée]sum[ée] ?: /i, 'fr', { cut: 'extended', minSec: 300 }),
+      DAZN_EN(/\| 20\d\d-\d\d Bundesliga Highlights\s*$/i, { cut: 'extended', checked: false, minSec: 300 })],
     short: [
       { handle: '@RBLeipzig', team: 'RB Leipzig', cut: 'short', format: /\| Bundesliga Highlights\s*$/i, lang: 'en', commentary: true },
       { handle: '@BVB', team: 'Borussia Dortmund', cut: 'short', format: /^(?!.*\b(Pokal|Champions League|UCL|Europa|Supercup)\b).*\|\s*Highlights\b/i, lang: null, commentary: false },
@@ -402,16 +421,17 @@ const SHARED = {
     ],
   },
   CL: {
-    extended: [BC('@skysport', /: gli extended highlights \| Champions League\s*$/i, 'it', { cut: 'extended' })],
+    extended: [BC('@skysport', /: gli extended highlights \| Champions League\s*$/i, 'it', { cut: 'extended' }), DAZN_EN(/\| UEFA Champions League Highlights \| Matchday/i, { cut: 'extended', checked: false })],
     short: [ZDF('UEFA Champions League', 'short'), TNT('UEFA Champions League'), SKY_IT('Champions League')],
   },
   EL: {
-    extended: [BC('@ESPNMX', /\| (UEL|Europa League) \| Resumen\s*$|\| RESUMEN\s*$/i, 'es', { cut: 'extended', minSec: 420 })],
+    extended: [BC('@ESPNMX', /\| (UEL|Europa League) \| Resumen\s*$|\| RESUMEN\s*$/i, 'es', { cut: 'extended', minSec: 420 }), DAZN_EN(/\| UEFA Europa League Highlights \| Matchday/i, { cut: 'extended', checked: false })],
     short: [RTL('UEFA Europa League'), TNT('UEFA Europa League'), SKY_IT('Europa League')],
   },
   UNL: {
     extended: [],
     short: [ZDF('UEFA Nations League', 'short'), RTL('UEFA Nations League'), SKY_IT('Nations League'), BC('@DAZNES', /\| Resumen( y goles)? \| UEFA Nations League/i, 'es'),
+      DAZN_EN(/\| UEFA Nations League \| Highlights\s*$/i, { checked: false }),
       { handle: '@OnsOranje', team: 'Netherlands', cut: 'short', format: /\| Highlights (?!Jong)/i, lang: 'nl', commentary: true }],
   },
 };
@@ -455,7 +475,8 @@ export function slotsFor(code, cc) {
     for (const l of lists) {
       for (const src of l[cut] ?? []) {
         if (src.autoCondense) continue;
-        const key = `${src.handle}|${src.format}|${src.team ?? ''}`;
+        // Same channel and format listed twice for different videos (split by length or region) stays twice.
+        const key = `${src.handle}|${src.format}|${src.team ?? ''}|${src.minSec ?? ''}|${src.when ?? ''}`;
         if (!seen.has(key)) { seen.add(key); all.push(src); }
       }
     }

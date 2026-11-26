@@ -72,7 +72,7 @@ const withAliases = (f, aliases) => {
  */
 export function matchSource(code, s, fixtures, uploads, channelTitles = {}) {
   const vids = uploads
-    .filter((u) => !u.live && !u.vertical && fitsSource(s, u.title) && isFirstTeam(u.title) && !(u.durationSec < (s.minSec ?? 0)))
+    .filter((u) => !u.live && !u.vertical && fitsSource(s, u.title) && isFirstTeam(u.title) && !(u.durationSec < (s.minSec ?? 0)) && (!s.when || s.when(u)))
     .filter((u) => { const hints = detectComps(u.title); return !hints.size || hints.has(code); })
     .map((u) => withEmbedBlocks({ ...u, channel: channelTitles[s.handle]?.title ?? s.handle, priority: 0 }, u.channelId));
   if (!vids.length) return new Map();

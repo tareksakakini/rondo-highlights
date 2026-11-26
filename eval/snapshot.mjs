@@ -149,7 +149,8 @@ async function main() {
   const namesTeam = teamNamer(loadFixtures(fixturesRaw));
 
   const condensed = dataBranchFile('condensed.json');
-  if (condensed) writeJsonGz(corpusFile('condensed.json.gz'), JSON.parse(condensed));
+  // The site's key moments, on top of the ones npm run eval:chapters found itself (keep both).
+  if (condensed) writeJsonGz(corpusFile('condensed.json.gz'), { ...readJsonGz(corpusFile('condensed.json.gz'), {}), ...JSON.parse(condensed) });
 
   const store = JSON.parse(dataBranchFile('cache/channels.json') ?? '{}');
   const book = readJson(corpusFile('channels.json'), { since: null, channels: {} });
