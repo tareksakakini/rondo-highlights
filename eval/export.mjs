@@ -11,6 +11,8 @@
 //   games_correct        of those, matches where the cut it plays in that country is labelled as
 //                        that match's highlights (short: a real short cut, or the key moments
 //                        of an extended cut)
+//   games_any_cut        games of that country and league with a correct cut of either kind (same on both rows),
+//                        any_cut_pct as a share of games tested
 //   embeddable           of those, how many we expect to play smoothly on our site in that country:
 //                        YouTube allows the video there, and its channel either was test-played on
 //                        rondohighlights.com from that country (eval/embed-checks.jsonl) or can't refuse
@@ -64,12 +66,15 @@ const round1 = (x) => Math.round(x * 10) / 10;
 const rows = [];
 for (const cc of COUNTRIES) {
   for (const comp of evalComps()) {
+    const anyCut = new Set(); // games with a correct cut of either kind
+    const pair = [];
     for (const cut of ['extended', 'short']) {
       const row = {
         country: countryName(cc), population: population(cc), country_code: cc, league: comp.short, league_code: comp.code, cut: cut === 'extended' ? 'Extended' : 'Short',
         games_tested: null, games_correct: null, embeddable: null, commentary_pct: null, avg_minutes: null, median_hours_online: null, languages: null, with_chapters: null, not_checked: null,
       };
       rows.push(row);
+      pair.push(row);
       if (!slotsFor(comp.code, cc)) continue; // no listed sources yet: keys only
 
       const fixtures = (corpus.fixtures.get(comp.code) ?? [])
@@ -90,6 +95,7 @@ for (const cc of COUNTRIES) {
         }
         if (!pick || (pick.h.kind !== cut && !pick.condensed)) continue;
         if (!labels.verdict(pick.h.videoId, `${comp.code}:${f.id}`)?.ok) continue;
+        anyCut.add(f.id);
         correct.push({ h: pick.h, f, sec: pick.condensed ? corpus.condensed[pick.h.videoId].s : pick.h.durationSec });
       }
       const langs = new Map();
@@ -127,6 +133,8 @@ for (const cc of COUNTRIES) {
         })(),
       });
     }
+    // The league as a whole: games with a correct highlight of either cut, on both of its rows.
+    for (const r of pair) if (r.games_tested != null) Object.assign(r, { games_any_cut: anyCut.size, any_cut_pct: Math.round((100 * anyCut.size) / r.games_tested) });
   }
 }
 
@@ -143,7 +151,8 @@ fs.mkdirSync(path.dirname(out), { recursive: true });
 fs.writeFileSync(out, JSON.stringify({ rows, meta }, null, 1) + '\n');
 // The same rows as a CSV for the scorecard spreadsheet (one row per country, league and cut).
 const COLS = [['Country', 'country'], ['Population', 'population'], ['League', 'league'], ['Cut', 'cut'], ['Games tested', 'games_tested'], ['Games correct', 'games_correct'],
-  ['Correct %', (r) => (r.games_tested ? `${Math.round((100 * r.games_correct) / r.games_tested)}%` : '')], ['Embeddable', 'embeddable'],
+  ['Correct %', (r) => (r.games_tested ? `${Math.round((100 * r.games_correct) / r.games_tested)}%` : '')],
+  ['Any cut %', (r) => (r.any_cut_pct == null ? '' : `${r.any_cut_pct}%`)], ['Games with any cut', 'games_any_cut'], ['Embeddable', 'embeddable'],
   ['Commentary %', (r) => (r.commentary_pct == null ? '' : `${r.commentary_pct}%`)], ['Avg minutes', 'avg_minutes'], ['Median hours online', 'median_hours_online'],
   ['Languages', 'languages'], ['With chapters', 'with_chapters'], ['Not checked', 'not_checked'], ['Country code', 'country_code'], ['League code', 'league_code']];
 const cell = (v) => { const t = v == null ? '' : String(v); return /[",\n]/.test(t) ? `"${t.replace(/"/g, '""')}"` : t; };
