@@ -1,9 +1,9 @@
 {
- "generatedAt": "2026-11-28T17:32:04.708Z",
+ "generatedAt": "2026-11-28T17:41:48.961Z",
  "source": "live",
- "rev": "772e886b94072c1f801c5da2a43076124b1b7c7c",
+ "rev": "a05b83d158294774528f4271a119998e87bc3274",
  "crestsRev": "8e11f8724c84ac39d028c2a1607b58855e11d9c5",
- "publishedAt": "2026-11-28T17:32:06.675Z",
+ "publishedAt": "2026-11-28T17:41:50.951Z",
  "competitions": [
   {
    "code": "PL",
@@ -931,7 +931,7 @@
      "label": "Matchday 11",
      "firstDate": "2026-11-27T19:30:00Z",
      "matches": 9,
-     "withHighlights": 2
+     "withHighlights": 3
     },
     {
      "key": "md-12",
