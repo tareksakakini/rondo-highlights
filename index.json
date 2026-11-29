@@ -1,9 +1,9 @@
 {
- "generatedAt": "2026-11-28T23:32:45.267Z",
+ "generatedAt": "2026-11-29T14:11:30.340Z",
  "source": "live",
- "rev": "f1ed11977a2f7ab33ac9a2ba5f563e609196d3d1",
+ "rev": "623600862427b59ab49732b02e44f3f639f14fe0",
  "crestsRev": "8e11f8724c84ac39d028c2a1607b58855e11d9c5",
- "publishedAt": "2026-11-29T14:02:08.095Z",
+ "publishedAt": "2026-11-29T14:11:32.586Z",
  "competitions": [
   {
    "code": "PL",
@@ -98,7 +98,7 @@
      "label": "Matchweek 12",
      "firstDate": "2026-11-27T20:00:00Z",
      "matches": 10,
-     "withHighlights": 4
+     "withHighlights": 5
     },
     {
      "key": "md-13",
@@ -665,7 +665,7 @@
      "label": "Matchweek 13",
      "firstDate": "2026-11-27T19:45:00Z",
      "matches": 10,
-     "withHighlights": 4
+     "withHighlights": 5
     },
     {
      "key": "md-14",
