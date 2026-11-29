@@ -201,6 +201,24 @@
  ],
  "CL": [
   {
+   "videoId": "1Zd29w0jAcY",
+   "title": "Teknik Direktörümüz Emre Belözoğlu'nun maç sonu basın toplantısı | Fenerbahçe 3-0 Erzurumspor FK",
+   "channel": "Fenerbahçe SK",
+   "publishedAt": "2026-11-29T19:31:27Z"
+  },
+  {
+   "videoId": "zScIHGiBpIE",
+   "title": "HIGHLIGHTS | TOWN 2 VILLA 2",
+   "channel": "Ipswich Town FC",
+   "publishedAt": "2026-11-29T17:49:34Z"
+  },
+  {
+   "videoId": "oUnRLHZ8poY",
+   "title": "Resumen del partido Betis Deportivo - Club Atlético Central (2-0) | CANTERA",
+   "channel": "Real Betis Balompié",
+   "publishedAt": "2026-11-29T16:09:45Z"
+  },
+  {
    "videoId": "AMr3GaeZAdk",
    "title": "Sporting B | Liga Portugal Meu Super: Sporting CP 2-1 Amarante FC",
    "channel": "Sporting Clube de Portugal",
@@ -427,15 +445,27 @@
    "title": "Classic Match | Celtic 7-1 St Mirren (08/10/88) | Seven-Goal Spectacular at Paradise!",
    "channel": "Celtic FC",
    "publishedAt": "2026-11-20T09:00:17Z"
-  },
-  {
-   "videoId": "YyZnvmmqZ-4",
-   "title": "Sunderland V Aston Villa Through The Years: Archive Highlights",
-   "channel": "Sunderland AFC",
-   "publishedAt": "2026-11-19T18:00:27Z"
   }
  ],
  "EL": [
+  {
+   "videoId": "1Zd29w0jAcY",
+   "title": "Teknik Direktörümüz Emre Belözoğlu'nun maç sonu basın toplantısı | Fenerbahçe 3-0 Erzurumspor FK",
+   "channel": "Fenerbahçe SK",
+   "publishedAt": "2026-11-29T19:31:27Z"
+  },
+  {
+   "videoId": "zScIHGiBpIE",
+   "title": "HIGHLIGHTS | TOWN 2 VILLA 2",
+   "channel": "Ipswich Town FC",
+   "publishedAt": "2026-11-29T17:49:34Z"
+  },
+  {
+   "videoId": "oUnRLHZ8poY",
+   "title": "Resumen del partido Betis Deportivo - Club Atlético Central (2-0) | CANTERA",
+   "channel": "Real Betis Balompié",
+   "publishedAt": "2026-11-29T16:09:45Z"
+  },
   {
    "videoId": "AMr3GaeZAdk",
    "title": "Sporting B | Liga Portugal Meu Super: Sporting CP 2-1 Amarante FC",
@@ -639,12 +669,6 @@
    "title": "Classic Match | Celtic 7-1 St Mirren (08/10/88) | Seven-Goal Spectacular at Paradise!",
    "channel": "Celtic FC",
    "publishedAt": "2026-11-20T09:00:17Z"
-  },
-  {
-   "videoId": "YyZnvmmqZ-4",
-   "title": "Sunderland V Aston Villa Through The Years: Archive Highlights",
-   "channel": "Sunderland AFC",
-   "publishedAt": "2026-11-19T18:00:27Z"
   }
  ],
  "FL1": [
