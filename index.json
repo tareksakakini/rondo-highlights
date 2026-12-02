@@ -1,9 +1,9 @@
 {
- "generatedAt": "2026-12-02T20:01:44.944Z",
+ "generatedAt": "2026-12-02T20:11:26.907Z",
  "source": "live",
- "rev": "70448ded2d7556e86dbd6c39b5e1acd44c82f4a5",
+ "rev": "30b505fe4b6f02ae51a46d5e55e6fbccb44778bc",
  "crestsRev": "8e11f8724c84ac39d028c2a1607b58855e11d9c5",
- "publishedAt": "2026-12-02T20:01:50.466Z",
+ "publishedAt": "2026-12-02T20:11:33.496Z",
  "competitions": [
   {
    "code": "PL",
@@ -399,7 +399,7 @@
      "label": "Matchweek 23",
      "firstDate": "2026-12-02T18:00:00Z",
      "matches": 10,
-     "withHighlights": 0
+     "withHighlights": 1
     },
     {
      "key": "md-15",
