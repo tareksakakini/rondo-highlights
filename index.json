@@ -1,9 +1,9 @@
 {
- "generatedAt": "2026-12-03T22:21:39.489Z",
+ "generatedAt": "2026-12-04T21:32:04.285Z",
  "source": "live",
- "rev": "a374ec88ab06161cab6c840b41921be521140869",
+ "rev": "d82c4c09e1e1e39c723692267a7f945603f3bd55",
  "crestsRev": "8e11f8724c84ac39d028c2a1607b58855e11d9c5",
- "publishedAt": "2026-12-04T21:11:17.993Z",
+ "publishedAt": "2026-12-04T21:32:06.533Z",
  "competitions": [
   {
    "code": "PL",
@@ -854,7 +854,7 @@
    "color": "#EF4444",
    "season": 2026,
    "seasonLabel": "2026/27",
-   "currentRound": "md-11",
+   "currentRound": "md-12",
    "rounds": [
     {
      "key": "md-1",
