@@ -143,6 +143,14 @@ Our own, at **rondohighlights.com/stats**. It sets no cookies and stores no IP a
 - **Your own visits:** opening `/stats` with the key marks that browser `rondo:notrack`, so your own browsing isn't counted.
 - **Trying it locally:** run `npm run build`, then `STATS_KEY=… netlify dev --offline --framework '#static' --dir dist` (Node 22). That serves the built site with the functions and a local blob store. Nothing is sent from `npm run dev`.
 
+### Site health (the stats page's Health tab)
+
+How many matches actually have a highlight: of each competition's **last 10 finished matches** that ended at least a day ago (26 h after kick-off, `GRACE_H`, so highlights still on their way don't count as missing), the share with a cut that plays, per country (YouTube's country limits plus `EMBED_BLOCKED`) and per cut (short, which includes the auto-condensed stand-in; extended; any cut, where a match with either counts once). The tab charts it over time for any country, competition and cut, or all of them (all countries weigh the same), and marks changes of the selection code.
+
+- `scripts/health.mjs` (a refresh workflow step after the view counts; logic in `scripts/lib/health.mjs`) adds a point to `health.json` on the data branch only when a count changed: a match passing its grace period, highlights found or dropped, or a selection change. Each point stores only the competitions that changed, as one base-36 digit per country, plus a hash of the selection files (`SELECTION_FILES`) so the chart can tell a selection change from new games.
+- Like `views.json` it's read from the moving branch (purged on jsDelivr when it changes) and doesn't move the commit the site reads round files at. History before 2026-12-05 was rebuilt from the data branch's commits back to 2026-09-27.
+- Locally, `npm run dev` reads `public/data/health.json` (run `node scripts/health.mjs` after a local ingest), else the data branch's.
+
 ## YouTube embed rules we follow
 
 - One player on the page.

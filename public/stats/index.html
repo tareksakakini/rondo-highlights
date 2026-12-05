@@ -86,6 +86,20 @@
   .watch .kpis { margin: 0 0 14px; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); }
   .watch .kpi { background: var(--surface-2); }
   .watch .bin:hover rect { filter: brightness(1.25); }
+  .tabs { display: flex; gap: 4px; background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 3px; }
+  .tabs button { border: 0; background: none; padding: 5px 14px; }
+  .tabs button.on { background: var(--accent); color: #11160a; }
+  .head-left { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+  .filters { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 14px; }
+  .filters select { font: inherit; color: inherit; background: var(--surface-2); border: 1px solid var(--line); border-radius: 999px; padding: 7px 12px; max-width: 100%; }
+  .filters .ranges button { padding: 6px 12px; }
+  .hchart { position: relative; }
+  .hchart .tip { position: absolute; pointer-events: none; background: var(--surface-2); border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; font-size: 13px; min-width: 180px; max-width: 280px; box-shadow: 0 6px 20px rgba(0,0,0,.4); display: none; z-index: 2; }
+  .hchart .tip b { font-size: 16px; font-variant-numeric: tabular-nums; }
+  .hchart .tip .why { color: var(--muted); margin-top: 4px; }
+  tr.pick { cursor: pointer; }
+  tr.pick:hover td.k .bar { background: var(--line); }
+  tr.sel td { color: var(--accent); }
   footer { margin-top: 28px; font-size: 13px; color: var(--muted); }
   footer button { padding: 4px 10px; font-size: 13px; }
 </style>
@@ -102,6 +116,15 @@
     del: (k) => { try { localStorage.removeItem(k); } catch {} },
   };
   let days = Number(store.get('rondo:stats-days')) || 7;
+  let tab = store.get('rondo:stats-tab') === 'health' ? 'health' : 'visitors';
+  const tabsHtml = () => `<div class="tabs" role="tablist">${[['visitors', 'Visitors'], ['health', 'Health']].map(([k, text]) =>
+    `<button role="tab" aria-selected="${tab === k}" data-tab="${k}" class="${tab === k ? 'on' : ''}">${text}</button>`).join('')}</div>`;
+  const wireTabs = () => app.querySelectorAll('[data-tab]').forEach((b) => b.addEventListener('click', () => {
+    if (b.dataset.tab === tab) return;
+    tab = b.dataset.tab;
+    store.set('rondo:stats-tab', tab);
+    load();
+  }));
 
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const num = (n) => Number(n).toLocaleString('en-US');
@@ -139,6 +162,7 @@
   async function load() {
     const key = store.get(KEY);
     if (!key) return login();
+    if (tab === 'health') return loadHealth();
     let res;
     try {
       res = await fetch(`/api/stats?days=${days}`, { headers: { Authorization: `Bearer ${key}` } });
@@ -148,6 +172,10 @@
     const body = await res.json().catch(() => ({}));
     if (res.status === 401) { store.del(KEY); return login('That key is wrong.'); }
     if (!res.ok) return login(body.error || `Error ${res.status}`);
+    if (!body.totals) {
+      app.innerHTML = `<header><div class="head-left"><h1><a href="/">Rondo</a> stats</h1>${tabsHtml()}</div></header><p class="muted">The stats endpoint didn't answer with stats (it only runs on Netlify).</p>`;
+      return wireTabs();
+    }
     store.set('rondo:notrack', '1');
     render(body);
   }
@@ -332,7 +360,7 @@
     const range = (n, text) => `<button data-days="${n}" class="${days === n ? 'on' : ''}">${text}</button>`;
     app.innerHTML = `
       <header>
-        <h1><a href="/">Rondo</a> stats</h1>
+        <div class="head-left"><h1><a href="/">Rondo</a> stats</h1>${tabsHtml()}</div>
         <div class="ranges">${range(1, 'Today')}${range(7, '7 days')}${range(30, '30 days')}${range(90, '90 days')}</div>
       </header>
 
@@ -395,6 +423,256 @@
     };
     onresize();
     app.querySelector('#forget').addEventListener('click', () => { store.del(KEY); login(); });
+    wireTabs();
+  }
+
+  /* ---------- Health tab ---------- */
+  // health.json on the data branch (scripts/health.mjs): of each competition's last 10
+  // finished matches (that ended a day ago or more), how many have a cut that plays, per country and cut, at every
+  // refresh that changed it. Each point lists only what changed; the rest carries over.
+  const HEALTH_URLS = [
+    ...(/^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? ['/data/health.json'] : []),
+    'https://cdn.jsdelivr.net/gh/tareksakakini/rondo-highlights@data/health.json',
+    'https://raw.githubusercontent.com/tareksakakini/rondo-highlights/data/health.json',
+  ];
+  const CUTS = [['a', 'Any cut'], ['s', 'Short'], ['e', 'Extended']];
+  let health = null;
+  const hf = {
+    cc: store.get('rondo:health-cc') || 'all',
+    comp: store.get('rondo:health-comp') || 'all',
+    cut: store.get('rondo:health-cut') || 'a',
+    days: Number(store.get('rondo:health-days') ?? 30),
+  };
+  const setHf = (k, v) => { hf[k] = v; store.set(`rondo:health-${k}`, String(v)); renderHealth(); };
+
+  // Every point with the full state after it, what changed, and whether the selection code did.
+  function prepHealth(file) {
+    let state = {};
+    let sel = null;
+    const steps = file.points.map((p, i) => {
+      const changed = {};
+      for (const [code, e] of Object.entries(p.c)) changed[code] = !state[code] || state[code].g !== e.g ? 'games' : 'videos';
+      state = { ...state, ...p.c };
+      const step = { t: Date.parse(p.t), state, changed, sel: p.sel, selChanged: i > 0 && p.sel !== sel };
+      sel = p.sel;
+      return step;
+    });
+    return { countries: file.countries, steps };
+  }
+
+  // Sums of a competition entry's per-country counts, memoized per entry (they carry over unchanged).
+  const sums = new WeakMap();
+  const sumAll = (e, cut) => {
+    let m = sums.get(e);
+    if (!m) sums.set(e, (m = {}));
+    if (m[cut] == null) { let t = 0; for (const ch of e[cut]) t += parseInt(ch, 36); m[cut] = t; }
+    return m[cut];
+  };
+
+  /** { num, den } for a state: matches with a cut, out of matches (× countries when all). */
+  function measure(state, { cc, comp, cut }) {
+    const idx = cc === 'all' ? -1 : health.countries.indexOf(cc);
+    let num = 0, den = 0;
+    for (const [code, e] of Object.entries(state)) {
+      if (comp !== 'all' && code !== comp) continue;
+      if (idx < 0) { num += sumAll(e, cut); den += e.n * health.countries.length; }
+      else { num += parseInt(e[cut][idx], 36) || 0; den += e.n; }
+    }
+    return { num, den };
+  }
+  const share = (m) => (m.den ? (100 * m.num) / m.den : null);
+  const fmtPct = (v) => (v == null ? '–' : `${v >= 99.95 || v === 0 ? Math.round(v) : v.toFixed(1)}%`);
+  const fmtPts = (d) => `${d > 0 ? '+' : d < 0 ? '−' : '±'}${Math.abs(d) < 0.05 ? '0' : Math.abs(d).toFixed(1)} pts`;
+  const when = (t) => new Date(t).toLocaleString('en-US', { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' });
+  const compName = (c) => COMPS[c] ?? c;
+
+  function why(step, prev) {
+    const parts = Object.entries(step.changed)
+      .filter(([code]) => hf.comp === 'all' || code === hf.comp)
+      .map(([code, kind]) => `${compName(code)}: ${kind === 'games' ? 'new matches' : 'highlights changed'}`);
+    if (step.selChanged) parts.unshift(`Selection code updated (${esc(prev?.sel ?? '?')} → ${esc(step.sel)})`);
+    return parts.length ? parts.join('<br>') : 'Another competition changed';
+  }
+
+  async function loadHealth() {
+    if (!health) {
+      app.innerHTML = `<header><div class="head-left"><h1><a href="/">Rondo</a> stats</h1>${tabsHtml()}</div></header><p class="muted">Loading health…</p>`;
+      wireTabs();
+      for (const url of HEALTH_URLS) {
+        try {
+          const res = await fetch(url, { cache: 'no-cache' });
+          if (res.ok) { health = prepHealth(await res.json()); break; }
+        } catch {}
+      }
+      if (tab !== 'health') return;
+      if (!health) {
+        app.querySelector('p.muted').textContent = 'Could not load health.json from the data branch.';
+        return;
+      }
+    }
+    store.set('rondo:notrack', '1');
+    renderHealth();
+  }
+
+  function healthChart(series, from, to, width) {
+    const W = Math.round(Math.min(1000, Math.max(300, width))), H = 260, top = 12, bottom = 28, left = 40, right = 8;
+    const x = (t) => left + ((W - left - right) * (t - from)) / Math.max(1, to - from);
+    const y = (v) => top + (H - top - bottom) * (1 - v / 100);
+    // A step line: each value holds until the next refresh that changed it.
+    let d = '';
+    let area = '';
+    series.forEach((p, i) => {
+      if (p.v == null) return;
+      const x0 = x(Math.max(p.t, from));
+      const x1 = x(i + 1 < series.length ? series[i + 1].t : to);
+      d += `${d ? 'L' : 'M'}${x0.toFixed(1)},${y(p.v).toFixed(1)}H${x1.toFixed(1)}`;
+      area += `M${x0.toFixed(1)},${y(0)}V${y(p.v).toFixed(1)}H${x1.toFixed(1)}V${y(0)}Z`;
+    });
+    const grid = [0, 25, 50, 75, 100].map((v) => `
+      <line x1="${left}" x2="${W - right}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)" />
+      <text x="${left - 8}" y="${y(v) + 4}" text-anchor="end" font-size="12" fill="var(--muted)">${v}%</text>`).join('');
+    const n = Math.max(2, Math.min(7, Math.floor((W - left) / 110)));
+    const ticks = Array.from({ length: n }, (_, i) => from + ((to - from) * i) / (n - 1)).map((t, i) => `
+      <text x="${x(t)}" y="${H - 8}" text-anchor="${i === 0 ? 'start' : i === n - 1 ? 'end' : 'middle'}" font-size="12" fill="var(--muted)">${shortDay(new Date(t).toISOString().slice(0, 10))}</text>`).join('');
+    const sels = series.filter((p) => p.selChanged && p.t >= from).map((p) => `
+      <line x1="${x(p.t)}" x2="${x(p.t)}" y1="${top}" y2="${y(0)}" stroke="var(--muted)" stroke-dasharray="3 4" opacity=".6" />`).join('');
+    return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Share of recent matches with a highlight, over time">
+      ${grid}${sels}
+      <path d="${area}" fill="var(--accent)" opacity=".08" />
+      <path d="${d}" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linejoin="round" />
+      ${ticks}
+      <line class="cross" x1="0" x2="0" y1="${top}" y2="${y(0)}" stroke="var(--muted)" visibility="hidden" />
+      <circle class="dot" r="4.5" fill="var(--accent)" stroke="var(--surface)" stroke-width="2" visibility="hidden" />
+      <rect class="hit" x="${left}" y="0" width="${W - left - right}" height="${H}" fill="transparent" />
+    </svg>`;
+  }
+
+  function pctTable(rows, selected, attr) {
+    if (!rows.length) return '<div class="empty">Nothing yet</div>';
+    return `<table>${rows.map(([k, text, v, note]) => `
+      <tr class="pick${k === selected ? ' sel' : ''}" data-${attr}="${esc(k)}" title="${esc(note)}"><td class="k"><div class="bar" style="width:${Math.max(1, v ?? 0)}%"></div><span>${esc(text)}</span></td><td class="n">${fmtPct(v)}</td></tr>`).join('')}</table>`;
+  }
+
+  function renderHealth() {
+    const { steps, countries } = health;
+    const now = Date.now();
+    const to = now;
+    const from = hf.days ? now - hf.days * 864e5 : steps[0].t;
+    const series = steps.map((s) => ({ ...s, v: share(measure(s.state, hf)) }));
+    const after = series.findIndex((p) => p.t > from);
+    const first = after < 0 ? series.length - 1 : Math.max(0, after - 1);
+    const shown = series.slice(series[first].t <= from ? first : 0);
+    const last = series.at(-1);
+    const startV = shown[0].t <= from ? shown[0].v : null;
+    const inRange = shown.filter((p) => p.t > from);
+    const moves = inRange.filter((p, i) => p.v !== (i ? inRange[i - 1].v : startV));
+    const selMoves = inRange.filter((p) => p.selChanged).length;
+    const latest = last.state;
+    const m = measure(latest, hf);
+
+    const comps = Object.keys(COMPS).filter((c) => latest[c]).concat(Object.keys(latest).filter((c) => !COMPS[c]));
+    const byName = countries.map((cc) => [cc, country(cc)]).sort((a, b) => a[1].localeCompare(b[1]));
+    const opt = (v, text, cur) => `<option value="${esc(v)}"${v === cur ? ' selected' : ''}>${esc(text)}</option>`;
+    const hrange = (n, text) => `<button data-hdays="${n}" class="${hf.days === n ? 'on' : ''}">${text}</button>`;
+
+    const leagueRows = comps.map((c) => {
+      const x = measure(latest, { ...hf, comp: c });
+      return [c, compName(c), share(x), `${num(x.num)} of ${num(x.den)}`];
+    });
+    const countryRows = byName.map(([cc, name]) => {
+      const x = measure(latest, { ...hf, cc });
+      return [cc, name, share(x), `${num(x.num)} of ${num(x.den)} matches`];
+    }).sort((a, b) => a[2] - b[2] || a[1].localeCompare(b[1]));
+    const full = countryRows.filter((r) => r[2] >= 100).length;
+    const scope = `${hf.comp === 'all' ? 'all competitions' : compName(hf.comp)} · ${hf.cc === 'all' ? 'all countries' : country(hf.cc)} · ${CUTS.find((c) => c[0] === hf.cut)[1].toLowerCase()}`;
+
+    app.innerHTML = `
+      <header>
+        <div class="head-left"><h1><a href="/">Rondo</a> stats</h1>${tabsHtml()}</div>
+        <div class="ranges">${hrange(7, '7 days')}${hrange(30, '30 days')}${hrange(90, '90 days')}${hrange(0, 'All')}</div>
+      </header>
+
+      <div class="filters">
+        <select data-hf="cc" aria-label="Country">${opt('all', 'All countries', hf.cc)}${byName.map(([cc, name]) => opt(cc, name, hf.cc)).join('')}</select>
+        <select data-hf="comp" aria-label="Competition">${opt('all', 'All competitions', hf.comp)}${comps.map((c) => opt(c, compName(c), hf.comp)).join('')}</select>
+        <div class="ranges">${CUTS.map(([k, text]) => `<button data-hcut="${k}" class="${hf.cut === k ? 'on' : ''}">${text}</button>`).join('')}</div>
+      </div>
+
+      <div class="grid kpis">
+        <div class="card kpi"><div class="label">Matches with a highlight</div><div class="value">${fmtPct(share(m))}</div><div class="note">${hf.cc === 'all' ? `${num(m.num)} of ${num(m.den)} match × country pairs` : `${num(m.num)} of ${num(m.den)} matches`}</div></div>
+        <div class="card kpi"><div class="label">Change ${hf.days ? `in ${hf.days} days` : 'since the start'}</div><div class="value">${startV == null ? '–' : fmtPts(share(m) - startV)}</div><div class="note">${startV == null ? 'No data that far back' : `From ${fmtPct(startV)} on ${shortDay(new Date(from).toISOString().slice(0, 10))}`}</div></div>
+        <div class="card kpi"><div class="label">Refreshes that moved it</div><div class="value">${num(moves.length)}</div><div class="note">${selMoves ? `${num(selMoves)} selection code ${selMoves === 1 ? 'update' : 'updates'} (dashed lines)` : 'No selection code updates in range'}</div></div>
+      </div>
+
+      <div class="card chart">
+        <h2>Share of recent matches with a highlight</h2>
+        <div class="legend"><span><i style="background:var(--accent)"></i>${esc(scope)}</span><span><i style="background:none;border-left:2px dashed var(--muted);border-radius:0;width:2px"></i>Selection code updated</span></div>
+        <div class="hchart"><div class="health-svg"></div><div class="tip"></div></div>
+      </div>
+
+      <div class="grid two">
+        <div class="card"><h2>By competition, now</h2>${pctTable(leagueRows, hf.comp, 'pick-comp')}<p class="muted small">${hf.cc === 'all' ? 'Averaged over all countries.' : `In ${esc(country(hf.cc))}.`} Click one to chart it; again for all.</p></div>
+        <div class="card"><h2>By country, lowest first</h2>${pctTable(countryRows.slice(0, 12), hf.cc, 'pick-cc')}
+          <p class="muted small">${num(full)} of ${num(countryRows.length)} countries at 100%.</p>
+          <details><summary class="small muted">All ${num(countryRows.length)} countries</summary>${pctTable(countryRows.slice(12), hf.cc, 'pick-cc')}</details></div>
+      </div>
+
+      <footer>
+        Each competition's last 10 matches that ended at least a day ago (26 hours after kick-off), so highlights still on their way don't count as missing. A match counts in a country when one of its cuts plays there (YouTube's country limits, plus channels known to refuse embeds there). Short includes the auto-condensed key moments the Short button plays when there is no short cut; Any cut counts a match once whatever it has. All countries weighs every country the same.
+        A point is recorded after each refresh that changed a count: new matches, highlights found or dropped, or a change to the selection code. Times are your local time.
+        <button id="forget">Forget key</button>
+      </footer>`;
+
+    const body = app.querySelector('.health-svg');
+    const draw = () => {
+      body.innerHTML = healthChart(shown, from, to, body.clientWidth || 960);
+      const svg = body.querySelector('svg');
+      const tip = app.querySelector('.tip');
+      const box = () => svg.getBoundingClientRect();
+      const vb = svg.viewBox.baseVal;
+      const left = 40, right = 8, top = 12, bottom = 28;
+      const move = (ev) => {
+        const r = box();
+        const sx = ((ev.clientX - r.left) / r.width) * vb.width;
+        const t = from + ((sx - left) / (vb.width - left - right)) * (to - from);
+        let i = shown.length - 1;
+        while (i > 0 && shown[i].t > t) i--;
+        const p = shown[i];
+        if (p.v == null || p.t > t) return leave();
+        const py = top + (vb.height - top - bottom) * (1 - p.v / 100);
+        const cross = svg.querySelector('.cross'), dot = svg.querySelector('.dot');
+        cross.setAttribute('x1', sx); cross.setAttribute('x2', sx); cross.setAttribute('visibility', 'visible');
+        dot.setAttribute('cx', sx); dot.setAttribute('cy', py); dot.setAttribute('visibility', 'visible');
+        const prev = series[series.indexOf(p) - 1];
+        const delta = prev && prev.v != null && p.v != null ? p.v - prev.v : null;
+        tip.innerHTML = `<b>${fmtPct(p.v)}</b>${delta != null ? ` <span class="muted">${fmtPts(delta)}</span>` : ''}
+          <div class="small">Since ${when(p.t)}</div><div class="why small">${why(p, prev)}</div>`;
+        tip.style.display = 'block';
+        const px = (sx / vb.width) * r.width;
+        const tw = tip.offsetWidth;
+        tip.style.left = `${px + 14 + tw > r.width ? px - tw - 14 : px + 14}px`;
+        tip.style.top = `${Math.max(0, (py / vb.height) * r.height - 40)}px`;
+      };
+      const leave = () => {
+        tip.style.display = 'none';
+        svg.querySelector('.cross').setAttribute('visibility', 'hidden');
+        svg.querySelector('.dot').setAttribute('visibility', 'hidden');
+      };
+      svg.addEventListener('pointermove', move);
+      svg.addEventListener('pointerdown', move);
+      svg.addEventListener('pointerleave', leave);
+    };
+    draw();
+    let lastW = body.clientWidth;
+    onresize = () => { if (body.isConnected && body.clientWidth !== lastW) { lastW = body.clientWidth; draw(); } };
+
+    app.querySelectorAll('[data-hf]').forEach((s) => s.addEventListener('change', () => setHf(s.dataset.hf, s.value)));
+    app.querySelectorAll('[data-hcut]').forEach((b) => b.addEventListener('click', () => setHf('cut', b.dataset.hcut)));
+    app.querySelectorAll('[data-hdays]').forEach((b) => b.addEventListener('click', () => setHf('days', Number(b.dataset.hdays))));
+    app.querySelectorAll('[data-pick-comp]').forEach((r) => r.addEventListener('click', () => setHf('comp', hf.comp === r.dataset.pickComp ? 'all' : r.dataset.pickComp)));
+    app.querySelectorAll('[data-pick-cc]').forEach((r) => r.addEventListener('click', () => setHf('cc', hf.cc === r.dataset.pickCc ? 'all' : r.dataset.pickCc)));
+    app.querySelector('#forget').addEventListener('click', () => { store.del(KEY); login(); });
+    wireTabs();
   }
 
   load();
