@@ -1,9 +1,9 @@
 {
- "generatedAt": "2026-12-06T22:11:33.091Z",
+ "generatedAt": "2026-12-06T22:22:16.157Z",
  "source": "live",
- "rev": "8ec7a2862ab6ec7766538d55d962145292357fd1",
+ "rev": "1811cddd79911793a1683c88b0a86cbe7fd9b8ec",
  "crestsRev": "8e11f8724c84ac39d028c2a1607b58855e11d9c5",
- "publishedAt": "2026-12-06T22:11:35.303Z",
+ "publishedAt": "2026-12-06T22:22:30.490Z",
  "competitions": [
   {
    "code": "PL",
@@ -406,7 +406,7 @@
      "label": "Matchweek 15",
      "firstDate": "2026-12-04T20:00:00Z",
      "matches": 10,
-     "withHighlights": 8
+     "withHighlights": 9
     },
     {
      "key": "md-16",
