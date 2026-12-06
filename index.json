@@ -1,9 +1,9 @@
 {
- "generatedAt": "2026-12-06T19:21:45.920Z",
+ "generatedAt": "2026-12-06T19:32:04.728Z",
  "source": "live",
- "rev": "85ed49c332647a562a17990b5a4bc1dd9cb1bf4b",
+ "rev": "f5d581ee69236d9a99b3ba245c3f06ec3ddc6cc3",
  "crestsRev": "8e11f8724c84ac39d028c2a1607b58855e11d9c5",
- "publishedAt": "2026-12-06T19:21:48.038Z",
+ "publishedAt": "2026-12-06T19:32:10.504Z",
  "competitions": [
   {
    "code": "PL",
@@ -425,7 +425,7 @@
     {
      "key": "md-18",
      "label": "Matchweek 18",
-     "firstDate": "2027-01-03T00:00:00Z",
+     "firstDate": "2027-01-02T13:00:00Z",
      "matches": 10,
      "withHighlights": 0
     },
