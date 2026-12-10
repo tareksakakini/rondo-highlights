@@ -1,9 +1,9 @@
 {
- "generatedAt": "2026-12-10T20:11:17.846Z",
+ "generatedAt": "2026-12-10T20:21:22.990Z",
  "source": "live",
- "rev": "e05ed04a5d1e522410a99de050b7d2776fce05d4",
+ "rev": "86b45164b2eae9bf22fee7d4973f537d63cbf773",
  "crestsRev": "8e11f8724c84ac39d028c2a1607b58855e11d9c5",
- "publishedAt": "2026-12-10T20:11:19.761Z",
+ "publishedAt": "2026-12-10T20:21:25.451Z",
  "competitions": [
   {
    "code": "PL",
@@ -1470,7 +1470,7 @@
      "label": "League phase · MD 6",
      "firstDate": "2026-12-10T17:45:00Z",
      "matches": 17,
-     "withHighlights": 6
+     "withHighlights": 8
     },
     {
      "key": "md-7",
