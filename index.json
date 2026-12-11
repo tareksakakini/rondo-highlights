@@ -1,9 +1,9 @@
 {
- "generatedAt": "2026-12-11T21:42:10.198Z",
+ "generatedAt": "2026-12-11T21:52:17.838Z",
  "source": "live",
- "rev": "abeecfa62584886983823f0c20fd77d7733e226e",
+ "rev": "47a107cb9aafbd41294a789e07109f3b7c02ee36",
  "crestsRev": "8e11f8724c84ac39d028c2a1607b58855e11d9c5",
- "publishedAt": "2026-12-11T21:42:12.486Z",
+ "publishedAt": "2026-12-11T21:52:20.379Z",
  "competitions": [
   {
    "code": "PL",
@@ -574,7 +574,7 @@
    "color": "#0EA5E9",
    "season": 2026,
    "seasonLabel": "2026/27",
-   "currentRound": "md-14",
+   "currentRound": "md-15",
    "rounds": [
     {
      "key": "md-1",
@@ -1106,7 +1106,7 @@
    "color": "#22C55E",
    "season": 2026,
    "seasonLabel": "2026/27",
-   "currentRound": "md-14",
+   "currentRound": "md-13",
    "rounds": [
     {
      "key": "md-1",
