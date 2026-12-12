@@ -370,7 +370,8 @@ export const SOURCES = {
  */
 // ZDF: German commentary (speech track checked 2026-11-25 from Canada).
 const ZDF = (comp, cut, extra = {}) => ({ handle: '@sportstudiofussball', cut, format: new RegExp(`\\| ${comp}, \\d+\\. Spieltag .*ZDFsportstudio`, 'i'), lang: 'de', commentary: true, ...extra });
-const RTL = (comp) => ({ handle: '@RTLSport', cut: 'short', format: new RegExp(`\\bHighlights \\| ${comp} \\| RTL Sport`, 'i'), lang: 'de', commentary: true, checked: false });
+// RTL: German commentary (speech track checked 2026-12-12 from Germany).
+const RTL = (comp) => ({ handle: '@RTLSport', cut: 'short', format: new RegExp(`\\bHighlights? \\| ${comp} \\| RTL Sport`, 'i'), lang: 'de', commentary: true });
 // TNT and Sky: English commentary, heard 2026-11-25 over a UK VPN.
 const TNT = (comp) => ({ handle: '@TNTSportsFootball', cut: 'short', format: new RegExp(`\\| ${comp} Highlights\\s*$`, 'i'), lang: 'en', commentary: true });
 // Broadcasters found 2026-11-25 (each plays only in its own country; `checked: false` = commentary
