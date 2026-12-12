@@ -19,6 +19,8 @@
 // matches those are, and s / e / a = one character per country: how many of the n have a
 // short cut, an extended cut, any cut that plays there (base 36, so 10 is "a").
 //
+// Per country, the videos counted are the ones the site offers there (videosFor: the source
+// registry's ranking for REGISTRY_COUNTRIES, the default list elsewhere).
 // A cut counts in a country when YouTube lets it play there (allow/block lists, which
 // already include channels known to refuse embeds there: config EMBED_BLOCKED). "Short"
 // counts what the site's Short button plays by default: a short cut, or else the key
@@ -46,6 +48,8 @@ export const SELECTION_FILES = [
   'scripts/lib/match.mjs',
   'scripts/lib/videos.mjs',
   'scripts/lib/condense.mjs',
+  'scripts/lib/registry.mjs',
+  'scripts/sources.mjs',
 ];
 
 /** A short hash of the selection files' contents (missing files are skipped). */
@@ -56,6 +60,18 @@ export function selectionVersion(contents) {
 }
 
 const playsIn = (h, cc) => (h.allow ? h.allow.includes(cc) : h.block ? !h.block.includes(cc) : true);
+
+/**
+ * What the site offers a visitor in `cc` (src/lib/format.ts videosFor): the source registry's
+ * ranking where the match has one for that country (`sel`), otherwise the default list, which
+ * leaves out the registry's own `alt` videos.
+ */
+export function videosFor(m, cc) {
+  const ranked = m.sel?.[cc];
+  if (!ranked) return (m.highlights ?? []).filter((h) => !h.alt);
+  const byId = new Map((m.highlights ?? []).map((h) => [h.videoId, h]));
+  return ranked.map(([id, k]) => byId.get(id) && { ...byId.get(id), kind: k === 's' ? 'short' : 'extended' }).filter(Boolean);
+}
 
 /**
  * A competition's last `n` finished matches whose grace period is over at `now` (ms),
@@ -76,7 +92,7 @@ export function competitionHealth(matches, condensed = {}, countries = COUNTRIES
   for (const cc of countries) {
     let ns = 0, ne = 0, na = 0;
     for (const m of matches) {
-      const here = (m.highlights ?? []).filter((h) => playsIn(h, cc));
+      const here = videosFor(m, cc).filter((h) => playsIn(h, cc));
       const ext = here.filter((h) => h.kind === 'extended');
       const short = here.some((h) => h.kind === 'short') || ext.some((h) => condensed?.[h.videoId]);
       ns += short ? 1 : 0;

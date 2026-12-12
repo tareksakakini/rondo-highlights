@@ -53,7 +53,7 @@ const PL_CLUBS = [
   ...club('@mancity', 'Manchester City FC', /^HIGHLIGHTS \||\| Highlights\b/i, /^EXTENDED HIGHLIGHTS \|/i),
   ...club('@manutd', 'Manchester United FC', /\| Highlights\s*$/i, /\| Extended Highlights\s*$/i),
   ...club('@NUFC', 'Newcastle United FC', /\| Premier League Highlights\s*$/i, /\| EXTENDED Premier League Highlights\s*$/i),
-  ...club('@NottinghamForestFC', 'Nottingham Forest FC', /\| Premier League Highlights/i, /Extended Highlights/i),
+  ...club('@NottinghamForestFC', 'Nottingham Forest FC', /\| Premier League (\| )?Highlights/i, /Extended Highlights/i), // also "| Premier League | Highlights 📺" (Dec 2026)
   ...club('@SunderlandAFC', 'Sunderland AFC', /(?<!Extended )Premier League Highlights\s*$/i, /Extended (Premier League )?Highlights/i),
   ...club('@TottenhamHotspur', 'Tottenham Hotspur FC', /\| Premier League Highlights\s*$/i, /Extended (Premier League )?Highlights|Premier League Extended Highlights/i),
 ];
@@ -73,7 +73,7 @@ const FL1_CLUBS = [
   // "PSG-Le Mans FC (3-1) : 𝐥𝐞 𝐫𝐞́𝐬𝐮𝐦𝐞́ ⏪" in bold math letters (fitsSource also reads titles NFKC-folded);
   // French commentary (transcript checked 2026-11-25). Most run 9-12 min, so count as extended.
   // Monaco (none), Lorient (French) and Brest (none): 4-7 min cuts, moved here from the shared list so the US gets them too.
-  FL1_CLUB('@ASMonaco', 'AS Monaco FC', /^(R[ée]sum[ée]|HIGHLIGHTS),/i),
+  FL1_CLUB('@ASMonaco', 'AS Monaco FC', /^(R[ée]sum[ée]|HIGHLIGHTS)\s*[,-]/i), // "HIGHLIGHTS, …" and, since Dec 2026, "HIGHLIGHTS - …"
   FL1_CLUB('@FCLorientOfficiel', 'FC Lorient', /^Le r[ée]sum[ée] de la rencontre/i, { lang: 'fr', commentary: true }),
   FL1_CLUB('@SB29officiel', 'Stade Brestois 29', /: Le r[ée]sum[ée](?![a-z])/i),
   FL1_CLUB('@le_mans_fc', 'Le Mans FC', /^(?!.*\bapr[èe]s\b).*\(\d+-\d+\)\s*:\s*le r[ée]sum[ée]/i, { lang: 'fr', commentary: true }),
@@ -251,8 +251,8 @@ export const SOURCES = {
       // beIN holds the US rights: a ~12 min English cut of every match, and for about a third
       // of them (the bigger games) a ~20 min "EXTENDED HIGHLIGHTS" cut as well.
       extended: [
-        { handle: '@beINSPORTSUSA', cut: 'extended', format: /^(?!.*EXTENDED).*\bvs\b.*\| HIGHLIGHTS(?: \|)? Ligue 1\b/i, lang: 'en', commentary: true },
-        { handle: '@beINSPORTSUSA', cut: 'extended', format: /\| EXTENDED HIGHLIGHTS(?: \|)? Ligue 1\b/i, lang: 'en', commentary: true },
+        { handle: '@beINSPORTSUSA', cut: 'extended', format: /^(?!.*EXTENDED).*\bvs\b.*\| HIGHLIGHTS\s*(?:\|\s*)?Ligue 1\b/i, lang: 'en', commentary: true },
+        { handle: '@beINSPORTSUSA', cut: 'extended', format: /\| EXTENDED HIGHLIGHTS\s*(?:\|\s*)?Ligue 1\b/i, lang: 'en', commentary: true },
       ],
       // Ligue 1's own English summary refuses embeds in the US (error 150, checked 2026-11-24), so
       // the short slot is the clubs' French summaries, then an English beIN cut's key moments.
@@ -439,7 +439,7 @@ const SHARED = {
       DAZN_EN(/\| 20\d\d-\d\d Bundesliga Highlights\s*$/i, { cut: 'extended', minSec: 300 })],
     short: [
       { handle: '@RBLeipzig', team: 'RB Leipzig', cut: 'short', format: /\| Bundesliga Highlights\s*$/i, lang: 'en', commentary: true },
-      { handle: '@BVB', team: 'Borussia Dortmund', cut: 'short', format: /^(?!.*\b(Pokal|Champions League|UCL|Europa|Supercup)\b).*\|\s*Highlights\b/i, lang: null, commentary: false },
+      { handle: '@BVB', team: 'Borussia Dortmund', cut: 'short', format: /^(?!.*\b(Pokal|Champions League|UCL|Europa|Supercup)\b)(.*\|\s*Highlights\b|HIGHLIGHTS\b)/i, lang: null, commentary: false }, // also "HIGHLIGHTS OF THE DERBY VICTORY! | …"
       { handle: '@fcbayern', team: 'FC Bayern München', cut: 'short', format: /\| Highlights Bundesliga\s*$/i, lang: null, commentary: false },
       DAZN_ES('Bundesliga'), SKY_IT('Bundesliga'), SKY_UK('Bundesliga'),
       CLUB('@HSV', 'Hamburger SV', /^HIGHLIGHTS: |\| Highlights(?: \||\s*$)/i, 'de'),
