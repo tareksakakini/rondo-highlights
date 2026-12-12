@@ -190,7 +190,7 @@ const EL_CLUBS = [
 // order (no `team`, so each ranks by its place), commentary before none. Commentary checked 2026-11-25
 // (transcript or audio flux): English on England, Scotland, Ireland; Italian narration; Swedish,
 // German, Danish and Turkish commentary; none on Romania, Croatia, Slovakia and Slovenia.
-// Wales' cuts aren't embeddable; Serbia's channel posts only youth-team cuts and interviews.
+// Wales' cuts aren't embeddable. Serbia's channel posted only youth-team cuts and interviews until autumn 2026.
 const UNL_FED = (handle, team, short, { lang = null, commentary = false } = {}) => ({ handle, ...(lang === 'en' ? { team } : {}), cut: 'short', format: short, lang, commentary });
 const UNL_EN = { lang: 'en', commentary: true };
 const UNL_FEDS = [
@@ -221,12 +221,19 @@ const UNL_FEDS = [
   UNL_FED('@FRFTVofficial', 'Romania', /Liga Na[țt]iunilor:.*rezumat/i),
   UNL_FED('@hns.family', 'Croatia', /SA[ŽZ]ECI \| HIGHLIGHTS/i),
   UNL_FED('@sfzofficial', 'Slovakia', /ZOSTRIH G[ÓO]LOV.*Liga N[áa]rodov/i),
+  // Serbia (added 2026-12-12): its 2-min "Greece vs Serbia 1:0 | UEFA Nations League | Volos, 16. 11. 2026" cuts, no speech track.
+  { ...UNL_FED('@FSSrbije', 'Serbia', /^[^|]+ vs [^|]+ \d+:\d+ \| UEFA Nations League \| /), aliases: { Greece: ['grecce'] } },
   { ...UNL_FED('@nzssi', 'Slovenia', /#NationsLeague \| Vrhunci/i), aliases: { Slovenia: ['slovenija'], 'North Macedonia': ['severna makedonija'], Scotland: ['skotska'] } },
 ];
 
 // Team names that titles use instead of the fixture's, shared by every source of a competition (a
 // source's own `aliases` add to these). Only unambiguous ones: "Union" or "OM" stay on their own channel.
 export const SHARED_ALIASES = {
+  // French names (beIN SPORTS France: "AUGSBOURG retrouve la VICTOIRE face à MAYENCE").
+  BL1: {
+    'SC Freiburg': ['fribourg'], 'FC Augsburg': ['augsbourg'], '1. FSV Mainz 05': ['mayence'], 'Eintracht Frankfurt': ['francfort'],
+    'SV Werder Bremen': ['breme', 'werder breme'], 'FC Bayern München': ['bayern munich'], 'Hamburger SV': ['hambourg'],
+  },
   EL: {
     'NEC Nijmegen': ['n e c'], 'Omonia Nicosia': ['omonoia'], 'Sturm Graz': ['sk sturm graz'], 'RB Salzburg': ['fc salzburg', 'salzburg'],
     'Bayer Leverkusen': ['werkself'], 'Sparta Praha': ['sparta prague', 'sparta praag'], 'Rennes FC': ['stade rennais', 'srfc'], 'Dinamo Zagreb': ['zagreb'], 'OFI Crete': ['crete'], 'Olympiakos Piraeus': ['olympiacos'],
@@ -385,6 +392,7 @@ const ZDF = (comp, cut, extra = {}) => ({ handle: '@sportstudiofussball', cut, f
 const RTL = (comp) => ({ handle: '@RTLSport', cut: 'short', format: new RegExp(`\\bHighlights? \\| ${comp} \\| RTL Sport`, 'i'), lang: 'de', commentary: true });
 // TNT and Sky: English commentary, heard 2026-11-25 over a UK VPN.
 const TNT = (comp) => ({ handle: '@TNTSportsFootball', cut: 'short', format: new RegExp(`\\| ${comp} Highlights\\s*$`, 'i'), lang: 'en', commentary: true });
+// Canal+, DAZN France and beIN France: French speech tracks on 4 picks each, read 2026-12-12 from France.
 // Broadcasters found 2026-11-25 (each plays only in its own country; `checked: false` = commentary
 // assumed from the broadcaster until heard over a VPN there). Sky Sports Football's cuts (UK)
 // measured like crowd noise only; Premier Sports (UK) has English commentary.
@@ -444,7 +452,7 @@ const SA_CLUBS = [
 
 const SHARED = {
   PL: {
-    extended: [BC('@CANALPLUSSPORT', /^Le r[ée]sum[ée] de .* - Premier League/i, 'fr', { cut: 'extended' })],
+    extended: [BC('@CANALPLUSSPORT', /^Le r[ée]sum[ée] de .* - Premier League/i, 'fr', { cut: 'extended', checked: true })],
     short: [{ handle: '@SkySportsPremierLeague', cut: 'short', format: /\| Premier League Highlights\s*$/i, lang: 'en', commentary: true }, TNT('Premier League'), SKY_IT('Premier League'),
       // Star Sports, India: ~3 min, English commentary. Last, so it only fills games nothing else covers.
       { handle: '@starsports', cut: 'short', format: /\| Match Highlights \|.*#PLonJioStar/i, lang: 'en', commentary: true }],
@@ -468,7 +476,7 @@ const SHARED = {
   SA: {
     extended: [
       { handle: '@seriea', cut: 'extended', format: /^MAXI SINTESI .*EXTENDED HIGHLIGHTS/i, lang: 'it', commentary: true, checked: false, minSec: 600 },
-      BC('@DAZNFrance', /\bSerie A (\d\d-\d\d|20\d\d - 20\d\d)\b.*\bDAZN\b|\bDAZN\b.*\bSerie A (\d\d-\d\d|20\d\d - 20\d\d)\b/i, 'fr', { cut: 'extended', minSec: 420 }),
+      BC('@DAZNFrance', /\bSerie A (\d\d-\d\d|20\d\d - 20\d\d)\b.*\bDAZN\b|\bDAZN\b.*\bSerie A (\d\d-\d\d|20\d\d - 20\d\d)\b/i, 'fr', { cut: 'extended', minSec: 420, checked: true }),
       // ESPN MX: Spanish commentary (speech track on 7 of 8 sampled, 2026-11-26).
       BC('@ESPNMX', /\| RESUMEN\s*$|\| Resumen( \|)? Serie A\s*$/i, 'es', { cut: 'extended', minSec: 420, checked: true }),
       // From matchday 9 DAZN's cuts run 12 minutes; titles are the same as its 4-minute ones.
@@ -496,7 +504,7 @@ const SHARED = {
   // The Bundesliga's own cuts are blocked in Germany, so its clubs' cuts matter there. Commentary
   // checked 2026-11-25: English on Leipzig; none on Dortmund (crowd, a short interview) and Bayern.
   BL1: {
-    extended: [ZDF('Bundesliga', 'extended', { minSec: 300 }), BC('@beINSPORTSFRANCE', /^R[ée]sum[ée] ?: /i, 'fr', { cut: 'extended', minSec: 300 }),
+    extended: [ZDF('Bundesliga', 'extended', { minSec: 300 }), BC('@beINSPORTSFRANCE', /^R[ée]sum[ée] ?: /i, 'fr', { cut: 'extended', minSec: 300, checked: true }),
       DAZN_EN(/\| 20\d\d-\d\d Bundesliga Highlights\s*$/i, { cut: 'extended', minSec: 300 })],
     short: [
       { handle: '@RBLeipzig', team: 'RB Leipzig', cut: 'short', format: /\| Bundesliga Highlights\s*$/i, lang: 'en', commentary: true },
