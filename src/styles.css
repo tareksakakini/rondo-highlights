@@ -977,3 +977,126 @@ body.is-reordering { user-select: none; -webkit-user-select: none; cursor: grabb
   .player-shell.mini { bottom: calc(var(--tab-h) + 8px + env(safe-area-inset-bottom)); }
   .app.docked .card, .app.docked .browse { scroll-margin-top: 8px; }
 }
+
+/* ---------- table cards (experimental) ----------
+   Before and after a match, in the player's place (src/components/TableCard.tsx): short
+   animations in steps (.s0, .s1, .s2 on the stage). The frame is always 16:9, so everything is
+   sized in container units of it and looks the same in the page, the mini player, a phone's
+   pinned player and full screen; fonts keep a readable floor on a phone. Rows are placed by
+   the component (top, height, --rh) and slide when that changes. */
+.player-cover { position: absolute; inset: 0; z-index: 2; container-type: size; background: var(--bg); }
+.table-card {
+  --tl: 21cqw; --tw: 58cqw; --up: #3ddc84; --down: var(--danger);
+  --ease: cubic-bezier(.65, 0, .35, 1); --out: cubic-bezier(.2, .8, .2, 1);
+  position: absolute; inset: 0; overflow: hidden; color: var(--text);
+  background: radial-gradient(90% 70% at 50% 0%, var(--surface-2), var(--bg) 75%);
+}
+.table-card .badge { width: var(--b) !important; height: var(--b) !important; font-size: calc(var(--b) * .32) !important; }
+.table-card img.badge { border-radius: 0; }
+.tc-stage { position: absolute; inset: 0; }
+
+.tc-kicker {
+  position: absolute; top: 5cqh; left: 4cqw; right: 22cqw; display: flex; align-items: center; gap: 1.4cqw;
+  font-size: max(10px, 3.2cqh); font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--muted);
+  animation: tc-fade .6s ease-out backwards; transition: opacity .4s;
+}
+.tc-kicker span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tc-kicker .comp-dot { width: 1.6cqh; height: 1.6cqh; min-width: 6px; min-height: 6px; }
+.table-card.post:has(.s1, .s2) .tc-kicker { opacity: 0; }
+
+.tc-skip {
+  position: absolute; z-index: 3; top: 3.6cqh; right: 3cqw; display: inline-flex; align-items: center; gap: .3em;
+  padding: .35em .5em .35em .8em; border: 0; border-radius: 999px; cursor: pointer;
+  background: rgb(255 255 255 / .06); color: var(--muted); font: inherit; font-size: max(11px, 3.2cqh); font-weight: 600;
+  transition: color .2s, background .2s;
+}
+.tc-skip:hover { color: var(--text); background: rgb(255 255 255 / .12); }
+.tc-skip svg { width: 1.15em; height: 1.15em; fill: currentColor; }
+.tc-timer { position: absolute; left: 0; bottom: 0; height: max(2px, .5cqh); width: 100%; background: var(--accent); opacity: .55; transform-origin: left; animation: tc-timer linear forwards; }
+
+/* A row of the table. */
+.tc-row {
+  position: absolute; left: var(--tl); width: var(--tw); border-radius: calc(var(--rh) * .22);
+  animation: tc-rise .55s var(--out) var(--d) backwards;
+  transition: top .85s var(--ease), left .85s var(--ease), width .85s var(--ease), height .85s var(--ease),
+    opacity .5s, transform .5s, background .5s;
+}
+.tc-line {
+  position: absolute; inset: 0; display: grid; grid-template-columns: 2em auto 1fr 2.2em; align-items: center; column-gap: .7em;
+  padding: 0 1em; font-size: max(10px, calc(var(--rh) * .46)); transition: opacity .2s;
+}
+.tc-line .badge { --b: calc(var(--rh) * .58); }
+.c-pos { color: var(--muted); font-weight: 600; text-align: right; font-variant-numeric: tabular-nums; }
+.c-name { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.c-pts { text-align: right; font-weight: 800; font-variant-numeric: tabular-nums; }
+.tc-row.mine { background: rgb(255 255 255 / .07); }
+.tc-row.mine .c-pos, .tc-row.mine .c-pts { color: var(--accent); }
+
+/* Before. s0: the table comes in; s1: the two teams light up; s2: they lift out, side by side. */
+.pre .tc-row.mine { background: transparent; }
+.pre .s1 .tc-row.mine { background: color-mix(in srgb, var(--accent) 22%, transparent); }
+.pre .s1 .tc-row:not(.mine) { opacity: .3; }
+.pre .s2 .tc-row:not(.mine) { opacity: 0; transform: scale(.94); }
+.tc-row.out { top: 16cqh; height: 74cqh; width: 38cqw; background: transparent !important; }
+.tc-row.out.home { left: 7cqw; }
+.tc-row.out.away { left: 55cqw; }
+.tc-row.out .tc-line { opacity: 0; }
+.tc-big {
+  position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1.2cqh;
+  opacity: 0; transform: translateY(3cqh) scale(.96); pointer-events: none;
+  transition: opacity .5s .5s, transform .7s var(--out) .5s;
+}
+.tc-row.out .tc-big { opacity: 1; transform: none; }
+.tc-big .badge { --b: 26cqh; margin-bottom: 1.6cqh; }
+.tc-big-name { font-size: max(12px, 5.4cqh); font-weight: 700; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tc-big-pos { font-size: max(20px, 14cqh); font-weight: 800; line-height: 1; color: var(--accent); letter-spacing: -.02em; }
+.tc-big-pts { font-size: max(10px, 3.8cqh); font-weight: 600; color: var(--muted); }
+.tc-vs {
+  position: absolute; left: 50%; top: 46cqh; translate: -50% -50%; font-size: max(12px, 4.4cqh); font-weight: 600; color: var(--muted);
+  opacity: 0; transition: opacity .5s .9s;
+}
+.s2 .tc-vs { opacity: 1; }
+
+/* After. s0: the score; s1: it moves up as the table comes in where they stood; s2: the reshuffle. */
+.tc-score {
+  position: absolute; left: 50%; top: 50cqh; display: flex; align-items: center; gap: 4cqw;
+  transform: translate(-50%, -50%); transition: top .8s var(--ease), transform .8s var(--ease);
+}
+.s1 .tc-score, .s2 .tc-score { top: 13cqh; transform: translate(-50%, -50%) scale(.48); }
+.tc-score .badge { --b: 26cqh; }
+.tc-score-team.home { animation: tc-from-left .7s var(--out) backwards; }
+.tc-score-team.away { animation: tc-from-right .7s var(--out) backwards; }
+.tc-goals { display: flex; align-items: center; gap: 2.4cqw; font-size: max(28px, 22cqh); font-weight: 800; line-height: 1; font-variant-numeric: tabular-nums; }
+.tc-goals b { animation: tc-pop .5s var(--out) .2s backwards; }
+.tc-goals i { font-style: normal; font-weight: 500; color: var(--muted); animation: tc-fade .4s .3s backwards; }
+.post .tc-line { grid-template-columns: 2em auto 1fr 2.2em 2.8em; }
+.post .tc-row:not(.mine) { color: color-mix(in srgb, var(--text) 75%, var(--bg)); }
+.post .c-pos, .post .c-pts { animation: tc-pop .45s var(--out) backwards; }
+.c-move { text-align: right; }
+.c-move i {
+  display: inline-block; padding: .1em .4em; border-radius: 999px; font-style: normal; font-size: .78em; font-weight: 800;
+  animation: tc-pop .45s var(--out) .5s backwards;
+}
+.c-move .up { color: var(--up); background: color-mix(in srgb, var(--up) 15%, transparent); }
+.c-move .down { color: var(--down); background: color-mix(in srgb, var(--down) 15%, transparent); }
+.c-move .same { color: var(--muted); background: rgb(255 255 255 / .08); }
+
+@keyframes tc-fade { from { opacity: 0; } }
+@keyframes tc-rise { from { opacity: 0; transform: translateY(2.5cqh); } }
+@keyframes tc-pop { from { opacity: 0; transform: scale(.6); } }
+@keyframes tc-from-left { from { opacity: 0; transform: translateX(-12cqw); } }
+@keyframes tc-from-right { from { opacity: 0; transform: translateX(12cqw); } }
+@keyframes tc-timer { from { transform: scaleX(0); } }
+
+/* Narrow frames (a phone's pinned player, the mini player): the table wider, the teams closer to the edges. */
+@container (max-width: 520px) {
+  .table-card { --tl: 7cqw; --tw: 86cqw; }
+  .tc-row.out { width: 44cqw; }
+  .tc-row.out.home { left: 3cqw; }
+  .tc-row.out.away { left: 53cqw; }
+}
+@media (prefers-reduced-motion: reduce) {
+  /* Straight to the last step (see useStep), no motion; the timer bar still runs. */
+  .table-card *:not(.tc-timer) { animation: none !important; transition: none !important; }
+}
+.beta-tag { margin-left: 6px; padding: 1px 6px; border-radius: 999px; font-size: 10px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; vertical-align: 1px; color: var(--accent); border: 1px solid color-mix(in srgb, var(--accent) 45%, var(--line)); }

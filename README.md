@@ -102,6 +102,15 @@ A **★ My teams** tab next to *Competitions* opens the favorites digest at `/my
 2. Firestore: one database, `(default)` in `nam5`.
 3. After changing `firestore.rules`: `firebase deploy --only firestore:rules`. Pushing only `firestore.rules`, `firebase.json` or `.firebaserc` doesn't start a Netlify build.
 
+## Table cards
+
+Before a league match the player shows where both teams stand, and after it how the result moved them (`src/components/TableCard.tsx`, on by default, *Table cards* in Settings). It covers the five leagues and the league phase of the Champions League and Europa League.
+
+- **Before** (7 s): the table around the two teams comes in, their rows light up, then lift out of it and settle side by side with their positions and points. **After** (8 s, or until Next with Autoplay off): the score, then the table at the old positions reshuffling to the new ones, with ▲/▼ by the two teams. Skip/Next is in the corner.
+- **The tables** (`src/lib/table.ts`) are worked out in the browser from the round files the site already reads, so they need no other source and no function. Before a match: every result from before its kick-off, the same round's earlier games included (games kicking off at the same time aren't). After: that table with this result added. Ties go by goal difference, then goals scored, so La Liga and Serie A (head-to-head first) can differ on a tie; points deductions aren't counted. The first match of a competition loads its earlier rounds' files (cached for good after that), and the next match's are loaded while one plays.
+- **The player holds the video** while a card is up (`hold`/`cover` in `src/components/Player.tsx`): nothing is ever put over a playing embed. The cards are timed in JS rather than on their animations, so a queue carries on in a background tab.
+- Everything is sized in container units of the 16:9 frame, so the card looks the same in the page, the mini player, a phone's pinned player and full screen. With reduced motion it shows its last step at once.
+
 ## Phones
 
 Most visitors are on a phone, so up to 760 px wide the site has a layout of its own rather than the wide one squeezed down (the last section of `src/styles.css`; wide screens are unaffected).

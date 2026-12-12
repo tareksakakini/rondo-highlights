@@ -14,6 +14,8 @@ interface Props {
   setSpoilerFree: (v: boolean) => void;
   autoCondense: boolean;
   setAutoCondense: (v: boolean) => void;
+  tableCards: boolean;
+  setTableCards: (v: boolean) => void;
   detected: string | null;
   detectedFrom: 'network' | 'timezone' | null;
   override: string;
@@ -91,6 +93,17 @@ export function Settings(p: Props) {
           </div>
           <span className="switch">
             <input type="checkbox" checked={p.autoplay} onChange={(e) => p.setAutoplay(e.target.checked)} />
+            <span className="track"><span className="thumb-dot" /></span>
+          </span>
+        </label>
+
+        <label className="setting">
+          <div className="setting-text">
+            <span className="setting-name">Table cards <span className="beta-tag">Beta</span></span>
+            <span className="setting-help">Before a league match, where both teams stand; after it, how the result moved them.</span>
+          </div>
+          <span className="switch">
+            <input type="checkbox" checked={p.tableCards} onChange={(e) => p.setTableCards(e.target.checked)} />
             <span className="track"><span className="thumb-dot" /></span>
           </span>
         </label>

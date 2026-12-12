@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { loadYouTubeApi, type YTPlayer } from '../lib/youtube';
 import { FADE_IN_MS, FADE_OUT_MS, LEAD_SEC, momentAt, type Moment } from '../lib/moments';
 import type { Progress } from '../lib/watched';
@@ -46,6 +46,13 @@ interface Props {
    */
   full?: boolean;
   onFull?: (on: boolean) => void;
+  /**
+   * Keep the video from loading (it pauses if one is playing) while `cover` takes the
+   * player's place: the table cards before and after a match. Nothing is ever put over a
+   * playing video. When it's lifted, the video loads as usual.
+   */
+  hold?: boolean;
+  cover?: ReactNode;
 }
 
 interface Watch {
@@ -100,13 +107,15 @@ const leaveFullscreen = (el: HTMLElement | null) => {
  * each one ends it fades the sound out, seeks to the next and fades back in. If the
  * viewer scrubs to somewhere between moments, it stops steering for that video.
  */
-export function Player({ videoId, seq, label, moments = null, onMoment, onEnded, onError, onClose, onNext, docked = false, onExpand, tag = null, onWatched, onProgress, full = false, onFull }: Props) {
+export function Player({ videoId, seq, label, moments = null, onMoment, onEnded, onError, onClose, onNext, docked = false, onExpand, tag = null, onWatched, onProgress, full = false, onFull, hold = false, cover = null }: Props) {
   const slotRef = useRef<HTMLDivElement>(null);
   const shellRef = useRef<HTMLDivElement>(null);
   const hostRef = useRef<HTMLDivElement>(null);
   const player = useRef<YTPlayer | null>(null);
   const ready = useRef(false);
   const pending = useRef<{ id: string | null; moments: Moment[] | null; tag: WatchTag | null }>({ id: videoId, moments, tag });
+  const holdRef = useRef(hold);
+  holdRef.current = hold;
   const cb = useRef({ onEnded, onError, onMoment, onWatched, onProgress, onFull });
   cb.current = { onEnded, onError, onMoment, onWatched, onProgress, onFull };
   const watch = useRef<Watch>({ ms: 0, since: null, tag: null, done: true }); // nothing loaded
@@ -159,6 +168,13 @@ export function Player({ videoId, seq, label, moments = null, onMoment, onEnded,
     if (r.base != null) { p.setVolume(r.base); r.base = null; }
     setStalled(false);
     started.current = false;
+    if (holdRef.current) {
+      // A card is up: stop what was playing, but stay in full screen (the video comes next).
+      watch.current = { ...NONE };
+      run.current = { ...run.current, moments: null };
+      try { p.pauseVideo(); } catch { /* nothing loaded yet */ }
+      return;
+    }
     if (!id) {
       watch.current = { ...NONE };
       p.pauseVideo();
@@ -234,7 +250,7 @@ export function Player({ videoId, seq, label, moments = null, onMoment, onEnded,
     pending.current = { id: videoId, moments, tag };
     load();
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [videoId, seq, momentsKey]);
+  }, [videoId, seq, momentsKey, hold]);
 
   // Condensed cuts: watch the clock and move from one moment to the next.
   useEffect(() => {
@@ -401,7 +417,8 @@ export function Player({ videoId, seq, label, moments = null, onMoment, onEnded,
         <div className="player-frame">
           <div className="player-host" ref={hostRef} />
           {apiError && <div className="player-error">{apiError}. Check your connection or ad-blocker.</div>}
-          {stalled && <div className="player-stalled">Tap ▶ to play {label}</div>}
+          {stalled && !cover && <div className="player-stalled">Tap ▶ to play {label}</div>}
+          {cover && <div className="player-cover">{cover}</div>}
         </div>
         {full && bars && <div className="player-bars-hint">Swipe up to hide Safari&apos;s bars</div>}
         {full && (

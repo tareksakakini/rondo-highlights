@@ -20,6 +20,8 @@ import { TabBar } from './components/TabBar';
 import { RoundPicker } from './components/RoundPicker';
 import { MatchCard } from './components/MatchCard';
 import { Player } from './components/Player';
+import { TableCard, useMatchTables } from './components/TableCard';
+import { hasTable } from './lib/table';
 import { QueueBar, QueueSuggestions, Suggestions, UpNext } from './components/UpNext';
 import { Settings } from './components/Settings';
 import { isExcludedMatch } from './lib/excluded';
@@ -113,6 +115,8 @@ export default function App({ onReady }: { onReady?: () => void } = {}) {
   // Auto-condense (on by default): a match with no short cut plays the key moments
   // of its extended cut instead, when YouTube's chapters give us those moments.
   const [autoCondense, setAutoCondense] = usePersistentState('autoCondense', true);
+  // Table cards (experimental): the table before each league match, and how the result moved it after.
+  const [tableCards, setTableCards] = usePersistentState('tableCards', true);
   const [condensed, setCondensed] = useState<CondensedMap | null>(null);
   const [views, setViews] = useState<Record<string, number> | null>(null);
   const [watched, setWatched] = usePersistentState<WatchedMap>('watched', {});
@@ -135,6 +139,7 @@ export default function App({ onReady }: { onReady?: () => void } = {}) {
   useTrackSetting('condense', autoCondense ? 'on' : 'off');
   useTrackSetting('spoilers', spoilerFree ? 'hidden' : 'shown');
   useTrackSetting('autoplay', autoplay ? 'on' : 'off');
+  useTrackSetting('tables', tableCards ? 'on' : 'off');
   useTrackSetting('country', regionOverride || 'auto');
   const [embedErrors, setEmbedErrors] = useState(0);
   // Videos whose embeds failed with 101/150, per country: videoId -> [channelId, when],
@@ -542,6 +547,51 @@ export default function App({ onReady }: { onReady?: () => void } = {}) {
   const video = picked?.h ?? null;
   const cut = picked?.condensed ?? null;
 
+  // ---- table cards ----
+  // Each match goes card before → video → card after (league matches, while the setting is
+  // on). The player holds the video while a card is up.
+  const tables = useMatchTables(tableCards ? current : null, tableCards ? pb.queue[0] ?? null : null, index?.competitions);
+  const [phase, setPhase] = useState<{ uid: string; at: 'pre' | 'video' | 'post' } | null>(null);
+  const cardsFor = (it: PlayItem) => tableCards && hasTable(index?.competitions.find((c) => c.code === it.comp.code));
+  const at = !current ? null : phase?.uid === current.uid ? phase.at : cardsFor(current) ? 'pre' : 'video';
+  const tablesNow = current && tables.uid === current.uid ? tables : null;
+  const toVideo = useCallback((u: string) => setPhase({ uid: u, at: 'video' }), []);
+  // Before: wait up to a moment and a half for the tables (cached after the first match of a
+  // competition); without them, or before anybody has played, go straight to the video.
+  useEffect(() => {
+    if (!current || at !== 'pre') return;
+    if (tablesNow && !tablesNow.loading) {
+      if (!tablesNow.data?.before) toVideo(current.uid);
+      return;
+    }
+    const t = setTimeout(() => toVideo(current.uid), 1500);
+    return () => clearTimeout(t);
+  }, [current, at, tablesNow, toVideo]);
+  // Starting the same match over (Previous at the start of the history) plays the video again.
+  const seqSeen = useRef(pb.seq);
+  useEffect(() => {
+    if (pb.seq === seqSeen.current) return;
+    seqSeen.current = pb.seq;
+    setPhase((p) => (p && current && p.uid === current.uid && p.at === 'post' ? { ...p, at: 'video' } : p));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [pb.seq]);
+  const afterRef = useRef<string | null>(null);
+  afterRef.current = current && tablesNow?.data?.after && tablesNow.data.before ? current.uid : null;
+  const showPre = at === 'pre' && !!tablesNow?.data?.before;
+  const showPost = at === 'post' && !!tablesNow?.data?.after && !!tablesNow.data.before;
+  const tableCover = current && (showPre || showPost) ? (
+    <TableCard
+      key={`${current.uid}:${at}`}
+      mode={showPre ? 'pre' : 'post'}
+      tables={tablesNow!.data!}
+      match={{ ...current.match, score: tablesNow!.data!.score }}
+      comp={current.comp}
+      timed={showPre || autoplay}
+      onDone={() => (showPre ? toVideo(current.uid) : dispatch({ type: 'next' }))}
+      onSkip={() => (showPre ? toVideo(current.uid) : dispatch({ type: 'next' }))}
+    />
+  ) : current && at === 'pre' ? <div className="table-card loading" /> : null;
+
   // The lengths the match playing comes in here ("short" may be the auto-condensed stand-in):
   // on phones the panel under the player switches between them, for this match only.
   const nowCuts = current ? (['short', 'extended'] as Kind[]).map((k) => {
@@ -629,6 +679,9 @@ export default function App({ onReady }: { onReady?: () => void } = {}) {
 
   const onEnded = useCallback(() => {
     if (playingRef.current) track('finish', playingRef.current);
+    // The table after the match first; it moves on to the next one itself.
+    const after = afterRef.current;
+    if (after) { setPhase({ uid: after, at: 'post' }); return; }
     if (autoplay) dispatch({ type: 'next' });
   }, [autoplay]);
   const onError = useCallback(
@@ -795,6 +848,8 @@ export default function App({ onReady }: { onReady?: () => void } = {}) {
                 onProgress={onProgress}
                 full={full && !!current}
                 onFull={setFull}
+                hold={!!current && (at === 'pre' || at === 'post')}
+                cover={tableCover}
               />
               {current && <div className="now">
                 <div className="now-main">
@@ -1033,6 +1088,7 @@ export default function App({ onReady }: { onReady?: () => void } = {}) {
         autoplay={autoplay} setAutoplay={setAutoplay}
         pref={pref} setPref={setPref} spoilerFree={spoilerFree} setSpoilerFree={setSpoilerFree}
         autoCondense={autoCondense} setAutoCondense={setAutoCondense}
+        tableCards={tableCards} setTableCards={setTableCards}
         detected={detected} detectedFrom={detectedFrom} override={regionOverride} setOverride={(c) => { setRegionOverride(c); setEmbedErrors(0); }}
         account={accountsAvailable ? { name: fol.user ? fol.user.name || fol.user.email : null, open: () => { setSettingsOpen(false); loadAccountSheet(); fol.openAccount(); } } : undefined}
       />
