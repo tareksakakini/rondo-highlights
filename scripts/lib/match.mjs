@@ -7,6 +7,15 @@ import { isExcludedMatch } from './excluded.mjs';
 import { EMBED_BLOCKED } from '../config.mjs';
 
 /** Lowercase, strip accents/punctuation, collapse whitespace. */
+// Cyrillic and Greek letters spelled in Latin ones, so titles like "3:3 с Лилестрьом … Левски" name their
+// teams ("lilestrom", "levski": a typo away from the fixture's "Lillestrøm" and exact for "Levski Sofia").
+const TRANSLIT = Object.fromEntries([
+  ...'а a б b в v г g д d е e ё e ж zh з z и i й y к k л l м m н n о o п p р r с s т t у u ф f х h ц ts ч ch ш sh щ sht ъ a ы y ь _ э e ю yu я ya є ye і i ї yi ґ g ђ dj ј j љ lj њ nj ћ c џ dz ә a ғ g қ k ң n ө o ұ u ү u һ h'
+    .split(' ').reduce((acc, x, i, a) => (i % 2 ? acc : [...acc, [x, a[i + 1] === '_' ? '' : a[i + 1]]]), []),
+  ...'α a β v γ g δ d ε e ζ z η i θ th ι i κ k λ l μ m ν n ξ x ο o π p ρ r σ s ς s τ t υ y φ f χ ch ψ ps ω o'
+    .split(' ').reduce((acc, x, i, a) => (i % 2 ? acc : [...acc, [x, a[i + 1]]]), []),
+]);
+
 export function normalize(s) {
   return ` ${String(s ?? '')
     .normalize('NFD')
@@ -14,6 +23,7 @@ export function normalize(s) {
     .replace(/ø/gi, 'o')
     .replace(/ß/g, 'ss')
     .toLowerCase()
+    .replace(/[\u0370-\u03ff\u0400-\u04ff]/g, (ch) => TRANSLIT[ch] ?? '')
     .replace(/(?<=[a-z0-9])['’`]s\b/g, '') // possessive: "Liverpool's defense" names Liverpool
     .replace(/['’`]/g, '')
     .replace(/&/g, ' and ')

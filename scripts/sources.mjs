@@ -180,6 +180,9 @@ const EL_CLUBS = [
   // only the opponent ("UEL - J4 | Face à l'Olympiacos…"), so selfNamed; its reaction videos look alike and stay out.
   { ...EL_CLUB('@StadeRennaisFCOfficiel', 'Rennes FC', /^(Highlights \| )?UEL\s*-?\s*J\d+\s*\|(?!.*\b(R[ée]actions?|Conf[ée]rence)\b)/i, { lang: null, commentary: false }), selfNamed: true, aliases: { 'Rennes FC': ['rennes'] } },
   EL_CLUB('@TSGHoffenheim1899', null, /Alle Tore und Highlights der Partie/i, { lang: null, commentary: false }),
+  // Levski Sofia, titles in Bulgarian ("Левски 1:0 Ягелония | Europe League MD4", "3:3 с Лилестрьом … UEFA Europa
+  // League"; read through normalize's transliteration). No commentary. Interviews ("след") and arrivals ("вече") stay out.
+  { ...EL_CLUB('@levskibg', 'Levski Sofia', /^(?!.*(след |вече )).*\d+:\d+.*\b(Europe|Europa) League/i, { lang: null, commentary: false }), selfNamed: true },
 ];
 
 // Nations League federations whose own cuts play in the US. As in the club competitions, cuts
@@ -210,6 +213,10 @@ const UNL_FEDS = [
   UNL_FED('@GermanFootball', 'Germany', /\| Highlights Nations League\s*$/i),
   // France's federation: ~8 min, no commentary (no speech track): counts as extended by length.
   { ...UNL_FED('@FFF', 'France', /tous les temps forts \(Ligue des Nations\)/i), aliases: { Turkey: ['turquie'], Belgium: ['belgique'], Italy: ['italie'], Spain: ['espagne'] } },
+  // Ukraine ("Північна Ірландія – Україна | Відеоогляд матчу Ліги націй") and Kazakhstan ("Молдова – Қазақстан | 2:1 |
+  // Ұлттар лигасы"): titles read through normalize's transliteration; no commentary heard.
+  UNL_FED('@uafukraine', 'Ukraine', /Відеоогляд матчу Ліги націй/i),
+  UNL_FED('@KFF_TV', 'Kazakhstan', /\| \d+:\d+ \| Ұлттар лигасы/i),
   // No commentary (audio measured like crowd noise only): ranked last.
   UNL_FED('@FRFTVofficial', 'Romania', /Liga Na[țt]iunilor:.*rezumat/i),
   UNL_FED('@hns.family', 'Croatia', /SA[ŽZ]ECI \| HIGHLIGHTS/i),
@@ -223,11 +230,15 @@ export const SHARED_ALIASES = {
   EL: {
     'NEC Nijmegen': ['n e c'], 'Omonia Nicosia': ['omonoia'], 'Sturm Graz': ['sk sturm graz'], 'RB Salzburg': ['fc salzburg', 'salzburg'],
     'Bayer Leverkusen': ['werkself'], 'Sparta Praha': ['sparta prague', 'sparta praag'], 'Rennes FC': ['stade rennais', 'srfc'], 'Dinamo Zagreb': ['zagreb'], 'OFI Crete': ['crete'], 'Olympiakos Piraeus': ['olympiacos'],
+    // Bulgarian spellings, as normalize transliterates them.
+    Jagiellonia: ['yagelonia'], 'Lillestrøm': ['lilestrom'],
   },
   UNL: {
     Finland: ['suomi'], Czechia: ['cesko'], Spain: ['spanelsko', 'espagne'], Croatia: ['chorvatsko'], England: ['anglie'],
     Slovakia: ['slovacia'], Kazakhstan: ['kazahstan'], 'Faroe Islands': ['insulele feroe'], Belarus: ['valko venaja'],
     Turkey: ['turquie', 'turkiye'], Belgium: ['belgique'], Italy: ['italie'],
+    // Ukrainian and Kazakh spellings, as normalize transliterates them.
+    'Northern Ireland': ['pivnichna irlandiya'], Ukraine: ['ukraina'], Georgia: ['gruziya'], Hungary: ['ugorshtina'], Kazakhstan: ['kazakstan'],
   },
 };
 
