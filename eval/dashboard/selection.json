@@ -17995,7 +17995,7 @@
    "median_hours_online": 4.5,
    "languages": "No commentary 100%",
    "with_chapters": null,
-   "not_checked": "2 more games if LALIGA EA SPORTS embeds in DE: not test-played there, so counted as refusing",
+   "not_checked": "Nothing",
    "caveats": "Embedding presumed, not test-played, for 18 channels",
    "games_any_cut": 118,
    "any_cut_pct": 98
@@ -18015,7 +18015,7 @@
    "median_hours_online": 18.5,
    "languages": "Italian 88%, No commentary 13%",
    "with_chapters": 0,
-   "not_checked": "14 more games if Serie A embeds in DE: not test-played there, so counted as refusing",
+   "not_checked": "Nothing",
    "caveats": "Embedding presumed, not test-played, for 4 channels",
    "games_any_cut": 107,
    "any_cut_pct": 97
@@ -18035,7 +18035,7 @@
    "median_hours_online": 6,
    "languages": "Italian 61%, No commentary 29%, English 10%",
    "with_chapters": null,
-   "not_checked": "3 more games if Serie A embeds in DE: not test-played there, so counted as refusing",
+   "not_checked": "Nothing",
    "caveats": "Embedding presumed, not test-played, for 17 channels",
    "games_any_cut": 107,
    "any_cut_pct": 97
@@ -18075,7 +18075,7 @@
    "median_hours_online": 32.5,
    "languages": "No commentary 63%, English 32%, German 5%",
    "with_chapters": null,
-   "not_checked": "1 more game if Bundesliga embeds in DE: not test-played there, so counted as refusing",
+   "not_checked": "Nothing",
    "caveats": "Embedding presumed, not test-played, for 5 channels",
    "games_any_cut": 82,
    "any_cut_pct": 100
@@ -18175,7 +18175,7 @@
    "median_hours_online": 3.5,
    "languages": "German 100%",
    "with_chapters": 0,
-   "not_checked": "Commentary not yet verified for RTL Sport (assumed from the broadcaster)",
+   "not_checked": "Nothing",
    "caveats": "Embedding presumed, not test-played, for 1 channel",
    "games_any_cut": 63,
    "any_cut_pct": 93
@@ -18195,7 +18195,7 @@
    "median_hours_online": 5.3,
    "languages": "German 51%, English 27%, No commentary 14%, Greek 3%, Czech 3%, Dutch 2%",
    "with_chapters": null,
-   "not_checked": "Commentary not yet verified for RTL Sport (assumed from the broadcaster)",
+   "not_checked": "Nothing",
    "caveats": "Embedding presumed, not test-played, for 19 channels",
    "games_any_cut": 63,
    "any_cut_pct": 93
@@ -18215,10 +18215,10 @@
    "median_hours_online": 14.8,
    "languages": "No commentary 24%, German 17%, Finnish 17%, Turkish 14%, Dutch 14%, English 10%, Czech 3%",
    "with_chapters": 0,
-   "not_checked": "Chapters of 6 cuts not read yet (KFF - Kazakhstan Football Federation, RTL Sport, sportstudio fußball, Palloliitto), so with chapters may rise by up to 6; Commentary not yet verified for RTL Sport (assumed from the broadcaster)",
+   "not_checked": "Chapters of 6 cuts not read yet (KFF - Kazakhstan Football Federation, RTL Sport, sportstudio fußball, Palloliitto), so with chapters may rise by up to 6",
    "caveats": "Embedding presumed, not test-played, for 9 channels",
-   "games_any_cut": 84,
-   "any_cut_pct": 56
+   "games_any_cut": 85,
+   "any_cut_pct": 57
   },
   {
    "country": "Germany",
@@ -18228,17 +18228,17 @@
    "league_code": "UNL",
    "cut": "Short",
    "games_tested": 150,
-   "games_correct": 78,
-   "embeddable": 78,
+   "games_correct": 79,
+   "embeddable": 79,
    "commentary_pct": 90,
    "avg_minutes": 3.4,
-   "median_hours_online": 14.4,
-   "languages": "German 56%, English 15%, No commentary 10%, Romanian 8%, Swedish 5%, Danish 3%, Czech 1%, Finnish 1%",
+   "median_hours_online": 13.1,
+   "languages": "German 58%, English 14%, No commentary 10%, Romanian 8%, Swedish 5%, Danish 3%, Czech 1%, Finnish 1%",
    "with_chapters": null,
-   "not_checked": "2 games fall back to an extended cut whose chapters aren't read yet: key moments may be possible; Commentary not yet verified for RTL Sport (assumed from the broadcaster)",
+   "not_checked": "2 games fall back to an extended cut whose chapters aren't read yet: key moments may be possible",
    "caveats": "Embedding presumed, not test-played, for 16 channels",
-   "games_any_cut": 84,
-   "any_cut_pct": 56
+   "games_any_cut": 85,
+   "any_cut_pct": 57
   },
   {
    "country": "Djibouti",
@@ -79692,7 +79692,7 @@
   },
   {
    "label": "Corpus",
-   "value": "40,770 uploads from 228 channels; 5,073 labelled videos"
+   "value": "41,119 uploads from 230 channels; 5,075 labelled videos"
   },
   {
    "label": "export.mjs",

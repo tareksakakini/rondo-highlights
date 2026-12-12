@@ -35,7 +35,7 @@ export const NATIONS = [
   ['Serbia', 'SRB', 'serbie serbien srbija sirbistan'],
   ['Montenegro', 'MNE', ''],
   ['Bosnia-Herzegovina', 'BIH', 'bosnia and herzegovina bosnia bosnia herzegovina bosnia erzegovina'],
-  ['North Macedonia', 'MKD', 'fyr macedonia macedonia del norte macedonia del nord'],
+  ['North Macedonia', 'MKD', 'fyr macedonia macedonia del norte macedonia del nord nordmazedonien'],
   ['Albania', 'ALB', 'albanie albanien arnavutluk shqiperia'],
   ['Kosovo', 'KVX', ''],
   ['Greece', 'GRE', 'grecia grece griechenland ellada hellas grcka yunanistan grecja'],
