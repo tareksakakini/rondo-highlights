@@ -115,7 +115,7 @@ export async function matchesFrom(index, readRound, now) {
           label: `${m.home?.short ?? m.home?.name} v ${m.away?.short ?? m.away?.name}`,
           utcDate: m.utcDate,
           status: m.status,
-          covered: isCovered(m.highlights),
+          covered: isCovered(m.highlights.filter((h) => !h.alt)), // the default list (the registry's own videos are extra)
         });
       }
     }

@@ -23,6 +23,10 @@ test('ingest end-to-end against mocked APIs; a second run changes nothing', () =
   const pl = JSON.parse(fs.readFileSync(path.join(dir, 'public/data/PL/md-5.json'), 'utf8'));
   const nbc = pl.matches.flatMap((m) => m.highlights).find((h) => h.channel === 'NBC Sports');
   assert.deepEqual(nbc.allow, ['GU', 'MP', 'PR', 'US', 'VI']);
+  // The source registry ranks every match for its countries (scripts/config.mjs REGISTRY_COUNTRIES).
+  assert.ok(pl.matches.every((m) => m.sel && Array.isArray(m.sel.US) && Array.isArray(m.sel.GB)), 'every match carries the registry ranking');
+  assert.ok(pl.matches.some((m) => m.sel.US.length), 'some US rankings are filled');
+  for (const m of pl.matches) for (const [id, k] of Object.values(m.sel).flat()) assert.ok(m.highlights.some((h) => h.videoId === id) && /^[se]$/.test(k), 'ranked videos are stored with the match');
   // Second run: Highlightly is down, but the day-old cache is fresh enough, so nothing changes.
   const again = run({ KEEP: '1', HL_DOWN: '1' });
   assert.equal(Number(again.match(/hl: (\d+)/)[1]), 0, 'cached fixtures are reused');

@@ -2,7 +2,7 @@ import { lazy, Suspense, useCallback, useEffect, useLayoutEffect, useMemo, useRe
 import type { Competition, DataIndex, Kind, Match, PlayItem, RoundFile } from './types';
 import { fetchCondensed, fetchRound, fetchViews, loadIndex } from './lib/data';
 import type { CondensedMap } from './lib/moments';
-import { availableIn, awaitingIn, cutKind, cutLabel, cutSec, fmtDuration, fmtRange, fmtTotal, kindLabel, matchTitle, matchViews, pickCut, pickHighlight, resolveItem, scrubScore, uid, usable } from './lib/format';
+import { availableIn, awaitingIn, cutKind, cutLabel, cutSec, fmtDuration, fmtRange, fmtTotal, kindLabel, matchTitle, matchViews, pickCut, pickHighlight, resolveItem, scrubScore, uid, usable, setSelectionRegion } from './lib/format';
 import { countryName, detectRegion, fetchNetworkRegion, flag } from './lib/region';
 import { initialPlayback, playbackReducer, type Action } from './lib/playback';
 import { usePersistentState } from './lib/storage';
@@ -130,6 +130,7 @@ export default function App({ onReady }: { onReady?: () => void } = {}) {
   const detectedFrom: 'network' | 'timezone' | null = netRegion ? 'network' : tzRegion ? 'timezone' : null;
   const [regionOverride, setRegionOverride] = usePersistentState('region', '');
   const region = regionOverride || detected;
+  setSelectionRegion(region); // the registry's per-country ranking (lib/format.ts videosFor)
   useTrackSetting('length', pref);
   useTrackSetting('condense', autoCondense ? 'on' : 'off');
   useTrackSetting('spoilers', spoilerFree ? 'hidden' : 'shown');

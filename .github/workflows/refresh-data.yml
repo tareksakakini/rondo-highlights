@@ -48,6 +48,10 @@ on:
         description: 'Condensed cuts: how many YouTube watch pages to read this run (default 40). Raise once to backfill, e.g. 300.'
         required: false
         default: ''
+      registry_seed:
+        description: 'Once, with a full run: seed the source registry with earlier uploads from eval/corpus (the registry otherwise only sees the last 10 days).'
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -110,12 +114,14 @@ jobs:
           SINCE: ${{ inputs.since }}
           FRESH: ${{ inputs.fresh }}
           ONLY: ${{ inputs.only }}
+          SEED: ${{ inputs.registry_seed }}
         run: |
           ARGS=""
           if [ "$MODE" = quick ]; then ARGS="$ARGS --quick"; fi
           if [ -n "$SINCE" ]; then ARGS="$ARGS --since=$SINCE"; fi
           if [ -n "$FRESH" ]; then ARGS="$ARGS --fresh=$FRESH"; fi
           if [ -n "$ONLY" ]; then ARGS="$ARGS --only=$ONLY"; fi
+          if [ "$SEED" = true ]; then ARGS="$ARGS --registry-seed=eval/corpus/uploads.jsonl.gz"; fi
           npm run ingest -- $ARGS
 
       - name: Self-host small crests

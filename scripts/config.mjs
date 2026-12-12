@@ -165,11 +165,16 @@ export const MAX_PAGES_PER_CHANNEL = 12;
  * though the Data API reports no restriction. Found by testing on the live site; merged
  * into each video's allow/block lists at ingest. Keyed by channel id.
  */
+// Countries whose visitors get the source registry's selection (scripts/sources.mjs, scripts/lib/registry.mjs)
+// instead of the default list: each checked by hand from there (embedding, commentary, local broadcasters).
+// Every other country keeps the default list. Empty = the registry is off.
+export const REGISTRY_COUNTRIES = ['US', 'GB', 'CA', 'MX', 'IN'];
+
 export const EMBED_BLOCKED = {
   UCpcTrCXblq78GZrTUTLWeBw: ['US'], // FIFA: World Cup 2026 highlights (checked 2026-09-28)
   'UCTv-XvfzLX3i4IGWAm4sbmA': ['US', 'GB', 'CA', 'MX', 'IN'], // LALIGA EA SPORTS: every match summary (US 2026-10-27, GB and CA 2026-11-25, MX, IN 2026-11-26)
   UCQsH5XtIc9hONE1BQjucM0g: ['DE', 'US', 'GB', 'CA', 'MX', 'IN'], // Ligue 1 McDonald's: every match summary (DE, US 2026-11-24; GB, CA 2026-11-25; MX, IN 2026-11-26)
   UCBJeMCIeLQos7wacox4hmLQ: ['GB', 'CA', 'MX', 'IN'], // Serie A: every cut (GB, CA checked 2026-11-25; MX, IN 2026-11-26)
   UC6UL29enLNe4mqwTfAyeNuw: ['GB', 'CA', 'MX', 'IN'], // Bundesliga: every cut (GB, CA checked 2026-11-25; MX, IN 2026-11-26)
-  'UC0R-isVeRhMDe3vFTWP5Spg': ['GB', 'CA', 'MX'], // Atalanta: its match cuts (GB, CA checked 2026-11-25; MX, IN 2026-11-26)
+  'UC0R-isVeRhMDe3vFTWP5Spg': ['GB', 'CA', 'MX', 'IN'], // Atalanta: its match cuts (GB, CA checked 2026-11-25, MX 2026-11-26; India not tested, assumed like the rest)
 };

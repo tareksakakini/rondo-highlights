@@ -7,6 +7,8 @@
 //   npm run ingest -- --pages=20           # override how many upload pages to read per channel
 //   npm run ingest -- --fresh=EL,UNL       # rebuild competitions from scratch (forget earlier matches)
 //   npm run ingest -- --dry                # print a summary, write nothing
+//   npm run ingest -- --registry-seed=eval/corpus/uploads.jsonl.gz   # once: earlier uploads of the registry's
+//                                          # channels (a full run re-checks each with YouTube)
 //
 //   npm run ingest -- --refresh-fixtures   # re-download Highlightly fixtures now (normally once a day)
 //   npm run ingest -- --quick --only=PL,PD # a quick run while matches finish (see "Quick runs" below)
@@ -34,10 +36,14 @@
 // about once a week: ids are kept in cache/channels.json). No search.list.
 
 import fs from 'node:fs/promises';
+import zlib from 'node:zlib';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { COMPETITIONS, MATCH_WINDOW_HOURS, DEFAULT_LOOKBACK_DAYS, MAX_PAGES_PER_CHANNEL } from './config.mjs';
-import { withEmbedBlocks, looksLikeMatchHighlight, highlightLength, matchVideosToFixtures, buildCompetition, indexFor, titleCandidate } from './lib/match.mjs';
+import { COMPETITIONS, MATCH_WINDOW_HOURS, DEFAULT_LOOKBACK_DAYS, MAX_PAGES_PER_CHANNEL, REGISTRY_COUNTRIES } from './config.mjs';
+import { withEmbedBlocks, looksLikeMatchHighlight, highlightLength, matchVideosToFixtures, buildCompetition, indexFor, titleCandidate, slimHighlight } from './lib/match.mjs';
+import { fitsSource, rankedPools, registryHandles, matchSource } from './lib/registry.mjs';
+import { slotsFor } from './sources.mjs';
+import { isExcludedMatch } from './lib/excluded.mjs';
 import { makeRegistry, buildFromVideos } from './lib/videos.mjs';
 import { writeDataset, readPrevious, readIndex } from './lib/output.mjs';
 import { toFixtures } from './lib/highlightly.mjs';
@@ -368,6 +374,147 @@ async function refreshStored(comp, built, YT) {
   return { files, index: indexFor(comp, built.index.season, files) };
 }
 
+let seed = null;
+/** --registry-seed: earlier uploads with details (the eval corpus's uploads.jsonl.gz), by handle. */
+async function registrySeed() {
+  if (seed) return seed;
+  seed = new Map();
+  if (!args['registry-seed']) return seed;
+  const rows = zlib.gunzipSync(await fs.readFile(path.resolve(String(args['registry-seed'])))).toString('utf8').split('\n').filter(Boolean).map((l) => JSON.parse(l));
+  for (const u of rows) {
+    if (u.embeddable === false || u.live || u.vertical) continue;
+    if (!seed.has(u.handle)) seed.set(u.handle, []);
+    seed.get(u.handle).push(u);
+  }
+  log(`Registry seed: ${rows.length} uploads from ${seed.size} channels`);
+  return seed;
+}
+
+/** Round files without the registry's additions: its `alt` videos and `sel` rankings. */
+function withoutRegistry(previous) {
+  const out = new Map();
+  for (const [key, file] of previous) {
+    out.set(key, { ...file, matches: file.matches.map(({ sel, ...m }) => ({ ...m, highlights: m.highlights.filter((h) => !h.alt) })) });
+  }
+  return out;
+}
+
+/**
+ * The source registry's selection for REGISTRY_COUNTRIES (scripts/lib/registry.mjs): reads every
+ * source channel of the competition, adds the videos stored earlier, ranks each match's videos per
+ * country and stores the ranking on the match as `sel: { US: [[videoId, 's'|'e'], ...] }`. Videos
+ * only the registry uses are added to the match's highlights with `alt: 1`, after the default ones,
+ * so the default list (every other country) stays what the default matcher chose.
+ */
+async function applyRegistry(comp, fixtures, built, previous, sinceMs, YT, maxPages) {
+  const countries = REGISTRY_COUNTRIES.filter((cc) => slotsFor(comp.code, cc));
+  if (!countries.length) return built;
+  const handles = registryHandles(comp.code, countries);
+  const sourcesOf = new Map();
+  for (const cc of countries) {
+    const slots = slotsFor(comp.code, cc);
+    for (const s of [...(slots.extended ?? []), ...(slots.short ?? [])]) {
+      if (!sourcesOf.has(s.handle)) sourcesOf.set(s.handle, new Set());
+      sourcesOf.get(s.handle).add(s);
+    }
+  }
+  const handleOfChannel = new Map(Object.entries(channelStore).filter(([, v]) => v?.id).map(([h, v]) => [v.id, h]));
+
+  // 1. New uploads of every source channel (quick runs: clubs at most every CLUB_EVERY_MIN).
+  const fresh = [];
+  let rested = 0;
+  for (const handle of handles) {
+    let since = sinceMs;
+    if (quick) {
+      const last = Date.parse(channelStore[handle]?.read ?? '');
+      const club = [...sourcesOf.get(handle)].some((s) => s.team);
+      if (Number.isFinite(last)) {
+        if (club && runStart - last < CLUB_EVERY_MIN * 60e3) { rested++; continue; }
+        since = Math.max(sinceMs, last - QUICK_OVERLAP_HOURS * 3600e3);
+      }
+    }
+    let info;
+    try { info = await resolveChannel(handle, YT); } catch (e) { log(`  ! ${handle}: ${e.message}`); continue; }
+    if (!info) { log(`  ! ${handle}: handle not found, skipped`); continue; }
+    handleOfChannel.set(info.id, handle);
+    const uploads = await recentUploads(info, since, YT, maxPages);
+    readThisRun.add(handle);
+    for (const u of uploads) {
+      if ([...sourcesOf.get(handle)].some((s) => fitsSource(s, u.title))) fresh.push({ ...u, handle, channel: info.title, channelId: info.id });
+    }
+  }
+
+  // 2. Videos stored earlier (the registry's and the default matcher's), re-checked like refreshStored does,
+  // plus a one-off seed of earlier uploads (--registry-seed).
+  const stored = new Map();
+  for (const handle of handles) {
+    for (const u of (await registrySeed()).get(handle) ?? []) {
+      if ([...sourcesOf.get(handle)].some((s) => fitsSource(s, u.title))) stored.set(u.videoId, { ...u, channel: channelStore[handle]?.title ?? handle });
+    }
+  }
+  for (const files of [[...previous.values()], built.files]) {
+    for (const f of files) for (const m of f.matches) for (const h of m.highlights) {
+      const handle = handleOfChannel.get(h.channelId);
+      if (handle && handles.has(handle)) stored.set(h.videoId, { ...h, handle });
+    }
+  }
+  const recheckSince = quick ? runStart - QUICK_RECHECK_DAYS * 86400e3 : -Infinity;
+  const ids = [...new Set([...fresh.map((u) => u.videoId), ...[...stored.values()].filter((h) => !(Date.parse(h.publishedAt) < recheckSince)).map((h) => h.videoId)])];
+  const details = await videoDetails(ids, YT);
+  const detailOf = new Map(ids.map((id, k) => [id, details[k]]));
+  const videos = new Map();
+  for (const h of stored.values()) {
+    if (!detailOf.has(h.videoId)) { videos.set(h.videoId, h); continue; } // not re-checked this run
+    const d = detailOf.get(h.videoId);
+    if (!d || !d.embeddable || d.vertical || d.live) continue;
+    const { allow, block, ...rest } = h;
+    videos.set(h.videoId, withEmbedBlocks({ ...rest, durationSec: d.durationSec, allow: d.allow, block: d.block }, h.channelId));
+  }
+  for (const u of fresh) {
+    const d = detailOf.get(u.videoId);
+    if (!d || !d.embeddable || d.vertical || d.live) continue;
+    videos.set(u.videoId, withEmbedBlocks({ ...u, ...d }, u.channelId));
+  }
+  const uploadsBy = new Map();
+  for (const v of videos.values()) {
+    if (!uploadsBy.has(v.handle)) uploadsBy.set(v.handle, []);
+    uploadsBy.get(v.handle).push(v);
+  }
+
+  // 3. Rank per country; a source's matches are the same in every country.
+  const fx = fixtures.filter((f) => !isExcludedMatch(f));
+  const matched = new Map();
+  const matchesOf = (s) => {
+    if (!matched.has(s)) matched.set(s, matchSource(comp.code, s, fx, uploadsBy.get(s.handle) ?? [], channelStore[s.handle]?.title ?? s.handle));
+    return matched.get(s);
+  };
+  const pools = new Map(countries.map((cc) => [cc, rankedPools(comp.code, cc, fx, uploadsBy, { matchesOf })]));
+
+  // 4. Attach: `sel` per match, and the registry-only videos as `alt`.
+  let ranked = 0;
+  let added = 0;
+  for (const f of built.files) {
+    for (const m of f.matches) {
+      const have = new Set(m.highlights.map((h) => h.videoId));
+      const sel = {};
+      for (const cc of countries) {
+        const pool = pools.get(cc)?.get(m.id) ?? [];
+        sel[cc] = pool.map((h) => [h.videoId, h.kind === 'short' ? 's' : 'e']);
+        for (const h of pool) {
+          if (have.has(h.videoId)) continue;
+          have.add(h.videoId);
+          m.highlights.push({ ...slimHighlight({ ...h, priority: 99 }), alt: 1 });
+          added++;
+        }
+      }
+      if (Object.values(sel).some((l) => l.length)) ranked++;
+      m.sel = sel;
+    }
+  }
+  log(`  registry (${countries.join(', ')}): ${handles.size} channels${rested ? ` (${rested} read recently, not again)` : ''}, ${ranked} matches ranked, ${added} video(s) only the registry uses`);
+  return { files: built.files, index: indexFor(comp, built.index.season, built.files) };
+}
+
 async function main() {
   await loadEnv();
   const FD = process.env.FOOTBALL_DATA_KEY;
@@ -453,7 +600,8 @@ async function main() {
     // --fresh=EL,UNL drops highlights kept from earlier runs (after matching or filter fixes).
     const fresh = String(args.fresh ?? '').toUpperCase().split(',').includes(comp.code);
     const previous = fresh ? new Map() : await readPrevious(ROOT, comp.code, season);
-    const built = await refreshStored(comp, buildCompetition(comp, season, fixtures, highlights, previous), YT);
+    // The registry's own videos (`alt`) and rankings (`sel`) are rebuilt below, not merged by the default matcher.
+    const built = await applyRegistry(comp, fixtures, await refreshStored(comp, buildCompetition(comp, season, fixtures, highlights, withoutRegistry(previous)), YT), previous, sinceMs, YT, pagesFor(comp));
     const cur = built.index.rounds.find((r) => r.key === built.index.currentRound);
     log(`  matched ${highlights.size} matches · current: ${cur?.label ?? '-'} (${cur?.withHighlights ?? 0}/${cur?.matches ?? 0} with highlights)`);
     const named = newlyCovered(previous, built);

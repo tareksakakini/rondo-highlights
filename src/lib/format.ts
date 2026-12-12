@@ -55,8 +55,45 @@ export function availableIn(h: Highlight, region: string | null) {
 export const avoided = (h: Highlight, avoid: string[]) =>
   avoid.includes(h.videoId) || (!!h.channelId && avoid.includes(h.channelId));
 
-/** The match's videos minus the avoided ones, which count as missing: they won't play here. */
-export const usable = (m: Match, avoid: string[]) => (avoid.length ? m.highlights.filter((h) => !avoided(h, avoid)) : m.highlights);
+// The visitor's country for videosFor, set by App on every render (calls without a region use it).
+let selRegion: string | null = null;
+export const setSelectionRegion = (region: string | null) => { selRegion = region; };
+
+const forRegion = new WeakMap<Match, Map<string, Highlight[]>>();
+/**
+ * The match's videos for a visitor in `region`, best first: the source registry's ranking where the
+ * match has one for that country (`sel`), otherwise the default list (every video but the registry's
+ * own `alt` ones). Same array for the same match and country, so it's safe in memos.
+ */
+export function videosFor(m: Match, region: string | null = selRegion): Highlight[] {
+  const ranked = region ? m.sel?.[region] : undefined;
+  const key = ranked ? (region as string) : '';
+  let byRegion = forRegion.get(m);
+  if (!byRegion) forRegion.set(m, (byRegion = new Map()));
+  const hit = byRegion.get(key);
+  if (hit) return hit;
+  let out: Highlight[];
+  if (!ranked) {
+    out = m.highlights.some((h) => h.alt) ? m.highlights.filter((h) => !h.alt) : m.highlights;
+  } else {
+    const byId = new Map(m.highlights.map((h) => [h.videoId, h]));
+    out = [];
+    for (const [id, k] of ranked) {
+      const h = byId.get(id);
+      if (!h) continue;
+      const kind: Kind = k === 's' ? 'short' : 'extended';
+      out.push(h.kind === kind ? h : { ...h, kind });
+    }
+  }
+  byRegion.set(key, out);
+  return out;
+}
+
+/** The match's videos for this visitor minus the avoided ones, which count as missing: they won't play here. */
+export const usable = (m: Match, avoid: string[], region: string | null = selRegion) => {
+  const list = videosFor(m, region);
+  return avoid.length ? list.filter((h) => !avoided(h, avoid)) : list;
+};
 
 /**
  * Pick the video to play for a match: the pinned/preferred length first,
@@ -72,7 +109,7 @@ export function pickHighlight(
 }
 
 function poolFor(match: Match, exclude: string[], region: string | null, avoid: string[]) {
-  const ok = usable(match, avoid).filter((h) => !exclude.includes(h.videoId) && availableIn(h, region));
+  const ok = usable(match, avoid, region).filter((h) => !exclude.includes(h.videoId) && availableIn(h, region));
   return region ? ok : [...ok.filter((h) => !h.allow && !h.block), ...ok.filter((h) => h.allow || h.block)];
 }
 
@@ -120,7 +157,7 @@ export function matchViews(m: Match, views: Record<string, number> | null) {
 }
 
 /** Does the match have any cut that plays in `region`? */
-export const playableIn = (m: Match, region: string | null, avoid: string[] = []) => usable(m, avoid).some((h) => availableIn(h, region));
+export const playableIn = (m: Match, region: string | null, avoid: string[] = []) => usable(m, avoid, region).some((h) => availableIn(h, region));
 
 /**
  * How long after kick-off a match whose videos don't play in the viewer's country still
@@ -132,7 +169,7 @@ export const REGION_WAIT_H = 54;
 
 /** Has videos, none of them play in `region`, and one that does may still come. */
 export const awaitingIn = (m: Match, region: string | null, avoid: string[] = [], now = Date.now()) =>
-  usable(m, avoid).length > 0 && !playableIn(m, region, avoid) && now - Date.parse(m.utcDate) < REGION_WAIT_H * 3600e3;
+  usable(m, avoid, region).length > 0 && !playableIn(m, region, avoid) && now - Date.parse(m.utcDate) < REGION_WAIT_H * 3600e3;
 
 export function matchTitle(m: Match) {
   return `${m.home.short} v ${m.away.short}`;

@@ -13,6 +13,8 @@ export interface Highlight {
   allow?: string[];
   /** Playable everywhere except these countries. */
   block?: string[];
+  /** Only the source registry plays this video (in the countries of the match's `sel`), not the default list. */
+  alt?: 1;
 }
 
 export interface Team {
@@ -32,6 +34,11 @@ export interface Match {
   away: Team;
   score: { home: number | null; away: number | null };
   highlights: Highlight[];
+  /**
+   * The source registry's ranking for countries checked by hand: country -> [videoId, 's' short | 'e' extended],
+   * best first. Visitors there play from it instead of the default list (`highlights` without `alt` ones).
+   */
+  sel?: Record<string, [string, 's' | 'e'][]>;
 }
 
 export interface RoundMeta {
