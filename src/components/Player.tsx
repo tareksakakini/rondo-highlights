@@ -1,9 +1,15 @@
-import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { createContext, useEffect, useRef, useState, type ReactNode } from 'react';
 import { loadYouTubeApi, type YTPlayer } from '../lib/youtube';
 import { FADE_IN_MS, FADE_OUT_MS, LEAD_SEC, momentAt, type Moment } from '../lib/moments';
 import type { Progress } from '../lib/watched';
 
 const PLAYING = 1;
+
+/**
+ * The player's volume (0-1, 0 when muted) for what takes its place (the table cards' sound
+ * follows the video's).
+ */
+export const PlayerVolume = createContext<() => number>(() => 1);
 
 /** What a watch is reported with (onWatched): the competition and cut that played. */
 export type WatchTag = Record<string, string>;
@@ -397,6 +403,10 @@ export function Player({ videoId, seq, label, moments = null, onMoment, onEnded,
     };
   }, [full]);
 
+  const volume = () => {
+    const p = player.current;
+    try { return p && ready.current ? (p.isMuted() ? 0 : p.getVolume() / 100) : 1; } catch { return 1; }
+  };
   const expand = onExpand ?? (() => slotRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' }));
 
   return (
@@ -418,7 +428,7 @@ export function Player({ videoId, seq, label, moments = null, onMoment, onEnded,
           <div className="player-host" ref={hostRef} />
           {apiError && <div className="player-error">{apiError}. Check your connection or ad-blocker.</div>}
           {stalled && !cover && <div className="player-stalled">Tap ▶ to play {label}</div>}
-          {cover && <div className="player-cover">{cover}</div>}
+          {cover && <div className="player-cover"><PlayerVolume.Provider value={volume}>{cover}</PlayerVolume.Provider></div>}
         </div>
         {full && bars && <div className="player-bars-hint">Swipe up to hide Safari&apos;s bars</div>}
         {full && (

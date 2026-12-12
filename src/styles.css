@@ -996,7 +996,7 @@ body.is-reordering { user-select: none; -webkit-user-select: none; cursor: grabb
 .tc-stage { position: absolute; inset: 0; }
 
 .tc-kicker {
-  position: absolute; top: 5cqh; left: 4cqw; right: 22cqw; display: flex; align-items: center; gap: 1.4cqw;
+  position: absolute; top: 5cqh; left: 4cqw; right: 30cqw; display: flex; align-items: center; gap: 1.4cqw;
   font-size: max(10px, 3.2cqh); font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--muted);
   animation: tc-fade .6s ease-out backwards; transition: opacity .4s;
 }
@@ -1004,14 +1004,15 @@ body.is-reordering { user-select: none; -webkit-user-select: none; cursor: grabb
 .tc-kicker .comp-dot { width: 1.6cqh; height: 1.6cqh; min-width: 6px; min-height: 6px; }
 .table-card.post:has(.s1, .s2) .tc-kicker { opacity: 0; }
 
-.tc-skip {
-  position: absolute; z-index: 3; top: 3.6cqh; right: 3cqw; display: inline-flex; align-items: center; gap: .3em;
-  padding: .35em .5em .35em .8em; border: 0; border-radius: 999px; cursor: pointer;
-  background: rgb(255 255 255 / .06); color: var(--muted); font: inherit; font-size: max(11px, 3.2cqh); font-weight: 600;
+.tc-tools { position: absolute; z-index: 3; top: 3.6cqh; right: 3cqw; display: flex; gap: .4em; font-size: max(11px, 3.2cqh); }
+.tc-btn {
+  display: inline-flex; align-items: center; gap: .3em; padding: .35em .5em .35em .8em; border: 0; border-radius: 999px; cursor: pointer;
+  background: rgb(255 255 255 / .06); color: var(--muted); font: inherit; font-weight: 600;
   transition: color .2s, background .2s;
 }
-.tc-skip:hover { color: var(--text); background: rgb(255 255 255 / .12); }
-.tc-skip svg { width: 1.15em; height: 1.15em; fill: currentColor; }
+.tc-btn:hover { color: var(--text); background: rgb(255 255 255 / .12); }
+.tc-btn svg { width: 1.15em; height: 1.15em; fill: currentColor; }
+.tc-sound { padding: .35em .5em; }
 .tc-timer { position: absolute; left: 0; bottom: 0; height: max(2px, .5cqh); width: 100%; background: var(--accent); opacity: .55; transform-origin: left; animation: tc-timer linear forwards; }
 
 /* A row of the table. */
