@@ -37,7 +37,12 @@ export function matchSource(code, s, fixtures, uploads, channelTitle = s.handle)
     .map((u) => withEmbedBlocks({ ...u, channel: u.channel ?? channelTitle, priority: 0 }, u.channelId));
   if (!vids.length) return new Map();
   const fx = s.aliases ? fixtures.map((f) => withAliases(f, s.aliases)) : fixtures;
-  const found = matchVideosToFixtures(fx, vids, { windowHours: MATCH_WINDOW_HOURS, trusted: true });
+  // `selfNamed`: a club's own channel whose titles may name only the opponent ("4–0 at Lech Poznan |
+  // Highlights"): its own name is put in front of each title for matching, and the title kept as posted.
+  const posted = new Map(vids.map((v) => [v.videoId, v.title]));
+  const input = s.selfNamed && s.team ? vids.map((v) => ({ ...v, title: `${s.team} ${v.title}` })) : vids;
+  const found = matchVideosToFixtures(fx, input, { windowHours: MATCH_WINDOW_HOURS, trusted: true });
+  if (s.selfNamed) for (const hs of found.values()) for (const h of hs) h.title = posted.get(h.videoId) ?? h.title;
   if (s.team) {
     const byId = new Map(fixtures.map((f) => [f.id, f]));
     for (const [id] of found) {

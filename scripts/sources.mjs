@@ -156,6 +156,9 @@ const EL_CLUBS = [
   { ...EL_CLUB('@SKSturmTV', 'Sturm Graz', /^UEFA Europa League Highlights: /i), aliases: { 'Sturm Graz': ['sk sturm graz'] } },
   { ...EL_CLUB('@Rsca', 'Anderlecht', /^HIGHLIGHTS: .*\| 20\d\d-20\d\d\s*$/i) },
   { ...EL_CLUB('@RoyaleUnionSaintGilloise', 'Union Saint-Gilloise', /HIGHLIGHTS( UEL MD\d+)?:/i), aliases: { 'Union Saint-Gilloise': ['union'] } },
+  // Leverkusen (English): titles call the team "Werkself" or name only the opponent ("4–0 at Lech Poznan |
+  // Highlights: …"), so it's matched as selfNamed (scripts/lib/registry.mjs).
+  { ...EL_CLUB('@bayerleverkusen', 'Bayer Leverkusen', /\bHighlights\b/i), selfNamed: true, aliases: { 'Bayer Leverkusen': ['werkself', 'bayer 04'] } },
   // "UEFA Еuropa League | FC Ararat-Armenia - Sparta Praha [1:4]" (a Cyrillic Е).
   EL_CLUB('@fcararat-armenia', 'Ararat-Armenia', /^UEFA .uropa League \|/i),
   EL_CLUB('@juventus', null, /HIGHLIGHTS EUROPA LEAGUE|Europa League Highlights/i, { lang: 'it' }),
