@@ -176,5 +176,6 @@ export const EMBED_BLOCKED = {
   UCQsH5XtIc9hONE1BQjucM0g: ['DE', 'US', 'GB', 'CA', 'MX', 'IN'], // Ligue 1 McDonald's: every match summary (DE, US 2026-11-24; GB, CA 2026-11-25; MX, IN 2026-11-26)
   UCBJeMCIeLQos7wacox4hmLQ: ['GB', 'CA', 'MX', 'IN'], // Serie A: every cut (GB, CA checked 2026-11-25; MX, IN 2026-11-26)
   UC6UL29enLNe4mqwTfAyeNuw: ['GB', 'CA', 'MX', 'IN'], // Bundesliga: every cut (GB, CA checked 2026-11-25; MX, IN 2026-11-26)
+  'UC7am34-1rGU_ky1vWYnoOJQ': ['GB'], // German Football (DFB, English): refused in GB 2026-12-12, over a VPN (it also refuses VPN viewers on youtube.com, so real UK visitors may be fine)
   'UC0R-isVeRhMDe3vFTWP5Spg': ['GB', 'CA', 'MX', 'IN'], // Atalanta: its match cuts (GB, CA checked 2026-11-25, MX 2026-11-26; India not tested, assumed like the rest)
 };

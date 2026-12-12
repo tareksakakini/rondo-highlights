@@ -151,11 +151,30 @@ const EL_CLUBS = [
   EL_CLUB('@afcbournemouth', 'Bournemouth', /^[^|]+\| [^|]*\d+-\d+[^|]*$/),
   EL_CLUB('@OfficialCPFC', 'Crystal Palace', /\d+-\d+[^|]*\| (UEFA )?Europa League\b/i),
   EL_CLUB('@RCCelta', 'Celta de Vigo', /highlights \|? ?UEFA Europa League/i),
+  // Added 2026-12-12 for the UK's gaps (official channels found by a YouTube search from London; ~2 min
+  // each; commentary from their speech tracks). English: Sturm Graz, Anderlecht, Union Saint-Gilloise, Ararat-Armenia.
+  { ...EL_CLUB('@SKSturmTV', 'Sturm Graz', /^UEFA Europa League Highlights: /i), aliases: { 'Sturm Graz': ['sk sturm graz'] } },
+  { ...EL_CLUB('@Rsca', 'Anderlecht', /^HIGHLIGHTS: .*\| 20\d\d-20\d\d\s*$/i) },
+  { ...EL_CLUB('@RoyaleUnionSaintGilloise', 'Union Saint-Gilloise', /HIGHLIGHTS( UEL MD\d+)?:/i), aliases: { 'Union Saint-Gilloise': ['union'] } },
+  // "UEFA Еuropa League | FC Ararat-Armenia - Sparta Praha [1:4]" (a Cyrillic Е).
+  EL_CLUB('@fcararat-armenia', 'Ararat-Armenia', /^UEFA .uropa League \|/i),
   EL_CLUB('@juventus', null, /HIGHLIGHTS EUROPA LEAGUE|Europa League Highlights/i, { lang: 'it' }),
   EL_CLUB('@acmilan', null, /^Highlights Europa League \|/i, { lang: 'it' }),
   EL_CLUB('@OlympiqueLyonnais', null, /^[^:|]+ - [^:|]+ : .*\(\d+-\d+\)\s*$/, { lang: 'fr' }),
   // "Europa Cup" is the women's competition.
   EL_CLUB('@RealSociedadTV', null, /^HIGHLIGHTS \| Europa League\b/i, { lang: null, commentary: false }),
+  // Added 2026-12-12 (see above): German on Salzburg, Dutch on AZ and NEC, Czech on Sparta, Greek on Omonia,
+  // French on Marseille; none on Dinamo Zagreb; Plzeň, Rennes and Hoffenheim unclear, so counted as none.
+  { ...EL_CLUB('@fcrbs', null, /\| Highlights \| \d+\. Spieltag, UEFA Europa League/i, { lang: 'de' }), aliases: { 'RB Salzburg': ['salzburg'] } },
+  { ...EL_CLUB('@AZTV', null, /\/\/ Highlights\s*$/i, { lang: 'nl' }), aliases: { 'AZ Alkmaar': ['az'], 'Sparta Praha': ['sparta praag'] } },
+  { ...EL_CLUB('@NEC-Nijmegen-1900', null, /\| Highlights #/i, { lang: 'nl' }), aliases: { 'NEC Nijmegen': ['n e c', 'nec'] } },
+  { ...EL_CLUB('@ACSpartaPraha', null, /\| SESTŘIH\s*$/i, { lang: 'cs' }), aliases: { 'Sparta Praha': ['sparta'] } },
+  { ...EL_CLUB('@OMONOIAfootball', null, /^Highlights \| .*\(UEL/i, { lang: 'el' }), aliases: { 'Omonia Nicosia': ['omonoia'] } },
+  { ...EL_CLUB('@OM_Officiel', null, /^OM \d+-\d+ [^:|]+ : /i, { lang: 'fr' }), aliases: { Marseille: ['om'] } },
+  { ...EL_CLUB('@GNKDinamoZagrebTV', null, /^HIGHLIGHTS \| /i, { lang: null, commentary: false }), aliases: { 'Dinamo Zagreb': ['dinamo'] } },
+  EL_CLUB('@fcvpTV', null, /^SESTŘIH: \d+\. kolo ligové fáze Evropské Ligy/i, { lang: null, commentary: false }),
+  { ...EL_CLUB('@StadeRennaisFCOfficiel', null, /^UEL - J\d+ \|/i, { lang: null, commentary: false }), aliases: { 'Rennes FC': ['rennes'] } },
+  EL_CLUB('@TSGHoffenheim1899', null, /Alle Tore und Highlights der Partie/i, { lang: null, commentary: false }),
 ];
 
 // Nations League federations whose own cuts play in the US. As in the club competitions, cuts
@@ -175,6 +194,17 @@ const UNL_FEDS = [
   UNL_FED('@OEFB', 'Austria', /^Nationalteam \|.*\| Highlights\s*$/i, { lang: 'de', commentary: true }),
   UNL_FED('@DBUTV', 'Denmark', /^Highlights: /i, { lang: 'da', commentary: true }),
   UNL_FED('@TFF', 'Turkey', /^Ma[çc] [ÖO]zeti \|.*Uluslar/i, { lang: 'tr', commentary: true }),
+  // Added 2026-12-12 for the UK's gaps: English on Northern Ireland and Malta, Finnish on Finland, Romanian
+  // on Moldova, Czech on Czechia (speech tracks). Titles in their own language name the teams so.
+  UNL_FED('@NorthernIrelandYT', 'Northern Ireland', /^HIGHLIGHTS - .*\| UEFA Nations League\s*$/i, UNL_EN),
+  UNL_FED('@MFAVids', 'Malta', / - Highlights\s*$/i, UNL_EN),
+  { ...UNL_FED('@Palloliitto1907', 'Finland', /^Huuhkajat Highlights/i, { lang: 'fi', commentary: true }), aliases: { Finland: ['suomi'], Belarus: ['valko venaja'] } },
+  { ...UNL_FED('@videoFMF', 'Moldova', /\. Rezumat\s*$/i, { lang: 'ro', commentary: true }), aliases: { Slovakia: ['slovacia'], Kazakhstan: ['kazahstan'], 'Faroe Islands': ['insulele feroe'] } },
+  { ...UNL_FED('@ceskarepre', 'Czechia', /\| Liga národů 20\d\d \| Sestřih utkání/i, { lang: 'cs', commentary: true }), aliases: { Czechia: ['cesko'], Spain: ['spanelsko'], Croatia: ['chorvatsko'], England: ['anglie'] } },
+  // DFB's English channel: commentary not heard (YouTube refuses its videos over a VPN), so counted as none.
+  UNL_FED('@GermanFootball', 'Germany', /\| Highlights Nations League\s*$/i),
+  // France's federation: ~8 min, no commentary (no speech track): counts as extended by length.
+  { ...UNL_FED('@FFF', 'France', /tous les temps forts \(Ligue des Nations\)/i), aliases: { Turkey: ['turquie'], Belgium: ['belgique'], Italy: ['italie'], Spain: ['espagne'] } },
   // No commentary (audio measured like crowd noise only): ranked last.
   UNL_FED('@FRFTVofficial', 'Romania', /Liga Na[țt]iunilor:.*rezumat/i),
   UNL_FED('@hns.family', 'Croatia', /SA[ŽZ]ECI \| HIGHLIGHTS/i),
@@ -473,9 +503,12 @@ const SHARED = {
     short: [RTL('UEFA Europa League'), TNT('UEFA Europa League'), SKY_IT('Europa League'), ...SONY(/\| Key Moments \| UEFA Europa League 20\d\d\s*$/i)],
   },
   UNL: {
-    extended: [],
+    // ITV, UK: ~12-15 min of England's games, English commentary.
+    extended: [{ handle: '@ITVSport', cut: 'extended', format: /^HIGHLIGHTS - .*\| UEFA Nations League\s*$/i, lang: 'en', commentary: true, minSec: 420 }],
     short: [ZDF('UEFA Nations League', 'short'), RTL('UEFA Nations League'), SKY_IT('Nations League'), BC('@DAZNES', /\| Resumen( y goles)? \| UEFA Nations League/i, 'es'),
-      DAZN_EN(/\| UEFA Nations League \| Highlights\s*$/i), ...SONY(/\| Highlights \| UEFA Nations League 20\d\d\s*$/i),
+      DAZN_EN(/\| UEFA Nations League \| Highlights\s*$/i),
+      // BBC, UK: ~3 min of the home nations' games, English commentary.
+      { handle: '@bbcfootball', cut: 'short', format: /\| Nations League Highlights\s*$/i, lang: 'en', commentary: true }, ...SONY(/\| Highlights \| UEFA Nations League 20\d\d\s*$/i),
       { handle: '@OnsOranje', team: 'Netherlands', cut: 'short', format: /\| Highlights (?!Jong)/i, lang: 'nl', commentary: true }],
   },
 };
