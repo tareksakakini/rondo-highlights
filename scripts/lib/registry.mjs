@@ -7,7 +7,7 @@
 // list. Every other country keeps the default list (today's matcher).
 
 import { MATCH_WINDOW_HOURS } from '../config.mjs';
-import { slotsFor } from '../sources.mjs';
+import { slotsFor, SHARED_ALIASES } from '../sources.mjs';
 import { withEmbedBlocks, matchVideosToFixtures, isFirstTeam, detectComps, normalize, EXTENDED_MIN_SEC } from './match.mjs';
 
 /** Does this title fit the source's format for its cut? A short-cut format never takes an "extended" title. */
@@ -19,6 +19,11 @@ export const fitsSource = (s, title) => {
 };
 
 const sameTeam = (a, b) => normalize(a).trim() === normalize(b ?? '').trim();
+const mergeAliases = (a = {}, b = {}) => {
+  const out = { ...a };
+  for (const [k, v] of Object.entries(b)) out[k] = [...new Set([...(out[k] ?? []), ...v])];
+  return out;
+};
 const withAliases = (f, aliases) => {
   const add = (t) => (aliases[t.name] ? { ...t, extraAliases: [...(t.extraAliases ?? []), ...aliases[t.name]] } : t);
   return { ...f, homeTeam: add(f.homeTeam), awayTeam: add(f.awayTeam) };
@@ -36,7 +41,9 @@ export function matchSource(code, s, fixtures, uploads, channelTitle = s.handle)
     .filter((u) => { const hints = detectComps(u.title); return !hints.size || hints.has(code); })
     .map((u) => withEmbedBlocks({ ...u, channel: u.channel ?? channelTitle, priority: 0 }, u.channelId));
   if (!vids.length) return new Map();
-  const fx = s.aliases ? fixtures.map((f) => withAliases(f, s.aliases)) : fixtures;
+  const shared = SHARED_ALIASES[code];
+  const aliases = shared || s.aliases ? mergeAliases(shared, s.aliases) : null;
+  const fx = aliases ? fixtures.map((f) => withAliases(f, aliases)) : fixtures;
   // `selfNamed`: a club's own channel whose titles may name only the opponent ("4–0 at Lech Poznan |
   // Highlights"): its own name is put in front of each title for matching, and the title kept as posted.
   const posted = new Map(vids.map((v) => [v.videoId, v.title]));

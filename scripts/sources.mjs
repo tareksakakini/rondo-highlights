@@ -215,6 +215,20 @@ const UNL_FEDS = [
   { ...UNL_FED('@nzssi', 'Slovenia', /#NationsLeague \| Vrhunci/i), aliases: { Slovenia: ['slovenija'], 'North Macedonia': ['severna makedonija'], Scotland: ['skotska'] } },
 ];
 
+// Team names that titles use instead of the fixture's, shared by every source of a competition (a
+// source's own `aliases` add to these). Only unambiguous ones: "Union" or "OM" stay on their own channel.
+export const SHARED_ALIASES = {
+  EL: {
+    'NEC Nijmegen': ['n e c'], 'Omonia Nicosia': ['omonoia'], 'Sturm Graz': ['sk sturm graz'], 'RB Salzburg': ['fc salzburg', 'salzburg'],
+    'Bayer Leverkusen': ['werkself'], 'Sparta Praha': ['sparta prague', 'sparta praag'], 'Rennes FC': ['stade rennais'],
+  },
+  UNL: {
+    Finland: ['suomi'], Czechia: ['cesko'], Spain: ['spanelsko', 'espagne'], Croatia: ['chorvatsko'], England: ['anglie'],
+    Slovakia: ['slovacia'], Kazakhstan: ['kazahstan'], 'Faroe Islands': ['insulele feroe'], Belarus: ['valko venaja'],
+    Turkey: ['turquie', 'turkiye'], Belgium: ['belgique'], Italy: ['italie'],
+  },
+};
+
 export const SOURCES = {
   PL: {
     US: {
