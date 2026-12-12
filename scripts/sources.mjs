@@ -176,7 +176,9 @@ const EL_CLUBS = [
   { ...EL_CLUB('@OM_Officiel', null, /^OM \d+-\d+ [^:|]+ : /i, { lang: 'fr' }), aliases: { Marseille: ['om'] } },
   { ...EL_CLUB('@GNKDinamoZagrebTV', null, /^HIGHLIGHTS \| /i, { lang: null, commentary: false }), aliases: { 'Dinamo Zagreb': ['dinamo'] } },
   EL_CLUB('@fcvpTV', null, /^SESTŘIH: \d+\. kolo ligové fáze Evropské Ligy/i, { lang: null, commentary: false }),
-  { ...EL_CLUB('@StadeRennaisFCOfficiel', null, /^UEL - J\d+ \|/i, { lang: null, commentary: false }), aliases: { 'Rennes FC': ['rennes'] } },
+  // Rennes: "UEL - J3 | Rennes tient tête…", "UEL J6 | Le SRFC dompte…", "Highlights | UEL - J1 | …", and some that name
+  // only the opponent ("UEL - J4 | Face à l'Olympiacos…"), so selfNamed; its reaction videos look alike and stay out.
+  { ...EL_CLUB('@StadeRennaisFCOfficiel', 'Rennes FC', /^(Highlights \| )?UEL\s*-?\s*J\d+\s*\|(?!.*\b(R[ée]actions?|Conf[ée]rence)\b)/i, { lang: null, commentary: false }), selfNamed: true, aliases: { 'Rennes FC': ['rennes'] } },
   EL_CLUB('@TSGHoffenheim1899', null, /Alle Tore und Highlights der Partie/i, { lang: null, commentary: false }),
 ];
 
@@ -220,7 +222,7 @@ const UNL_FEDS = [
 export const SHARED_ALIASES = {
   EL: {
     'NEC Nijmegen': ['n e c'], 'Omonia Nicosia': ['omonoia'], 'Sturm Graz': ['sk sturm graz'], 'RB Salzburg': ['fc salzburg', 'salzburg'],
-    'Bayer Leverkusen': ['werkself'], 'Sparta Praha': ['sparta prague', 'sparta praag'], 'Rennes FC': ['stade rennais'],
+    'Bayer Leverkusen': ['werkself'], 'Sparta Praha': ['sparta prague', 'sparta praag'], 'Rennes FC': ['stade rennais', 'srfc'], 'Dinamo Zagreb': ['zagreb'], 'OFI Crete': ['crete'], 'Olympiakos Piraeus': ['olympiacos'],
   },
   UNL: {
     Finland: ['suomi'], Czechia: ['cesko'], Spain: ['spanelsko', 'espagne'], Croatia: ['chorvatsko'], England: ['anglie'],
