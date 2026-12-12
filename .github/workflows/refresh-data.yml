@@ -141,6 +141,14 @@ jobs:
           MODE: ${{ inputs.mode || (github.event.schedule == '17 3 * * *' && 'full') || (github.event_name == 'schedule' && 'quick') || 'full' }}
         run: node scripts/views.mjs public/data $([ "$MODE" = quick ] && echo --quick)
 
+      # Site health for the stats page's Health tab (public/data/health.json): of each
+      # competition's last 10 finished matches, how many have a cut that plays, per country
+      # and cut. Adds a point only when that changed. Never blocks the refresh.
+      - name: Site health
+        continue-on-error: true
+        timeout-minutes: 2
+        run: node scripts/health.mjs public/data
+
       - name: Commit to the data branch and refresh the CDN
         id: publish
         working-directory: public/data
@@ -156,11 +164,13 @@ jobs:
           #    (jsDelivr @<sha>), which is cached forever, so they never need purging.
           git add -A -- . ':(exclude)index.json'
           visible=no
-          # cache/ is internal; views.json is read from the moving branch (purged below), so
-          # new view counts alone don't move the commit visitors' cached round files are at.
-          git diff --cached --quiet -- . ':(exclude)cache' ':(exclude)views.json' || visible=yes
+          # cache/ is internal; views.json and health.json are read from the moving branch
+          # (purged below), so they alone don't move the commit visitors' cached round files are at.
+          git diff --cached --quiet -- . ':(exclude)cache' ':(exclude)views.json' ':(exclude)health.json' || visible=yes
           views_changed=no
           git diff --cached --quiet -- views.json || views_changed=yes
+          health_changed=no
+          git diff --cached --quiet -- health.json || health_changed=yes
           if ! git diff --cached --quiet; then
             commit "data: refresh highlights $stamp"
           fi
@@ -202,6 +212,10 @@ jobs:
           if [ "$views_changed" = yes ]; then
             curl -fsS -o /dev/null "https://purge.jsdelivr.net/gh/${GITHUB_REPOSITORY}@data/views.json" \
               && echo "purged views.json" || echo "purge failed for views.json (will expire on its own)"
+          fi
+          if [ "$health_changed" = yes ]; then
+            curl -fsS -o /dev/null "https://purge.jsdelivr.net/gh/${GITHUB_REPOSITORY}@data/health.json" \
+              && echo "purged health.json" || echo "purge failed for health.json (will expire on its own)"
           fi
           [ "$index_changed" = yes ] || exit 0
           # jsDelivr caches branch files for up to 12 h; purge the index so visitors see it now.
