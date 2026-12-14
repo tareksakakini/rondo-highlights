@@ -74,6 +74,7 @@ export const MANUAL_ALIASES = {
   JUV: ['juventus', 'juve'],
   // Germany
   BVB: ['dortmund', 'bvb'],
+  FCA: ['augsburg', 'fca'], // BVB's own titles: "BVB - FCA 4:2 | Highlights"
   B04: ['leverkusen', 'bayer leverkusen'],
   BMG: ['gladbach', 'mgladbach', 'monchengladbach'],
   KOE: ['koln', 'cologne'],
