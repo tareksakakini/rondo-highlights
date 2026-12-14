@@ -1,9 +1,9 @@
 {
- "generatedAt": "2026-12-13T22:12:07.855Z",
+ "generatedAt": "2026-12-14T19:39:07.944Z",
  "source": "live",
- "rev": "a0463775bc34e0c117885c134e89f9a50f5527bf",
+ "rev": "30a3ab0a49d3b5efe97746e711bc6d1748e1208b",
  "crestsRev": "8e11f8724c84ac39d028c2a1607b58855e11d9c5",
- "publishedAt": "2026-12-14T19:29:31.228Z",
+ "publishedAt": "2026-12-14T19:40:56.978Z",
  "competitions": [
   {
    "code": "PL",
@@ -1505,14 +1505,14 @@
      "label": "League phase · MD 1",
      "firstDate": "2026-09-24T16:00:00Z",
      "matches": 25,
-     "withHighlights": 24
+     "withHighlights": 25
     },
     {
      "key": "md-2",
      "label": "League phase · MD 2",
      "firstDate": "2026-09-27T13:00:00Z",
      "matches": 25,
-     "withHighlights": 24
+     "withHighlights": 25
     },
     {
      "key": "md-3",
@@ -1533,7 +1533,7 @@
      "label": "League phase · MD 5",
      "firstDate": "2026-11-12T17:00:00Z",
      "matches": 25,
-     "withHighlights": 23
+     "withHighlights": 24
     },
     {
      "key": "md-6",
