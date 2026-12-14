@@ -532,7 +532,7 @@ const SHARED = {
       CLUB('@bayerleverkusen', 'Bayer 04 Leverkusen', /^Highlights: /i, 'en'),
       // DAZN's occasional cut under 5 min (the longer ones are in the extended list).
       DAZN_EN(/\| 20\d\d-\d\d Bundesliga Highlights\s*$/i, { when: (u) => u.durationSec < 300 }),
-      CLUB('@werderbremen', 'SV Werder Bremen', /\bHighlights (und|&) Stimmen\b/i),
+      // Werder Bremen's own cuts are "Highlights und Stimmen" (with interviews): left out, no interviews on the site.
       RCTI(/^HIGHLIGHTS! .*\| BUNDESLIGA 20\d\d/i), GTV(/\| Highlights \| Bundesliga 20\d\d/i),
     ],
   },
