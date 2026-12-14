@@ -168,14 +168,14 @@ export const MAX_PAGES_PER_CHANNEL = 12;
 // Countries whose visitors get the source registry's selection (scripts/sources.mjs, scripts/lib/registry.mjs)
 // instead of the default list: each checked by hand from there (embedding, commentary, local broadcasters).
 // Every other country keeps the default list. Empty = the registry is off.
-export const REGISTRY_COUNTRIES = ['US', 'GB', 'CA', 'MX', 'IN', 'DE', 'FR'];
+export const REGISTRY_COUNTRIES = ['US', 'GB', 'CA', 'MX', 'IN', 'DE', 'FR', 'ID'];
 
 export const EMBED_BLOCKED = {
   UCpcTrCXblq78GZrTUTLWeBw: ['US'], // FIFA: World Cup 2026 highlights (checked 2026-09-28)
-  'UCTv-XvfzLX3i4IGWAm4sbmA': ['US', 'GB', 'CA', 'MX', 'IN', 'DE', 'FR'], // LALIGA EA SPORTS: every match summary (US 2026-10-27, GB and CA 2026-11-25, MX, IN 2026-11-26, DE, FR 2026-12-12)
-  UCQsH5XtIc9hONE1BQjucM0g: ['DE', 'US', 'GB', 'CA', 'MX', 'IN', 'FR'], // Ligue 1 McDonald's: every match summary (DE, US 2026-11-24; GB, CA 2026-11-25; MX, IN 2026-11-26; FR, its home market, 2026-12-12)
-  UCBJeMCIeLQos7wacox4hmLQ: ['GB', 'CA', 'MX', 'IN', 'DE', 'FR'], // Serie A: every cut (GB, CA checked 2026-11-25; MX, IN 2026-11-26; DE, FR 2026-12-12)
-  UC6UL29enLNe4mqwTfAyeNuw: ['GB', 'CA', 'MX', 'IN', 'DE', 'FR'], // Bundesliga: every cut (GB, CA checked 2026-11-25; MX, IN 2026-11-26; DE 2026-12-12, also region-blocked there; FR 2026-12-12)
-  'UC7am34-1rGU_ky1vWYnoOJQ': ['GB', 'FR'], // German Football (DFB, English): refused in GB and FR 2026-12-12, over a VPN (it also refuses VPN viewers on youtube.com, so real UK visitors may be fine)
-  'UC0R-isVeRhMDe3vFTWP5Spg': ['GB', 'CA', 'MX', 'IN', 'DE', 'FR'], // Atalanta: its match cuts (GB, CA checked 2026-11-25, MX 2026-11-26, DE, FR 2026-12-12; India not tested, assumed like the rest)
+  'UCTv-XvfzLX3i4IGWAm4sbmA': ['US', 'GB', 'CA', 'MX', 'IN', 'DE', 'FR', 'ID'], // LALIGA EA SPORTS: every match summary (US 2026-10-27, GB and CA 2026-11-25, MX, IN 2026-11-26, DE, FR 2026-12-12, ID 2026-12-14)
+  UCQsH5XtIc9hONE1BQjucM0g: ['DE', 'US', 'GB', 'CA', 'MX', 'IN', 'FR', 'ID'], // Ligue 1 McDonald's: every match summary (DE, US 2026-11-24; GB, CA 2026-11-25; MX, IN 2026-11-26; FR, its home market, 2026-12-12; ID 2026-12-14)
+  UCBJeMCIeLQos7wacox4hmLQ: ['GB', 'CA', 'MX', 'IN', 'DE', 'FR', 'ID'], // Serie A: every cut (GB, CA checked 2026-11-25; MX, IN 2026-11-26; DE, FR 2026-12-12; ID 2026-12-14)
+  UC6UL29enLNe4mqwTfAyeNuw: ['GB', 'CA', 'MX', 'IN', 'DE', 'FR', 'ID'], // Bundesliga: every cut (GB, CA checked 2026-11-25; MX, IN 2026-11-26; DE 2026-12-12, also region-blocked there; FR 2026-12-12; ID 2026-12-14)
+  'UC7am34-1rGU_ky1vWYnoOJQ': ['GB', 'FR', 'ID'], // German Football (DFB, English): refused in GB and FR 2026-12-12 and ID 2026-12-14, over a VPN (it also refuses VPN viewers on youtube.com, so real UK visitors may be fine)
+  'UC0R-isVeRhMDe3vFTWP5Spg': ['GB', 'CA', 'MX', 'IN', 'DE', 'FR', 'ID'], // Atalanta: its match cuts (GB, CA checked 2026-11-25, MX 2026-11-26, DE, FR 2026-12-12, ID 2026-12-14; India not tested, assumed like the rest)
 };

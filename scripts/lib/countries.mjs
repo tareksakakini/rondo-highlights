@@ -26,6 +26,7 @@ const SPEAK = {
   hr: 'HR BA',
   sk: 'SK',
   sl: 'SI',
+  id: 'ID',
 };
 // Where English comes first even though another language is spoken widely.
 const ENGLISH_FIRST = new Set(['US', 'GB', 'CA', 'IE', 'AU', 'NZ', 'MT', 'CY', 'RW', 'MU', 'SC', 'VU', 'CM', 'PR', 'SX']);
