@@ -227,15 +227,20 @@ export const fetchViews = () => memo('views.json', () => fetchFrom<Record<string
  * copy the rounds' crests into the site itself (scripts/lib/site-crests.mjs): same host and
  * connection as the page, cached for good. A crest added to the data after the last build
  * isn't there yet, so the jsDelivr copy comes next.
- *
- * `large`: the 256 px copy first (scripts/crests.mjs, `-l.webp`), for badges far bigger than
- * the 80 px file; a crest stored before large copies existed falls back to the small one.
  */
-export function crestSrcs(path: string, large = false): string[] {
+export function crestSrcs(path: string): string[] {
   const stored = /^crests\/[0-9a-f]{12}(?:-o)?\.webp$/.test(path);
-  const site = /^https?:\/\//.test(BASES[0]);
-  const one = (p: string) => (stored && site ? [`${import.meta.env.BASE_URL}${p}`, dataAsset(p)] : [dataAsset(p)]);
-  return [...(large && stored ? one(path.replace(/\.webp$/, '-l.webp')) : []), ...one(path)];
+  if (!stored || !/^https?:\/\//.test(BASES[0])) return [dataAsset(path)];
+  return [`${import.meta.env.BASE_URL}${path}`, dataAsset(path)];
+}
+
+/**
+ * The same for a crest's 256 px copy (scripts/crests.mjs, `-l.webp`), for badges far bigger
+ * than the 80 px file. None for a crest that isn't stored (a remote URL).
+ */
+export function largeCrestSrcs(path: string): string[] {
+  if (!/^crests\/[0-9a-f]{12}(?:-o)?\.webp$/.test(path)) return [];
+  return crestSrcs(path.replace(/\.webp$/, '-l.webp'));
 }
 
 /** URL for a file stored alongside the data (e.g. `crests/1a2b….webp`); absolute URLs pass through. */

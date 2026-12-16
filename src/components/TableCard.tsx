@@ -1,6 +1,6 @@
 import { createContext, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import type { Competition, Match, PlayItem } from '../types';
-import { TeamBadge } from './TeamBadge';
+import { TeamBadge, loadLargeCrest } from './TeamBadge';
 import { PlayerVolume } from './Player';
 import { hasTable, matchTables, ordinal, windowRows, type MatchTables, type Row } from '../lib/table';
 import { holdAudio, playFile, preloadFile, type Cue } from '../lib/sfx';
@@ -41,7 +41,11 @@ export function useMatchTables(item: PlayItem | null, next: PlayItem | null, com
     let alive = true;
     setState((s) => (s.uid === item.uid && s.data ? s : { uid: item.uid, loading: true, data: null }));
     matchTables(comp, item.match, item.roundLabel).then(
-      (data) => { if (alive) setState({ uid: item.uid, loading: false, data }); },
+      (data) => {
+        if (alive) setState({ uid: item.uid, loading: false, data });
+        // The cards' big badges, ready before a card shows them.
+        if (data) for (const t of [item.match.home, item.match.away]) loadLargeCrest(t.crest);
+      },
       () => { if (alive) setState((s) => (s.uid === item.uid && s.data ? s : { uid: item.uid, loading: false, data: null })); },
     );
     return () => { alive = false; };
@@ -56,7 +60,11 @@ export function useMatchTables(item: PlayItem | null, next: PlayItem | null, com
   useEffect(() => {
     if (!next) return;
     const comp = comps?.find((c) => c.code === next.comp.code);
-    if (comp && hasTable(comp)) matchTables(comp, next.match, next.roundLabel).catch(() => {});
+    if (comp && hasTable(comp)) {
+      matchTables(comp, next.match, next.roundLabel).then((data) => {
+        if (data) for (const t of [next.match.home, next.match.away]) loadLargeCrest(t.crest);
+      }, () => {});
+    }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [next?.uid, comps]);
   return state;
