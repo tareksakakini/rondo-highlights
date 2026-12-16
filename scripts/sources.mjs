@@ -473,12 +473,22 @@ const ID_NAMES = {
 };
 const RCTI = (format) => ({ handle: '@RCTISports', cut: 'short', format, lang: 'id', commentary: true, aliases: ID_NAMES });
 const GTV = (format) => ({ handle: '@GTVSportsOfficial', cut: 'short', format, lang: 'id', commentary: true, aliases: ID_NAMES });
+// Australia (2026-12-16, searched from Sydney; both channels play only in Australia). Stan Sport Football: ~3 min
+// cuts of every Premier League, Champions League and Europa League game ("Arsenal v Real Madrid | Highlights | UEFA
+// Champions League 2026/27"). beIN SPORTS Australia: ~3 min cuts of LaLiga, Serie A, the Bundesliga and the Nations
+// League ("Napoli v AC Milan | Serie A 26/27 | Match Highlights"); it sometimes labels a game with the wrong league
+// ("Atletico Madrid v Valencia | Serie A 26/27"), so the three league labels are accepted for each. Its 10-min
+// LaLiga "Extended Highlights" refuse embeds in Australia (error 150), so they're left out. English commentary on
+// both (speech track asr:en on 13 of 13 sampled, read from youtube.com in Australia).
+const STAN = (comp) => ({ handle: '@stansportfc', cut: 'short', format: new RegExp(`\\| Highlights \\| ${comp} 20\\d\\d/\\d\\d\\s*$`, 'i'), lang: 'en', commentary: true });
+const BEIN_AU = (format) => ({ handle: '@BeinsportsAus', cut: 'short', format, lang: 'en', commentary: true });
+const BEIN_AU_LEAGUE = BEIN_AU(/\| (LaLiga|Serie A|Bundesliga) \d\d\/\d\d \| Match Highlights?\s*$/i);
 const SHARED = {
   PL: {
     extended: [BC('@CANALPLUSSPORT', /^Le r[ée]sum[ée] de .* - Premier League/i, 'fr', { cut: 'extended', checked: true })],
     short: [{ handle: '@SkySportsPremierLeague', cut: 'short', format: /\| Premier League Highlights\s*$/i, lang: 'en', commentary: true }, TNT('Premier League'), SKY_IT('Premier League'),
       // Star Sports, India: ~3 min, English commentary. Last, so it only fills games nothing else covers.
-      { handle: '@starsports', cut: 'short', format: /\| Match Highlights \|.*#PLonJioStar/i, lang: 'en', commentary: true }],
+      { handle: '@starsports', cut: 'short', format: /\| Match Highlights \|.*#PLonJioStar/i, lang: 'en', commentary: true }, STAN('Premier League')],
   },
   PD: {
     // DAZN France's La Liga cuts carry stadium sound, not commentary: 141 of 145 have no speech track
@@ -493,7 +503,7 @@ const SHARED = {
     short: [
       { handle: '@LaLiga', cut: 'short', format: /\| RESUMEN LALIGA\b/i, lang: 'es', commentary: true },
       { handle: '@PremSportsTV', cut: 'short', format: /^HIGHLIGHTS \| /i, lang: 'en', commentary: true },
-      SKY_UK('La ?Liga'), DAZN_ES('LALIGA'), BC('@DAZNIT', /\| La ?Liga \| DAZN Highlights/i, 'it'), DAZN_DE('LALIGA'),
+      SKY_UK('La ?Liga'), DAZN_ES('LALIGA'), BC('@DAZNIT', /\| La ?Liga \| DAZN Highlights/i, 'it'), DAZN_DE('LALIGA'), BEIN_AU_LEAGUE,
     ],
   },
   SA: {
@@ -522,6 +532,7 @@ const SHARED = {
       CLUB('@juventus', 'Juventus FC', /\bHighlights\b/i, 'it'),
       { handle: '@inter', team: 'FC Internazionale Milano', cut: 'short', format: /\| HIGHLIGHTS\b/i, lang: 'en', commentary: true, when: (u) => !u.allow?.includes('IT') },
       { handle: '@inter', team: 'FC Internazionale Milano', cut: 'short', format: /\| HIGHLIGHTS\b/i, lang: 'it', commentary: true, when: (u) => !!u.allow?.includes('IT') },
+      BEIN_AU_LEAGUE,
     ],
   },
   // The Bundesliga's own cuts are blocked in Germany, so its clubs' cuts matter there. Commentary
@@ -542,7 +553,7 @@ const SHARED = {
       DAZN_EN(/\| 20\d\d-\d\d Bundesliga Highlights\s*$/i, { when: (u) => u.durationSec < 300 }),
       // Werder Bremen's own cuts: "Highlights und Stimmen", "Alle Tore & Stimmen" (with interviews, so ranked after cuts without).
       CLUB('@werderbremen', 'SV Werder Bremen', /\b(Highlights|Alle Tore) (und|&) Stimmen\b/i),
-      RCTI(/^HIGHLIGHTS! .*\| BUNDESLIGA 20\d\d/i), GTV(/\| Highlights \| Bundesliga 20\d\d/i),
+      RCTI(/^HIGHLIGHTS! .*\| BUNDESLIGA 20\d\d/i), GTV(/\| Highlights \| Bundesliga 20\d\d/i), BEIN_AU_LEAGUE,
     ],
   },
   FL1: {
@@ -561,11 +572,11 @@ const SHARED = {
   },
   CL: {
     extended: [BC('@skysport', /[:,] gli extended highlights \| Champions League\s*$/i, 'it', { cut: 'extended' }), DAZN_EN(/\| UEFA Champions League Highlights \| Matchday/i, { cut: 'extended' }), BEIN_ID('Champions League')],
-    short: [ZDF('UEFA Champions League', 'short'), TNT('UEFA Champions League'), SKY_IT('Champions League'), ...SONY(/\| Key Moments \| UEFA Champions League 20\d\d\s*$/i)],
+    short: [ZDF('UEFA Champions League', 'short'), TNT('UEFA Champions League'), SKY_IT('Champions League'), ...SONY(/\| Key Moments \| UEFA Champions League 20\d\d\s*$/i), STAN('UEFA Champions League')],
   },
   EL: {
     extended: [BC('@ESPNMX', /\| (UEL|Europa League) \| Resumen\s*$|\| RESUMEN\s*$|^[^|]*\d+-\d+[^|]*\|.*\| Europa League\s*$/i, 'es', { cut: 'extended', minSec: 420, checked: true }), DAZN_EN(/\| UEFA Europa League Highlights \| Matchday/i, { cut: 'extended' }), BEIN_ID('Europa League')],
-    short: [RTL('UEFA Europa League'), TNT('UEFA Europa League'), SKY_IT('Europa League'), ...SONY(/\| Key Moments \| UEFA Europa League 20\d\d\s*$/i)],
+    short: [RTL('UEFA Europa League'), TNT('UEFA Europa League'), SKY_IT('Europa League'), ...SONY(/\| Key Moments \| UEFA Europa League 20\d\d\s*$/i), STAN('UEFA Europa League')],
   },
   UNL: {
     // ITV, UK: ~12-15 min of England's games, English commentary.
@@ -575,7 +586,8 @@ const SHARED = {
       // BBC, UK: ~3 min of the home nations' games, English commentary.
       { handle: '@bbcfootball', cut: 'short', format: /\| Nations League Highlights\s*$/i, lang: 'en', commentary: true }, ...SONY(/\| Highlights \| UEFA Nations League 20\d\d\s*$/i),
       { handle: '@OnsOranje', team: 'Netherlands', cut: 'short', format: /\| Highlights (?!Jong)/i, lang: 'nl', commentary: true },
-      RCTI(/^FULL HIGHLIGHTS?! .*\| UEFA NATIONS LEAGUE/i), GTV(/\| Highlights \| UEFA Nations League 20\d\d/i)],
+      RCTI(/^FULL HIGHLIGHTS?! .*\| UEFA NATIONS LEAGUE/i), GTV(/\| Highlights \| UEFA Nations League 20\d\d/i),
+      BEIN_AU(/\| UEFA Nations League \| Match Highlights?\s*$/i)],
   },
 };
 
