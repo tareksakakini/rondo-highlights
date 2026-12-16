@@ -589,6 +589,12 @@ export default function App({ onReady }: { onReady?: () => void } = {}) {
       timed={showPre || autoplay}
       onDone={() => (showPre ? toVideo(current.uid) : dispatch({ type: 'next' }))}
       onSkip={() => (showPre ? toVideo(current.uid) : dispatch({ type: 'next' }))}
+      onDisable={() => {
+        setTableCards(false);
+        setToast('Table cards are off. Turn them back on any time in Settings.');
+        if (showPre) toVideo(current.uid);
+        else dispatch({ type: 'next' });
+      }}
     />
   ) : current && at === 'pre' ? <div className="table-card loading" /> : null;
 

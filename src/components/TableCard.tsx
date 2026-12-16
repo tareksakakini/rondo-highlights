@@ -1,9 +1,9 @@
-import { useContext, useEffect, useRef, useState } from 'react';
+import { createContext, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import type { Competition, Match, PlayItem } from '../types';
 import { TeamBadge } from './TeamBadge';
 import { PlayerVolume } from './Player';
 import { hasTable, matchTables, ordinal, windowRows, type MatchTables, type Row } from '../lib/table';
-import { playCue, type Cue, type Synth } from '../lib/sfx';
+import { holdAudio, playFile, preloadFile, type Cue } from '../lib/sfx';
 import { usePersistentState } from '../lib/storage';
 
 // The cards before and after a match (experimental, "Table cards" in Settings). Each is a
@@ -21,7 +21,8 @@ import { usePersistentState } from '../lib/storage';
 export const PRE_MS = 7000;
 export const POST_MS = 8000;
 /** When each step of the animation starts. */
-const PRE_STEPS = [0, 1900, 2800];
+// On the bars of the cards' music (133 bpm, a bar 1.8 s): the teams land on a downbeat at 3.6 s.
+const PRE_STEPS = [0, 1800, 2700];
 const POST_STEPS = [0, 1500, 3000];
 
 export interface TablesState {
@@ -46,6 +47,11 @@ export function useMatchTables(item: PlayItem | null, next: PlayItem | null, com
     return () => { alive = false; };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [item?.uid, comps]);
+  // The cards' sound, ready for when the first one comes.
+  useEffect(() => {
+    if (!item) return;
+    for (const m of ['pre', 'post'] as const) preloadFile(CUE[m]);
+  }, [item]);
   // The round files the next match needs, while this one plays (they're cached for good).
   useEffect(() => {
     if (!next) return;
@@ -58,81 +64,85 @@ export function useMatchTables(item: PlayItem | null, next: PlayItem | null, com
 
 const reducedMotion = () => typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+/**
+ * A card's own clock, from when it appears: timeouts in card time, which stands still while the
+ * viewer has the card paused (with its CSS animations and its sound, in TableCard).
+ */
+type Task = { at: number; fn: () => void; t?: ReturnType<typeof setTimeout> };
+class CardClock {
+  private ran = 0;
+  private since: number | null = performance.now();
+  private tasks = new Set<Task>();
+
+  now() { return this.ran + (this.since == null ? 0 : performance.now() - this.since); }
+
+  /** Call `fn` at `ms` of card time; returns a cancel. */
+  at(ms: number, fn: () => void) {
+    const task: Task = { at: ms, fn };
+    this.tasks.add(task);
+    this.arm(task);
+    return () => { clearTimeout(task.t); this.tasks.delete(task); };
+  }
+
+  pause() {
+    if (this.since == null) return;
+    this.ran = this.now();
+    this.since = null;
+    this.tasks.forEach((t) => clearTimeout(t.t));
+  }
+
+  resume() {
+    if (this.since != null) return;
+    this.since = performance.now();
+    this.tasks.forEach((t) => this.arm(t));
+  }
+
+  private arm(task: Task) {
+    if (this.since == null) return;
+    task.t = setTimeout(() => { this.tasks.delete(task); task.fn(); }, Math.max(0, task.at - this.now()));
+  }
+}
+
+const Clock = createContext<CardClock>(new CardClock());
+
 /** The step of the animation reached: one more at each of `at` (ms); the last one at once with reduced motion. */
 function useStep(at: number[]) {
+  const clock = useContext(Clock);
   const [step, setStep] = useState(() => (reducedMotion() ? at.length - 1 : 0));
   useEffect(() => {
     if (reducedMotion()) return;
-    const timers = at.slice(1).map((ms, i) => setTimeout(() => setStep(i + 1), ms));
-    return () => timers.forEach(clearTimeout);
+    const cancels = at.slice(1).map((ms, i) => clock.at(ms, () => setStep(i + 1)));
+    return () => cancels.forEach((c) => c());
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
   return step;
 }
 
-/** A beat, one per `BEAT` s (about 126 bpm): the cues' hits fall on it. */
-const BEAT = 0.475;
-
 /**
- * The before card's sound, on its steps (PRE_STEPS, and the rows' CSS timings): the rows come
- * in over a beat, a riser into the two teams lighting up, a roll into the lift-out, a whoosh
- * to each side and a big landing.
+ * The cards' sound: "Epicness Trailer (Short Cut)" by NotProd (Pixabay, Pixabay Content
+ * License), cut to each card's steps in public/sfx and sounding from the first frame. The first
+ * card of each kind in a visit plays the full cut, the ones after a short one (one hit into the
+ * track's ending). The track runs at 133 bpm, a bar every 1.8 s: PRE_STEPS sit on its bars.
  */
-export const preCue = (rows: number) => (s: Synth) => {
-  s.kick(0, 0.9);
-  s.whoosh(0, 0.55, { from: 350, to: 3200, gain: 0.5 });
-  for (let k = 1; k < 4; k++) s.kick(k * BEAT, 0.75);
-  s.clap(BEAT, 0.45);
-  s.clap(3 * BEAT, 0.45);
-  for (let k = 0; k < 4; k++) s.hat(k * BEAT + BEAT / 2, 0.14);
-  for (let i = 0; i < rows; i++) s.tok(0.26 + i * 0.06, 520 + i * 70, 0.3);
-  // The two teams light up.
-  s.riser(1.15, 0.75, 0.4);
-  s.kick(1.9, 1);
-  s.clap(1.9, 0.5);
-  s.stab(1.9, [329.63, 415.3, 493.88, 659.25], 0.55, 0.42);
-  s.crash(1.9, 0.25);
-  // They lift out, one to each side, and land.
-  [0, 0.11, 0.22, 0.32, 0.4].forEach((d, i) => s.clap(2.38 + d, 0.18 + i * 0.07));
-  s.riser(2.3, 0.5, 0.35);
-  s.whoosh(2.8, 0.75, { from: 2600, to: 450, gain: 0.45, pan: [0, -0.8] });
-  s.whoosh(2.8, 0.75, { from: 2600, to: 450, gain: 0.45, pan: [0, 0.8] });
-  s.impact(3.45, 1);
-  s.stab(3.45, [220, 277.18, 329.63, 440, 554.37], 0.6, 1.4);
-};
-
-/**
- * The after card's sound (POST_STEPS): the crests slide in and the score lands on an impact,
- * a beat as the table comes in, a roll into the reshuffle, then a note per team (`moves`:
- * places gained, home first): up, down or level.
- */
-export const postCue = (rows: number, moves: number[]) => (s: Synth) => {
-  s.whoosh(0, 0.32, { from: 600, to: 3000, gain: 0.45, pan: [-0.9, -0.1] });
-  s.whoosh(0, 0.32, { from: 600, to: 3000, gain: 0.45, pan: [0.9, 0.1] });
-  s.impact(0.3, 1);
-  s.stab(0.3, [261.63, 329.63, 392, 523.25], 0.6, 1.3);
-  // The score moves up, the table comes in.
-  s.whoosh(1.5, 0.6, { from: 450, to: 3200, gain: 0.45 });
-  [0, 1, 2].forEach((k) => { s.kick(1.5 + k * BEAT, k ? 0.7 : 0.85); s.hat(1.5 + k * BEAT + BEAT / 2, 0.13); });
-  s.clap(1.5 + BEAT, 0.4);
-  for (let i = 0; i < rows; i++) s.tok(1.75 + i * 0.05, 520 + i * 60, 0.28);
-  // The reshuffle.
-  [0, 0.1, 0.19, 0.27, 0.34].forEach((d, i) => s.clap(2.6 + d, 0.18 + i * 0.07));
-  s.kick(3, 1);
-  s.clap(3, 0.5);
-  s.whoosh(3, 0.85, { from: 900, to: 2800, gain: 0.45 });
-  moves.forEach((d, i) => s.arp(3.5 + i * 0.22, d > 0 ? [659.25, 987.77] : d < 0 ? [659.25, 440] : [587.33, 587.33], 0.45));
-};
+const CUE = { pre: '/sfx/table-pre.m4a', post: '/sfx/table-post.m4a' };
+const CUE_SHORT = { pre: '/sfx/table-pre-short.m4a', post: '/sfx/table-post-short.m4a' };
+/** Which match's card of each kind had the full cut this visit (by match, so a remount of the same card keeps it). */
+const playedFull = new Map<'pre' | 'post', Match['id']>();
+function cueFor(mode: 'pre' | 'post', match: Match['id']) {
+  if (!playedFull.has(mode)) playedFull.set(mode, match);
+  preloadFile(CUE_SHORT[mode]);
+  return playedFull.get(mode) === match ? CUE[mode] : CUE_SHORT[mode];
+}
 
 /**
  * Play the card's sound from when it appears, stopping it when the card goes (or the sound is
  * turned off). Nothing with reduced motion: the card has no steps to follow then.
  */
-function useCue(sound: boolean, build: (s: Synth) => void) {
+function useCue(sound: boolean, mode: 'pre' | 'post', match: Match['id']) {
   const volume = useContext(PlayerVolume);
   const cue = useRef<Cue | null>(null);
   useEffect(() => {
-    if (sound && !reducedMotion()) cue.current = playCue(volume(), build);
+    if (sound && !reducedMotion()) cue.current = playFile(volume(), cueFor(mode, match));
     return () => { cue.current?.stop(); cue.current = null; };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
@@ -167,28 +177,77 @@ interface Props {
   /** Calls onDone when its time is up; otherwise it stays (autoplay off, after a match). */
   timed: boolean;
   onDone: () => void;
-  /** The button in the corner: Skip before a match, Next after one. */
+  /** Next, in the corner after a match. */
   onSkip: () => void;
+  /** Disable, in the corner: turn the cards off for good (Settings turns them back on), and move on. */
+  onDisable: () => void;
 }
 
 type CardProps = Props & { sound: boolean };
 
+const PLAY = 'M8 5v14l11-7z';
+const PAUSE = 'M6 19h4V5H6v14zm8-14v14h4V5h-4z';
 const SPEAKER = 'M3 10v4h4l5 5V5L7 10H3zm13.5 2A4.5 4.5 0 0 0 14 7.97v8.05A4.5 4.5 0 0 0 16.5 12zM14 3.23v2.06a7 7 0 0 1 0 13.42v2.06A9 9 0 0 0 14 3.23z';
 const SPEAKER_OFF = 'M16.5 12A4.5 4.5 0 0 0 14 7.97v2.21l2.45 2.45c.03-.2.05-.41.05-.63zM19 12c0 .94-.2 1.82-.54 2.64l1.51 1.51A8.8 8.8 0 0 0 21 12a9 9 0 0 0-7-8.77v2.06A7 7 0 0 1 19 12zM4.27 3 3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06a9 9 0 0 0 3.69-1.81L19.73 21 21 19.73l-9-9L4.27 3zM12 4 9.91 6.09 12 8.18V4z';
 
 export function TableCard(p: Props) {
   const pre = p.mode === 'pre';
   const [sound, setSound] = usePersistentState('cardSound', true);
+  const clock = useMemo(() => new CardClock(), []);
   const done = useRef(p.onDone);
   done.current = p.onDone;
   useEffect(() => {
     if (!p.timed) return;
-    const t = setTimeout(() => done.current(), pre ? PRE_MS : POST_MS);
-    return () => clearTimeout(t);
-  }, [p.timed, pre]);
+    return clock.at(clock.now() + (pre ? PRE_MS : POST_MS), () => done.current());
+  }, [p.timed, pre, clock]);
+
+  // Pause, as on the YouTube player: a click on the card, Space or K, or the button bottom left.
+  // The card's clock, its animations (rows, score, timer bar) and its sound all stand still.
+  const [paused, setPaused] = useState(false);
+  const [flash, setFlash] = useState<{ n: number; pause: boolean } | null>(null);
+  const root = useRef<HTMLDivElement>(null);
+  const pausedNow = useRef(paused);
+  pausedNow.current = paused;
+  const toggle = () => {
+    const next = !pausedNow.current;
+    pausedNow.current = next;
+    setPaused(next);
+    setFlash((f) => ({ n: (f?.n ?? 0) + 1, pause: next }));
+  };
+  const wasPaused = useRef(false);
+  useEffect(() => {
+    if (paused === wasPaused.current) return;
+    wasPaused.current = paused;
+    const anims = [...(root.current?.querySelectorAll('.tc-stage, .tc-kicker, .tc-timer') ?? [])]
+      .flatMap((el) => el.getAnimations?.({ subtree: true }) ?? []);
+    if (paused) {
+      clock.pause();
+      anims.forEach((a) => a.pause());
+    } else {
+      clock.resume();
+      anims.forEach((a) => a.playState === 'paused' && a.play());
+    }
+    holdAudio(paused);
+  }, [paused, clock]);
+  useEffect(() => () => { if (wasPaused.current) holdAudio(false); }, []);
+  const toggleRef = useRef(toggle);
+  toggleRef.current = toggle;
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if ((e.key !== ' ' && e.key !== 'k' && e.key !== 'K') || e.metaKey || e.ctrlKey || e.altKey || e.shiftKey) return;
+      if ((e.target as HTMLElement)?.closest?.('input, textarea, select, button, [contenteditable]')) return;
+      e.preventDefault();
+      toggleRef.current();
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, []);
+
   return (
-    <div className={`table-card ${p.mode}`} role="group"
-      aria-label={`${pre ? 'The table before' : 'The table after'} ${p.match.home.short} v ${p.match.away.short}`}>
+    <Clock.Provider value={clock}>
+    <div ref={root} className={`table-card ${p.mode}${paused ? ' paused' : ''}`} role="group"
+      aria-label={`${pre ? 'The table before' : 'The table after'} ${p.match.home.short} v ${p.match.away.short}`}
+      onClick={(e) => { if (!(e.target as HTMLElement).closest('button, select, a')) toggle(); }}>
       <div className="tc-kicker">
         <i className="comp-dot" style={{ background: p.comp.color }} />
         <span>{p.comp.name} · {p.tables.roundLabel}</span>
@@ -199,13 +258,26 @@ export function TableCard(p: Props) {
           aria-label={sound ? 'Turn off the cards\' sound' : 'Turn on the cards\' sound'} title={sound ? 'Sound on' : 'Sound off'}>
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d={sound ? SPEAKER : SPEAKER_OFF} /></svg>
         </button>
-        <button className="tc-btn tc-skip" onClick={p.onSkip}>
-          {pre ? 'Skip' : 'Next'}
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 18 8.5-6L6 6zM16 6v12h2V6z" /></svg>
-        </button>
+        <button className="tc-btn tc-disable" onClick={p.onDisable}
+          title="Turn off table cards (back on any time in Settings)">Disable</button>
+        {!pre && (
+          <button className="tc-btn tc-skip" onClick={p.onSkip}>
+            Next
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 18 8.5-6L6 6zM16 6v12h2V6z" /></svg>
+          </button>
+        )}
       </div>
+      <button className="tc-play" onClick={toggle} aria-label={paused ? 'Play (k)' : 'Pause (k)'} title={paused ? 'Play (k)' : 'Pause (k)'}>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d={paused ? PLAY : PAUSE} /></svg>
+      </button>
+      {flash && (
+        <div key={flash.n} className="tc-flash" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d={flash.pause ? PAUSE : PLAY} /></svg>
+        </div>
+      )}
       {p.timed && <div className="tc-timer" style={{ animationDuration: `${pre ? PRE_MS : POST_MS}ms` }} />}
     </div>
+    </Clock.Provider>
   );
 }
 
@@ -218,7 +290,7 @@ function Before({ tables, match, sound }: CardProps) {
   const h = at(table, tables.home);
   const a = at(table, tables.away);
   const order = windowRows(table.length, [h, a]).map((i) => table[i]);
-  useCue(sound, preCue(order.length));
+  useCue(sound, 'pre', match.id);
   const { row, at: y } = slots(order, (r) => at(table, r.key), 12, 98, 10);
   return (
     <div className={`tc-stage s${step}`}>
@@ -271,7 +343,7 @@ function After({ tables, match, sound }: CardProps) {
   ]);
   const order = shown.filter((r) => visible.has(r.key));
   const { row, at: y } = slots(order, (r) => at(shown, r.key), 24, 100, 9);
-  useCue(sound, postCue(order.length, [hb - ha, ab - aa]));
+  useCue(sound, 'post', match.id);
   return (
     <div className={`tc-stage s${step}`}>
       <div className="tc-score">

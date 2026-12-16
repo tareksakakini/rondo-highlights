@@ -1013,7 +1013,31 @@ body.is-reordering { user-select: none; -webkit-user-select: none; cursor: grabb
 .tc-btn:hover { color: var(--text); background: rgb(255 255 255 / .12); }
 .tc-btn svg { width: 1.15em; height: 1.15em; fill: currentColor; }
 .tc-sound { padding: .35em .5em; }
+.tc-disable { padding: .35em .8em; }
 .tc-timer { position: absolute; left: 0; bottom: 0; height: max(2px, .5cqh); width: 100%; background: var(--accent); opacity: .55; transform-origin: left; animation: tc-timer linear forwards; }
+
+/* Pause, as on the YouTube player: a click anywhere on the card, Space or K. The button bottom
+   left shows like YouTube's controls: on hover, while paused, and always on touch screens. */
+.table-card { cursor: pointer; }
+.tc-play {
+  position: absolute; z-index: 3; left: 3cqw; bottom: 3.6cqh; display: grid; place-items: center;
+  width: max(30px, 9cqh); height: max(30px, 9cqh); padding: 0; border: 0; border-radius: 50%; cursor: pointer;
+  background: rgb(255 255 255 / .06); color: var(--text); opacity: 0; transition: opacity .25s, background .2s;
+}
+.tc-play svg { width: 58%; height: 58%; fill: currentColor; }
+.tc-play:hover { background: rgb(255 255 255 / .14); }
+.table-card:hover .tc-play, .table-card.paused .tc-play, .tc-play:focus-visible { opacity: 1; }
+@media (hover: none) { .tc-play { opacity: .85; } }
+/* The icon that flashes in the middle on each toggle (what was just done: pause or play). */
+.tc-flash {
+  position: absolute; z-index: 2; left: 50%; top: 50%; width: max(44px, 14cqh); height: max(44px, 14cqh);
+  display: grid; place-items: center; border-radius: 50%; background: rgb(0 0 0 / .5); pointer-events: none;
+  translate: -50% -50%; opacity: 0; animation: tc-flash .55s ease-out;
+}
+.tc-flash svg { width: 55%; height: 55%; fill: #fff; }
+@keyframes tc-flash { from { opacity: 1; transform: scale(1); } to { opacity: 0; transform: scale(1.8); } }
+/* While paused, the timer bar (stopped) dims a little. */
+.table-card.paused .tc-timer { opacity: .35; }
 
 /* A row of the table. */
 .tc-row {
@@ -1099,5 +1123,6 @@ body.is-reordering { user-select: none; -webkit-user-select: none; cursor: grabb
 @media (prefers-reduced-motion: reduce) {
   /* Straight to the last step (see useStep), no motion; the timer bar still runs. */
   .table-card *:not(.tc-timer) { animation: none !important; transition: none !important; }
+  .tc-flash { display: none; }
 }
 .beta-tag { margin-left: 6px; padding: 1px 6px; border-radius: 999px; font-size: 10px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; vertical-align: 1px; color: var(--accent); border: 1px solid color-mix(in srgb, var(--accent) 45%, var(--line)); }
