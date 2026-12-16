@@ -128,7 +128,7 @@ const CL_CLUBS = [
   CL_CLUB('@fcbarcelona', 'FC Barcelona', /^HIGHLIGHTS \| .*\bCHAMPIONS LEAGUE\b/i),
   CL_CLUB('@atleticodemadrid', 'Club Atlético de Madrid', /\| HIGHLIGHTS[,\s-]+(\d{4}\/\d{2} )?UCL\b/i),
   CL_CLUB('@RealBetis', 'Real Betis Balompié', /^Resumen del partido .* \| HIGHLIGHTS \|/i),
-  CL_CLUB('@fcbayern', 'FC Bayern München', /\| (Champions League|UCL) Highlights\s*$/i),
+  CL_CLUB('@fcbayern', 'FC Bayern München', /\| (Champions League|UCL) (Highlights|Match Recap)( & Interviews)?\s*$/i), // "Match Recap" since December 2026
   CL_CLUB('@RBLeipzig', 'RB Leipzig', /\| Highlights \| UEFA Champions League\s*$/i),
   CL_CLUB('@ASRoma', 'AS Roma', /\| UCL HIGHLIGHTS\b/i),
   // "Le résumé vidéo de LOSC - Real Betis en Champions League (2-3)", "Le LOSC battu par Galatasaray (2-4) ... en Champions League".
@@ -526,14 +526,16 @@ const SHARED = {
     short: [
       { handle: '@RBLeipzig', team: 'RB Leipzig', cut: 'short', format: /\| Bundesliga Highlights\s*$/i, lang: 'en', commentary: true },
       { handle: '@BVB', team: 'Borussia Dortmund', cut: 'short', format: /^(?!.*\b(Pokal|Champions League|UCL|Europa|Supercup)\b)(.*\|\s*Highlights\b|HIGHLIGHTS\b)/i, lang: null, commentary: false }, // also "HIGHLIGHTS OF THE DERBY VICTORY! | …"
-      { handle: '@fcbayern', team: 'FC Bayern München', cut: 'short', format: /\| Highlights Bundesliga\s*$/i, lang: null, commentary: false },
+      // Since December 2026 also "<storyline> | TSG Hoffenheim - FC Bayern | Match Recap & Interviews" (ranked after cuts without interviews).
+      { handle: '@fcbayern', team: 'FC Bayern München', cut: 'short', format: /\| Highlights Bundesliga\s*$|\| (Bundesliga )?(Match Recap|Highlights) & Interviews\s*$/i, lang: null, commentary: false },
       DAZN_ES('Bundesliga'), SKY_IT('Bundesliga'), SKY_UK('Bundesliga'),
       CLUB('@HSV', 'Hamburger SV', /^HIGHLIGHTS: |\| Highlights(?: \||\s*$)/i, 'de'),
       // English commentary (speech track, 2026-11-25); "Highlights: ..." also titles its cup games, which name the cup.
       CLUB('@bayerleverkusen', 'Bayer 04 Leverkusen', /^Highlights: /i, 'en'),
       // DAZN's occasional cut under 5 min (the longer ones are in the extended list).
       DAZN_EN(/\| 20\d\d-\d\d Bundesliga Highlights\s*$/i, { when: (u) => u.durationSec < 300 }),
-      // Werder Bremen's own cuts are "Highlights und Stimmen" (with interviews): left out, no interviews on the site.
+      // Werder Bremen's own cuts: "Highlights und Stimmen", "Alle Tore & Stimmen" (with interviews, so ranked after cuts without).
+      CLUB('@werderbremen', 'SV Werder Bremen', /\b(Highlights|Alle Tore) (und|&) Stimmen\b/i),
       RCTI(/^HIGHLIGHTS! .*\| BUNDESLIGA 20\d\d/i), GTV(/\| Highlights \| Bundesliga 20\d\d/i),
     ],
   },

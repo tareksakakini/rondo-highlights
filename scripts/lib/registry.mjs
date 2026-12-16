@@ -8,7 +8,7 @@
 
 import { MATCH_WINDOW_HOURS } from '../config.mjs';
 import { slotsFor, SHARED_ALIASES } from '../sources.mjs';
-import { withEmbedBlocks, matchVideosToFixtures, isFirstTeam, detectComps, normalize, EXTENDED_MIN_SEC } from './match.mjs';
+import { withEmbedBlocks, matchVideosToFixtures, isFirstTeam, detectComps, normalize, EXTENDED_MIN_SEC, hasInterviews } from './match.mjs';
 
 /** Does this title fit the source's format for its cut? A short-cut format never takes an "extended" title. */
 export const fitsSource = (s, title) => {
@@ -96,7 +96,7 @@ export function rankedPools(code, cc, fixtures, uploadsBy, { channelTitles = {},
   for (const [id, hs] of pools) {
     const seen = new Set();
     pools.set(id, hs
-      .sort((a, b) => (a.kind === b.kind ? 0 : a.kind === 'extended' ? -1 : 1) || a.rank - b.rank || a.publishedAt.localeCompare(b.publishedAt))
+      .sort((a, b) => (a.kind === b.kind ? 0 : a.kind === 'extended' ? -1 : 1) || hasInterviews(a.title) - hasInterviews(b.title) || a.rank - b.rank || a.publishedAt.localeCompare(b.publishedAt))
       .filter((h) => !seen.has(h.videoId) && seen.add(h.videoId)));
   }
   return pools;

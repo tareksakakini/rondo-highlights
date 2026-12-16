@@ -218,7 +218,7 @@ export function fuzzyMentions(normTitle, aliases) {
   return best;
 }
 
-const HIGHLIGHT_RE = /highlight|resumen|\bresume\b|extended|sintesi|melhores momentos|samenvatting|zusammenfassung|key moments/i;
+const HIGHLIGHT_RE = /highlight|match recap|resumen|\bresume\b|extended|sintesi|melhores momentos|samenvatting|zusammenfassung|key moments/i;
 // Anything but the men's first team: women's sides, youth and academy sides (UEFA Youth
 // League, U19 or Dutch O19, Primavera, Juvenil...), reserve and B teams (Dortmund II, Castilla, Jong Ajax).
 // Also applied to highlights kept from earlier runs, so tightening it cleans up stored data.
@@ -229,7 +229,14 @@ const NOT_FIRST_TEAM_RE =
 export const isFirstTeam = (title) => !NOT_FIRST_TEAM_RE.test(deaccent(title));
 
 const EXCLUDE_RE =
-  /\b(press conference|konferencija za medije|pressekonferenz|conferenza stampa|rueda de prensa|conference de presse|iz drugog ugla|izjave|preview|reactions?|interviews?|stimmen|vlogs?|vlogowe|kulisy|pitchside|tunnel|training|podcast|live stream|streamed|every goal|all goals|(?:all|every) angles?|analy[sz]e|analysis|goalscorer|inside(?! the (?:box|area))|uncut|unseen|matchday (?:live|pass)|extra time show|first \d+ minutes|pos-?jogo|pos-?partido|comparecencias?|apres-?match|all highlights|top \d+|review|full match|legends|(?:alt|alternate|alternative|unique|reverse) angles?|behind the scenes|behind the tigers|in hd|cinematic|inside the match|members only|on the road|match cut|post-?match|pre-?match|watchalong|reacts?|carabao|fa cup|efl cup|copa del rey|coppa italia|dfb|pokal|coupe de france|taca|friendly|friendlies|amistoso|pre-?season|qualifiers?|qualification|qualifying|clasificacion|play-?off final|club world cup|futsal|beach|comms? cam|commentary cam|[a-z]+ cam(?=\W*$| *[|:-])|esports|efootball|fc 2[5-9]|#shorts)\b/i;
+  /\b(press conference|konferencija za medije|pressekonferenz|conferenza stampa|rueda de prensa|conference de presse|iz drugog ugla|izjave|preview|reactions?|vlogs?|vlogowe|kulisy|pitchside|tunnel|training|podcast|live stream|streamed|every goal|all goals|(?:all|every) angles?|analy[sz]e|analysis|goalscorer|inside(?! the (?:box|area))|uncut|unseen|matchday (?:live|pass)|extra time show|first \d+ minutes|pos-?jogo|pos-?partido|comparecencias?|apres-?match|all highlights|top \d+|review|full match|legends|(?:alt|alternate|alternative|unique|reverse) angles?|behind the scenes|behind the tigers|in hd|cinematic|inside the match|members only|on the road|match cut|post-?match|pre-?match|watchalong|reacts?|carabao|fa cup|efl cup|copa del rey|coppa italia|dfb|pokal|coupe de france|taca|friendly|friendlies|amistoso|pre-?season|qualifiers?|qualification|qualifying|clasificacion|play-?off final|club world cup|futsal|beach|comms? cam|commentary cam|[a-z]+ cam(?=\W*$| *[|:-])|esports|efootball|fc 2[5-9]|#shorts)\b/i;
+
+// Cuts that add interviews to the highlights ("Match Recap & Interviews", "Highlights und Stimmen", "Alle Tore & Stimmen"):
+// allowed, but every cut without them ranks first, in the default list and the registry's selection.
+const INTERVIEW_RE = /\b(interviews?|stimmen)\b/i;
+const HIGHLIGHT_WITH_INTERVIEWS_RE = /highlight|recap|zusammenfassung|alle tore/i;
+export const hasInterviews = (title) => INTERVIEW_RE.test(deaccent(title ?? ''));
+const interviewsLast = (a, b) => hasInterviews(a.title) - hasInterviews(b.title);
 
 // Competition keywords in titles. Club and national-team channels post several
 // competitions, so a title that names a different competition is skipped.
@@ -292,6 +299,8 @@ const titledHighlight = (title, channelId) => TITLED_CHANNELS.get(channelId)?.te
 export function looksLikeMatchHighlight(title, { fixtures = false, channelId } = {}) {
   const t = deaccent(title);
   if (NOT_FIRST_TEAM_RE.test(t) || EXCLUDE_RE.test(t) || (!fixtures && CLASSIC_RE.test(t))) return false;
+  // Interviews alone are left out; highlights with interviews after them are kept (and ranked last, see hasInterviews).
+  if (INTERVIEW_RE.test(t) && !HIGHLIGHT_WITH_INTERVIEWS_RE.test(t)) return false;
   if (HIGHLIGHT_RE.test(t) || HIGHLIGHT_LOCAL_RE.test(t) || titledHighlight(title, channelId)) return true;
   return !QUOTE_OPEN_RE.test(t) && (INLINE_SCORE_RE.test(t) || PAREN_SCORE_RE.test(t));
 }
@@ -482,6 +491,7 @@ export function matchVideosToFixtures(fixtures, videos, { windowHours = 120, ski
     const classified = classify(uniq).sort(
       (a, b) =>
         (a.kind === b.kind ? 0 : a.kind === 'short' ? -1 : 1) ||
+        interviewsLast(a, b) ||
         (a.priority ?? 99) - (b.priority ?? 99) ||
         Date.parse(a.publishedAt) - Date.parse(b.publishedAt),
     );
@@ -529,7 +539,7 @@ export function roundOf(fixture, roundLabel = 'Matchweek') {
 }
 
 const byKindThenPriority = (a, b) =>
-  (a.kind === b.kind ? 0 : a.kind === 'short' ? -1 : 1) || (a.priority ?? 99) - (b.priority ?? 99);
+  (a.kind === b.kind ? 0 : a.kind === 'short' ? -1 : 1) || interviewsLast(a, b) || (a.priority ?? 99) - (b.priority ?? 99);
 
 function slimTeam(t) {
   return {
