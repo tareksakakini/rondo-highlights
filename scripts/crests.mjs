@@ -51,7 +51,7 @@ const isRemote = (u) => typeof u === 'string' && /^https?:\/\//.test(u);
 
 /** Shrink any image (PNG, SVG, JPEG…) to a square transparent WebP. */
 export async function toSmallWebp(buf, px = CREST_PX) {
-  return sharp(buf, { density: px === CREST_PX ? 288 : await svgDensity(buf, px) })
+  return sharp(buf, { density: await svgDensity(buf, px) })
     .resize(px, px, { fit: 'contain', background: { r: 0, g: 0, b: 0, alpha: 0 } })
     .webp({ quality: px > CREST_PX ? 90 : 82, alphaQuality: 90, effort: 6 })
     .toBuffer();
@@ -59,7 +59,8 @@ export async function toSmallWebp(buf, px = CREST_PX) {
 
 /**
  * For an SVG, the density that rasterizes it at about twice `px` (from its own size at 72
- * dpi), so a big canvas doesn't blow sharp's pixel limit and a tiny one stays sharp.
+ * dpi), so a big canvas doesn't blow sharp's pixel limit and a tiny one stays sharp. (A fixed
+ * 288 dpi left the USA's and Canada's 10,000 px flags unstored.)
  */
 async function svgDensity(buf, px) {
   const { format, width, height } = await sharp(buf).metadata();

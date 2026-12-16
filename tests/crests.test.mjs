@@ -124,6 +124,22 @@ test('a stored crest whose source fails to download again keeps working without 
   assert.equal(JSON.parse(await fs.readFile(file, 'utf8')).matches[0].home.crest, crestPath(PNG));
 });
 
+test('an SVG with a huge canvas (football-data national flags) is stored, small and large', async () => {
+  const dir = await setup();
+  const FLAG = 'https://crests.example/usa.svg';
+  const flag = Buffer.from('<svg xmlns="http://www.w3.org/2000/svg" width="7410" height="3900" viewBox="0 0 7410 3900"><rect width="7410" height="3900" fill="#b22234"/></svg>');
+  const file = path.join(dir, 'PL', 'md-1.json');
+  const round = JSON.parse(await fs.readFile(file, 'utf8'));
+  round.matches[1].home.crest = FLAG;
+  await fs.writeFile(file, JSON.stringify(round));
+  const base = fakeFetch().impl;
+  const stats = await localizeCrests(dir, { fetchImpl: (u) => (u === FLAG ? { ok: true, status: 200, arrayBuffer: async () => flag } : base(u)), log: () => {} });
+  assert.equal(stats.failed, 0);
+  assert.equal(JSON.parse(await fs.readFile(file, 'utf8')).matches[1].home.crest, crestPath(FLAG));
+  assert.equal((await sharp(path.join(dir, crestPath(FLAG))).metadata()).width, CREST_PX);
+  assert.equal((await sharp(path.join(dir, largePath(crestPath(FLAG)))).metadata()).width, LARGE_PX);
+});
+
 test('crest paths are stable and distinct', () => {
   assert.equal(crestPath(PNG), crestPath(PNG));
   assert.notEqual(crestPath(PNG), crestPath(SVG));
