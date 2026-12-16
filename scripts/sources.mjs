@@ -78,6 +78,9 @@ const FL1_CLUBS = [
   FL1_CLUB('@FCLorientOfficiel', 'FC Lorient', /^Le r[ée]sum[ée] de la rencontre/i, { lang: 'fr', commentary: true }),
   FL1_CLUB('@SB29officiel', 'Stade Brestois 29', /: Le r[ée]sum[ée](?![a-z])/i),
   FL1_CLUB('@le_mans_fc', 'Le Mans FC', /^(?!.*\bapr[èe]s\b).*\(\d+-\d+\)\s*:\s*le r[ée]sum[ée]/i, { lang: 'fr', commentary: true }),
+  // "Angers SCO-Racing (1-0) : le résumé du match 📺⚽️": 8-15 min (so extended), no speech track. It calls itself
+  // "Racing", so selfNamed; its 90-second "𝟵𝟬’ 𝘁𝗼𝗽 𝗰𝗵𝗿𝗼𝗻𝗼" cuts don't name the opponent's full name and stay out.
+  { ...FL1_CLUB('@RcstrasbourgalsaceFr', 'RC Strasbourg Alsace', /\(\d+-\d+\)\s*:\s*le r[ée]sum[ée] du match/i), selfNamed: true },
 ];
 
 const PD_CLUB = (handle, team, short) => ({ handle, team, cut: 'short', format: short, lang: null, commentary: false });
@@ -129,6 +132,9 @@ const CL_CLUBS = [
   CL_CLUB('@atleticodemadrid', 'Club Atlético de Madrid', /\| HIGHLIGHTS[,\s-]+(\d{4}\/\d{2} )?UCL\b/i),
   CL_CLUB('@RealBetis', 'Real Betis Balompié', /^Resumen del partido .* \| HIGHLIGHTS \|/i),
   CL_CLUB('@fcbayern', 'FC Bayern München', /\| (Champions League|UCL) (Highlights|Match Recap)( & Interviews)?\s*$/i), // "Match Recap" since December 2026
+  // Ukrainian titles, ~2 min, no speech track: "Слован – Шахтар – 0:3. … Голи та огляд матчу (09.12.2026)",
+  // "Інтер – Шахтар. Огляд матчу Ліги чемпіонів (21.10.2026)"; its U19 cuts start "U19." and stay out.
+  CL_CLUB('@fcshakhtar', 'FC Shakhtar Donetsk', /^(?!U\d\d\b).*(Огляд матчу Ліги чемпіонів|Голи та огляд матчу)/i),
   CL_CLUB('@RBLeipzig', 'RB Leipzig', /\| Highlights \| UEFA Champions League\s*$/i),
   CL_CLUB('@ASRoma', 'AS Roma', /\| UCL HIGHLIGHTS\b/i),
   // "Le résumé vidéo de LOSC - Real Betis en Champions League (2-3)", "Le LOSC battu par Galatasaray (2-4) ... en Champions League".
