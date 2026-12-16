@@ -177,7 +177,7 @@ interface Props {
   /** Calls onDone when its time is up; otherwise it stays (autoplay off, after a match). */
   timed: boolean;
   onDone: () => void;
-  /** Next, in the corner after a match. */
+  /** The button in the corner: Skip before a match, Next after one. */
   onSkip: () => void;
   /** Disable, in the corner: turn the cards off for good (Settings turns them back on), and move on. */
   onDisable: () => void;
@@ -260,12 +260,10 @@ export function TableCard(p: Props) {
         </button>
         <button className="tc-btn tc-disable" onClick={p.onDisable}
           title="Turn off table cards (back on any time in Settings)">Disable</button>
-        {!pre && (
-          <button className="tc-btn tc-skip" onClick={p.onSkip}>
-            Next
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 18 8.5-6L6 6zM16 6v12h2V6z" /></svg>
-          </button>
-        )}
+        <button className="tc-btn tc-skip" onClick={p.onSkip}>
+          {pre ? 'Skip' : 'Next'}
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 18 8.5-6L6 6zM16 6v12h2V6z" /></svg>
+        </button>
       </div>
       <button className="tc-play" onClick={toggle} aria-label={paused ? 'Play (k)' : 'Pause (k)'} title={paused ? 'Play (k)' : 'Pause (k)'}>
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d={paused ? PLAY : PAUSE} /></svg>
