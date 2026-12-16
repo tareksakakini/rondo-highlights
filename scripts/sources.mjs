@@ -242,7 +242,7 @@ export const SHARED_ALIASES = {
     'SV Werder Bremen': ['breme', 'werder breme'], 'FC Bayern München': ['bayern munich'], 'Hamburger SV': ['hambourg'],
   },
   EL: {
-    'NEC Nijmegen': ['n e c'], 'Omonia Nicosia': ['omonoia'], 'Sturm Graz': ['sk sturm graz'], 'RB Salzburg': ['fc salzburg', 'salzburg'],
+    'NEC Nijmegen': ['n e c'], 'Omonia Nicosia': ['omonoia'], 'Sturm Graz': ['sk sturm graz', 'sturn graz'], Lyon: ['olympique lyonnais'], 'RB Salzburg': ['fc salzburg', 'salzburg'],
     'Bayer Leverkusen': ['werkself'], 'Sparta Praha': ['sparta prague', 'sparta praag'], 'Rennes FC': ['stade rennais', 'srfc'], 'Dinamo Zagreb': ['zagreb'], 'OFI Crete': ['crete'], 'Olympiakos Piraeus': ['olympiacos'],
     // Bulgarian spellings, as normalize transliterates them.
     Jagiellonia: ['yagelonia'], 'Lillestrøm': ['lilestrom'],
@@ -476,8 +476,9 @@ const GTV = (format) => ({ handle: '@GTVSportsOfficial', cut: 'short', format, l
 // Australia (2026-12-16, searched from Sydney; both channels play only in Australia). Stan Sport Football: ~3 min
 // cuts of every Premier League, Champions League and Europa League game ("Arsenal v Real Madrid | Highlights | UEFA
 // Champions League 2026/27"). beIN SPORTS Australia: ~3 min cuts of LaLiga, Serie A, the Bundesliga and the Nations
-// League ("Napoli v AC Milan | Serie A 26/27 | Match Highlights"); it sometimes labels a game with the wrong league
-// ("Atletico Madrid v Valencia | Serie A 26/27"), so the three league labels are accepted for each. Its 10-min
+// League ("Napoli v AC Milan | Serie A 26/27 | Match Highlights"). It sometimes labels a game with the wrong league
+// ("Atletico Madrid v Valencia | Serie A 26/27"); the format takes any of the three labels, but such a title still
+// misses, because a title naming another competition is dropped before matching. Its 10-min
 // LaLiga "Extended Highlights" refuse embeds in Australia (error 150), so they're left out. English commentary on
 // both (speech track asr:en on 13 of 13 sampled, read from youtube.com in Australia).
 const STAN = (comp) => ({ handle: '@stansportfc', cut: 'short', format: new RegExp(`\\| Highlights \\| ${comp} 20\\d\\d/\\d\\d\\s*$`, 'i'), lang: 'en', commentary: true });
