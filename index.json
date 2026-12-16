@@ -1,9 +1,9 @@
 {
- "generatedAt": "2026-12-16T14:32:50.067Z",
+ "generatedAt": "2026-12-16T17:27:38.729Z",
  "source": "live",
- "rev": "ee3bbc73608a2a1a1ac728cc2e48a653a6dbacd0",
+ "rev": "16c2b6ec764c64124d1934e445beb9fe565d2996",
  "crestsRev": "8e11f8724c84ac39d028c2a1607b58855e11d9c5",
- "publishedAt": "2026-12-16T17:20:35.944Z",
+ "publishedAt": "2026-12-16T17:28:32.015Z",
  "competitions": [
   {
    "code": "PL",
@@ -432,7 +432,7 @@
     {
      "key": "md-19",
      "label": "Matchweek 19",
-     "firstDate": "2027-01-10T00:00:00Z",
+     "firstDate": "2027-01-08T20:00:00Z",
      "matches": 10,
      "withHighlights": 0
     },
@@ -1533,7 +1533,7 @@
      "label": "League phase · MD 5",
      "firstDate": "2026-11-12T17:00:00Z",
      "matches": 25,
-     "withHighlights": 24
+     "withHighlights": 25
     },
     {
      "key": "md-6",
