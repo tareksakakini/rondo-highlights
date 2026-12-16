@@ -374,6 +374,10 @@ export function prerenderPages(): Plugin {
       const crests = await copySiteCrests(model.crests, model.crestSource, outDir);
       console.log(`prerender: ${crests.copied}/${model.crests.length} crests copied into the site`);
       if (crests.failed.length) console.warn(`prerender: could not copy ${crests.failed.length} crests: ${crests.failed.slice(0, 5).join(', ')}${crests.failed.length > 5 ? ', …' : ''}`);
+      // Their large copies (the table cards' big badges). A crest without one yet just shows the small file.
+      const large = model.crests.map((c) => c.replace(/\.webp$/, '-l.webp'));
+      const big = await copySiteCrests(large, model.crestSource, outDir);
+      console.log(`prerender: ${big.copied}/${large.length} large crests copied into the site`);
     },
   };
 }

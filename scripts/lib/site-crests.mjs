@@ -31,11 +31,11 @@ export async function copySiteCrests(crests, source, outDir, { fetchImpl = fetch
     for (let attempt = 1; ; attempt++) {
       try {
         const r = await fetchImpl(source.base + p);
-        if (!r.ok) throw new Error(`HTTP ${r.status}`);
+        if (!r.ok) throw Object.assign(new Error(`HTTP ${r.status}`), { missing: r.status === 404 });
         await fs.writeFile(dest, Buffer.from(await r.arrayBuffer()));
         return;
       } catch (e) {
-        if (attempt >= 3) throw e;
+        if (attempt >= 3 || e.missing) throw e; // a 404 won't change by asking again
         await new Promise((res) => setTimeout(res, 500 * attempt));
       }
     }

@@ -223,15 +223,19 @@ export const fetchCondensed = () => {
 export const fetchViews = () => memo('views.json', () => fetchFrom<Record<string, number>>('views.json', 'data', false));
 
 /**
- * Where a crest loads from. Production builds copy the rounds' crests into the site
- * itself (scripts/lib/site-crests.mjs): same host and connection as the page, cached
- * for good. A crest added to the data after the last build isn't there yet, so the
- * jsDelivr copy is the fallback (TeamBadge switches on a load error).
+ * Where a crest loads from, in order (TeamBadge moves on at a load error). Production builds
+ * copy the rounds' crests into the site itself (scripts/lib/site-crests.mjs): same host and
+ * connection as the page, cached for good. A crest added to the data after the last build
+ * isn't there yet, so the jsDelivr copy comes next.
+ *
+ * `large`: the 256 px copy first (scripts/crests.mjs, `-l.webp`), for badges far bigger than
+ * the 80 px file; a crest stored before large copies existed falls back to the small one.
  */
-export function crestSrc(path: string): { src: string; fallback?: string } {
-  const remote = dataAsset(path);
-  if (!/^crests\//.test(path) || !/^https?:\/\//.test(BASES[0])) return { src: remote };
-  return { src: `${import.meta.env.BASE_URL}${path}`, fallback: remote };
+export function crestSrcs(path: string, large = false): string[] {
+  const stored = /^crests\/[0-9a-f]{12}(?:-o)?\.webp$/.test(path);
+  const site = /^https?:\/\//.test(BASES[0]);
+  const one = (p: string) => (stored && site ? [`${import.meta.env.BASE_URL}${p}`, dataAsset(p)] : [dataAsset(p)]);
+  return [...(large && stored ? one(path.replace(/\.webp$/, '-l.webp')) : []), ...one(path)];
 }
 
 /** URL for a file stored alongside the data (e.g. `crests/1a2b….webp`); absolute URLs pass through. */

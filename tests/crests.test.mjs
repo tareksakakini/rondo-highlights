@@ -4,7 +4,7 @@ import fs from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
 import sharp from 'sharp';
-import { crestPath, localizeCrests, outlinedPath, CREST_PX } from '../scripts/crests.mjs';
+import { crestPath, largePath, localizeCrests, outlinedPath, CREST_PX, LARGE_PX } from '../scripts/crests.mjs';
 
 const PNG = 'https://crests.example/64.png';
 const SVG = 'https://crests.example/760.svg';
@@ -59,6 +59,10 @@ test('downloads, shrinks and rewrites crests; keeps failures remote', async () =
     assert.equal(meta.format, 'webp');
     assert.equal(meta.width, CREST_PX);
     assert.equal(meta.height, CREST_PX);
+    const big = await sharp(path.join(dir, largePath(crestPath(u)))).metadata();
+    assert.equal(big.format, 'webp');
+    assert.equal(big.width, LARGE_PX);
+    assert.equal(big.height, LARGE_PX);
   }
   // cache/ files are internal and must not be touched
   assert.equal(JSON.parse(await fs.readFile(path.join(dir, 'cache', 'x.json'), 'utf8')).crest, PNG);
@@ -85,6 +89,38 @@ test('a fresh ingest that restores remote URLs reuses crests on disk', async () 
   const f = fakeFetch();
   await localizeCrests(dir, { fetchImpl: f.impl, log: () => {} });
   assert.ok(!f.calls.includes(PNG));
+  assert.equal(JSON.parse(await fs.readFile(file, 'utf8')).matches[0].home.crest, crestPath(PNG));
+});
+
+test('a crest stored before large copies gets one when its source URL is seen again; the small file stays', async () => {
+  const dir = await setup();
+  await localizeCrests(dir, { fetchImpl: fakeFetch().impl, log: () => {} });
+  const small = path.join(dir, crestPath(PNG));
+  const before = await fs.readFile(small);
+  await fs.rm(path.join(dir, largePath(crestPath(PNG))));
+  const file = path.join(dir, 'PL', 'md-1.json');
+  const round = JSON.parse(await fs.readFile(file, 'utf8'));
+  round.matches[0].home.crest = PNG;
+  await fs.writeFile(file, JSON.stringify(round));
+
+  const f = fakeFetch();
+  await localizeCrests(dir, { fetchImpl: f.impl, log: () => {} });
+  assert.ok(f.calls.includes(PNG));
+  assert.equal((await sharp(path.join(dir, largePath(crestPath(PNG)))).metadata()).width, LARGE_PX);
+  assert.deepEqual(await fs.readFile(small), before);
+  assert.equal(JSON.parse(await fs.readFile(file, 'utf8')).matches[0].home.crest, crestPath(PNG));
+});
+
+test('a stored crest whose source fails to download again keeps working without a large copy', async () => {
+  const dir = await setup();
+  await localizeCrests(dir, { fetchImpl: fakeFetch().impl, log: () => {} });
+  await fs.rm(path.join(dir, largePath(crestPath(PNG))));
+  const file = path.join(dir, 'PL', 'md-1.json');
+  const round = JSON.parse(await fs.readFile(file, 'utf8'));
+  round.matches[0].home.crest = PNG;
+  await fs.writeFile(file, JSON.stringify(round));
+  const stats = await localizeCrests(dir, { fetchImpl: async () => ({ ok: false, status: 500 }), log: () => {} });
+  assert.equal(stats.failed, 1); // only BROKEN
   assert.equal(JSON.parse(await fs.readFile(file, 'utf8')).matches[0].home.crest, crestPath(PNG));
 });
 
@@ -122,6 +158,7 @@ test('dark crests point to an outlined copy; the plain file stays; light ones ar
     const meta = await sharp(path.join(dir, p)).metadata();
     assert.equal(meta.format, 'webp');
     assert.equal(meta.width, CREST_PX);
+    assert.equal((await sharp(path.join(dir, largePath(p))).metadata()).width, LARGE_PX);
   }
 
   // Again: nothing to download, outline or rewrite.

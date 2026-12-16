@@ -10,6 +10,12 @@
 // Idempotent: crests already on disk are never downloaded again, and a crest
 // that fails to download keeps its original URL (the site handles both).
 //
+// Big crests (the table cards' 26%-of-the-player badges) can't come from an 80 px file:
+// each crest also gets a large copy, crests/<hash>-l.webp at LARGE_PX, made from the same
+// source (football-data's are 200 px). The round files keep pointing at the small one and the
+// site derives the large path (src/lib/data.ts crestSrcs). A crest stored before large copies
+// existed gets one the next time a run sees its source URL.
+//
 // Dark crests (Juventus's black "J") melt into the site's dark background, so those get
 // an outlined copy, crests/<hash>-o.webp, and the round files point to it instead
 // (scripts/lib/crest-outline.mjs). The plain file stays. Which crests need it is checked
@@ -22,9 +28,10 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import sharp from 'sharp';
-import { crestDarkness, needsOutline, outlineCrest } from './lib/crest-outline.mjs';
+import { crestDarkness, needsOutline, outlineCrest, OUTLINE_PX } from './lib/crest-outline.mjs';
 
 export const CREST_PX = 80;
+export const LARGE_PX = 256;
 const SKIP_DIRS = new Set(['cache', 'crests', '.git']);
 
 /** Where a crest URL is stored, relative to the data root. Stable across runs. */
@@ -34,6 +41,8 @@ export function crestPath(url) {
 
 /** The outlined copy of a stored crest. */
 export const outlinedPath = (rel) => rel.replace(/(?:-o)?\.webp$/, '-o.webp');
+/** The large copy of a stored crest (plain or outlined). */
+export const largePath = (rel) => rel.replace(/\.webp$/, '-l.webp');
 /** The plain crest an outlined copy was made from (itself when it is plain). */
 const plainPath = (rel) => rel.replace(/-o\.webp$/, '.webp');
 const isStored = (u) => typeof u === 'string' && /^crests\/[0-9a-f]{12}(?:-o)?\.webp$/.test(u);
@@ -41,12 +50,25 @@ const isStored = (u) => typeof u === 'string' && /^crests\/[0-9a-f]{12}(?:-o)?\.
 const isRemote = (u) => typeof u === 'string' && /^https?:\/\//.test(u);
 
 /** Shrink any image (PNG, SVG, JPEG…) to a square transparent WebP. */
-export async function toSmallWebp(buf) {
-  return sharp(buf, { density: 288 })
-    .resize(CREST_PX, CREST_PX, { fit: 'contain', background: { r: 0, g: 0, b: 0, alpha: 0 } })
-    .webp({ quality: 82, alphaQuality: 90, effort: 6 })
+export async function toSmallWebp(buf, px = CREST_PX) {
+  return sharp(buf, { density: px === CREST_PX ? 288 : await svgDensity(buf, px) })
+    .resize(px, px, { fit: 'contain', background: { r: 0, g: 0, b: 0, alpha: 0 } })
+    .webp({ quality: px > CREST_PX ? 90 : 82, alphaQuality: 90, effort: 6 })
     .toBuffer();
 }
+
+/**
+ * For an SVG, the density that rasterizes it at about twice `px` (from its own size at 72
+ * dpi), so a big canvas doesn't blow sharp's pixel limit and a tiny one stays sharp.
+ */
+async function svgDensity(buf, px) {
+  const { format, width, height } = await sharp(buf).metadata();
+  if (format !== 'svg' || !width || !height) return 72;
+  return Math.min(2400, Math.max(1, Math.ceil((72 * 2 * px) / Math.max(width, height))));
+}
+
+/** The large copy, for the table cards' big badges. */
+export const toLargeWebp = (buf) => toSmallWebp(buf, LARGE_PX);
 
 async function roundFiles(dataDir) {
   const out = [];
@@ -102,13 +124,19 @@ export async function localizeCrests(dataDir, { fetchImpl = fetch, log = console
     for (let url; (url = queue.shift()); ) {
       const rel = crestPath(url);
       const dest = path.join(dataDir, rel);
-      if (await exists(dest)) { ready.add(url); continue; }
+      const large = path.join(dataDir, largePath(rel));
+      const haveSmall = await exists(dest);
+      if (haveSmall && (await exists(large))) { ready.add(url); continue; }
       try {
-        await fs.writeFile(dest, await toSmallWebp(await download(url, fetchImpl)));
+        const buf = await download(url, fetchImpl);
+        if (!haveSmall) await fs.writeFile(dest, await toSmallWebp(buf));
         ready.add(url);
         downloaded++;
+        try { await fs.writeFile(large, await toLargeWebp(buf)); } catch (e) { log(`crest has no large copy: ${url} (${e.message})`); }
       } catch (e) {
-        failed.push(`${url} (${e.message})`);
+        // The small file is enough to keep using the crest: the site falls back to it.
+        if (haveSmall) { ready.add(url); log(`crest has no large copy yet: ${url} (${e.message})`); }
+        else failed.push(`${url} (${e.message})`);
       }
     }
   };
@@ -130,6 +158,14 @@ export async function localizeCrests(dataDir, { fetchImpl = fetch, log = console
     if (!needsOutline(await crestDarkness(buf))) { final.set(rel, rel); continue; }
     const dest = path.join(dataDir, outlinedPath(rel));
     if (!(await exists(dest))) { await fs.writeFile(dest, await outlineCrest(buf)); outlined++; }
+    // The large outlined copy, from the large plain one, with the outline scaled to match.
+    const bigDest = path.join(dataDir, largePath(outlinedPath(rel)));
+    if (!(await exists(bigDest))) {
+      try {
+        const big = await fs.readFile(path.join(dataDir, largePath(rel)));
+        await fs.writeFile(bigDest, await outlineCrest(big, OUTLINE_PX * LARGE_PX / CREST_PX));
+      } catch { /* no large plain copy yet: made on a later run */ }
+    }
     final.set(rel, outlinedPath(rel));
   }
 

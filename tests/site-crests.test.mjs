@@ -17,7 +17,7 @@ test('copies crests from a data directory', async () => {
   assert.equal(await fs.readFile(path.join(out, 'crests', 'aaaaaaaaaaaa.webp'), 'utf8'), 'A');
 });
 
-test('downloads crests from a URL prefix, retrying a failure; a crest that keeps failing is reported, not fatal', async () => {
+test('downloads crests from a URL prefix, retrying a failure; a missing crest is reported, not fatal', async () => {
   const out = await tmp();
   const calls = [];
   const fetchImpl = async (url) => {
@@ -31,5 +31,5 @@ test('downloads crests from a URL prefix, retrying a failure; a crest that keeps
   assert.deepEqual(res, { copied: 2, failed: ['crests/cccccccccccc.webp'] });
   assert.equal(await fs.readFile(path.join(out, 'crests', 'bbbbbbbbbbbb.webp'), 'utf8'), 'bbbbbbbbbbbb');
   assert.ok(calls.includes('https://raw.example/me/repo/abc/crests/aaaaaaaaaaaa.webp'));
-  assert.equal(calls.filter((u) => u.endsWith('cccccccccccc.webp')).length, 3);
+  assert.equal(calls.filter((u) => u.endsWith('cccccccccccc.webp')).length, 1); // a 404 isn't retried
 });
