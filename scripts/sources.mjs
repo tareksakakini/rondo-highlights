@@ -37,7 +37,8 @@ const PL_CLUBS = [
   ...club('@avfcofficial', 'Aston Villa FC', /\| Premier League Hi\w*ts\s*$|\| HIGHLIGHTS\s*$/i, /\| Premier League Extended Highlights\s*$/i),
   // Titled "<storyline> | AFC Bournemouth 2-0 Leeds United", no "highlights".
   ...club('@afcbournemouth', 'AFC Bournemouth', /^[^|]+\| [^|]*\d+-\d+[^|]*$/, /extended highlights/i),
-  ...club('@BrentfordFC', 'Brentford FC', /(?<!Extended )Premier League (\d{4}\/\d{2} )?Highlights\s*$/i, /Extended Premier League Highlights\s*$/i),
+  // Since December 2026 also "<storyline> | MATCH HIGHLIGHTS" and "<storyline> | Brentford 1-1 Arsenal | … | Highlights".
+  ...club('@BrentfordFC', 'Brentford FC', /(?<!Extended )Premier League (\d{4}\/\d{2} )?Highlights\s*$|\| (MATCH )?HIGHLIGHTS\s*$/i, /Extended Premier League Highlights\s*$/i),
   ...club('@OfficialBHAFC', 'Brighton & Hove Albion FC', /^HIGHLIGHTS \|/, /^EXTENDED HIGHLIGHTS \|/i),
   ...club('@chelseafc', 'Chelsea FC', /\| HIGHLIGHTS \| Premier League/, /\| HIGHLIGHTS - Extended \|/i),
   ...club('@CoventryCityFC', 'Coventry City FC', /(?<!Extended )Premier League Highlights\s*$/i, /Extended Premier League Highlights\s*$/i),
