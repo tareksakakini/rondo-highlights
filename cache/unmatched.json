@@ -173,12 +173,6 @@
    "title": "Highlights | #SLBenficaB 2-2 Lusitânia de Lourosa | Liga Portugal 2 Meu Super",
    "channel": "Sport Lisboa e Benfica",
    "publishedAt": "2026-12-07T14:15:33Z"
-  },
-  {
-   "videoId": "UWSr_2hV7Mk",
-   "title": "CLUB BRUGGE - SK BEVEREN | HIGHLIGHTS | CROKY CUP 2026-2027",
-   "channel": "Club Brugge",
-   "publishedAt": "2026-12-07T11:55:09Z"
   }
  ],
  "CL": [
@@ -409,12 +403,6 @@
    "title": "Highlights | #SLBenficaB 2-2 Lusitânia de Lourosa | Liga Portugal 2 Meu Super",
    "channel": "Sport Lisboa e Benfica",
    "publishedAt": "2026-12-07T14:15:33Z"
-  },
-  {
-   "videoId": "UWSr_2hV7Mk",
-   "title": "CLUB BRUGGE - SK BEVEREN | HIGHLIGHTS | CROKY CUP 2026-2027",
-   "channel": "Club Brugge",
-   "publishedAt": "2026-12-07T11:55:09Z"
   }
  ],
  "EL": [
@@ -627,12 +615,6 @@
    "title": "Highlights | #SLBenficaB 2-2 Lusitânia de Lourosa | Liga Portugal 2 Meu Super",
    "channel": "Sport Lisboa e Benfica",
    "publishedAt": "2026-12-07T14:15:33Z"
-  },
-  {
-   "videoId": "UWSr_2hV7Mk",
-   "title": "CLUB BRUGGE - SK BEVEREN | HIGHLIGHTS | CROKY CUP 2026-2027",
-   "channel": "Club Brugge",
-   "publishedAt": "2026-12-07T11:55:09Z"
   }
  ],
  "FL1": [
@@ -821,15 +803,21 @@
    "title": "Highlights | #SLBenficaB 2-2 Lusitânia de Lourosa | Liga Portugal 2 Meu Super",
    "channel": "Sport Lisboa e Benfica",
    "publishedAt": "2026-12-07T14:15:33Z"
-  },
-  {
-   "videoId": "UWSr_2hV7Mk",
-   "title": "CLUB BRUGGE - SK BEVEREN | HIGHLIGHTS | CROKY CUP 2026-2027",
-   "channel": "Club Brugge",
-   "publishedAt": "2026-12-07T11:55:09Z"
   }
  ],
  "PD": [
+  {
+   "videoId": "Bmo4sFuaYR4",
+   "title": "Resumen del CD Mirandés 1 - 2 RC Deportivo",
+   "channel": "RC Deportivo",
+   "publishedAt": "2026-12-17T12:31:11Z"
+  },
+  {
+   "videoId": "JYk9DDTkSww",
+   "title": "Los 10 ÚLTIMOS MINUTOS en los que el BARÇA casi deja escapar un 3-0 en LALIGA",
+   "channel": "LALIGA EA SPORTS",
+   "publishedAt": "2026-12-17T11:00:12Z"
+  },
   {
    "videoId": "_dJPjHHiXKo",
    "title": "Arosa 0-5 Atlético de Madrid | ⚽ ARNAU ORTIZ'S POKER & Romero | HIGHLIGHTS, 2026/27 King's Cup",
@@ -1105,18 +1093,6 @@
    "title": "Highlights | #SLBenficaB 2-2 Lusitânia de Lourosa | Liga Portugal 2 Meu Super",
    "channel": "Sport Lisboa e Benfica",
    "publishedAt": "2026-12-07T14:15:33Z"
-  },
-  {
-   "videoId": "rLjNpOJGRKc",
-   "title": "RESUMEN J14 | GETAFE C.F. B 1- 0 REAL MADRID C",
-   "channel": "Getafe C.F.",
-   "publishedAt": "2026-12-07T12:17:41Z"
-  },
-  {
-   "videoId": "UWSr_2hV7Mk",
-   "title": "CLUB BRUGGE - SK BEVEREN | HIGHLIGHTS | CROKY CUP 2026-2027",
-   "channel": "Club Brugge",
-   "publishedAt": "2026-12-07T11:55:09Z"
   }
  ],
  "PL": [
@@ -1367,15 +1343,63 @@
    "title": "Highlights | #SLBenficaB 2-2 Lusitânia de Lourosa | Liga Portugal 2 Meu Super",
    "channel": "Sport Lisboa e Benfica",
    "publishedAt": "2026-12-07T14:15:33Z"
-  },
-  {
-   "videoId": "UWSr_2hV7Mk",
-   "title": "CLUB BRUGGE - SK BEVEREN | HIGHLIGHTS | CROKY CUP 2026-2027",
-   "channel": "Club Brugge",
-   "publishedAt": "2026-12-07T11:55:09Z"
   }
  ],
  "UNL": [
+  {
+   "videoId": "i-9cshrBVZo",
+   "title": "Maç Özeti I Nesine 2. Lig 16. Hafta I MKE Ankaragücü - Sakaryaspor",
+   "channel": "Türkiye Futbol Federasyonu",
+   "publishedAt": "2026-12-17T12:18:04Z"
+  },
+  {
+   "videoId": "nTO45DjIn64",
+   "title": "Maç Özeti I Nesine 2. Lig 16. Hafta I GMG Kastamonuspor - Güzide Gebze Spor Kulübü",
+   "channel": "Türkiye Futbol Federasyonu",
+   "publishedAt": "2026-12-17T12:17:39Z"
+  },
+  {
+   "videoId": "RyphhVsmqPg",
+   "title": "Maç Özeti I Nesine 2. Lig 16. Hafta I Kızılkaya Tarım Şanlıurfaspor - İnegöl Kafkas Spor Kulübü",
+   "channel": "Türkiye Futbol Federasyonu",
+   "publishedAt": "2026-12-17T12:14:00Z"
+  },
+  {
+   "videoId": "SC6JuACIfYk",
+   "title": "Maç Özeti I Nesine 2. Lig 16. Hafta I Seza Çimento Elazığspor - Muş Spor Kulübü",
+   "channel": "Türkiye Futbol Federasyonu",
+   "publishedAt": "2026-12-17T12:13:29Z"
+  },
+  {
+   "videoId": "1p6CvEZdXEU",
+   "title": "Maç Özeti I Nesine 2. Lig 16. Hafta I Hatayspor - Adana Demirspor",
+   "channel": "Türkiye Futbol Federasyonu",
+   "publishedAt": "2026-12-17T12:13:09Z"
+  },
+  {
+   "videoId": "BNmMwawgPoM",
+   "title": "Maç Özeti I Nesine 2. Lig 16. Hafta I Çorluspor 1947 - Aliağa Futbol",
+   "channel": "Türkiye Futbol Federasyonu",
+   "publishedAt": "2026-12-17T12:12:51Z"
+  },
+  {
+   "videoId": "HxVp6IaUMcc",
+   "title": "Maç Özeti I Nesine 2. Lig 16. Hafta I Fethiyespor - Erzincan Futbol Yatırımları",
+   "channel": "Türkiye Futbol Federasyonu",
+   "publishedAt": "2026-12-17T12:12:33Z"
+  },
+  {
+   "videoId": "02dwhVV3R90",
+   "title": "Maç Özeti I Nesine 2. Lig 16. Hafta I Sultan Su İnegölspor - 52 Orduspor FK",
+   "channel": "Türkiye Futbol Federasyonu",
+   "publishedAt": "2026-12-17T12:10:41Z"
+  },
+  {
+   "videoId": "9uimCJz9Ih8",
+   "title": "Maç Özeti I Nesine 2. Lig 16. Hafta I KCT 1461 Trabzon FK - Beyoğlu Yeni Çarşı Spor Faaliyetleri",
+   "channel": "Türkiye Futbol Federasyonu",
+   "publishedAt": "2026-12-17T12:08:28Z"
+  },
   {
    "videoId": "089s08AblTs",
    "title": "Liga 2 Casa Pariurilor, Etapa 17: Poli Timișoara – CSM Slatina 1-1  (Rezumat, 13 decembrie 2026)",
@@ -1909,12 +1933,6 @@
    "title": "Puskás Akadémia FC – Vasas FC | 2-4 | (2-1) | OTP Bank Liga | 16. forduló | MLSZTV",
    "channel": "Magyar Labdarúgó Szövetség",
    "publishedAt": "2026-12-07T14:01:17Z"
-  },
-  {
-   "videoId": "I26W-p9Q988",
-   "title": "ZTE FC – ETO FC | 2-2 | (1-2) | OTP Bank Liga | 16. forduló | MLSZTV",
-   "channel": "Magyar Labdarúgó Szövetség",
-   "publishedAt": "2026-12-07T13:01:39Z"
   }
  ],
  "WC": [
