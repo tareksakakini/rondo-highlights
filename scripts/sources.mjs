@@ -505,13 +505,16 @@ const TOD = (comp) => ({ handle: '@tod_bybein', cut: 'extended', format: new Reg
 // Sada Al Malaeb (@SadaAlMalaeb, MBC's football channel; added 2026-12-17): Arabic-titled Bundesliga cuts, playable in
 // 19 Middle East and North Africa countries. Only some games: "ملخص مباراة هامبورج وبايرن ميونخ | الجولة 11 من البوندسليجا"
 // (~3 min), "أهداف المباراة | دورتموند ينتصر برباعية على أوجسبورج!" (5-7 min, since matchday 13), "ليفركوزن يفوز على
-// بادربورن بنتيجة 4-0 أهداف المباراة". No speech track on any (crowd and music). Its many sub-minute clips stay out (minSec).
-const SADA = { handle: '@SadaAlMalaeb', cut: 'short', format: /^ملخص .*(?:الدوري الألماني|البوندسليجا|البوندسليغا)|^أهداف المباراة\s*\||بنتيجة \d+\s*-\s*\d+\s*\|?\s*أهداف المباراة\s*$/, lang: null, commentary: false, minSec: 120 };
+// بادربورن بنتيجة 4-0 أهداف المباراة". Arabic commentary: YouTube makes no speech track for these, but the audio carries
+// speech throughout (envelope flux 4.3, against 2.2 on an English-commentary cut and 1.0 on crowd noise; measured 2026-12-17).
+// Its many sub-minute clips stay out (minSec).
+const SADA = { handle: '@SadaAlMalaeb', cut: 'short', format: /^ملخص .*(?:الدوري الألماني|البوندسليجا|البوندسليغا)|^أهداف المباراة\s*\||بنتيجة \d+\s*-\s*\d+\s*\|?\s*أهداف المباراة\s*$/, lang: 'ar', commentary: true, minSec: 120 };
 // MBC Action (@MBCAction, MBC, the Bundesliga's rights holder in the Middle East and North Africa; added 2026-12-17):
 // a 2-10 min cut of nearly every Bundesliga game, playable in the same 19 countries as Sada Al Malaeb: "هوفنهايم يفوز على
-// بايرن ميونخ بنتيجة 3 - 1 | أهداف المباراة", "… | ملخص المباراة", "… ملخص اللقاء". No speech track on 10 of 10 sampled.
+// بايرن ميونخ بنتيجة 3 - 1 | أهداف المباراة", "… | ملخص المباراة", "… ملخص اللقاء". Arabic commentary (no speech track, but
+// the audio carries speech: envelope flux 4.2 and 4.9 on two cuts, measured 2026-12-17).
 // Friendlies (ودية) and cup games (كأس) left out: their titles name no competition the matcher can read.
-const MBC = { handle: '@MBCAction', cut: 'short', format: /^(?!.*(?:ودية|كأس)).*(?:ملخص|أهداف) (?:المباراة|اللقاء)/, lang: null, commentary: false, minSec: 120 };
+const MBC = { handle: '@MBCAction', cut: 'short', format: /^(?!.*(?:ودية|كأس)).*(?:ملخص|أهداف) (?:المباراة|اللقاء)/, lang: 'ar', commentary: true, minSec: 120 };
 const SHARED = {
   PL: {
     extended: [BC('@CANALPLUSSPORT', /^Le r[ée]sum[ée] de .* - Premier League/i, 'fr', { cut: 'extended', checked: true }), TOD('Premier League')],

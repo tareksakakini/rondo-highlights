@@ -12,31 +12,41 @@ export const ALL_COUNTRIES = (
   'UM US UY UZ VA VC VE VG VI VN VU WF WS YE YT ZA ZM ZW'
 ).split(' ');
 
-const SPEAK = {
-  es: 'ES MX AR CO CL PE VE EC GT CU BO DO HN PY SV NI CR PA UY PR GQ EH',
+// Official languages, by country (2026-12-17, the user's rule: a country's official language first, then
+// English, then every other commentary). Only languages some source carries matter; a country whose official
+// language no source carries starts with English. A country listed under several languages takes them in the
+// order of this table, unless OFFICIAL_ORDER says otherwise.
+const OFFICIAL = {
+  ar: 'AE SA QA KW BH OM YE IQ JO SY LB PS EG LY TN DZ MA MR SD SO DJ KM TD EH',
+  es: 'ES MX AR CO CL PE VE EC GT CU BO DO HN PY SV NI CR PA UY PR GQ',
   pt: 'BR PT AO MZ CV GW ST TL MO',
-  fr: 'FR BE CH LU MC CA SN CI CM CD CG GA ML BF NE TD GN BJ TG MG HT BI DJ KM CF RW MA DZ TN MU SC RE GP MQ GF YT NC PF PM WF BL MF VU LB MR',
+  fr: 'FR BE CH LU MC CA SN CI CM CD CG GA ML BF NE TD GN BJ TG MG HT BI DJ KM CF RW SC RE GP MQ GF YT NC PF PM WF BL MF VU',
   de: 'DE AT CH LI LU BE',
   it: 'IT SM VA CH',
   nl: 'NL BE SR AW CW SX BQ',
   sv: 'SE FI AX',
+  fi: 'FI',
   da: 'DK GL FO',
+  el: 'GR CY',
   tr: 'TR CY',
   ro: 'RO MD',
+  cs: 'CZ',
   hr: 'HR BA',
   sk: 'SK',
   sl: 'SI',
   id: 'ID',
 };
-// Where English comes first even though another language is spoken widely.
-const ENGLISH_FIRST = new Set(['US', 'GB', 'CA', 'IE', 'AU', 'NZ', 'MT', 'CY', 'RW', 'MU', 'SC', 'VU', 'CM', 'PR', 'SX']);
+// English is official (and the main language) here, so it comes first, before any other official language.
+const ENGLISH_OFFICIAL = new Set(['US', 'GB', 'CA', 'IE', 'AU', 'NZ', 'MT', 'RW', 'MU', 'SC', 'VU', 'PR', 'SX', 'SG', 'NG', 'GH', 'KE', 'ZA', 'JM', 'TT']);
+const OFFICIAL_ORDER = { BE: ['nl', 'fr', 'de'], CH: ['de', 'fr', 'it'], LU: ['fr', 'de'], FI: ['fi', 'sv'], CY: ['el', 'tr'], CM: ['fr', 'en'] };
 // The order the eight measured first were set to by hand (kept as they were).
 const HAND = { US: ['en', 'es'], GB: ['en'], CA: ['en', 'fr'], MX: ['es', 'en'], DE: ['de', 'en'], FR: ['fr', 'en'], ES: ['es', 'en'], IT: ['it', 'en'] };
 
 export function langPrefFor(cc) {
   if (HAND[cc]) return HAND[cc];
-  const local = Object.entries(SPEAK).filter(([, ccs]) => ccs.split(' ').includes(cc)).map(([l]) => l);
-  return ENGLISH_FIRST.has(cc) ? ['en', ...local] : [...local, 'en'];
+  const official = OFFICIAL_ORDER[cc] ?? Object.entries(OFFICIAL).filter(([, ccs]) => ccs.split(' ').includes(cc)).map(([l]) => l);
+  const first = ENGLISH_OFFICIAL.has(cc) ? ['en'] : [];
+  return [...new Set([...first, ...official, 'en'])];
 }
 
 const NAMES = new Intl.DisplayNames(['en'], { type: 'region' });
