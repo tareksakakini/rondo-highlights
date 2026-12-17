@@ -498,12 +498,20 @@
     if (!health) {
       app.innerHTML = `<header><div class="head-left"><h1><a href="/">Rondo</a> stats</h1>${tabsHtml()}</div></header><p class="muted">Loading health…</p>`;
       wireTabs();
-      for (const url of HEALTH_URLS) {
+      // jsDelivr's copy of the branch can lag hours behind it, purges or not (it served a
+      // 75-minute-old health.json on 2026-12-17), so read every source and keep the newest.
+      // Locally, public/data/health.json wins when there is one.
+      const got = await Promise.all(HEALTH_URLS.map(async (url) => {
         try {
           const res = await fetch(url, { cache: 'no-cache' });
-          if (res.ok) { health = prepHealth(await res.json()); break; }
-        } catch {}
-      }
+          const file = res.ok ? await res.json() : null;
+          return file?.points?.length ? file : null;
+        } catch { return null; }
+      }));
+      const latest = (f) => Date.parse(f.points.at(-1).t) || 0;
+      const best = got.find((f, i) => f && HEALTH_URLS[i].startsWith('/'))
+        ?? got.filter(Boolean).sort((a, b) => latest(b) - latest(a) || b.points.length - a.points.length)[0];
+      if (best) health = prepHealth(best);
       if (tab !== 'health') return;
       if (!health) {
         app.querySelector('p.muted').textContent = 'Could not load health.json from the data branch.';
