@@ -253,6 +253,15 @@ export const SHARED_ALIASES = {
     'Eintracht Frankfurt': ['آينتراخت فرانكفورت', 'اينتراخت فرانكفورت', 'فرانكفورت'], 'SC Freiburg': ['فرايبورج', 'فرايبورغ'],
     'VfB Stuttgart': ['شتوتجارت', 'شتوتغارت'], 'SV 07 Elversberg': ['إلفيرسبيرج', 'إلفرسبيرغ', 'إلفيسبرغ', 'إلفيرسيبرج'],
   })),
+  // Arabic names (AD Sports: "لاتسيو 2 - 1 روما | الجولة 15 - الدوري الإيطالي موسم 2026 - 2027"). Inter's longer
+  // "إنتر ميلان" wins over Milan's "ميلان" (the longest alias in a title counts).
+  SA: AR({
+    'Udinese Calcio': ['أودينيزي'], 'FC Internazionale Milano': ['إنتر', 'إنتر ميلان'], 'Genoa CFC': ['جنوى', 'جنوا'], 'Parma Calcio 1913': ['بارما'],
+    'Frosinone Calcio': ['فروزينوني'], 'Venezia FC': ['فينيزيا', 'فينيسيا'], 'Atalanta BC': ['أتالانتا', 'اتلانتا'], 'Torino FC': ['تورينو'],
+    'Bologna FC 1909': ['بولونيا'], 'AS Roma': ['روما'], 'AC Milan': ['ميلان', 'إيه سي ميلان'], 'US Sassuolo Calcio': ['ساسولو'], 'AC Monza': ['مونزا'],
+    'ACF Fiorentina': ['فيورنتينا'], 'Juventus FC': ['يوفنتوس'], 'SSC Napoli': ['نابولي'], 'SS Lazio': ['لاتسيو'], 'Cagliari Calcio': ['كالياري'],
+    'US Lecce': ['ليتشي'], 'Como 1907': ['كومو'],
+  }),
   EL: {
     'NEC Nijmegen': ['n e c'], 'Omonia Nicosia': ['omonoia'], 'Sturm Graz': ['sk sturm graz', 'sturn graz'], Lyon: ['olympique lyonnais'], 'RB Salzburg': ['fc salzburg', 'salzburg'],
     'Bayer Leverkusen': ['werkself'], 'Sparta Praha': ['sparta prague', 'sparta praag'], 'Rennes FC': ['stade rennais', 'srfc'], 'Dinamo Zagreb': ['zagreb'], 'OFI Crete': ['crete'], 'Olympiakos Piraeus': ['olympiacos'],
@@ -515,6 +524,10 @@ const SADA = { handle: '@SadaAlMalaeb', cut: 'short', format: /^ملخص .*(?:ا
 // the audio carries speech: envelope flux 4.2 and 4.9 on two cuts, measured 2026-12-17).
 // Friendlies (ودية) and cup games (كأس) left out: their titles name no competition the matcher can read.
 const MBC = { handle: '@MBCAction', cut: 'short', format: /^(?!.*(?:ودية|كأس)).*(?:ملخص|أهداف) (?:المباراة|اللقاء)/, lang: 'ar', commentary: true, minSec: 120 };
+// AD Sports (@adsportstv, Abu Dhabi Media; added 2026-12-17): a 2-9 min cut of most Serie A games, Arabic commentary
+// (speech track asr:ar), playable in the UAE (some everywhere, some in 18 countries): "لاتسيو 2 - 1 روما | الجولة 15 -
+// الدوري الإيطالي موسم 2026 - 2027". Its full-match uploads ("| المباراة كاملة") and other competitions stay out.
+const AD_SA = { handle: '@adsportstv', cut: 'short', format: /^(?!.*المباراة كاملة).*\d+\s*-\s*\d+.*\|.*الدوري الإيطالي/, lang: 'ar', commentary: true, minSec: 90 };
 const SHARED = {
   PL: {
     extended: [BC('@CANALPLUSSPORT', /^Le r[ée]sum[ée] de .* - Premier League/i, 'fr', { cut: 'extended', checked: true }), TOD('Premier League')],
@@ -564,7 +577,7 @@ const SHARED = {
       CLUB('@juventus', 'Juventus FC', /\bHighlights\b/i, 'it'),
       { handle: '@inter', team: 'FC Internazionale Milano', cut: 'short', format: /\| HIGHLIGHTS\b/i, lang: 'en', commentary: true, when: (u) => !u.allow?.includes('IT') },
       { handle: '@inter', team: 'FC Internazionale Milano', cut: 'short', format: /\| HIGHLIGHTS\b/i, lang: 'it', commentary: true, when: (u) => !!u.allow?.includes('IT') },
-      BEIN_AU_LEAGUE,
+      BEIN_AU_LEAGUE, AD_SA,
     ],
   },
   // The Bundesliga's own cuts are blocked in Germany, so its clubs' cuts matter there. Commentary
