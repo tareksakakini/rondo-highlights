@@ -91,6 +91,9 @@ interface Run {
 
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
+/** Inside a tap or key press (or just after one); true where the browser can't tell. */
+const inGesture = () => (navigator as { userActivation?: { isActive: boolean } }).userActivation?.isActive ?? true;
+
 /** How long a newly loaded video has to start before we say it's waiting for a tap. */
 const STALL_MS = 2500;
 
@@ -136,6 +139,13 @@ export function Player({ videoId, seq, label, moments = null, onMoment, onEnded,
   const [bars, setBars] = useState(false);
   /** The video loaded has played at all. */
   const started = useRef(false);
+  /** The embed has played a video: iOS lets it start the next ones without a tap. */
+  const unlocked = useRef(false);
+  /**
+   * A muted start made only to unlock the embed, behind a card (see load): the load it belongs
+   * to, and whether the player was muted before, for when it's paused.
+   */
+  const priming = useRef<{ g: number; id: string; wasMuted: boolean } | null>(null);
 
   /** Where the video loaded is (onProgress), while it's still the one loaded. */
   const report = (ended: boolean) => {
@@ -169,6 +179,8 @@ export function Player({ videoId, seq, label, moments = null, onMoment, onEnded,
     const { id, moments: m } = pending.current;
     if (!p || !ready.current) return;
     flush(false);
+    const prev = priming.current;
+    priming.current = null;
     gen.current++;
     const r = run.current;
     if (r.base != null) { p.setVolume(r.base); r.base = null; }
@@ -178,9 +190,24 @@ export function Player({ videoId, seq, label, moments = null, onMoment, onEnded,
       // A card is up: stop what was playing, but stay in full screen (the video comes next).
       watch.current = { ...NONE };
       run.current = { ...run.current, moments: null };
+      if (id && !unlocked.current && (prev?.id === id || inGesture())) {
+        // iOS Safari plays a video with sound only if it starts inside a tap, and the card
+        // takes the tap that started the first match: the video would load seconds later and
+        // wait for another tap. So start it now, muted and behind the card, and pause it as
+        // soon as it plays (onStateChange): once an embed has played, it can start later
+        // videos on its own, as it does for every match after the first. (Loaded again while
+        // it starts: let it carry on, and keep the viewer's mute from before ours.)
+        priming.current = { g: gen.current, id, wasMuted: prev ? prev.wasMuted : p.isMuted() };
+        if (prev?.id === id) return;
+        p.mute();
+        p.loadVideoById(id);
+        return;
+      }
+      if (prev && !prev.wasMuted) p.unMute();
       try { p.pauseVideo(); } catch { /* nothing loaded yet */ }
       return;
     }
+    if (prev && !prev.wasMuted) p.unMute();
     if (!id) {
       watch.current = { ...NONE };
       p.pauseVideo();
@@ -226,7 +253,18 @@ export function Player({ videoId, seq, label, moments = null, onMoment, onEnded,
                 else if (w.since != null) { w.ms += performance.now() - w.since; w.since = null; }
                 if (e.data === YT.PlayerState.PAUSED) report(false);
               }
-              if (e.data === YT.PlayerState.PLAYING) { started.current = true; setStalled(false); }
+              const pr = priming.current;
+              if (pr) {
+                // The unlocking start (load): pause it behind the card and give the sound back.
+                if (e.data === YT.PlayerState.PLAYING && pr.g === gen.current && player.current) {
+                  player.current.pauseVideo();
+                  if (!pr.wasMuted) player.current.unMute();
+                  priming.current = null;
+                  unlocked.current = true;
+                }
+                return;
+              }
+              if (e.data === YT.PlayerState.PLAYING) { started.current = true; unlocked.current = true; setStalled(false); }
               if (e.data === YT.PlayerState.ENDED) {
                 flush(true);
                 cb.current.onEnded();

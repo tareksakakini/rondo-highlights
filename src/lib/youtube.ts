@@ -12,6 +12,8 @@ export interface YTPlayer {
   getVolume(): number;
   setVolume(volume: number): void;
   isMuted(): boolean;
+  mute(): void;
+  unMute(): void;
   getPlayerState(): number;
   destroy(): void;
 }
