@@ -245,13 +245,13 @@ export const SHARED_ALIASES = {
     'SC Freiburg': ['fribourg'], 'FC Augsburg': ['augsbourg'], '1. FSV Mainz 05': ['mayence'], 'Eintracht Frankfurt': ['francfort'],
     'SV Werder Bremen': ['breme', 'werder breme'], 'FC Bayern München': ['bayern munich'], 'Hamburger SV': ['hambourg'],
   }, AR({
-    'FC Bayern München': ['بايرن ميونخ', 'بايرن ميونيخ', 'البايرن'], 'Borussia Dortmund': ['بوروسيا دورتموند', 'دورتموند'],
-    'Bayer 04 Leverkusen': ['باير ليفركوزن', 'ليفركوزن'], 'RB Leipzig': ['لايبزيج', 'لايبزيغ'], '1. FSV Mainz 05': ['ماينز', 'ماينتس'],
-    '1. FC Union Berlin': ['يونيون برلين', 'يونيون'], 'Hamburger SV': ['هامبورج', 'هامبورغ'], 'FC Schalke 04': ['شالكه'], 'SC Paderborn 07': ['بادربورن'],
-    'SV Werder Bremen': ['فيردر بريمن', 'فيردر بريمين'], '1. FC Köln': ['كولن', 'كولونيا'], 'TSG 1899 Hoffenheim': ['هوفنهايم'],
-    'FC Augsburg': ['أوجسبورج', 'أوغسبورغ'], 'Borussia Mönchengladbach': ['مونشنجلادباخ', 'مونشنغلادباخ', 'مونشن جلادباخ', 'جلادباخ'],
+    'FC Bayern München': ['بايرن ميونخ', 'بايرن ميونيخ', 'البايرن', 'بايرن'], 'Borussia Dortmund': ['بوروسيا دورتموند', 'بروسيا دورتموند', 'بوروسيا دوتموند', 'دورتموند'],
+    'Bayer 04 Leverkusen': ['باير ليفركوزن', 'بايرليفركوزن', 'ليفركوزن'], 'RB Leipzig': ['لايبزيج', 'لايبزيغ', 'لايبزج'], '1. FSV Mainz 05': ['ماينز', 'ماينتس'],
+    '1. FC Union Berlin': ['يونيون برلين', 'يونيون', 'يونيو برلين'], 'Hamburger SV': ['هامبورج', 'هامبورغ'], 'FC Schalke 04': ['شالكه'], 'SC Paderborn 07': ['بادربورن', 'بادربون'],
+    'SV Werder Bremen': ['فيردر بريمن', 'فيردربريمن', 'فيردر بريمين'], '1. FC Köln': ['كولن', 'كولونيا'], 'TSG 1899 Hoffenheim': ['هوفنهايم'],
+    'FC Augsburg': ['أوجسبورج', 'أوغسبورغ', 'أجسبورج', 'أوجسبوج'], 'Borussia Mönchengladbach': ['مونشنجلادباخ', 'مونشنغلادباخ', 'مونشن جلادباخ', 'جلادباخ'],
     'Eintracht Frankfurt': ['آينتراخت فرانكفورت', 'اينتراخت فرانكفورت', 'فرانكفورت'], 'SC Freiburg': ['فرايبورج', 'فرايبورغ'],
-    'VfB Stuttgart': ['شتوتجارت', 'شتوتغارت'], 'SV 07 Elversberg': ['إلفيرسبيرج', 'إلفرسبيرغ', 'إلفيسبرغ'],
+    'VfB Stuttgart': ['شتوتجارت', 'شتوتغارت'], 'SV 07 Elversberg': ['إلفيرسبيرج', 'إلفرسبيرغ', 'إلفيسبرغ', 'إلفيرسيبرج'],
   })),
   EL: {
     'NEC Nijmegen': ['n e c'], 'Omonia Nicosia': ['omonoia'], 'Sturm Graz': ['sk sturm graz', 'sturn graz'], Lyon: ['olympique lyonnais'], 'RB Salzburg': ['fc salzburg', 'salzburg'],
@@ -507,6 +507,11 @@ const TOD = (comp) => ({ handle: '@tod_bybein', cut: 'extended', format: new Reg
 // (~3 min), "أهداف المباراة | دورتموند ينتصر برباعية على أوجسبورج!" (5-7 min, since matchday 13), "ليفركوزن يفوز على
 // بادربورن بنتيجة 4-0 أهداف المباراة". No speech track on any (crowd and music). Its many sub-minute clips stay out (minSec).
 const SADA = { handle: '@SadaAlMalaeb', cut: 'short', format: /^ملخص .*(?:الدوري الألماني|البوندسليجا|البوندسليغا)|^أهداف المباراة\s*\||بنتيجة \d+\s*-\s*\d+\s*\|?\s*أهداف المباراة\s*$/, lang: null, commentary: false, minSec: 120 };
+// MBC Action (@MBCAction, MBC, the Bundesliga's rights holder in the Middle East and North Africa; added 2026-12-17):
+// a 2-10 min cut of nearly every Bundesliga game, playable in the same 19 countries as Sada Al Malaeb: "هوفنهايم يفوز على
+// بايرن ميونخ بنتيجة 3 - 1 | أهداف المباراة", "… | ملخص المباراة", "… ملخص اللقاء". No speech track on 10 of 10 sampled.
+// Friendlies (ودية) and cup games (كأس) left out: their titles name no competition the matcher can read.
+const MBC = { handle: '@MBCAction', cut: 'short', format: /^(?!.*(?:ودية|كأس)).*(?:ملخص|أهداف) (?:المباراة|اللقاء)/, lang: null, commentary: false, minSec: 120 };
 const SHARED = {
   PL: {
     extended: [BC('@CANALPLUSSPORT', /^Le r[ée]sum[ée] de .* - Premier League/i, 'fr', { cut: 'extended', checked: true }), TOD('Premier League')],
@@ -577,7 +582,7 @@ const SHARED = {
       DAZN_EN(/\| 20\d\d-\d\d Bundesliga Highlights\s*$/i, { when: (u) => u.durationSec < 300 }),
       // Werder Bremen's own cuts: "Highlights und Stimmen", "Alle Tore & Stimmen" (with interviews, so ranked after cuts without).
       CLUB('@werderbremen', 'SV Werder Bremen', /\b(Highlights|Alle Tore) (und|&) Stimmen\b/i),
-      RCTI(/^HIGHLIGHTS! .*\| BUNDESLIGA 20\d\d/i), GTV(/\| Highlights \| Bundesliga 20\d\d/i), BEIN_AU_LEAGUE, SADA,
+      RCTI(/^HIGHLIGHTS! .*\| BUNDESLIGA 20\d\d/i), GTV(/\| Highlights \| Bundesliga 20\d\d/i), BEIN_AU_LEAGUE, MBC, SADA,
     ],
   },
   FL1: {
