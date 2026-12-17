@@ -235,12 +235,24 @@ const UNL_FEDS = [
 
 // Team names that titles use instead of the fixture's, shared by every source of a competition (a
 // source's own `aliases` add to these). Only unambiguous ones: "Union" or "OM" stay on their own channel.
+const mergeNames = (a, b) => { const out = { ...a }; for (const [k, v] of Object.entries(b)) out[k] = [...(out[k] ?? []), ...v]; return out; };
+// Arabic names, each also with the conjunction "و" ("and") that Arabic titles join to the second team
+// ("ملخص مباراة هامبورج وبايرن ميونخ"). normalize() transliterates both the titles and these names.
+const AR = (map) => Object.fromEntries(Object.entries(map).map(([team, names]) => [team, names.flatMap((n) => [n, `و${n}`])]));
 export const SHARED_ALIASES = {
-  // French names (beIN SPORTS France: "AUGSBOURG retrouve la VICTOIRE face à MAYENCE").
-  BL1: {
+  // French names (beIN SPORTS France: "AUGSBOURG retrouve la VICTOIRE face à MAYENCE"), then Arabic ones (Sada Al Malaeb).
+  BL1: mergeNames({
     'SC Freiburg': ['fribourg'], 'FC Augsburg': ['augsbourg'], '1. FSV Mainz 05': ['mayence'], 'Eintracht Frankfurt': ['francfort'],
     'SV Werder Bremen': ['breme', 'werder breme'], 'FC Bayern München': ['bayern munich'], 'Hamburger SV': ['hambourg'],
-  },
+  }, AR({
+    'FC Bayern München': ['بايرن ميونخ', 'بايرن ميونيخ', 'البايرن'], 'Borussia Dortmund': ['بوروسيا دورتموند', 'دورتموند'],
+    'Bayer 04 Leverkusen': ['باير ليفركوزن', 'ليفركوزن'], 'RB Leipzig': ['لايبزيج', 'لايبزيغ'], '1. FSV Mainz 05': ['ماينز', 'ماينتس'],
+    '1. FC Union Berlin': ['يونيون برلين', 'يونيون'], 'Hamburger SV': ['هامبورج', 'هامبورغ'], 'FC Schalke 04': ['شالكه'], 'SC Paderborn 07': ['بادربورن'],
+    'SV Werder Bremen': ['فيردر بريمن', 'فيردر بريمين'], '1. FC Köln': ['كولن', 'كولونيا'], 'TSG 1899 Hoffenheim': ['هوفنهايم'],
+    'FC Augsburg': ['أوجسبورج', 'أوغسبورغ'], 'Borussia Mönchengladbach': ['مونشنجلادباخ', 'مونشنغلادباخ', 'مونشن جلادباخ', 'جلادباخ'],
+    'Eintracht Frankfurt': ['آينتراخت فرانكفورت', 'اينتراخت فرانكفورت', 'فرانكفورت'], 'SC Freiburg': ['فرايبورج', 'فرايبورغ'],
+    'VfB Stuttgart': ['شتوتجارت', 'شتوتغارت'], 'SV 07 Elversberg': ['إلفيرسبيرج', 'إلفرسبيرغ', 'إلفيسبرغ'],
+  })),
   EL: {
     'NEC Nijmegen': ['n e c'], 'Omonia Nicosia': ['omonoia'], 'Sturm Graz': ['sk sturm graz', 'sturn graz'], Lyon: ['olympique lyonnais'], 'RB Salzburg': ['fc salzburg', 'salzburg'],
     'Bayer Leverkusen': ['werkself'], 'Sparta Praha': ['sparta prague', 'sparta praag'], 'Rennes FC': ['stade rennais', 'srfc'], 'Dinamo Zagreb': ['zagreb'], 'OFI Crete': ['crete'], 'Olympiakos Piraeus': ['olympiacos'],
@@ -490,6 +502,11 @@ const BEIN_AU_LEAGUE = BEIN_AU(/\| (LaLiga|Serie A|Bundesliga) \d\d\/\d\d \| Mat
 // YouTube adds an Arabic dub), playable in 21 MENA countries (AE, SA, QA, EG, LB, MA...). beIN SPORTS MENA's own
 // ~10 min cuts (@beINSPORTS) are embeddable:false (refused 150 in AE), so they're left out.
 const TOD = (comp) => ({ handle: '@tod_bybein', cut: 'extended', format: new RegExp(`\\bMatch Highlights?\\s*\\|\\s*${comp}\\s*$`, 'i'), lang: 'en', commentary: true, minSec: 420 });
+// Sada Al Malaeb (@SadaAlMalaeb, MBC's football channel; added 2026-12-17): Arabic-titled Bundesliga cuts, playable in
+// 19 Middle East and North Africa countries. Only some games: "ملخص مباراة هامبورج وبايرن ميونخ | الجولة 11 من البوندسليجا"
+// (~3 min), "أهداف المباراة | دورتموند ينتصر برباعية على أوجسبورج!" (5-7 min, since matchday 13), "ليفركوزن يفوز على
+// بادربورن بنتيجة 4-0 أهداف المباراة". No speech track on any (crowd and music). Its many sub-minute clips stay out (minSec).
+const SADA = { handle: '@SadaAlMalaeb', cut: 'short', format: /^ملخص .*(?:الدوري الألماني|البوندسليجا|البوندسليغا)|^أهداف المباراة\s*\||بنتيجة \d+\s*-\s*\d+\s*\|?\s*أهداف المباراة\s*$/, lang: null, commentary: false, minSec: 120 };
 const SHARED = {
   PL: {
     extended: [BC('@CANALPLUSSPORT', /^Le r[ée]sum[ée] de .* - Premier League/i, 'fr', { cut: 'extended', checked: true }), TOD('Premier League')],
@@ -560,7 +577,7 @@ const SHARED = {
       DAZN_EN(/\| 20\d\d-\d\d Bundesliga Highlights\s*$/i, { when: (u) => u.durationSec < 300 }),
       // Werder Bremen's own cuts: "Highlights und Stimmen", "Alle Tore & Stimmen" (with interviews, so ranked after cuts without).
       CLUB('@werderbremen', 'SV Werder Bremen', /\b(Highlights|Alle Tore) (und|&) Stimmen\b/i),
-      RCTI(/^HIGHLIGHTS! .*\| BUNDESLIGA 20\d\d/i), GTV(/\| Highlights \| Bundesliga 20\d\d/i), BEIN_AU_LEAGUE,
+      RCTI(/^HIGHLIGHTS! .*\| BUNDESLIGA 20\d\d/i), GTV(/\| Highlights \| Bundesliga 20\d\d/i), BEIN_AU_LEAGUE, SADA,
     ],
   },
   FL1: {

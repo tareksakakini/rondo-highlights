@@ -14,6 +14,10 @@ const TRANSLIT = Object.fromEntries([
     .split(' ').reduce((acc, x, i, a) => (i % 2 ? acc : [...acc, [x, a[i + 1] === '_' ? '' : a[i + 1]]]), []),
   ...'α a β v γ g δ d ε e ζ z η i θ th ι i κ k λ l μ m ν n ξ x ο o π p ρ r σ s ς s τ t υ y φ f χ ch ψ ps ω o'
     .split(' ').reduce((acc, x, i, a) => (i % 2 ? acc : [...acc, [x, a[i + 1]]]), []),
+  // Arabic, consonants as written (short vowels and hamza seats are dropped by the NFD step below; ج and غ both
+  // read "g", so "هامبورج" and "هامبورغ" agree). Aliases are written in Arabic and go through the same mapping.
+  ...'ا a ب b ت t ث th ج g ح h خ kh د d ذ dh ر r ز z س s ش sh ص s ض d ط t ظ z ع _ غ g ف f ق q ك k ل l م m ن n ه h ة h و w ي y ى y ء _ گ g پ p ڤ v'
+    .split(' ').reduce((acc, x, i, a) => (i % 2 ? acc : [...acc, [x, a[i + 1] === '_' ? '' : a[i + 1]]]), []),
 ]);
 
 export function normalize(s) {
@@ -24,6 +28,7 @@ export function normalize(s) {
     .replace(/ß/g, 'ss')
     .toLowerCase()
     .replace(/[\u0370-\u03ff\u0400-\u04ff]/g, (ch) => TRANSLIT[ch] ?? '')
+    .replace(/[\u0600-\u06ff]/g, (ch) => TRANSLIT[ch] ?? '')
     .replace(/(?<=[a-z0-9])['’`]s\b/g, '') // possessive: "Liverpool's defense" names Liverpool
     .replace(/['’`]/g, '')
     .replace(/&/g, ' and ')

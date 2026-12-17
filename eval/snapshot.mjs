@@ -16,6 +16,7 @@
 
 import fs from 'node:fs';
 import { COMPETITIONS } from '../scripts/config.mjs';
+import { SHARED_ALIASES } from '../scripts/sources.mjs';
 import { normalize, teamAliases, looksLikeMatchHighlight } from '../scripts/lib/match.mjs';
 import {
   loadEnv, dataBranchFile, corpusFile, readJsonlGz, writeJsonlGz, readJson, readJsonGz, writeJsonGz, evalComps, loadFixtures,
@@ -87,6 +88,8 @@ function teamNamer(fixturesByComp) {
       }
     }
   }
+  // Names only shared aliases spell (French, Arabic...): uploads titled that way are kept too.
+  for (const byTeam of Object.values(SHARED_ALIASES)) for (const names of Object.values(byTeam)) for (const n of names) aliases.add(normalize(n).trim());
   return (title) => {
     const w = normalize(title).trim().split(' ');
     for (let i = 0; i < w.length; i++) {

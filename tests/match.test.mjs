@@ -16,6 +16,15 @@ test('normalize strips accents, punctuation and odd letters', () => {
   assert.equal(normalize('Fenerbahçe').trim(), 'fenerbahce');
 });
 
+test('normalize spells Arabic in Latin letters, so Arabic aliases match Arabic titles', () => {
+  // Two spellings of Hamburg (ج / غ) and of Augsburg (with and without hamza) come out the same.
+  assert.equal(normalize('هامبورج').trim(), normalize('هامبورغ').trim());
+  assert.equal(normalize('أوجسبورج').trim(), normalize('اوغسبورغ').trim());
+  const title = normalize('ملخص مباراة هامبورج وبايرن ميونخ | الجولة 11 من البوندسليجا');
+  assert.equal(mentions(title, [normalize('هامبورج').trim()]), normalize('هامبورج').trim());
+  assert.equal(mentions(title, [normalize('وبايرن ميونخ').trim()]), normalize('وبايرن ميونخ').trim());
+});
+
 test('aliases derived from football-data names', () => {
   const a = teamAliases({ name: 'Club Atlético de Madrid', shortName: 'Atleti', tla: 'ATM' });
   assert.ok(a.includes('atletico madrid'));
