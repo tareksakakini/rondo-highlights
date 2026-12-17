@@ -484,9 +484,15 @@ const GTV = (format) => ({ handle: '@GTVSportsOfficial', cut: 'short', format, l
 const STAN = (comp) => ({ handle: '@stansportfc', cut: 'short', format: new RegExp(`\\| Highlights \\| ${comp} 20\\d\\d/\\d\\d\\s*$`, 'i'), lang: 'en', commentary: true });
 const BEIN_AU = (format) => ({ handle: '@BeinsportsAus', cut: 'short', format, lang: 'en', commentary: true });
 const BEIN_AU_LEAGUE = BEIN_AU(/\| (LaLiga|Serie A|Bundesliga) \d\d\/\d\d \| Match Highlights?\s*$/i);
+// United Arab Emirates (2026-12-17, searched from Dubai). TOD (beIN's streaming service, @tod_bybein): 8-17 min cuts
+// of the big Premier League, LaLiga, Champions League, Europa League, Nations League and Ligue 1 games ("Manchester City
+// v Chelsea | Match Highlight | Premier League"), English original commentary (speech track asr:en on 16 of 16 sampled;
+// YouTube adds an Arabic dub), playable in 21 MENA countries (AE, SA, QA, EG, LB, MA...). beIN SPORTS MENA's own
+// ~10 min cuts (@beINSPORTS) are embeddable:false (refused 150 in AE), so they're left out.
+const TOD = (comp) => ({ handle: '@tod_bybein', cut: 'extended', format: new RegExp(`\\bMatch Highlights?\\s*\\|\\s*${comp}\\s*$`, 'i'), lang: 'en', commentary: true, minSec: 420 });
 const SHARED = {
   PL: {
-    extended: [BC('@CANALPLUSSPORT', /^Le r[ée]sum[ée] de .* - Premier League/i, 'fr', { cut: 'extended', checked: true })],
+    extended: [BC('@CANALPLUSSPORT', /^Le r[ée]sum[ée] de .* - Premier League/i, 'fr', { cut: 'extended', checked: true }), TOD('Premier League')],
     short: [{ handle: '@SkySportsPremierLeague', cut: 'short', format: /\| Premier League Highlights\s*$/i, lang: 'en', commentary: true }, TNT('Premier League'), SKY_IT('Premier League'),
       // Star Sports, India: ~3 min, English commentary. Last, so it only fills games nothing else covers.
       { handle: '@starsports', cut: 'short', format: /\| Match Highlights \|.*#PLonJioStar/i, lang: 'en', commentary: true }, STAN('Premier League')],
@@ -500,7 +506,7 @@ const SHARED = {
       // leagues, so these are matched by teams and date alone. Commentary by length: the 12.2-12.4 min cuts have no
       // speech track (14 of 14 sampled), the others English (6 of 6).
       { ...FANCODE, lang: 'en', commentary: true, when: (u) => !FANCODE_SILENT(u) },
-      { ...FANCODE, lang: null, commentary: false, when: FANCODE_SILENT }, BEIN_ID('LaLiga')],
+      { ...FANCODE, lang: null, commentary: false, when: FANCODE_SILENT }, BEIN_ID('LaLiga'), TOD('LaLiga')],
     short: [
       { handle: '@LaLiga', cut: 'short', format: /\| RESUMEN LALIGA\b/i, lang: 'es', commentary: true },
       { handle: '@PremSportsTV', cut: 'short', format: /^HIGHLIGHTS \| /i, lang: 'en', commentary: true },
@@ -558,7 +564,7 @@ const SHARED = {
     ],
   },
   FL1: {
-    extended: [{ handle: '@Ligue1', cut: 'extended', format: /^(?!R[ée]sum[ée] \d).*\|\s*\d+(?:[èe]re|[èe]me|e)\s+journ[ée]e\s*-\s*Ligue 1/i, lang: 'fr', commentary: true, checked: false, minSec: 420 }],
+    extended: [{ handle: '@Ligue1', cut: 'extended', format: /^(?!R[ée]sum[ée] \d).*\|\s*\d+(?:[èe]re|[èe]me|e)\s+journ[ée]e\s*-\s*Ligue 1/i, lang: 'fr', commentary: true, checked: false, minSec: 420 }, TOD('Ligue 1')],
     short: [
       { handle: '@Ligue1', cut: 'short', format: /\(\d+-\d+\)\s*\|\s*Week \d+\s*-\s*Ligue 1\b/i, lang: 'en', commentary: true },
       // Clubs' 8-13 min cuts (they count as extended). French commentary on Lyon and PSG; none on
@@ -572,16 +578,16 @@ const SHARED = {
     ],
   },
   CL: {
-    extended: [BC('@skysport', /[:,] gli extended highlights \| Champions League\s*$/i, 'it', { cut: 'extended' }), DAZN_EN(/\| UEFA Champions League Highlights \| Matchday/i, { cut: 'extended' }), BEIN_ID('Champions League')],
+    extended: [BC('@skysport', /[:,] gli extended highlights \| Champions League\s*$/i, 'it', { cut: 'extended' }), DAZN_EN(/\| UEFA Champions League Highlights \| Matchday/i, { cut: 'extended' }), BEIN_ID('Champions League'), TOD('UEFA Champions League')],
     short: [ZDF('UEFA Champions League', 'short'), TNT('UEFA Champions League'), SKY_IT('Champions League'), ...SONY(/\| Key Moments \| UEFA Champions League 20\d\d\s*$/i), STAN('UEFA Champions League')],
   },
   EL: {
-    extended: [BC('@ESPNMX', /\| (UEL|Europa League) \| Resumen\s*$|\| RESUMEN\s*$|^[^|]*\d+-\d+[^|]*\|.*\| Europa League\s*$/i, 'es', { cut: 'extended', minSec: 420, checked: true }), DAZN_EN(/\| UEFA Europa League Highlights \| Matchday/i, { cut: 'extended' }), BEIN_ID('Europa League')],
+    extended: [BC('@ESPNMX', /\| (UEL|Europa League) \| Resumen\s*$|\| RESUMEN\s*$|^[^|]*\d+-\d+[^|]*\|.*\| Europa League\s*$/i, 'es', { cut: 'extended', minSec: 420, checked: true }), DAZN_EN(/\| UEFA Europa League Highlights \| Matchday/i, { cut: 'extended' }), BEIN_ID('Europa League'), TOD('UEFA Europa League')],
     short: [RTL('UEFA Europa League'), TNT('UEFA Europa League'), SKY_IT('Europa League'), ...SONY(/\| Key Moments \| UEFA Europa League 20\d\d\s*$/i), STAN('UEFA Europa League')],
   },
   UNL: {
     // ITV, UK: ~12-15 min of England's games, English commentary.
-    extended: [{ handle: '@ITVSport', cut: 'extended', format: /^HIGHLIGHTS - .*\| UEFA Nations League\s*$/i, lang: 'en', commentary: true, minSec: 420 }],
+    extended: [{ handle: '@ITVSport', cut: 'extended', format: /^HIGHLIGHTS - .*\| UEFA Nations League\s*$/i, lang: 'en', commentary: true, minSec: 420 }, TOD('UEFA Nations League')],
     short: [ZDF('UEFA Nations League', 'short'), RTL('UEFA Nations League'), SKY_IT('Nations League'), BC('@DAZNES', /\| Resumen( y goles)? \| UEFA Nations League/i, 'es'),
       DAZN_EN(/\| UEFA Nations League \| Highlights\s*$/i),
       // BBC, UK: ~3 min of the home nations' games, English commentary.
