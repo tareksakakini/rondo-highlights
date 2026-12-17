@@ -123,7 +123,7 @@ const CL_CLUBS = [
   CL_CLUB('@manutd', 'Manchester United FC', /\| Highlights( \| UEFA Champions League)?\s*$/i, EN),
   // Inter posts each cut twice: Italian (blocked in the US) and English.
   CL_CLUB('@inter', 'FC Internazionale Milano', /^[^|]+\|[^|]*\d+-\d+[^|]*\| UEFA CHAMPIONS LEAGUE\s*$/i, EN),
-  CL_CLUB('@VillarrealCF', 'Villarreal CF', /^HIGHLIGHTS \| .* \| CHAMPIONS LEAGUE\s*$/i, EN),
+  CL_CLUB('@VillarrealCF', 'Villarreal CF', /^HIGHLIGHTS \| .* \| CHAMPIONS( LEAGUE)?\s*$/i, EN),
   CL_CLUB('@ClubBrugge', 'Club Brugge KV', /\| HIGHLIGHTS \| CHAMPIONS LEAGUE\b/i, { lang: 'nl', commentary: true }),
   CL_CLUB('@Feyenoord', 'Feyenoord Rotterdam', /\bHighlights [^|]+ \| Champions League\b/i, { lang: 'nl', commentary: true }),
   CL_CLUB('@SportingCP', 'Sporting Clube de Portugal', /^Highlights \| UEFA Champions League:/i, { lang: 'pt', commentary: true }),
