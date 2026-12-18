@@ -484,6 +484,14 @@ const SA_CLUBS = [
 // and GTV Sports (MNC, Indonesia only): ~5 min Nations League and ~2 min Bundesliga cuts, Indonesian original audio;
 // both also post first/second-half cuts ("1ST HIGHLIGHT!", "| 1st Highlight |"), left out by the formats.
 const BEIN_ID = (comp) => ({ handle: '@beINSPORTSID', cut: 'extended', format: new RegExp(`\\| ${comp} \\d\\d/\\d\\d( Play-offs)? Match Highlights\\s*$`, 'i'), lang: 'en', commentary: true, minSec: 420 });
+// Singapore (2026-12-17, searched from Singapore). beIN SPORTS Asia: the same 8-9 min English cuts as beIN SPORTS
+// Indonesia, of every Champions League, Europa League, LaLiga and Bundesliga game ("Hoffenheim 3-1 Bayern Munich |
+// Bundesliga 26/27 Match Highlights", sometimes "| LaLiga 26/27 | Match Highlights"), English original audio with
+// auto-dubs, playable in Southeast Asia and Hong Kong (SG, MY, PH, TH, BN, KH, LA, ID, TL, HK; varies by video).
+// StarHub (Singapore only): ~4 min Premier League cuts ("Arsenal 4 - 1 Bournemouth | HIGHLIGHTS | Premier League
+// 26/27 Matchweek 15"), English commentary.
+const BEIN_ASIA = (comp) => ({ handle: '@beINSPORTSAsia', cut: 'extended', format: new RegExp(`\\| ${comp} \\d\\d/\\d\\d( Play-offs)?\\s*\\|?\\s*Match Highlights\\s*$`, 'i'), lang: 'en', commentary: true, minSec: 420 });
+const STARHUB = { handle: '@StarHub', cut: 'short', format: /\| HIGHLIGHTS \| Premier League \d\d\/\d\d\b/i, lang: 'en', commentary: true };
 const ID_NAMES = {
   Netherlands: ['belanda'], Germany: ['jerman'], Croatia: ['kroasia'], Czechia: ['ceko', 'republik ceko'], Spain: ['spanyol'], England: ['inggris'],
   France: ['prancis', 'perancis'], Italy: ['italia'], Belgium: ['belgia'], Sweden: ['swedia'], Switzerland: ['swiss'], Norway: ['norwegia'],
@@ -533,7 +541,7 @@ const SHARED = {
     extended: [BC('@CANALPLUSSPORT', /^Le r[ée]sum[ée] de .* - Premier League/i, 'fr', { cut: 'extended', checked: true }), TOD('Premier League')],
     short: [{ handle: '@SkySportsPremierLeague', cut: 'short', format: /\| Premier League Highlights\s*$/i, lang: 'en', commentary: true }, TNT('Premier League'), SKY_IT('Premier League'),
       // Star Sports, India: ~3 min, English commentary. Last, so it only fills games nothing else covers.
-      { handle: '@starsports', cut: 'short', format: /\| Match Highlights \|.*#PLonJioStar/i, lang: 'en', commentary: true }, STAN('Premier League')],
+      { handle: '@starsports', cut: 'short', format: /\| Match Highlights \|.*#PLonJioStar/i, lang: 'en', commentary: true }, STAN('Premier League'), STARHUB],
   },
   PD: {
     // DAZN France's La Liga cuts carry stadium sound, not commentary: 141 of 145 have no speech track
@@ -544,7 +552,7 @@ const SHARED = {
       // leagues, so these are matched by teams and date alone. Commentary by length: the 12.2-12.4 min cuts have no
       // speech track (14 of 14 sampled), the others English (6 of 6).
       { ...FANCODE, lang: 'en', commentary: true, when: (u) => !FANCODE_SILENT(u) },
-      { ...FANCODE, lang: null, commentary: false, when: FANCODE_SILENT }, BEIN_ID('LaLiga'), TOD('LaLiga')],
+      { ...FANCODE, lang: null, commentary: false, when: FANCODE_SILENT }, BEIN_ID('LaLiga'), BEIN_ASIA('LaLiga'), TOD('LaLiga')],
     short: [
       { handle: '@LaLiga', cut: 'short', format: /\| RESUMEN LALIGA\b/i, lang: 'es', commentary: true },
       { handle: '@PremSportsTV', cut: 'short', format: /^HIGHLIGHTS \| /i, lang: 'en', commentary: true },
@@ -584,7 +592,7 @@ const SHARED = {
   // checked 2026-11-25: English on Leipzig; none on Dortmund (crowd, a short interview) and Bayern.
   BL1: {
     extended: [ZDF('Bundesliga', 'extended', { minSec: 300 }), BC('@beINSPORTSFRANCE', /^R[ée]sum[ée] ?: /i, 'fr', { cut: 'extended', minSec: 300, checked: true }),
-      DAZN_EN(/\| 20\d\d-\d\d Bundesliga Highlights\s*$/i, { cut: 'extended', minSec: 300 })],
+      DAZN_EN(/\| 20\d\d-\d\d Bundesliga Highlights\s*$/i, { cut: 'extended', minSec: 300 }), BEIN_ASIA('Bundesliga')],
     short: [
       { handle: '@RBLeipzig', team: 'RB Leipzig', cut: 'short', format: /\| Bundesliga Highlights\s*$/i, lang: 'en', commentary: true },
       { handle: '@BVB', team: 'Borussia Dortmund', cut: 'short', format: /^(?!.*\b(Pokal|Champions League|UCL|Europa|Supercup)\b)(.*\|\s*Highlights\b|HIGHLIGHTS\b)/i, lang: null, commentary: false }, // also "HIGHLIGHTS OF THE DERBY VICTORY! | …"
@@ -616,11 +624,11 @@ const SHARED = {
     ],
   },
   CL: {
-    extended: [BC('@skysport', /[:,] gli extended highlights \| Champions League\s*$/i, 'it', { cut: 'extended' }), DAZN_EN(/\| UEFA Champions League Highlights \| Matchday/i, { cut: 'extended' }), BEIN_ID('Champions League'), TOD('UEFA Champions League')],
+    extended: [BC('@skysport', /[:,] gli extended highlights \| Champions League\s*$/i, 'it', { cut: 'extended' }), DAZN_EN(/\| UEFA Champions League Highlights \| Matchday/i, { cut: 'extended' }), BEIN_ID('Champions League'), BEIN_ASIA('Champions League'), TOD('UEFA Champions League')],
     short: [ZDF('UEFA Champions League', 'short'), TNT('UEFA Champions League'), SKY_IT('Champions League'), ...SONY(/\| Key Moments \| UEFA Champions League 20\d\d\s*$/i), STAN('UEFA Champions League')],
   },
   EL: {
-    extended: [BC('@ESPNMX', /\| (UEL|Europa League) \| Resumen\s*$|\| RESUMEN\s*$|^[^|]*\d+-\d+[^|]*\|.*\| Europa League\s*$/i, 'es', { cut: 'extended', minSec: 420, checked: true }), DAZN_EN(/\| UEFA Europa League Highlights \| Matchday/i, { cut: 'extended' }), BEIN_ID('Europa League'), TOD('UEFA Europa League')],
+    extended: [BC('@ESPNMX', /\| (UEL|Europa League) \| Resumen\s*$|\| RESUMEN\s*$|^[^|]*\d+-\d+[^|]*\|.*\| Europa League\s*$/i, 'es', { cut: 'extended', minSec: 420, checked: true }), DAZN_EN(/\| UEFA Europa League Highlights \| Matchday/i, { cut: 'extended' }), BEIN_ID('Europa League'), BEIN_ASIA('Europa League'), TOD('UEFA Europa League')],
     short: [RTL('UEFA Europa League'), TNT('UEFA Europa League'), SKY_IT('Europa League'), ...SONY(/\| Key Moments \| UEFA Europa League 20\d\d\s*$/i), STAN('UEFA Europa League')],
   },
   UNL: {

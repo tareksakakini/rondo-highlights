@@ -834,13 +834,13 @@
 {"at":"2026-12-12","cc":"GB","handle":"@ceskarepre","v":"aTOxrRZnyjY","result":"plays","origin":"https://rondohighlights.com"}
 {"at":"2026-12-12","cc":"GB","handle":"@Palloliitto1907","v":"PsPwPqx4_14","result":"plays","origin":"https://rondohighlights.com"}
 {"at":"2026-12-12","cc":"GB","handle":"@ITVSport","v":"GiNVkUpb9Nk","result":"plays","origin":"https://rondohighlights.com"}
-{"at":"2026-12-12","cc":"DE","handle":"@LaLiga Nr88QY81XCA","v":"","result":"refused:150","origin":"https://rondohighlights.com"}
-{"at":"2026-12-12","cc":"DE","handle":"@LaLiga 9WlsPzrTSqU","v":"","result":"refused:150","origin":"https://rondohighlights.com"}
-{"at":"2026-12-12","cc":"DE","handle":"@LaLiga hRYHItX6_DQ","v":"","result":"refused:150","origin":"https://rondohighlights.com"}
-{"at":"2026-12-12","cc":"DE","handle":"@seriea xy83b-Gcrr0","v":"","result":"refused:150","origin":"https://rondohighlights.com"}
-{"at":"2026-12-12","cc":"DE","handle":"@seriea U6TPJ3bGJgE","v":"","result":"refused:150","origin":"https://rondohighlights.com"}
-{"at":"2026-12-12","cc":"DE","handle":"@seriea WnGuIHR_3aM","v":"","result":"refused:150","origin":"https://rondohighlights.com"}
-{"at":"2026-12-12","cc":"DE","handle":"@bundesliga st5fl3cwzOY","v":"","result":"refused:150","origin":"https://rondohighlights.com"}
+{"at":"2026-12-12","cc":"DE","handle":"@LaLiga","v":"Nr88QY81XCA","result":"refused:150","origin":"https://rondohighlights.com"}
+{"at":"2026-12-12","cc":"DE","handle":"@LaLiga","v":"9WlsPzrTSqU","result":"refused:150","origin":"https://rondohighlights.com"}
+{"at":"2026-12-12","cc":"DE","handle":"@LaLiga","v":"hRYHItX6_DQ","result":"refused:150","origin":"https://rondohighlights.com"}
+{"at":"2026-12-12","cc":"DE","handle":"@seriea","v":"xy83b-Gcrr0","result":"refused:150","origin":"https://rondohighlights.com"}
+{"at":"2026-12-12","cc":"DE","handle":"@seriea","v":"U6TPJ3bGJgE","result":"refused:150","origin":"https://rondohighlights.com"}
+{"at":"2026-12-12","cc":"DE","handle":"@seriea","v":"WnGuIHR_3aM","result":"refused:150","origin":"https://rondohighlights.com"}
+{"at":"2026-12-12","cc":"DE","handle":"@bundesliga","v":"st5fl3cwzOY","result":"refused:150","origin":"https://rondohighlights.com"}
 {"at":"2026-12-12","cc":"DE","handle":"@AtalantaBC","v":"Mjlxp9w1Zkc","result":"refused:150","origin":"https://rondohighlights.com"}
 {"at":"2026-12-12","cc":"DE","handle":"@AtalantaBC","v":"8SFDQjKaDlk","result":"refused:150","origin":"https://rondohighlights.com"}
 {"at":"2026-12-12","cc":"DE","handle":"@AtalantaBC","v":"YdkfMtxVcLE","result":"refused:150","origin":"https://rondohighlights.com"}
@@ -952,3 +952,27 @@
 {"at":"2026-12-17","cc":"AE","handle":"@tod_bybein","v":"ztRXZDHL2w4","result":"plays","origin":"https://rondohighlights.com"}
 {"at":"2026-12-17","cc":"AE","handle":"@tod_bybein","v":"NkRLxpB5v3k","result":"plays","origin":"https://rondohighlights.com"}
 {"at":"2026-12-17","cc":"AE","handle":"@tod_bybein","v":"57vbOmGKXB8","result":"plays","origin":"https://rondohighlights.com"}
+{"at":"2026-12-17","cc":"SG","handle":"@LaLiga","v":"9WlsPzrTSqU","result":"refused:150","origin":"https://rondohighlights.com"}
+{"at":"2026-12-17","cc":"SG","handle":"@LaLiga","v":"cYMIsxPkeZo","result":"refused:150","origin":"https://rondohighlights.com"}
+{"at":"2026-12-17","cc":"SG","handle":"@seriea","v":"xy83b-Gcrr0","result":"refused:150","origin":"https://rondohighlights.com"}
+{"at":"2026-12-17","cc":"SG","handle":"@LaLiga","v":"juKx5iKW-Hg","result":"refused:150","origin":"https://rondohighlights.com"}
+{"at":"2026-12-17","cc":"SG","handle":"@seriea","v":"M4cFytVHg4E","result":"refused:150","origin":"https://rondohighlights.com"}
+{"at":"2026-12-17","cc":"SG","handle":"@bundesliga","v":"3BTHiTqZYlw","result":"refused:150","origin":"https://rondohighlights.com"}
+{"at":"2026-12-17","cc":"SG","handle":"@seriea","v":"MrSnLE1V7SE","result":"refused:150","origin":"https://rondohighlights.com"}
+{"at":"2026-12-17","cc":"SG","handle":"@bundesliga","v":"s3iHKEG-NS8","result":"refused:150","origin":"https://rondohighlights.com"}
+{"at":"2026-12-17","cc":"SG","handle":"@Ligue1","v":"XO5Vxp8F4P8","result":"refused:150","origin":"https://rondohighlights.com"}
+{"at":"2026-12-17","cc":"SG","handle":"@Ligue1","v":"46RX9s4Z_Ig","result":"refused:150","origin":"https://rondohighlights.com"}
+{"at":"2026-12-17","cc":"SG","handle":"@Ligue1","v":"R4hbyuFfHI8","result":"refused:150","origin":"https://rondohighlights.com"}
+{"at":"2026-12-17","cc":"SG","handle":"@bundesliga","v":"nbFpyigAoxY","result":"refused:150","origin":"https://rondohighlights.com"}
+{"at":"2026-12-17","cc":"SG","handle":"@GermanFootball","v":"SbVhxdaUiyI","result":"refused:150","origin":"https://rondohighlights.com"}
+{"at":"2026-12-17","cc":"SG","handle":"@GermanFootball","v":"GfQjRws-NOs","result":"refused:150","origin":"https://rondohighlights.com"}
+{"at":"2026-12-17","cc":"SG","handle":"@GermanFootball","v":"NRQl0P003XU","result":"refused:150","origin":"https://rondohighlights.com"}
+{"at":"2026-12-17","cc":"SG","handle":"@LiverpoolFC","v":"VrayMIMVKbA","result":"plays","origin":"https://rondohighlights.com"}
+{"at":"2026-12-17","cc":"SG","handle":"@beINSPORTSAsia","v":"S6SQ1KVYaDo","result":"plays","origin":"https://rondohighlights.com"}
+{"at":"2026-12-17","cc":"SG","handle":"@beINSPORTSAsia","v":"LyBlfSk-XZk","result":"plays","origin":"https://rondohighlights.com"}
+{"at":"2026-12-17","cc":"SG","handle":"@beINSPORTSAsia","v":"TWZqzwLD1To","result":"plays","origin":"https://rondohighlights.com"}
+{"at":"2026-12-17","cc":"SG","handle":"@beINSPORTSAsia","v":"1omR9lglTMg","result":"plays","origin":"https://rondohighlights.com"}
+{"at":"2026-12-17","cc":"SG","handle":"@StarHub","v":"BP7hZOY7Lwc","result":"plays","origin":"https://rondohighlights.com"}
+{"at":"2026-12-17","cc":"SG","handle":"@StarHub","v":"nuO0RBk9iEY","result":"plays","origin":"https://rondohighlights.com"}
+{"at":"2026-12-17","cc":"SG","handle":"@StarHub","v":"n93oxXXjGrQ","result":"plays","origin":"https://rondohighlights.com"}
+{"at":"2026-12-17","cc":"SG","handle":"@StarHub","v":"5ayBlUYjJBo","result":"plays","origin":"https://rondohighlights.com"}
