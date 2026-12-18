@@ -638,7 +638,7 @@ const SHARED = {
       DAZN_EN(/\| UEFA Nations League \| Highlights\s*$/i),
       // BBC, UK: ~3 min of the home nations' games, English commentary.
       { handle: '@bbcfootball', cut: 'short', format: /\| Nations League Highlights\s*$/i, lang: 'en', commentary: true }, ...SONY(/\| Highlights \| UEFA Nations League 20\d\d\s*$/i),
-      { handle: '@OnsOranje', team: 'Netherlands', cut: 'short', format: /\| Highlights (?!Jong)/i, lang: 'nl', commentary: true },
+      { handle: '@OnsOranje', team: 'Netherlands', cut: 'short', format: /\| High?lights (?!Jong)/i, lang: 'nl', commentary: true },
       RCTI(/^FULL HIGHLIGHTS?! .*\| UEFA NATIONS LEAGUE/i), GTV(/\| Highlights \| UEFA Nations League 20\d\d/i),
       BEIN_AU(/\| UEFA Nations League \| Match Highlights?\s*$/i)],
   },
