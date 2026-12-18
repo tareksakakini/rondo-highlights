@@ -249,10 +249,15 @@ const mergeNames = (a, b) => { const out = { ...a }; for (const [k, v] of Object
 const AR = (map) => Object.fromEntries(Object.entries(map).map(([team, names]) => [team, names.flatMap((n) => [n, `و${n}`])]));
 export const SHARED_ALIASES = {
   // French names (beIN SPORTS France: "AUGSBOURG retrouve la VICTOIRE face à MAYENCE"), then Arabic ones (Sada Al Malaeb).
-  BL1: mergeNames({
+  BL1: mergeNames(mergeNames({
     'SC Freiburg': ['fribourg'], 'FC Augsburg': ['augsbourg'], '1. FSV Mainz 05': ['mayence'], 'Eintracht Frankfurt': ['francfort'],
     'SV Werder Bremen': ['breme', 'werder breme'], 'FC Bayern München': ['bayern munich'], 'Hamburger SV': ['hambourg'],
-  }, AR({
+  }, {
+    // Italian names (Sky Sport Italia: "Lipsia-Eintracht Francoforte 6-0: gol e highlights | Bundesliga").
+    'VfB Stuttgart': ['stoccarda'], 'RB Leipzig': ['lipsia'], 'SC Freiburg': ['friburgo'], 'SV Werder Bremen': ['brema', 'werder brema'],
+    'Hamburger SV': ['amburgo'], '1. FC Köln': ['colonia'], 'Eintracht Frankfurt': ['francoforte', 'eintracht francoforte'],
+    '1. FSV Mainz 05': ['magonza'], 'FC Bayern München': ['bayern monaco'], '1. FC Union Berlin': ['union berlino'],
+  }), AR({
     'FC Bayern München': ['بايرن ميونخ', 'بايرن ميونيخ', 'البايرن', 'بايرن'], 'Borussia Dortmund': ['بوروسيا دورتموند', 'بروسيا دورتموند', 'بوروسيا دوتموند', 'دورتموند'],
     'Bayer 04 Leverkusen': ['باير ليفركوزن', 'بايرليفركوزن', 'ليفركوزن'], 'RB Leipzig': ['لايبزيج', 'لايبزيغ', 'لايبزج'], '1. FSV Mainz 05': ['ماينز', 'ماينتس'],
     '1. FC Union Berlin': ['يونيون برلين', 'يونيون', 'يونيو برلين'], 'Hamburger SV': ['هامبورج', 'هامبورغ'], 'FC Schalke 04': ['شالكه'], 'SC Paderborn 07': ['بادربورن', 'بادربون'],
@@ -270,8 +275,11 @@ export const SHARED_ALIASES = {
     'ACF Fiorentina': ['فيورنتينا'], 'Juventus FC': ['يوفنتوس'], 'SSC Napoli': ['نابولي'], 'SS Lazio': ['لاتسيو'], 'Cagliari Calcio': ['كالياري'],
     'US Lecce': ['ليتشي'], 'Como 1907': ['كومو'],
   }),
+  // Italian names (Sky Sport Italia: "Como-Lipsia 4-1: gol e highlights | Champions League", "Manchester Utd-Bournemouth").
+  CL: { 'VfB Stuttgart': ['stoccarda'], 'RB Leipzig': ['lipsia'], 'SK Slavia Praha': ['slavia praga'] },
+  PL: { 'Manchester United FC': ['manchester utd'] },
   EL: {
-    'NEC Nijmegen': ['n e c'], 'Omonia Nicosia': ['omonoia'], 'Sturm Graz': ['sk sturm graz', 'sturn graz'], Lyon: ['olympique lyonnais'], 'RB Salzburg': ['fc salzburg', 'salzburg'],
+    'NEC Nijmegen': ['n e c'], 'Omonia Nicosia': ['omonoia'], 'Sturm Graz': ['sk sturm graz', 'sturn graz'], Lyon: ['olympique lyonnais'], 'RB Salzburg': ['fc salzburg', 'salzburg', 'salisburgo'],
     'Bayer Leverkusen': ['werkself'], 'Sparta Praha': ['sparta prague', 'sparta praag'], 'Rennes FC': ['stade rennais', 'srfc'], 'Dinamo Zagreb': ['zagreb'], 'OFI Crete': ['crete'], 'Olympiakos Piraeus': ['olympiacos'],
     // Bulgarian spellings, as normalize transliterates them.
     Jagiellonia: ['yagelonia'], 'Lillestrøm': ['lilestrom'],
@@ -452,7 +460,15 @@ const SONY = (format, extra = {}) => [
 ];
 const SKY_UK = (comp) => ({ handle: '@SkySportsFootball', cut: 'short', format: new RegExp(`\\| ${comp} Highlights\\s*$`, 'i'), lang: null, commentary: false });
 const DAZN_ES = (comp) => BC('@DAZNES', new RegExp(`\\| Resumen( y goles)? \\|\\s*(Highlights )?${comp}`, 'i'), 'es');
-const SKY_IT = (comp) => BC('@skysport', new RegExp(`^(?!.*extended).*: (gol e |gli )?highlights \\| ${comp}\\s*$`, 'i'), 'it');
+// Italy only, found 2026-12-18 by YouTube search from Italy (both verified, embeddable, Italian commentary: asr:it):
+// Prime Video Sport IT, the Wednesday Champions League game it shows ("NAPOLI - ARSENAL gol e highlights | UEFA
+// Champions League", 4-5 min; its previews and NBA cuts don't fit), and Rai, Italy's Nations League games
+// ("Italia - Francia 3-1: gli Highlights | UEFA Nations League 2026/27", 6-7 min).
+const PRIME_IT = { handle: '@primevideosportit', cut: 'short', format: /gol e highlights \| (Playoff )?UEFA Champions League\s*$/i, lang: 'it', commentary: true };
+const RAI_UNL = { handle: '@rai', cut: 'short', format: /: gli Highlights \| UEFA Nations League 20\d\d\/\d\d\s*$/i, lang: 'it', commentary: true };
+// Sky Sport Italia and DAZN Italia: Italian commentary, checked 2026-12-18 from Italy (Sky: no speech track, but
+// YouTube auto-dubs all 26 sampled cuts from an "Italian original" track, so they carry speech; DAZN: asr:it on 7 of 8).
+const SKY_IT = (comp, extra = {}) => BC('@skysport', new RegExp(`^(?!.*extended).*: (gol e |gli )?highlights \\| ${comp}\\s*$`, 'i'), 'it', { checked: true, ...extra });
 // DAZN Germany titles use German names.
 const DE_NAMES = {
   'Athletic Club': ['athletic bilbao'], 'Sevilla FC': ['fc sevilla'], 'FC Barcelona': ['fc barcelona'],
@@ -564,7 +580,7 @@ const SHARED = {
     short: [
       { handle: '@LaLiga', cut: 'short', format: /\| RESUMEN LALIGA\b/i, lang: 'es', commentary: true },
       { handle: '@PremSportsTV', cut: 'short', format: /^HIGHLIGHTS \| /i, lang: 'en', commentary: true },
-      SKY_UK('La ?Liga'), DAZN_ES('LALIGA'), BC('@DAZNIT', /\| La ?Liga \| DAZN Highlights/i, 'it'), DAZN_DE('LALIGA'), BEIN_AU_LEAGUE,
+      SKY_UK('La ?Liga'), DAZN_ES('LALIGA'), BC('@DAZNIT', /\| La ?Liga \| DAZN Highlights/i, 'it', { checked: true }), DAZN_DE('LALIGA'), BEIN_AU_LEAGUE,
     ],
   },
   SA: {
@@ -584,7 +600,7 @@ const SHARED = {
     ],
     short: [
       { handle: '@seriea', cut: 'short', format: /\| HIGHLIGHTS \| SERIE A ENILIVE/i, lang: 'it', commentary: true, checked: false },
-      BC('@DAZNIT', /\| Serie A( Enilive)? \| DAZN Highlights/i, 'it'), SKY_IT('Serie A'), DAZN_ES('Serie A'), SKY_UK('Serie A'), DAZN_DE('Serie A'),
+      BC('@DAZNIT', /\| Serie A( Enilive)? \| DAZN Highlights/i, 'it', { checked: true }), SKY_IT('Serie A'), DAZN_ES('Serie A'), SKY_UK('Serie A'), DAZN_DE('Serie A'),
       DAZN_EN(/\| Matchday \d+ \| 20\d\d-\d\d Serie A( Highlights)?\s*$/i), TNT('Serie A'),
       ...SA_CLUBS,
       // The big clubs' 2-minute cuts (commentary heard 2026-11-25): Italian on Milan and Juventus.
@@ -632,8 +648,8 @@ const SHARED = {
     ],
   },
   CL: {
-    extended: [BC('@skysport', /[:,] gli extended highlights \| Champions League\s*$/i, 'it', { cut: 'extended' }), DAZN_EN(/\| UEFA Champions League Highlights \| Matchday/i, { cut: 'extended' }), BEIN_ID('Champions League'), BEIN_ASIA('Champions League'), TOD('UEFA Champions League')],
-    short: [ZDF('UEFA Champions League', 'short'), TNT('UEFA Champions League'), SKY_IT('Champions League'), ...SONY(/\| Key Moments \| UEFA Champions League 20\d\d\s*$/i), STAN('UEFA Champions League')],
+    extended: [BC('@skysport', /[:,] gli extended highlights \| Champions League\s*$/i, 'it', { cut: 'extended', checked: true }), DAZN_EN(/\| UEFA Champions League Highlights \| Matchday/i, { cut: 'extended' }), BEIN_ID('Champions League'), BEIN_ASIA('Champions League'), TOD('UEFA Champions League')],
+    short: [ZDF('UEFA Champions League', 'short'), TNT('UEFA Champions League'), SKY_IT('Champions League'), PRIME_IT, ...SONY(/\| Key Moments \| UEFA Champions League 20\d\d\s*$/i), STAN('UEFA Champions League')],
   },
   EL: {
     extended: [BC('@ESPNMX', /\| (UEL|Europa League) \| Resumen\s*$|\| RESUMEN\s*$|^[^|]*\d+-\d+[^|]*\|.*\| Europa League\s*$/i, 'es', { cut: 'extended', minSec: 420, checked: true }), DAZN_EN(/\| UEFA Europa League Highlights \| Matchday/i, { cut: 'extended' }), BEIN_ID('Europa League'), BEIN_ASIA('Europa League'), TOD('UEFA Europa League')],
@@ -642,7 +658,7 @@ const SHARED = {
   UNL: {
     // ITV, UK: ~12-15 min of England's games, English commentary.
     extended: [{ handle: '@ITVSport', cut: 'extended', format: /^HIGHLIGHTS - .*\| UEFA Nations League\s*$/i, lang: 'en', commentary: true, minSec: 420 }, TOD('UEFA Nations League')],
-    short: [ZDF('UEFA Nations League', 'short'), RTL('UEFA Nations League'), SKY_IT('Nations League'), BC('@DAZNES', /\| Resumen( y goles)? \| UEFA Nations League/i, 'es'),
+    short: [ZDF('UEFA Nations League', 'short'), RTL('UEFA Nations League'), SKY_IT('Nations League'), RAI_UNL, BC('@DAZNES', /\| Resumen( y goles)? \| UEFA Nations League/i, 'es'),
       DAZN_EN(/\| UEFA Nations League \| Highlights\s*$/i),
       // BBC, UK: ~3 min of the home nations' games, English commentary.
       { handle: '@bbcfootball', cut: 'short', format: /\| Nations League Highlights\s*$/i, lang: 'en', commentary: true }, ...SONY(/\| Highlights \| UEFA Nations League 20\d\d\s*$/i),
