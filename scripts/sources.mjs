@@ -231,6 +231,14 @@ const UNL_FEDS = [
   // Serbia (added 2026-12-12): its 2-min "Greece vs Serbia 1:0 | UEFA Nations League | Volos, 16. 11. 2026" cuts, no speech track.
   { ...UNL_FED('@FSSrbije', 'Serbia', /^[^|]+ vs [^|]+ \d+:\d+ \| UEFA Nations League \| /), aliases: { Greece: ['grecce'] } },
   { ...UNL_FED('@nzssi', 'Slovenia', /#NationsLeague \| Vrhunci/i), aliases: { Slovenia: ['slovenija'], 'North Macedonia': ['severna makedonija'], Scotland: ['skotska'] } },
+  // Added 2026-12-17 after a search for the federations of the teams with no Nations League cut (all embeddable, 249 countries).
+  // Belarus (@belarusff, verified): a 5-11 min "Обзор матча Беларусь — Албания" of each game ("San Marino vs. Belarus Match
+  // Review" once), Russian commentary (Russian speech track on 3 of 6). Its club reviews use the same words and match no fixture.
+  UNL_FED('@belarusff', 'Belarus', /^Обзор матча |\bMatch Review\s*$/i, { lang: 'ru', commentary: true }),
+  // Estonia (@EJLTV): ~1 min "EESTI - BULGAARIA | UEFA Rahvuste Liiga | 16.11.2026", no speech; women's games say "naiste".
+  UNL_FED('@EJLTV', 'Estonia', /\| UEFA Rahvuste Liiga\b/i),
+  // Cyprus (Cyprus FA): ~3 min "ΚΥΠΡΟΣ - ΛΕΤΟΝΙΑ 2-1 (05/10/2026)", Greek titles, one game so far.
+  UNL_FED('@ΚΥΠΡΙΑΚΗΟΜΟΣΠΟΝΔΙΑΠΟΔΟΣΦΑΙΡΟΥ', 'Cyprus', /ΚΥΠΡΟΣ.*\d+\s*-\s*\d+ \(\d\d\/\d\d\/\d{4}\)/),
 ];
 
 // Team names that titles use instead of the fixture's, shared by every source of a competition (a

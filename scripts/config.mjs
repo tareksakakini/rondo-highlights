@@ -70,6 +70,7 @@ export const NATIONS = [
   '@LaczyNasPilka', '@OEFB', '@nazionaledicalcio', '@FPF.Oficial', '@royalbelgianfa', '@hns.family',
   '@DBUTV', '@norges.fotballforbund', '@svenskfotboll', '@sfvasf', '@MLSZTV', '@FAITV', '@OfficialIrishFA',
   '@FRFTVofficial', '@FSSrbije', '@sfzofficial', '@nzssi', '@TFF', '@uafukraine', '@EthnikiOmada', '@footballiceland',
+  '@belarusff', '@EJLTV', '@ΚΥΠΡΙΑΚΗΟΜΟΣΠΟΝΔΙΑΠΟΔΟΣΦΑΙΡΟΥ',
 ].map((h) => ch(h, { tier: 'nation', ...NATION_RULES[h] }));
 
 // ---------------------------------------------------------------- competitions
