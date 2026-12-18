@@ -1,9 +1,9 @@
 {
- "generatedAt": "2026-12-16T17:27:38.729Z",
+ "generatedAt": "2026-12-18T09:45:04.018Z",
  "source": "live",
- "rev": "0460dd6de79cab0037ebdc1056ef95dacd68ce9e",
+ "rev": "77904130b1f46bf63b834381510f57e0b0ac1273",
  "crestsRev": "c040bde384722a6c39f8a0650175562714a34417",
- "publishedAt": "2026-12-18T06:55:23.743Z",
+ "publishedAt": "2026-12-18T09:46:39.517Z",
  "competitions": [
   {
    "code": "PL",
@@ -985,7 +985,7 @@
     {
      "key": "md-19",
      "label": "Matchday 19",
-     "firstDate": "2027-01-30T00:00:00Z",
+     "firstDate": "2027-01-29T19:30:00Z",
      "matches": 9,
      "withHighlights": 0
     },
