@@ -1,9 +1,9 @@
 {
- "generatedAt": "2026-12-18T23:12:47.306Z",
+ "generatedAt": "2026-12-18T23:22:17.422Z",
  "source": "live",
- "rev": "84b2053f03996dc2aef50e4c361883532676383b",
+ "rev": "6c48b6cbfcbb1f10e7a03db8bc04bc095ffb5875",
  "crestsRev": "c040bde384722a6c39f8a0650175562714a34417",
- "publishedAt": "2026-12-18T23:12:49.244Z",
+ "publishedAt": "2026-12-18T23:22:19.632Z",
  "competitions": [
   {
    "code": "PL",
@@ -985,28 +985,28 @@
     {
      "key": "md-19",
      "label": "Matchday 19",
-     "firstDate": "2027-01-30T00:00:00Z",
+     "firstDate": "2027-01-29T19:30:00Z",
      "matches": 9,
      "withHighlights": 0
     },
     {
      "key": "md-20",
      "label": "Matchday 20",
-     "firstDate": "2027-02-06T00:00:00Z",
+     "firstDate": "2027-02-05T19:30:00Z",
      "matches": 9,
      "withHighlights": 0
     },
     {
      "key": "md-21",
      "label": "Matchday 21",
-     "firstDate": "2027-02-13T00:00:00Z",
+     "firstDate": "2027-02-12T19:30:00Z",
      "matches": 9,
      "withHighlights": 0
     },
     {
      "key": "md-22",
      "label": "Matchday 22",
-     "firstDate": "2027-02-20T00:00:00Z",
+     "firstDate": "2027-02-19T19:30:00Z",
      "matches": 9,
      "withHighlights": 0
     },
