@@ -122,9 +122,9 @@ const CL_CLUBS = [
   CL_CLUB('@mancity', 'Manchester City FC', /^HIGHLIGHTS \|/i, EN),
   CL_CLUB('@manutd', 'Manchester United FC', /\| Highlights( \| UEFA Champions League)?\s*$/i, EN),
   // Inter posts each cut twice: English (blocked in the 29 countries the Italian one plays in) and Italian commentary
-  // ("Italian original" audio, allowed in IT and 28 others); Italian titles may end in emoji ("| UEFA CHAMPIONS LEAGUE 🖤💙").
-  CL_CLUB('@inter', 'FC Internazionale Milano', /^[^|]+\|[^|]*\d+-\d+[^|]*\| UEFA CHAMPIONS LEAGUE[^|a-z0-9]*$/i, { ...EN, when: (u) => !u.allow?.includes('IT') }),
-  CL_CLUB('@inter', 'FC Internazionale Milano', /^[^|]+\|[^|]*\d+-\d+[^|]*\| UEFA CHAMPIONS LEAGUE[^|a-z0-9]*$/i, { lang: 'it', commentary: true, when: (u) => !!u.allow?.includes('IT') }),
+  // ("Italian original" audio, allowed in IT and 28 others).
+  CL_CLUB('@inter', 'FC Internazionale Milano', /^[^|]+\|[^|]*\d+-\d+[^|]*\| UEFA CHAMPIONS LEAGUE\s*$/i, { ...EN, when: (u) => !u.allow?.includes('IT') }),
+  CL_CLUB('@inter', 'FC Internazionale Milano', /^[^|]+\|[^|]*\d+-\d+[^|]*\| UEFA CHAMPIONS LEAGUE\s*$/i, { lang: 'it', commentary: true, when: (u) => !!u.allow?.includes('IT') }),
   CL_CLUB('@VillarrealCF', 'Villarreal CF', /^HIGHLIGHTS \| .* \| CHAMPIONS( LEAGUE)?\s*$/i, EN),
   CL_CLUB('@ClubBrugge', 'Club Brugge KV', /\| HIGHLIGHTS \| CHAMPIONS LEAGUE\b/i, { lang: 'nl', commentary: true }),
   CL_CLUB('@Feyenoord', 'Feyenoord Rotterdam', /\bHighlights [^|]+ \| Champions League\b/i, { lang: 'nl', commentary: true }),
@@ -140,7 +140,9 @@ const CL_CLUBS = [
   CL_CLUB('@RBLeipzig', 'RB Leipzig', /\| Highlights \| UEFA Champions League\s*$/i),
   CL_CLUB('@ASRoma', 'AS Roma', /\| UCL HIGHLIGHTS\b/i),
   // "Le résumé vidéo de LOSC - Real Betis en Champions League (2-3)", "Le LOSC battu par Galatasaray (2-4) ... en Champions League".
-  CL_CLUB('@LOSC', 'Lille OSC', /^(?=.*\bChampions League\b).*\(\d{1,2}-\d{1,2}\)/i),
+  // Lille: ~2 min, French commentary ("French original" audio + asr:fr): "Le LOSC tenu en échec par Bodø/Glimt en Champions League (0-0)",
+  // "HIGHLIGHTS I Le LOSC se défait de Stuttgart en Champions League grâce à Ueda"; press conferences stay out.
+  CL_CLUB('@LOSC', 'Lille OSC', /^(?!.*\bconf[ée]rence\b)(?=.*\bChampions League\b)(?=.*(?:\(\d{1,2}-\d{1,2}\)|\bhighlights\b))/i, { lang: 'fr', commentary: true }),
   // "📺 ÖZET | Lille 2-4 Galatasaray (Spikersiz Doğal Ambiyans) #LOSCvGS #UCL": no commentator, by its own title.
   CL_CLUB('@Galatasaray', 'Galatasaray SK', /ÖZET \|.*#UCL\b/i),
 ];
