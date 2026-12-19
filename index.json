@@ -1,9 +1,9 @@
 {
- "generatedAt": "2026-12-19T14:43:11.515Z",
+ "generatedAt": "2026-12-19T14:52:49.305Z",
  "source": "live",
- "rev": "7ab93a71236fb2318748f67410de6c3832d10f1e",
+ "rev": "9d132cf091d3ebac49ab652610e984f8e95b6e21",
  "crestsRev": "c040bde384722a6c39f8a0650175562714a34417",
- "publishedAt": "2026-12-19T14:44:30.575Z",
+ "publishedAt": "2026-12-19T14:52:50.958Z",
  "competitions": [
   {
    "code": "PL",
@@ -14,7 +14,7 @@
    "color": "#8B5CF6",
    "season": 2026,
    "seasonLabel": "2026/27",
-   "currentRound": "md-15",
+   "currentRound": "md-16",
    "rounds": [
     {
      "key": "md-1",
@@ -126,7 +126,7 @@
      "label": "Matchweek 16",
      "firstDate": "2026-12-19T12:30:00Z",
      "matches": 10,
-     "withHighlights": 0
+     "withHighlights": 1
     },
     {
      "key": "md-17",
@@ -985,28 +985,28 @@
     {
      "key": "md-19",
      "label": "Matchday 19",
-     "firstDate": "2027-01-30T00:00:00Z",
+     "firstDate": "2027-01-29T19:30:00Z",
      "matches": 9,
      "withHighlights": 0
     },
     {
      "key": "md-20",
      "label": "Matchday 20",
-     "firstDate": "2027-02-06T00:00:00Z",
+     "firstDate": "2027-02-05T19:30:00Z",
      "matches": 9,
      "withHighlights": 0
     },
     {
      "key": "md-21",
      "label": "Matchday 21",
-     "firstDate": "2027-02-13T00:00:00Z",
+     "firstDate": "2027-02-12T19:30:00Z",
      "matches": 9,
      "withHighlights": 0
     },
     {
      "key": "md-22",
      "label": "Matchday 22",
-     "firstDate": "2027-02-20T00:00:00Z",
+     "firstDate": "2027-02-19T19:30:00Z",
      "matches": 9,
      "withHighlights": 0
     },
