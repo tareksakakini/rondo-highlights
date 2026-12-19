@@ -1,9 +1,9 @@
 {
- "generatedAt": "2026-12-19T22:03:03.323Z",
+ "generatedAt": "2026-12-19T22:12:58.085Z",
  "source": "live",
- "rev": "85c09ad1f83d4e9c08bf43b84f6340aebf46984d",
+ "rev": "97ba84e7cd866c4543b247a7c4d3059560b9142b",
  "crestsRev": "c040bde384722a6c39f8a0650175562714a34417",
- "publishedAt": "2026-12-19T22:03:10.181Z",
+ "publishedAt": "2026-12-19T22:13:22.576Z",
  "competitions": [
   {
    "code": "PL",
@@ -420,7 +420,7 @@
      "label": "Matchweek 17",
      "firstDate": "2026-12-19T13:00:00Z",
      "matches": 10,
-     "withHighlights": 3
+     "withHighlights": 4
     },
     {
      "key": "md-18",
