@@ -441,9 +441,12 @@ export function Player({ videoId, seq, label, moments = null, onMoment, onEnded,
     };
   }, [full]);
 
+  // The cards' volume: the viewer's, so not the mute of our unlocking start behind the first
+  // card of a queue (load), which would leave that card silent.
   const volume = () => {
     const p = player.current;
-    try { return p && ready.current ? (p.isMuted() ? 0 : p.getVolume() / 100) : 1; } catch { return 1; }
+    if (!p || !ready.current) return 1;
+    try { return (priming.current ? priming.current.wasMuted : p.isMuted()) ? 0 : p.getVolume() / 100; } catch { return 1; }
   };
   const expand = onExpand ?? (() => slotRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' }));
 
