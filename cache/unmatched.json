@@ -177,6 +177,12 @@
  ],
  "CL": [
   {
+   "videoId": "FdmABkaaCws",
+   "title": "Sunderland vs Crystal Palace: Archive Highlights",
+   "channel": "Sunderland AFC",
+   "publishedAt": "2026-12-19T15:00:00Z"
+  },
+  {
    "videoId": "3heDKzygPbA",
    "title": "Atlético Madrileño 1-1 Algeciras | ⚽ Álvaro Santos | HIGHLIGHTS, 26/27 1ªRFEF - MD17",
    "channel": "Atlético de Madrid",
@@ -406,6 +412,12 @@
   }
  ],
  "EL": [
+  {
+   "videoId": "FdmABkaaCws",
+   "title": "Sunderland vs Crystal Palace: Archive Highlights",
+   "channel": "Sunderland AFC",
+   "publishedAt": "2026-12-19T15:00:00Z"
+  },
   {
    "videoId": "3heDKzygPbA",
    "title": "Atlético Madrileño 1-1 Algeciras | ⚽ Álvaro Santos | HIGHLIGHTS, 26/27 1ªRFEF - MD17",
@@ -2155,12 +2167,6 @@
    "title": "Liga 2 Casa Pariurilor, Etapa 16: FC Bacău – Chindia Târgoviște 0-2  (Rezumat, 6 decembrie 2026)",
    "channel": "FRF TV",
    "publishedAt": "2026-12-09T19:28:16Z"
-  },
-  {
-   "videoId": "kLNexGlMN24",
-   "title": "SuperLiga Feminină, Etapa 14: FC Rapid 1923 - Universitatea Craiova 2-2 (Rezumat, 09.12.2026)",
-   "channel": "FRF TV",
-   "publishedAt": "2026-12-09T15:18:50Z"
   }
  ],
  "WC": [
