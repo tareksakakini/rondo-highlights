@@ -121,8 +121,10 @@ const CL_CLUBS = [
   CL_CLUB('@LiverpoolFC', 'Liverpool FC', /^Highlights: /, EN),
   CL_CLUB('@mancity', 'Manchester City FC', /^HIGHLIGHTS \|/i, EN),
   CL_CLUB('@manutd', 'Manchester United FC', /\| Highlights( \| UEFA Champions League)?\s*$/i, EN),
-  // Inter posts each cut twice: Italian (blocked in the US) and English.
-  CL_CLUB('@inter', 'FC Internazionale Milano', /^[^|]+\|[^|]*\d+-\d+[^|]*\| UEFA CHAMPIONS LEAGUE\s*$/i, EN),
+  // Inter posts each cut twice: English (blocked in the 29 countries the Italian one plays in) and Italian commentary
+  // ("Italian original" audio, allowed in IT and 28 others); Italian titles may end in emoji ("| UEFA CHAMPIONS LEAGUE 🖤💙").
+  CL_CLUB('@inter', 'FC Internazionale Milano', /^[^|]+\|[^|]*\d+-\d+[^|]*\| UEFA CHAMPIONS LEAGUE[^|a-z0-9]*$/i, { ...EN, when: (u) => !u.allow?.includes('IT') }),
+  CL_CLUB('@inter', 'FC Internazionale Milano', /^[^|]+\|[^|]*\d+-\d+[^|]*\| UEFA CHAMPIONS LEAGUE[^|a-z0-9]*$/i, { lang: 'it', commentary: true, when: (u) => !!u.allow?.includes('IT') }),
   CL_CLUB('@VillarrealCF', 'Villarreal CF', /^HIGHLIGHTS \| .* \| CHAMPIONS( LEAGUE)?\s*$/i, EN),
   CL_CLUB('@ClubBrugge', 'Club Brugge KV', /\| HIGHLIGHTS \| CHAMPIONS LEAGUE\b/i, { lang: 'nl', commentary: true }),
   CL_CLUB('@Feyenoord', 'Feyenoord Rotterdam', /\bHighlights [^|]+ \| Champions League\b/i, { lang: 'nl', commentary: true }),
