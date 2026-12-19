@@ -283,6 +283,7 @@ export const SHARED_ALIASES = {
     'Bayer Leverkusen': ['werkself'], 'Sparta Praha': ['sparta prague', 'sparta praag'], 'Rennes FC': ['stade rennais', 'srfc'], 'Dinamo Zagreb': ['zagreb'], 'OFI Crete': ['crete'], 'Olympiakos Piraeus': ['olympiacos'],
     // Bulgarian spellings, as normalize transliterates them.
     Jagiellonia: ['yagelonia'], 'Lillestrøm': ['lilestrom'],
+    'Union Saint-Gilloise': ['union sg'],
   },
   UNL: {
     Finland: ['suomi'], Czechia: ['cesko'], Spain: ['spanelsko', 'espagne'], Croatia: ['chorvatsko'], England: ['anglie'],
@@ -652,7 +653,9 @@ const SHARED = {
     short: [ZDF('UEFA Champions League', 'short'), TNT('UEFA Champions League'), SKY_IT('Champions League'), PRIME_IT, ...SONY(/\| Key Moments \| UEFA Champions League 20\d\d\s*$/i), STAN('UEFA Champions League')],
   },
   EL: {
-    extended: [BC('@ESPNMX', /\| (UEL|Europa League) \| Resumen\s*$|\| RESUMEN\s*$|^[^|]*\d+-\d+[^|]*\|.*\| Europa League\s*$/i, 'es', { cut: 'extended', minSec: 420, checked: true }), DAZN_EN(/\| UEFA Europa League Highlights \| Matchday/i, { cut: 'extended' }), BEIN_ID('Europa League'), BEIN_ASIA('Europa League'), TOD('UEFA Europa League')],
+    // RTBF Sport (Belgian public broadcaster, BE-only): "Anderlecht - Lyon : Europa League | Le résumé", 5-9 min of the
+    // Belgian clubs' games, French commentary (French original audio + asr:fr); about half are embeddable (ingest drops the rest).
+    extended: [{ handle: '@RTBFsport', cut: 'extended', format: /: Europa League \| Le r[ée]sum[ée]\s*$/i, lang: 'fr', commentary: true, minSec: 240 }, BC('@ESPNMX', /\| (UEL|Europa League) \| Resumen\s*$|\| RESUMEN\s*$|^[^|]*\d+-\d+[^|]*\|.*\| Europa League\s*$/i, 'es', { cut: 'extended', minSec: 420, checked: true }), DAZN_EN(/\| UEFA Europa League Highlights \| Matchday/i, { cut: 'extended' }), BEIN_ID('Europa League'), BEIN_ASIA('Europa League'), TOD('UEFA Europa League')],
     short: [RTL('UEFA Europa League'), TNT('UEFA Europa League'), SKY_IT('Europa League'), ...SONY(/\| Key Moments \| UEFA Europa League 20\d\d\s*$/i), STAN('UEFA Europa League')],
   },
   UNL: {
