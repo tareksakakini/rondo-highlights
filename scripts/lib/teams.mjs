@@ -7,7 +7,7 @@
 export const NATIONS = [
   ['England', 'ENG', 'inglaterra angleterre inghilterra engleska ingiltere anglia'],
   ['Spain', 'ESP', 'espana espagne spagna spanien spanija spanjolska ispanya hiszpania'],
-  ['Germany', 'GER', 'alemania deutschland allemagne germania njemacka nemacka almanya niemcy nemecko'],
+  ['Germany', 'GER', 'alemania deutschland allemagne germania njemacka nemacka almanya niemcy nemecko duitsland'],
   ['France', 'FRA', 'francia frankreich fransa francja francie francuska'],
   ['Italy', 'ITA', 'italia italie italien italija italya'],
   ['Portugal', 'POR', 'portogallo portugalija portekiz portugalia'],
@@ -38,7 +38,7 @@ export const NATIONS = [
   ['North Macedonia', 'MKD', 'fyr macedonia macedonia del norte macedonia del nord nordmazedonien severna makedonija macedonia makedonija'],
   ['Albania', 'ALB', 'albanie albanien arnavutluk shqiperia albaniya'],
   ['Kosovo', 'KVX', ''],
-  ['Greece', 'GRE', 'grecia grece griechenland ellada hellas grcka yunanistan grecja'],
+  ['Greece', 'GRE', 'grecia grece griechenland ellada hellas grcka yunanistan grecja griekenland'],
   ['Turkey', 'TUR', 'turkiye turquia turquie turkei turkiye turska turcja turchia'],
   ['Cyprus', 'CYP', 'chipre chypre zypern cipro kypros kipr kipar'],
   ['Israel', 'ISR', 'israele izrail iisrael'],

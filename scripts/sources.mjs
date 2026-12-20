@@ -570,6 +570,12 @@ const JP = (handle, format) => ({ handle, cut: 'short', format, lang: 'ja', comm
 const DAZN_JP = (compJa) => JP('@DAZNJapan', new RegExp(`ハイライト】\\s*${compJa}`));
 const UNEXT = (compJa) => JP('@UNEXT_football', new RegExp(`(ショート)?ハイライト】\\s*${compJa}`));
 const WOWOW = (compJa) => JP('@wowowsoccer', new RegExp(`】\\s*UEFA${compJa}.*ハイライト【WOWOW】`));
+// Netherlands, found 2026-12-20 by YouTube search from the Netherlands (both embeddable, Dutch commentary: asr:nl):
+// Prime Video NL, about one Premier League game a week ("Een groot spektakelstuk in Londen! | Samenvatting Brentford -
+// Newcastle United", 5-8 min, NL only); NOS, the Dutch team's Nations League games ("Samenvatting Nederland - Duitsland |
+// Nations League 26/27", 11-19 min, NL and the Dutch Caribbean). Ziggo Sport and Viaplay (CL, Serie A, PL) aren't embeddable.
+const PRIME_NL = { handle: '@PrimeVideoNL', cut: 'short', format: /\bsamenvatting\b/i, lang: 'nl', commentary: true, minSec: 120 };
+const NOS_UNL = { handle: '@nossport', cut: 'short', format: /\bsamenvatting\b.*\bNations League\b/i, lang: 'nl', commentary: true, minSec: 120 };
 const BEIN_AU_LEAGUE = BEIN_AU(/\| (LaLiga|Serie A|Bundesliga)( \d\d\/\d\d)? \| Match Highlights?\s*$|^[^|]+ vs\. [^|]+ - Game Highlights\s*$/i);
 // United Arab Emirates (2026-12-17, searched from Dubai). TOD (beIN's streaming service, @tod_bybein): 8-17 min cuts
 // of the big Premier League, LaLiga, Champions League, Europa League, Nations League and Ligue 1 games ("Manchester City
@@ -601,7 +607,7 @@ const SHARED = {
       { handle: '@stansportfc', cut: 'extended', format: /\| Extended Highlights \| Premier League (20)?\d\d\/\d\d\s*$/i, lang: 'en', commentary: true, minSec: 420 }],
     short: [{ handle: '@SkySportsPremierLeague', cut: 'short', format: /\| Premier League Highlights\s*$/i, lang: 'en', commentary: true }, TNT('Premier League'), SKY_IT('Premier League'),
       // Star Sports, India: ~3 min, English commentary. Last, so it only fills games nothing else covers.
-      { handle: '@starsports', cut: 'short', format: /\| Match Highlights \|.*#PLonJioStar/i, lang: 'en', commentary: true }, STAN('Premier League'), STARHUB, MYCO('Premier League'), UNEXT('プレミアリーグ')],
+      { handle: '@starsports', cut: 'short', format: /\| Match Highlights \|.*#PLonJioStar/i, lang: 'en', commentary: true }, STAN('Premier League'), STARHUB, MYCO('Premier League'), UNEXT('プレミアリーグ'), PRIME_NL],
   },
   PD: {
     // DAZN France's La Liga cuts carry stadium sound, not commentary: 141 of 145 have no speech track
@@ -707,7 +713,7 @@ const SHARED = {
       { handle: '@bbcfootball', cut: 'short', format: /\| Nations League Highlights\s*$/i, lang: 'en', commentary: true }, ...SONY(/\| Highlights \| UEFA Nations League 20\d\d\s*$/i),
       { handle: '@OnsOranje', team: 'Netherlands', cut: 'short', format: /\| High?lights (?!Jong)/i, lang: 'nl', commentary: true },
       RCTI(/^FULL HIGHLIGHTS?! .*\| UEFA NATIONS? LEAGUE/i), GTV(/\| Highlights \| UEFA Nations League 20\d\d/i),
-      BEIN_AU(/\| UEFA Nations League \| Match Highlights?\s*$/i), DAZN_JP('UEFAネーションズリーグ')],
+      BEIN_AU(/\| UEFA Nations League \| Match Highlights?\s*$/i), DAZN_JP('UEFAネーションズリーグ'), NOS_UNL],
   },
 };
 
