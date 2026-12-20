@@ -128,7 +128,8 @@ console.log(`\n${'comp'.padEnd(5)}${'cc'.padEnd(4)}${pad('commentary', 12)}${pad
 for (const k of sortedKeys) {
   const g = groups.get(k);
   const [comp, cc] = k.split('|');
-  const picks = g.flatMap((r) => r.verdicts.map((p) => FACTS.get(handleOf(p.h))));
+  // The pick's own source (registry picks carry it, shared broadcasters included), else what a country list says of the channel.
+  const picks = g.flatMap((r) => r.verdicts.map((p) => p.h.src ?? FACTS.get(handleOf(p.h))));
   const known = picks.filter(Boolean);
   const byRound = new Map();
   for (const r of g) {

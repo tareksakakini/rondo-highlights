@@ -543,6 +543,14 @@ const GTV = (format) => ({ handle: '@GTVSportsOfficial', cut: 'short', format, l
 // both (speech track asr:en on 13 of 13 sampled, read from youtube.com in Australia).
 const STAN = (comp) => ({ handle: '@stansportfc', cut: 'short', format: new RegExp(`\\| Highlights \\| ${comp} 20\\d\\d/\\d\\d\\s*$`, 'i'), lang: 'en', commentary: true });
 const BEIN_AU = (format) => ({ handle: '@BeinsportsAus', cut: 'short', format, lang: 'en', commentary: true });
+// SuperSport (MultiChoice, the pay-TV rights holder across Sub-Saharan Africa), found 2026-12-20 by YouTube search
+// from Nigeria: ~5 min English-commentary cuts (asr:en) of several LaLiga games a matchday ("Sevilla v Valencia | Match
+// Highlights | LaLiga EA Sports Matchday 5") and some Serie A ones ("Como v Juventus | Match Highlights | Italian Serie A
+// Matchday 13"), embeddable, allowed in 49 African countries. Its Betway Premiership cuts share the format.
+const SUPERSPORT_PD = { handle: '@supersport', cut: 'short', format: /\| Match Highlights \| LaLiga( EA Sports?)?( Matchday \d+| 20\d\d\/\d\d)?\s*$/i, lang: 'en', commentary: true,
+  aliases: { 'Real Sociedad de Fútbol': ['sociedad'], 'Rayo Vallecano de Madrid': ['rayo'], 'Athletic Club': ['bilbao'] } };
+const SUPERSPORT_FL1 = { handle: '@supersport', cut: 'short', format: /\| Match Highlights \| (French )?Ligue 1( Matchday \d+)?\s*$/i, lang: 'en', commentary: true };
+const SUPERSPORT_SA = { handle: '@supersport', cut: 'short', format: /\| Match Highlights \| (Italian )?Serie A( Matchday \d+)?\s*$/i, lang: 'en', commentary: true };
 const BEIN_AU_LEAGUE = BEIN_AU(/\| (LaLiga|Serie A|Bundesliga)( \d\d\/\d\d)? \| Match Highlights?\s*$|^[^|]+ vs\. [^|]+ - Game Highlights\s*$/i);
 // United Arab Emirates (2026-12-17, searched from Dubai). TOD (beIN's streaming service, @tod_bybein): 8-17 min cuts
 // of the big Premier League, LaLiga, Champions League, Europa League, Nations League and Ligue 1 games ("Manchester City
@@ -589,7 +597,7 @@ const SHARED = {
     short: [
       { handle: '@LaLiga', cut: 'short', format: /\| RESUMEN LALIGA\b/i, lang: 'es', commentary: true },
       { handle: '@PremSportsTV', cut: 'short', format: /^HIGHLIGHTS \| /i, lang: 'en', commentary: true },
-      SKY_UK('La ?Liga'), DAZN_ES('LALIGA'), BC('@DAZNIT', /\| La ?Liga( \| DAZN)? Highlights(\s*\| DAZN)?\s*$/i, 'it', { checked: true }), DAZN_DE('LALIGA'), BEIN_AU_LEAGUE,
+      SKY_UK('La ?Liga'), DAZN_ES('LALIGA'), BC('@DAZNIT', /\| La ?Liga( \| DAZN)? Highlights(\s*\| DAZN)?\s*$/i, 'it', { checked: true }), DAZN_DE('LALIGA'), BEIN_AU_LEAGUE, SUPERSPORT_PD,
     ],
   },
   SA: {
@@ -618,7 +626,7 @@ const SHARED = {
       CLUB('@juventus', 'Juventus FC', /\bHighlights\b/i, 'it'),
       { handle: '@inter', team: 'FC Internazionale Milano', cut: 'short', format: /\| HIGHLIGHTS\b/i, lang: 'en', commentary: true, when: (u) => !u.allow?.includes('IT') },
       { handle: '@inter', team: 'FC Internazionale Milano', cut: 'short', format: /\| HIGHLIGHTS\b/i, lang: 'it', commentary: true, when: (u) => !!u.allow?.includes('IT') },
-      BEIN_AU_LEAGUE, AD_SA,
+      BEIN_AU_LEAGUE, AD_SA, SUPERSPORT_SA,
     ],
   },
   // The Bundesliga's own cuts are blocked in Germany, so its clubs' cuts matter there. Commentary
@@ -658,7 +666,7 @@ const SHARED = {
       { handle: '@LOSC', team: 'Lille OSC', cut: 'short', format: /^HIGHLIGHTS I /i, lang: null, commentary: false },
       DAZN_ES('Ligue 1'), SKY_UK('Ligue 1'), DAZN_DE('Ligue 1'),
       // Star Sports, India: 3-14 min, English commentary (the long ones count as extended).
-      { handle: '@starsports', cut: 'short', format: /\| Match Highlights \|.*#Ligue1onJioStar/i, lang: 'en', commentary: true },
+      { handle: '@starsports', cut: 'short', format: /\| Match Highlights \|.*#Ligue1onJioStar/i, lang: 'en', commentary: true }, SUPERSPORT_FL1,
     ],
   },
   CL: {
