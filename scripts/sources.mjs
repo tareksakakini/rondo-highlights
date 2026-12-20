@@ -627,6 +627,11 @@ const SHARED = {
       { handle: '@BVB', team: 'Borussia Dortmund', cut: 'short', format: /^(?!.*\b(Pokal|Champions League|UCL|Europa|Supercup)\b)(.*\|\s*Highlights\b|HIGHLIGHTS\b)/i, lang: null, commentary: false }, // also "HIGHLIGHTS OF THE DERBY VICTORY! | …"
       // Since December 2026 also "<storyline> | TSG Hoffenheim - FC Bayern | Match Recap & Interviews" (ranked after cuts without interviews).
       { handle: '@fcbayern', team: 'FC Bayern München', cut: 'short', format: /\| Highlights Bundesliga\s*$|\| (Bundesliga )?(Match Recap|Highlights) & Interviews\s*$/i, lang: null, commentary: false },
+      // DAZN Bundesliga (DAZN's German-language Bundesliga channel; plays in Switzerland, Austria and Germany only,
+      // found 2026-12-20 by YouTube search from Switzerland, verified): "Werder Bremen – Hamburger SV | Bundesliga |
+      // 10. Spieltag | DAZN Highlights" and, until matchday 9, "… | 3. Spieltag | Bundesliga | Highlights & Interviews | DAZN"
+      // (ranked after cuts without interviews), 1.5-7 min. German commentary (asr:de, "German original" audio + auto-dubs).
+      { handle: '@DAZN_Bundesliga', cut: 'short', format: /\|\s*(Bundesliga \| \d+\. Spieltag|\d+\. Spieltag \| Bundesliga) \| (DAZN Highlights|Highlights( & Interviews)? \| DAZN)\s*$/i, lang: 'de', commentary: true },
       DAZN_ES('Bundesliga'), SKY_IT('Bundesliga'), SKY_UK('Bundesliga'),
       CLUB('@HSV', 'Hamburger SV', /^HIGHLIGHTS: |\| Highlights(?: \||\s*$)/i, 'de'),
       // English commentary (speech track, 2026-11-25); "Highlights: ..." also titles its cup games, which name the cup.
