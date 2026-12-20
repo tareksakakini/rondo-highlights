@@ -24,6 +24,7 @@
 // A country without an entry keeps today's matcher until it is surveyed.
 
 import { ALL_COUNTRIES, langPrefFor } from './lib/countries.mjs';
+import { JA_NAMES } from './lib/ja-names.mjs';
 
 const club = (handle, team, short, extended, extra = {}) => [
   { handle, team, cut: 'short', format: short, lang: 'en', commentary: true, ...extra },
@@ -558,6 +559,17 @@ const SUPERSPORT_SA = { handle: '@supersport', cut: 'short', format: /\| Match H
 // Its rare "Full Match Highlights" (40+ min) are left out.
 const MYCO = (comp) => ({ handle: '@mycosportsglobal', cut: 'short', format: new RegExp(`^(?!.*\\bFull Match\\b)(?!.*\\b2\\. Bundesliga\\b).*\\bHighlights\\b.*\\b${comp} (20)?\\d\\d\\/\\d\\d\\b`, 'i'), lang: 'en', commentary: true, minSec: 90, when: (u) => u.durationSec <= 1500,
   aliases: { 'Borussia Mönchengladbach': ['mon gladbach'] } });
+// Japan, found 2026-12-20 by YouTube search from Japan (all embeddable, Japan only, Japanese commentary: asr:ja; titles
+// in katakana, matched through JA_NAMES and normalize()'s katakana spelling):
+// DAZN Japan, ~8 min of every Bundesliga, Serie A, LaLiga, Ligue 1 and Nations League game ("【ライプツィヒ×ドルトムント｜
+// ハイライト】ブンデスリーガ第14節｜2026-27シーズン"; its AFC and women's cuts don't fit); U-NEXT, ~4 min of every Premier
+// League game and ~9 min of every LaLiga one ("【リヴァプール v トッテナム・ホットスパー｜ショートハイライト】プレミアリーグ2026/27
+// 第16節"); WOWOW, 3 min of the Champions League and Europa League games it shows ("【アーセナル vs レアル・マドリード】
+// UEFAチャンピオンズリーグ 2026-27 リーグフェーズ MD6／3分ハイライト【WOWOW】").
+const JP = (handle, format) => ({ handle, cut: 'short', format, lang: 'ja', commentary: true, aliases: JA_NAMES });
+const DAZN_JP = (compJa) => JP('@DAZNJapan', new RegExp(`ハイライト】\\s*${compJa}`));
+const UNEXT = (compJa) => JP('@UNEXT_football', new RegExp(`(ショート)?ハイライト】\\s*${compJa}`));
+const WOWOW = (compJa) => JP('@wowowsoccer', new RegExp(`】\\s*UEFA${compJa}.*ハイライト【WOWOW】`));
 const BEIN_AU_LEAGUE = BEIN_AU(/\| (LaLiga|Serie A|Bundesliga)( \d\d\/\d\d)? \| Match Highlights?\s*$|^[^|]+ vs\. [^|]+ - Game Highlights\s*$/i);
 // United Arab Emirates (2026-12-17, searched from Dubai). TOD (beIN's streaming service, @tod_bybein): 8-17 min cuts
 // of the big Premier League, LaLiga, Champions League, Europa League, Nations League and Ligue 1 games ("Manchester City
@@ -589,7 +601,7 @@ const SHARED = {
       { handle: '@stansportfc', cut: 'extended', format: /\| Extended Highlights \| Premier League (20)?\d\d\/\d\d\s*$/i, lang: 'en', commentary: true, minSec: 420 }],
     short: [{ handle: '@SkySportsPremierLeague', cut: 'short', format: /\| Premier League Highlights\s*$/i, lang: 'en', commentary: true }, TNT('Premier League'), SKY_IT('Premier League'),
       // Star Sports, India: ~3 min, English commentary. Last, so it only fills games nothing else covers.
-      { handle: '@starsports', cut: 'short', format: /\| Match Highlights \|.*#PLonJioStar/i, lang: 'en', commentary: true }, STAN('Premier League'), STARHUB, MYCO('Premier League')],
+      { handle: '@starsports', cut: 'short', format: /\| Match Highlights \|.*#PLonJioStar/i, lang: 'en', commentary: true }, STAN('Premier League'), STARHUB, MYCO('Premier League'), UNEXT('プレミアリーグ')],
   },
   PD: {
     // DAZN France's La Liga cuts carry stadium sound, not commentary: 141 of 145 have no speech track
@@ -604,7 +616,7 @@ const SHARED = {
     short: [
       { handle: '@LaLiga', cut: 'short', format: /\| RESUMEN LALIGA\b/i, lang: 'es', commentary: true },
       { handle: '@PremSportsTV', cut: 'short', format: /^HIGHLIGHTS \| /i, lang: 'en', commentary: true },
-      SKY_UK('La ?Liga'), DAZN_ES('LALIGA'), BC('@DAZNIT', /\| La ?Liga( \| DAZN)? Highlights(\s*\| DAZN)?\s*$/i, 'it', { checked: true }), DAZN_DE('LALIGA'), BEIN_AU_LEAGUE, SUPERSPORT_PD,
+      SKY_UK('La ?Liga'), DAZN_ES('LALIGA'), BC('@DAZNIT', /\| La ?Liga( \| DAZN)? Highlights(\s*\| DAZN)?\s*$/i, 'it', { checked: true }), DAZN_DE('LALIGA'), BEIN_AU_LEAGUE, SUPERSPORT_PD, DAZN_JP('ラ・リーガ'), UNEXT('ラ・リーガ'),
     ],
   },
   SA: {
@@ -633,7 +645,7 @@ const SHARED = {
       CLUB('@juventus', 'Juventus FC', /\bHighlights\b/i, 'it'),
       { handle: '@inter', team: 'FC Internazionale Milano', cut: 'short', format: /\| HIGHLIGHTS\b/i, lang: 'en', commentary: true, when: (u) => !u.allow?.includes('IT') },
       { handle: '@inter', team: 'FC Internazionale Milano', cut: 'short', format: /\| HIGHLIGHTS\b/i, lang: 'it', commentary: true, when: (u) => !!u.allow?.includes('IT') },
-      BEIN_AU_LEAGUE, AD_SA, SUPERSPORT_SA,
+      BEIN_AU_LEAGUE, AD_SA, SUPERSPORT_SA, DAZN_JP('セリエA'),
     ],
   },
   // The Bundesliga's own cuts are blocked in Germany, so its clubs' cuts matter there. Commentary
@@ -659,7 +671,7 @@ const SHARED = {
       DAZN_EN(/\| 20\d\d-\d\d Bundesliga Highlights\s*$/i, { when: (u) => u.durationSec < 300 }),
       // Werder Bremen's own cuts: "Highlights und Stimmen", "Alle Tore & Stimmen" (with interviews, so ranked after cuts without).
       CLUB('@werderbremen', 'SV Werder Bremen', /\b(Highlights|Alle Tore) (und|&) Stimmen\b/i),
-      RCTI(/^HIGHLIGHTS! .*\| BUNDESLIGA 20\d\d/i), GTV(/\| Highlights \| Bundesliga 20\d\d/i), BEIN_AU_LEAGUE, MBC, SADA, MYCO('Bundesliga'),
+      RCTI(/^HIGHLIGHTS! .*\| BUNDESLIGA 20\d\d/i), GTV(/\| Highlights \| Bundesliga 20\d\d/i), BEIN_AU_LEAGUE, MBC, SADA, MYCO('Bundesliga'), DAZN_JP('ブンデスリーガ'),
     ],
   },
   FL1: {
@@ -673,18 +685,18 @@ const SHARED = {
       { handle: '@LOSC', team: 'Lille OSC', cut: 'short', format: /^HIGHLIGHTS I /i, lang: null, commentary: false },
       DAZN_ES('Ligue 1'), SKY_UK('Ligue 1'), DAZN_DE('Ligue 1'),
       // Star Sports, India: 3-14 min, English commentary (the long ones count as extended).
-      { handle: '@starsports', cut: 'short', format: /\| Match Highlights \|.*#Ligue1onJioStar/i, lang: 'en', commentary: true }, SUPERSPORT_FL1,
+      { handle: '@starsports', cut: 'short', format: /\| Match Highlights \|.*#Ligue1onJioStar/i, lang: 'en', commentary: true }, SUPERSPORT_FL1, DAZN_JP('リーグ・?アン'),
     ],
   },
   CL: {
     extended: [BC('@skysport', /[:,] gli extended highlights \| Champions League\s*$/i, 'it', { cut: 'extended', checked: true }), DAZN_EN(/\| UEFA Champions League Highlights \| Matchday/i, { cut: 'extended' }), BEIN_ID('Champions League'), BEIN_ASIA('Champions League'), TOD('UEFA Champions League')],
-    short: [ZDF('UEFA Champions League', 'short'), TNT('UEFA Champions League'), SKY_IT('Champions League'), PRIME_IT, ...SONY(/\| Key Moments \| UEFA Champions League 20\d\d\s*$/i), STAN('UEFA Champions League')],
+    short: [ZDF('UEFA Champions League', 'short'), TNT('UEFA Champions League'), SKY_IT('Champions League'), PRIME_IT, ...SONY(/\| Key Moments \| UEFA Champions League 20\d\d\s*$/i), STAN('UEFA Champions League'), WOWOW('チャンピオンズリーグ')],
   },
   EL: {
     // RTBF Sport (Belgian public broadcaster, BE-only): "Anderlecht - Lyon : Europa League | Le résumé", 5-9 min of the
     // Belgian clubs' games, French commentary (French original audio + asr:fr); about half are embeddable (ingest drops the rest).
     extended: [BC('@skysport', /[:,] gli extended highlights \| Europa League\s*$/i, 'it', { cut: 'extended', checked: true }), { handle: '@RTBFsport', cut: 'extended', format: /: Europa League \| Le r[ée]sum[ée]\s*$/i, lang: 'fr', commentary: true, minSec: 240 }, BC('@ESPNMX', /\| (UEL|Europa League) \| Resumen\s*$|\| RESUMEN\s*$|^[^|]*\d+-\d+[^|]*\|.*\bEuropa League\s*$/i, 'es', { cut: 'extended', minSec: 420, checked: true }), DAZN_EN(/\| UEFA Europa League Highlights \| Matchday/i, { cut: 'extended' }), BEIN_ID('Europa League'), BEIN_ASIA('Europa League'), TOD('UEFA Europa League')],
-    short: [RTL('UEFA Europa League'), TNT('UEFA Europa League'), SKY_IT('Europa League'), ...SONY(/\| Key Moments \| UEFA Europa League 20\d\d\s*$/i), STAN('UEFA Europa League')],
+    short: [RTL('UEFA Europa League'), TNT('UEFA Europa League'), SKY_IT('Europa League'), ...SONY(/\| Key Moments \| UEFA Europa League 20\d\d\s*$/i), STAN('UEFA Europa League'), WOWOW('ヨーロッパリーグ')],
   },
   UNL: {
     // ITV, UK: ~12-15 min of England's games, English commentary.
@@ -695,7 +707,7 @@ const SHARED = {
       { handle: '@bbcfootball', cut: 'short', format: /\| Nations League Highlights\s*$/i, lang: 'en', commentary: true }, ...SONY(/\| Highlights \| UEFA Nations League 20\d\d\s*$/i),
       { handle: '@OnsOranje', team: 'Netherlands', cut: 'short', format: /\| High?lights (?!Jong)/i, lang: 'nl', commentary: true },
       RCTI(/^FULL HIGHLIGHTS?! .*\| UEFA NATIONS? LEAGUE/i), GTV(/\| Highlights \| UEFA Nations League 20\d\d/i),
-      BEIN_AU(/\| UEFA Nations League \| Match Highlights?\s*$/i)],
+      BEIN_AU(/\| UEFA Nations League \| Match Highlights?\s*$/i), DAZN_JP('UEFAネーションズリーグ')],
   },
 };
 
