@@ -25,6 +25,7 @@
 
 import { ALL_COUNTRIES, langPrefFor } from './lib/countries.mjs';
 import { JA_NAMES } from './lib/ja-names.mjs';
+import { KO_NAMES } from './lib/ko-names.mjs';
 
 const club = (handle, team, short, extended, extra = {}) => [
   { handle, team, cut: 'short', format: short, lang: 'en', commentary: true, ...extra },
@@ -576,6 +577,10 @@ const WOWOW = (compJa) => JP('@wowowsoccer', new RegExp(`】\\s*UEFA${compJa}.*�
 // Nations League 26/27", 11-19 min, NL and the Dutch Caribbean). Ziggo Sport and Viaplay (CL, Serie A, PL) aren't embeddable.
 const PRIME_NL = { handle: '@PrimeVideoNL', cut: 'short', format: /\bsamenvatting\b/i, lang: 'nl', commentary: true, minSec: 120 };
 const NOS_UNL = { handle: '@nossport', cut: 'short', format: /\bsamenvatting\b.*\bNations League\b/i, lang: 'nl', commentary: true, minSec: 120 };
+// SPOTV (Korea), found 2026-12-20 from Korea (search hit a CAPTCHA; its channel page and in-channel search worked):
+// "[26/27 세리에A] 16R AS 로마 vs 유벤투스 3분 하이라이트｜SPOTV FOOTBALL" (Serie A 3 min, UCL 3 and 12 min, UEL 9-12 min,
+// Nations League 3 min); embeddable, Korea only, Korean commentary (asr:ko). Names through KO_NAMES.
+const SPOTV = (tag) => ({ handle: '@SPOTV', cut: 'short', format: new RegExp(`^\\[\\d\\d\\/\\d\\d ${tag}\\].*하이라이트｜SPOTV FOOTBALL`), lang: 'ko', commentary: true, aliases: KO_NAMES });
 const BEIN_AU_LEAGUE = BEIN_AU(/\| (LaLiga|Serie A|Bundesliga)( \d\d\/\d\d)? \| Match Highlights?\s*$|^[^|]+ vs\. [^|]+ - Game Highlights\s*$/i);
 // United Arab Emirates (2026-12-17, searched from Dubai). TOD (beIN's streaming service, @tod_bybein): 8-17 min cuts
 // of the big Premier League, LaLiga, Champions League, Europa League, Nations League and Ligue 1 games ("Manchester City
@@ -651,7 +656,7 @@ const SHARED = {
       CLUB('@juventus', 'Juventus FC', /\bHighlights\b/i, 'it'),
       { handle: '@inter', team: 'FC Internazionale Milano', cut: 'short', format: /\| HIGHLIGHTS\b/i, lang: 'en', commentary: true, when: (u) => !u.allow?.includes('IT') },
       { handle: '@inter', team: 'FC Internazionale Milano', cut: 'short', format: /\| HIGHLIGHTS\b/i, lang: 'it', commentary: true, when: (u) => !!u.allow?.includes('IT') },
-      BEIN_AU_LEAGUE, AD_SA, SUPERSPORT_SA, DAZN_JP('セリエA'),
+      BEIN_AU_LEAGUE, AD_SA, SUPERSPORT_SA, DAZN_JP('セリエA'), SPOTV('세리에A'),
     ],
   },
   // The Bundesliga's own cuts are blocked in Germany, so its clubs' cuts matter there. Commentary
@@ -696,13 +701,13 @@ const SHARED = {
   },
   CL: {
     extended: [BC('@skysport', /[:,] gli extended highlights \| Champions League\s*$/i, 'it', { cut: 'extended', checked: true }), DAZN_EN(/\| UEFA Champions League Highlights \| Matchday/i, { cut: 'extended' }), BEIN_ID('Champions League'), BEIN_ASIA('Champions League'), TOD('UEFA Champions League')],
-    short: [ZDF('UEFA Champions League', 'short'), TNT('UEFA Champions League'), SKY_IT('Champions League'), PRIME_IT, ...SONY(/\| Key Moments \| UEFA Champions League 20\d\d\s*$/i), STAN('UEFA Champions League'), WOWOW('チャンピオンズリーグ')],
+    short: [ZDF('UEFA Champions League', 'short'), TNT('UEFA Champions League'), SKY_IT('Champions League'), PRIME_IT, ...SONY(/\| Key Moments \| UEFA Champions League 20\d\d\s*$/i), STAN('UEFA Champions League'), WOWOW('チャンピオンズリーグ'), SPOTV('UCL')],
   },
   EL: {
     // RTBF Sport (Belgian public broadcaster, BE-only): "Anderlecht - Lyon : Europa League | Le résumé", 5-9 min of the
     // Belgian clubs' games, French commentary (French original audio + asr:fr); about half are embeddable (ingest drops the rest).
     extended: [BC('@skysport', /[:,] gli extended highlights \| Europa League\s*$/i, 'it', { cut: 'extended', checked: true }), { handle: '@RTBFsport', cut: 'extended', format: /: Europa League \| Le r[ée]sum[ée]\s*$/i, lang: 'fr', commentary: true, minSec: 240 }, BC('@ESPNMX', /\| (UEL|Europa League) \| Resumen\s*$|\| RESUMEN\s*$|^[^|]*\d+-\d+[^|]*\|.*\bEuropa League\s*$/i, 'es', { cut: 'extended', minSec: 420, checked: true }), DAZN_EN(/\| UEFA Europa League Highlights \| Matchday/i, { cut: 'extended' }), BEIN_ID('Europa League'), BEIN_ASIA('Europa League'), TOD('UEFA Europa League')],
-    short: [RTL('UEFA Europa League'), TNT('UEFA Europa League'), SKY_IT('Europa League'), ...SONY(/\| Key Moments \| UEFA Europa League 20\d\d\s*$/i), STAN('UEFA Europa League'), WOWOW('ヨーロッパリーグ')],
+    short: [RTL('UEFA Europa League'), TNT('UEFA Europa League'), SKY_IT('Europa League'), ...SONY(/\| Key Moments \| UEFA Europa League 20\d\d\s*$/i), STAN('UEFA Europa League'), WOWOW('ヨーロッパリーグ'), SPOTV('UEL')],
   },
   UNL: {
     // ITV, UK: ~12-15 min of England's games, English commentary.
@@ -713,7 +718,7 @@ const SHARED = {
       { handle: '@bbcfootball', cut: 'short', format: /\| Nations League Highlights\s*$/i, lang: 'en', commentary: true }, ...SONY(/\| Highlights \| UEFA Nations League 20\d\d\s*$/i),
       { handle: '@OnsOranje', team: 'Netherlands', cut: 'short', format: /\| High?lights (?!Jong)/i, lang: 'nl', commentary: true },
       RCTI(/^FULL HIGHLIGHTS?! .*\| UEFA NATIONS? LEAGUE/i), GTV(/\| Highlights \| UEFA Nations League 20\d\d/i),
-      BEIN_AU(/\| UEFA Nations League \| Match Highlights?\s*$/i), DAZN_JP('UEFAネーションズリーグ'), NOS_UNL],
+      BEIN_AU(/\| UEFA Nations League \| Match Highlights?\s*$/i), DAZN_JP('UEFAネーションズリーグ'), NOS_UNL, SPOTV('네이션스리그')],
   },
 };
 

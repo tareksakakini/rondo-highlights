@@ -25,8 +25,16 @@ const TRANSLIT = Object.fromEntries([
 // alias list and in a title both become "dorutomunto". The small tsu and the long-vowel mark are dropped.
 const KANA = { 'ア': 'a', 'イ': 'i', 'ウ': 'u', 'エ': 'e', 'オ': 'o', 'カ': 'ka', 'キ': 'ki', 'ク': 'ku', 'ケ': 'ke', 'コ': 'ko', 'ガ': 'ga', 'ギ': 'gi', 'グ': 'gu', 'ゲ': 'ge', 'ゴ': 'go', 'サ': 'sa', 'シ': 'shi', 'ス': 'su', 'セ': 'se', 'ソ': 'so', 'ザ': 'za', 'ジ': 'ji', 'ズ': 'zu', 'ゼ': 'ze', 'ゾ': 'zo', 'タ': 'ta', 'チ': 'chi', 'ツ': 'tsu', 'テ': 'te', 'ト': 'to', 'ダ': 'da', 'ヂ': 'ji', 'ヅ': 'zu', 'デ': 'de', 'ド': 'do', 'ナ': 'na', 'ニ': 'ni', 'ヌ': 'nu', 'ネ': 'ne', 'ノ': 'no', 'ハ': 'ha', 'ヒ': 'hi', 'フ': 'fu', 'ヘ': 'he', 'ホ': 'ho', 'バ': 'ba', 'ビ': 'bi', 'ブ': 'bu', 'ベ': 'be', 'ボ': 'bo', 'パ': 'pa', 'ピ': 'pi', 'プ': 'pu', 'ペ': 'pe', 'ポ': 'po', 'マ': 'ma', 'ミ': 'mi', 'ム': 'mu', 'メ': 'me', 'モ': 'mo', 'ヤ': 'ya', 'ユ': 'yu', 'ヨ': 'yo', 'ラ': 'ra', 'リ': 'ri', 'ル': 'ru', 'レ': 're', 'ロ': 'ro', 'ワ': 'wa', 'ヰ': 'wi', 'ヱ': 'we', 'ヲ': 'wo', 'ン': 'n', 'ヴ': 'vu', 'ァ': 'a', 'ィ': 'i', 'ゥ': 'u', 'ェ': 'e', 'ォ': 'o', 'ャ': 'ya', 'ュ': 'yu', 'ョ': 'yo', 'ヮ': 'wa', 'ヵ': 'ka', 'ヶ': 'ke', 'ッ': '', 'ー': '', '・': ' ', '北': 'kita' }; // 北 "north": 北アイルランド is Northern Ireland, not Ireland
 
+// Hangul syllables (Korean broadcasters' team names) in Latin letters, from their initial, vowel and final
+// jamo, before NFD splits them into jamo the next step would drop. As with katakana, only consistency matters.
+const HANGUL_L = ['g', 'kk', 'n', 'd', 'tt', 'r', 'm', 'b', 'pp', 's', 'ss', '', 'j', 'jj', 'ch', 'k', 't', 'p', 'h'];
+const HANGUL_V = ['a', 'ae', 'ya', 'yae', 'eo', 'e', 'yeo', 'ye', 'o', 'wa', 'wae', 'oe', 'yo', 'u', 'wo', 'we', 'wi', 'yu', 'eu', 'ui', 'i'];
+const HANGUL_T = ['', 'k', 'k', 'k', 'n', 'n', 'n', 't', 'l', 'k', 'm', 'l', 'l', 'l', 'p', 'l', 'm', 'p', 'p', 't', 't', 'ng', 't', 't', 'k', 't', 'p', 't'];
+const hangul = (ch) => { const i = ch.charCodeAt(0) - 0xac00; return HANGUL_L[Math.floor(i / 588)] + HANGUL_V[Math.floor((i % 588) / 28)] + HANGUL_T[i % 28]; };
+
 export function normalize(s) {
   return ` ${String(s ?? '')
+    .replace(/[\uac00-\ud7a3]/g, hangul)
     .replace(/[\uff01-\uff5e]/g, (ch) => String.fromCharCode(ch.charCodeAt(0) - 0xfee0)) // full-width letters and digits ("ＰＳＧ")
     .replace(/[\u30a1-\u30fc北]/g, (ch) => KANA[ch] ?? '')
     .normalize('NFD')
@@ -313,8 +321,8 @@ export function looksLikeMatchHighlight(title, { fixtures = false, channelId } =
   if (NOT_FIRST_TEAM_RE.test(t) || EXCLUDE_RE.test(t) || (!fixtures && CLASSIC_RE.test(t))) return false;
   // Interviews alone are left out; highlights with interviews after them are kept (and ranked last, see hasInterviews).
   if (INTERVIEW_RE.test(t) && !HIGHLIGHT_WITH_INTERVIEWS_RE.test(t)) return false;
-  // ハイライト: "highlight" in Japanese (\b doesn't work around kana, so it gets its own test).
-  if (HIGHLIGHT_RE.test(t) || HIGHLIGHT_LOCAL_RE.test(t) || /ハイライト/.test(title) || titledHighlight(title, channelId)) return true;
+  // ハイライト, 하이라이트: "highlight" in Japanese and Korean (\b doesn't work around kana, so it gets its own test).
+  if (HIGHLIGHT_RE.test(t) || HIGHLIGHT_LOCAL_RE.test(t) || /ハイライト|하이라이트/.test(title) || titledHighlight(title, channelId)) return true;
   return !QUOTE_OPEN_RE.test(t) && (INLINE_SCORE_RE.test(t) || PAREN_SCORE_RE.test(t));
 }
 
