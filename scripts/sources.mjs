@@ -551,6 +551,13 @@ const SUPERSPORT_PD = { handle: '@supersport', cut: 'short', format: /\| Match H
   aliases: { 'Real Sociedad de Fútbol': ['sociedad'], 'Rayo Vallecano de Madrid': ['rayo'], 'Athletic Club': ['bilbao'] } };
 const SUPERSPORT_FL1 = { handle: '@supersport', cut: 'short', format: /\| Match Highlights \| (French )?Ligue 1( Matchday \d+)?\s*$/i, lang: 'en', commentary: true };
 const SUPERSPORT_SA = { handle: '@supersport', cut: 'short', format: /\| Match Highlights \| (Italian )?Serie A( Matchday \d+)?\s*$/i, lang: 'en', commentary: true };
+// myco Sports (Pakistani streaming service; Bundesliga and Premier League rights in Pakistan and Bangladesh), found
+// 2026-12-20 by YouTube search from Pakistan: "RB Leipzig vs Borussia Dortmund Highlights | All Goals & Best Moments |
+// Bundesliga 2026/27" (Bundesliga 8-16 min, so mostly extended; Premier League ~2 min), also "X vs Y Highlights -
+// Premier League 2026/27 | Goals & Best Moments". English commentary (asr:en), embeddable, Pakistan and Bangladesh only.
+// Its rare "Full Match Highlights" (40+ min) are left out.
+const MYCO = (comp) => ({ handle: '@mycosportsglobal', cut: 'short', format: new RegExp(`^(?!.*\\bFull Match\\b)(?!.*\\b2\\. Bundesliga\\b).*\\bHighlights\\b.*\\b${comp} (20)?\\d\\d\\/\\d\\d\\b`, 'i'), lang: 'en', commentary: true, minSec: 90, when: (u) => u.durationSec <= 1500,
+  aliases: { 'Borussia Mönchengladbach': ['mon gladbach'] } });
 const BEIN_AU_LEAGUE = BEIN_AU(/\| (LaLiga|Serie A|Bundesliga)( \d\d\/\d\d)? \| Match Highlights?\s*$|^[^|]+ vs\. [^|]+ - Game Highlights\s*$/i);
 // United Arab Emirates (2026-12-17, searched from Dubai). TOD (beIN's streaming service, @tod_bybein): 8-17 min cuts
 // of the big Premier League, LaLiga, Champions League, Europa League, Nations League and Ligue 1 games ("Manchester City
@@ -582,7 +589,7 @@ const SHARED = {
       { handle: '@stansportfc', cut: 'extended', format: /\| Extended Highlights \| Premier League (20)?\d\d\/\d\d\s*$/i, lang: 'en', commentary: true, minSec: 420 }],
     short: [{ handle: '@SkySportsPremierLeague', cut: 'short', format: /\| Premier League Highlights\s*$/i, lang: 'en', commentary: true }, TNT('Premier League'), SKY_IT('Premier League'),
       // Star Sports, India: ~3 min, English commentary. Last, so it only fills games nothing else covers.
-      { handle: '@starsports', cut: 'short', format: /\| Match Highlights \|.*#PLonJioStar/i, lang: 'en', commentary: true }, STAN('Premier League'), STARHUB],
+      { handle: '@starsports', cut: 'short', format: /\| Match Highlights \|.*#PLonJioStar/i, lang: 'en', commentary: true }, STAN('Premier League'), STARHUB, MYCO('Premier League')],
   },
   PD: {
     // DAZN France's La Liga cuts carry stadium sound, not commentary: 141 of 145 have no speech track
@@ -652,7 +659,7 @@ const SHARED = {
       DAZN_EN(/\| 20\d\d-\d\d Bundesliga Highlights\s*$/i, { when: (u) => u.durationSec < 300 }),
       // Werder Bremen's own cuts: "Highlights und Stimmen", "Alle Tore & Stimmen" (with interviews, so ranked after cuts without).
       CLUB('@werderbremen', 'SV Werder Bremen', /\b(Highlights|Alle Tore) (und|&) Stimmen\b/i),
-      RCTI(/^HIGHLIGHTS! .*\| BUNDESLIGA 20\d\d/i), GTV(/\| Highlights \| Bundesliga 20\d\d/i), BEIN_AU_LEAGUE, MBC, SADA,
+      RCTI(/^HIGHLIGHTS! .*\| BUNDESLIGA 20\d\d/i), GTV(/\| Highlights \| Bundesliga 20\d\d/i), BEIN_AU_LEAGUE, MBC, SADA, MYCO('Bundesliga'),
     ],
   },
   FL1: {
