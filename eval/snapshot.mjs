@@ -16,7 +16,8 @@
 
 import fs from 'node:fs';
 import { COMPETITIONS } from '../scripts/config.mjs';
-import { SHARED_ALIASES } from '../scripts/sources.mjs';
+import { SHARED_ALIASES, COUNTRIES } from '../scripts/sources.mjs';
+import { registryHandles } from '../scripts/lib/registry.mjs';
 import { normalize, teamAliases, looksLikeMatchHighlight } from '../scripts/lib/match.mjs';
 import {
   loadEnv, dataBranchFile, corpusFile, readJsonlGz, writeJsonlGz, readJson, readJsonGz, writeJsonGz, evalComps, loadFixtures,
@@ -164,7 +165,11 @@ async function main() {
   for (const u of existing) if (!(newestByHandle.get(u.handle) >= u.publishedAt)) newestByHandle.set(u.handle, u.publishedAt);
 
   const extra = String(args.handles ?? '').split(',').filter(Boolean);
-  const handles = [...new Set([...evalComps().flatMap((c) => c.channels.map((ch) => ch.handle)), ...extra])];
+  // The config's channels, plus every channel a registry source reads (in any country): without
+  // these, registry-only sources went unread, and the eval window (which ends at the least recently
+  // read channel) stuck at their last manual read.
+  const registry = evalComps().flatMap((c) => [...registryHandles(c.code, COUNTRIES)]);
+  const handles = [...new Set([...evalComps().flatMap((c) => c.channels.map((ch) => ch.handle)), ...registry, ...extra])];
   // An explicit --since reads every channel from there (and resumes partial ones); otherwise
   // each channel carries on from its newest stored upload, and a new one starts at the corpus start.
   const since = args.since ? Date.parse(String(args.since)) : null;

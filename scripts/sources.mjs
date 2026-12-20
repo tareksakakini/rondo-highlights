@@ -321,7 +321,7 @@ export const SOURCES = {
         // ESPN Deportes: a ~12-16 min Spanish cut, US and Latin America; its studio shows end "| La Liga al Día".
         // Some cuts end "| Resumen" only ("ESPANYOL arrancó temporada de LA LIGA con GOLEADA vs LEVANTE... | Resumen"):
         // taken when the title names La Liga.
-        { handle: '@espndeportes', cut: 'extended', format: /\| (Resumen \| )?La ?Liga\s*$|\bLA ?LIGA\b(?!\s*MX\b).*\| Resumen\s*$/i, lang: 'es', commentary: true, minSec: 360 },
+        { handle: '@espndeportes', cut: 'extended', format: /^(?!.*\b(REF ?CAM|C[ÁA]MARA DEL [ÁA]RBITRO|RUEDA DE PRENSA)\b)(.*\| (Resumen \| )?La ?Liga\s*$|.*\bLA ?LIGA\b(?!\s*MX\b).*\| Resumen\s*$)/i, lang: 'es', commentary: true, minSec: 360 }, // its referee-cam and press-conference videos carry the same ending
       ],
       // The clubs' summaries have no commentary (LALIGA's own, with commentary, refuses embeds in
       // the US). A real short cut still beats key moments, which fill in for Barcelona and Rayo.
@@ -579,7 +579,7 @@ const SHARED = {
   PD: {
     // DAZN France's La Liga cuts carry stadium sound, not commentary: 141 of 145 have no speech track
     // (checked 2026-11-25 from Canada; one has French commentary). Its 4-6 minute and teaser cuts aren't extended.
-    extended: [BC('@DAZNFrance', /\bLALIGA \d\d-\d\d\b.*\bDAZN\b|\bDAZN\b.*\bLALIGA \d\d-\d\d\b/i, null, { commentary: false, checked: true, cut: 'extended', minSec: 420, aliases: { 'FC Barcelona': ['fc barcelone', 'barcelone'], 'Sevilla FC': ['fc seville', 'seville'] } }),
+    extended: [BC('@DAZNFrance', /^(?!Ref Cam\b)(.*\bLALIGA \d\d-\d\d\b.*\bDAZN\b|.*\bDAZN\b.*\bLALIGA \d\d-\d\d\b)/i, null, { commentary: false, checked: true, cut: 'extended', minSec: 420, aliases: { 'FC Barcelona': ['fc barcelone', 'barcelone'], 'Sevilla FC': ['fc seville', 'seville'] } }),
       // FanCode, India (2026-11-26): 7-17 min cuts. Its titles rarely name the competition ("Getafe Edge Racing
       // Santander 1-0 After Salinas Misses Penalty | Extended Highlights"), and it also posts friendlies and other
       // leagues, so these are matched by teams and date alone. Commentary by length: the 12.2-12.4 min cuts have no
@@ -614,7 +614,7 @@ const SHARED = {
       ...SA_CLUBS,
       // The big clubs' 2-minute cuts (commentary heard 2026-11-25): Italian on Milan and Juventus.
       // Inter posts each twice: an English-commentary version everywhere but Italy, an Italian one in Italy only.
-      CLUB('@acmilan', 'AC Milan', /\bHighlights\b/i, 'it'),
+      CLUB('@acmilan', 'AC Milan', /^(?!ULTIMI MINUTI\b).*\bHighlights\b/i, 'it'), // not its "ULTIMI MINUTI: …" last-minutes clips
       CLUB('@juventus', 'Juventus FC', /\bHighlights\b/i, 'it'),
       { handle: '@inter', team: 'FC Internazionale Milano', cut: 'short', format: /\| HIGHLIGHTS\b/i, lang: 'en', commentary: true, when: (u) => !u.allow?.includes('IT') },
       { handle: '@inter', team: 'FC Internazionale Milano', cut: 'short', format: /\| HIGHLIGHTS\b/i, lang: 'it', commentary: true, when: (u) => !!u.allow?.includes('IT') },

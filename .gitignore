@@ -10,3 +10,6 @@ public/data/
 .netlify
 public/geo/
 public/_redirects
+
+# Per-run gate baselines (eval --save=nightly-before), never committed
+eval/out/nightly-*.json

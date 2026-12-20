@@ -14,6 +14,8 @@ import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { COMPETITIONS } from '../../scripts/config.mjs';
 import { toFixtures } from '../../scripts/lib/highlightly.mjs';
+import { registryHandles } from '../../scripts/lib/registry.mjs';
+import { COUNTRIES } from '../../scripts/sources.mjs';
 
 export const EVAL_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 export const ROOT = path.resolve(EVAL_DIR, '..');
@@ -61,6 +63,23 @@ export function loadEnv() {
       if (m && !process.env[m[1]]) process.env[m[1]] = m[2].replace(/^['"]|['"]$/g, '');
     }
   } catch { /* no .env */ }
+}
+
+/** Channels the snapshot keeps reading: the config's, plus every one a registry source reads in any country. */
+export const trackedHandles = () => new Set(evalComps().flatMap((c) => [...c.channels.map((ch) => ch.handle), ...registryHandles(c.code, COUNTRIES)]));
+
+/**
+ * The games the eval scores: from the latest channel start to the least recently read channel, less
+ * three days so a match's cuts have had time to come. Only tracked channels count: a candidate channel
+ * read once for a survey (and never again) would otherwise freeze the window at that read.
+ */
+export function evalWindow(channels) {
+  const tracked = trackedHandles();
+  const list = Object.entries(channels).filter(([h]) => tracked.has(h)).map(([, c]) => c);
+  const use = list.length ? list : Object.values(channels);
+  const from = Math.max(...use.map((c) => Date.parse(c.since)).filter(Number.isFinite));
+  const to = Math.min(...use.map((c) => Date.parse(c.readAt)).filter(Number.isFinite)) - 3 * 86400e3;
+  return { from, to };
 }
 
 /** Competitions the eval covers: the running ones (finished tournaments stay out). */

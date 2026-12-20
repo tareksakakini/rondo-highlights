@@ -34,7 +34,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { loadCorpus, evalComps, EVAL_DIR, corpusFile, readJson, dataBranchFile } from './lib/corpus.mjs';
+import { loadCorpus, evalComps, EVAL_DIR, corpusFile, readJson, dataBranchFile, evalWindow } from './lib/corpus.mjs';
 import { SOURCES, COUNTRIES as SERVED, slotsFor } from '../scripts/sources.mjs';
 import { selectRegistry } from './lib/select.mjs';
 import { labelIndex } from './lib/labels.mjs';
@@ -52,10 +52,7 @@ const labels = labelIndex();
 const selection = selectRegistry(corpus.fixtures, corpus.uploads, { channelTitles: corpus.channels });
 // The same selection if channels that can refuse embeds played everywhere they aren't tested: what a row would gain.
 const ifUntestedPlay = selectRegistry(corpus.fixtures, corpus.uploads, { channelTitles: corpus.channels, assumeRefusals: false });
-const starts = Object.values(corpus.channels).map((c) => Date.parse(c.since)).filter(Number.isFinite);
-const reads = Object.values(corpus.channels).map((c) => Date.parse(c.readAt)).filter(Number.isFinite);
-const from = Math.max(...starts);
-const to = Math.min(...reads) - 3 * 86400e3; // a match counts once its cuts have had three days to come
+const { from, to } = evalWindow(corpus.channels); // a match counts once its cuts have had three days to come
 const handleOf = new Map(corpus.uploads.map((u) => [u.videoId, u.handle]));
 const chaptersRead = { ...JSON.parse(dataBranchFile('cache/chapters.json') ?? '{}'), ...readJson(corpusFile('chapters-read.json'), {}) };
 const unread = (id) => !corpus.condensed[id] && !chaptersRead[id];

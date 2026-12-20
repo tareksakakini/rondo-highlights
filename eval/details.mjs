@@ -9,7 +9,7 @@
 // wrong / none), video link, title, length, commentary, language, hours online after kickoff,
 // chapters (Y/N: the site can auto-condense it; "Not read yet" where YouTube rate-limited the read).
 
-import { loadCorpus, evalComps, corpusFile, readJson, dataBranchFile } from './lib/corpus.mjs';
+import { loadCorpus, evalComps, corpusFile, readJson, dataBranchFile, evalWindow } from './lib/corpus.mjs';
 import { COUNTRIES as SERVED, slotsFor } from '../scripts/sources.mjs';
 import { selectRegistry } from './lib/select.mjs';
 import { labelIndex } from './lib/labels.mjs';
@@ -23,8 +23,7 @@ const LANG = { en: 'English', es: 'Spanish', de: 'German', fr: 'French', it: 'It
 const corpus = loadCorpus();
 const labels = labelIndex();
 const sel = selectRegistry(corpus.fixtures, corpus.uploads, { channelTitles: corpus.channels });
-const from = Math.max(...Object.values(corpus.channels).map((c) => Date.parse(c.since)).filter(Number.isFinite));
-const to = Math.min(...Object.values(corpus.channels).map((c) => Date.parse(c.readAt)).filter(Number.isFinite)) - 3 * 86400e3;
+const { from, to } = evalWindow(corpus.channels);
 
 const chaptersRead = { ...JSON.parse(dataBranchFile('cache/chapters.json') ?? '{}'), ...readJson(corpusFile('chapters-read.json'), {}) };
 const sections = [];

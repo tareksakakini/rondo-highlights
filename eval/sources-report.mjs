@@ -8,7 +8,7 @@
 // "of" is the competition's finished matches in the corpus, or a club's own matches for a club
 // channel. Chapters come from the corpus's condensed.json (cuts the condense step has read).
 
-import { loadCorpus } from './lib/corpus.mjs';
+import { loadCorpus, evalWindow } from './lib/corpus.mjs';
 import { slotsFor } from '../scripts/sources.mjs';
 import { matchSource } from './lib/select.mjs';
 import { availableIn } from './lib/picks.mjs';
@@ -21,8 +21,7 @@ const slots = slotsFor(CODE, CC);
 if (!slots) throw new Error(`No sources for ${CODE} in ${CC} in scripts/sources.mjs`);
 
 const c = loadCorpus();
-const reads = Object.values(c.channels).map((x) => Date.parse(x.readAt)).filter(Number.isFinite);
-const until = args.to ? Date.parse(String(args.to)) : Math.min(...reads) - 3 * 86400e3;
+const until = args.to ? Date.parse(String(args.to)) : evalWindow(c.channels).to;
 const fixtures = (c.fixtures.get(CODE) ?? []).filter((f) => f.status === 'FINISHED' && !isExcludedMatch(f) && Date.parse(f.utcDate) <= until);
 const byHandle = new Map();
 for (const u of c.uploads) { if (!byHandle.has(u.handle)) byHandle.set(u.handle, []); byHandle.get(u.handle).push(u); }

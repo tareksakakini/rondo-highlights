@@ -21,7 +21,7 @@ import { embedChecks, refusalProne } from './lib/embeds.mjs';
 import { EMBED_BLOCKED } from '../scripts/config.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
-import { loadCorpus, EVAL_DIR, readJson, evalComps } from './lib/corpus.mjs';
+import { loadCorpus, EVAL_DIR, readJson, evalComps, evalWindow } from './lib/corpus.mjs';
 import { SELECTORS } from './lib/select.mjs';
 import { pickCut, playable } from './lib/picks.mjs';
 import { labelIndex } from './lib/labels.mjs';
@@ -42,10 +42,9 @@ if (!selector) throw new Error(`No selector "${args.selector}" (have: ${Object.k
 const labels = labelIndex();
 const positives = labels.positives();
 
-const starts = Object.values(corpus.channels).map((c) => Date.parse(c.since)).filter(Number.isFinite);
-const reads = Object.values(corpus.channels).map((c) => Date.parse(c.readAt)).filter(Number.isFinite);
-const from = args.from ? Date.parse(String(args.from)) : Math.max(...starts);
-const to = args.to ? Date.parse(String(args.to)) : Math.min(...reads) - SETTLE_MS;
+const win = evalWindow(corpus.channels);
+const from = args.from ? Date.parse(String(args.from)) : win.from;
+const to = args.to ? Date.parse(String(args.to)) : win.to;
 
 const selection = selector(corpus.fixtures, corpus.uploads, { channelTitles: corpus.channels });
 const titleOf = new Map(corpus.uploads.map((u) => [u.videoId, u]));
