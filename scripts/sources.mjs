@@ -558,7 +558,7 @@ const SUPERSPORT_SA = { handle: '@supersport', cut: 'short', format: /\| Match H
 // Bundesliga 2026/27" (Bundesliga 8-16 min, so mostly extended; Premier League ~2 min), also "X vs Y Highlights -
 // Premier League 2026/27 | Goals & Best Moments". English commentary (asr:en), embeddable, Pakistan and Bangladesh only.
 // Its rare "Full Match Highlights" (40+ min) are left out.
-const MYCO = (comp) => ({ handle: '@mycosportsglobal', cut: 'short', format: new RegExp(`^(?!.*\\bFull Match\\b)(?!.*\\b2\\. Bundesliga\\b).*\\bHighlights\\b.*\\b${comp} (20)?\\d\\d\\/\\d\\d\\b`, 'i'), lang: 'en', commentary: true, minSec: 90, when: (u) => u.durationSec <= 1500,
+const MYCO = (comp) => ({ handle: '@mycosportsglobal', cut: 'short', format: new RegExp(`^(?!.*\\bFull Match\\b)(?!.*\\b2\\. Bundesliga\\b)(.*\\bHighlights\\b.*\\b${comp} (20)?\\d\\d\\/\\d\\d\\b|.*\\b${comp} (20)?\\d\\d\\/\\d\\d Highlights\\b)`, 'i'), lang: 'en', commentary: true, minSec: 90, when: (u) => u.durationSec <= 1500,
   aliases: { 'Borussia Mönchengladbach': ['mon gladbach'] } });
 // Japan, found 2026-12-20 by YouTube search from Japan (all embeddable, Japan only, Japanese commentary: asr:ja; titles
 // in katakana, matched through JA_NAMES and normalize()'s katakana spelling):
@@ -575,7 +575,7 @@ const WOWOW = (compJa) => JP('@wowowsoccer', new RegExp(`】\\s*UEFA${compJa}.*�
 // Prime Video NL, about one Premier League game a week ("Een groot spektakelstuk in Londen! | Samenvatting Brentford -
 // Newcastle United", 5-8 min, NL only); NOS, the Dutch team's Nations League games ("Samenvatting Nederland - Duitsland |
 // Nations League 26/27", 11-19 min, NL and the Dutch Caribbean). Ziggo Sport and Viaplay (CL, Serie A, PL) aren't embeddable.
-const PRIME_NL = { handle: '@PrimeVideoNL', cut: 'short', format: /\bsamenvatting\b/i, lang: 'nl', commentary: true, minSec: 120 };
+const PRIME_NL = { handle: '@PrimeVideoNL', cut: 'short', format: /\b(samenvatting|highlights)\b/i, lang: 'nl', commentary: true, minSec: 120 };
 const NOS_UNL = { handle: '@nossport', cut: 'short', format: /\bsamenvatting\b.*\bNations League\b/i, lang: 'nl', commentary: true, minSec: 120 };
 // SPOTV (Korea), found 2026-12-20 from Korea (search hit a CAPTCHA; its channel page and in-channel search worked):
 // "[26/27 세리에A] 16R AS 로마 vs 유벤투스 3분 하이라이트｜SPOTV FOOTBALL" (Serie A 3 min, UCL 3 and 12 min, UEL 9-12 min,
@@ -633,11 +633,11 @@ const SHARED = {
   SA: {
     extended: [
       { handle: '@seriea', cut: 'extended', format: /^MAXI SINTESI .*EXTENDED HIGHLIGHTS/i, lang: 'it', commentary: true, checked: false, minSec: 600 },
-      BC('@DAZNFrance', /\bSerie A (\d\d-\d\d|20\d\d - 20\d\d)\b.*\bDAZN\b|\bDAZN\b.*\bSerie A (\d\d-\d\d|20\d\d - 20\d\d)\b/i, 'fr', { cut: 'extended', minSec: 420, checked: true }),
+      BC('@DAZNFrance', /\bS[eé]rie A\s+(\d\d-\d\d|20\d\d - 20\d\d)\b.*\bDAZN\b|\bDAZN\b.*\bS[eé]rie A\s+(\d\d-\d\d|20\d\d - 20\d\d)\b/i, 'fr', { cut: 'extended', minSec: 420, checked: true }),
       // ESPN MX: Spanish commentary (speech track on 7 of 8 sampled, 2026-11-26).
       BC('@ESPNMX', /\| RESUMEN\s*$|\| Resumen( \|)? Serie ?A\s*$|\bResumen\s*$|^[^|]*\b\d+-\d+\b[^|]*\|/i, 'es', { cut: 'extended', minSec: 420, checked: true }),
       // From matchday 9 DAZN's cuts run 12 minutes; titles are the same as its 4-minute ones.
-      DAZN_EN(/\| Matchday \d+ \| 20\d\d-\d\d Serie A( Highlights)?\s*$/i, { cut: 'extended', minSec: 420 }),
+      DAZN_EN(/\| Matchday \d+ \| 20\d\d-\d\d Serie A( Highlights)?\s*$|\| Serie A Highlights \| Matchday \d+ \| 20\d\d-20\d\d\s*$/i, { cut: 'extended', minSec: 420 }),
       // Clubs' extended cuts (Italian commentary, checked 2026-11-25); they play everywhere, the UK included.
       { handle: '@acmilan', team: 'AC Milan', cut: 'extended', format: /\bExtended Highlights\b/i, lang: 'it', commentary: true },
       { handle: '@juventus', team: 'Juventus FC', cut: 'extended', format: /\bEXTENDED HIGHLIGHTS\b/i, lang: 'it', commentary: true },
@@ -648,7 +648,7 @@ const SHARED = {
     short: [
       { handle: '@seriea', cut: 'short', format: /\| HIGHLIGHTS \| SERIE A ENILIVE/i, lang: 'it', commentary: true, checked: false },
       BC('@DAZNIT', /\| Serie A( Enilive)? \| (DAZN Highlights|DAZN \| Highlights|Highlights DAZN)/i, 'it', { checked: true }), SKY_IT('Serie A'), DAZN_ES('Serie A'), SKY_UK('Serie A'), DAZN_DE('Serie A'),
-      DAZN_EN(/\| Matchday \d+ \| 20\d\d-\d\d Serie A( Highlights)?\s*$/i), TNT('Serie A'),
+      DAZN_EN(/\| Matchday \d+ \| 20\d\d-\d\d Serie A( Highlights)?\s*$|\| Serie A Highlights \| Matchday \d+ \| 20\d\d-20\d\d\s*$/i), TNT('Serie A'),
       ...SA_CLUBS,
       // The big clubs' 2-minute cuts (commentary heard 2026-11-25): Italian on Milan and Juventus.
       // Inter posts each twice: an English-commentary version everywhere but Italy, an Italian one in Italy only.
@@ -696,17 +696,17 @@ const SHARED = {
       { handle: '@LOSC', team: 'Lille OSC', cut: 'short', format: /^HIGHLIGHTS I /i, lang: null, commentary: false },
       DAZN_ES('Ligue 1'), SKY_UK('Ligue 1'), DAZN_DE('Ligue 1'),
       // Star Sports, India: 3-14 min, English commentary (the long ones count as extended).
-      { handle: '@starsports', cut: 'short', format: /\| Match Highlights \|.*#Ligue1onJioStar/i, lang: 'en', commentary: true }, SUPERSPORT_FL1, DAZN_JP('リーグ・?アン'),
+      { handle: '@starsports', cut: 'short', format: /\| Match Highlights \|.*#Ligue1(onJioStar)?\b/i, lang: 'en', commentary: true }, SUPERSPORT_FL1, DAZN_JP('リーグ・?アン'),
     ],
   },
   CL: {
-    extended: [BC('@skysport', /[:,] gli extended highlights \| Champions League\s*$/i, 'it', { cut: 'extended', checked: true }), DAZN_EN(/\| UEFA Champions League Highlights \| Matchday/i, { cut: 'extended' }), BEIN_ID('Champions League'), BEIN_ASIA('Champions League'), TOD('UEFA Champions League')],
+    extended: [BC('@skysport', /[:,] (gli extended highlights|la sintesi lunga) \| Champions League\s*$/i, 'it', { cut: 'extended', checked: true }), DAZN_EN(/\| UEFA Champions League Highlights \| Matchday/i, { cut: 'extended' }), BEIN_ID('Champions League'), BEIN_ASIA('Champions League'), TOD('UEFA Champions League')],
     short: [ZDF('UEFA Champions League', 'short'), TNT('UEFA Champions League'), SKY_IT('Champions League'), PRIME_IT, ...SONY(/\| Key Moments \| UEFA Champions League 20\d\d\s*$/i), STAN('UEFA Champions League'), WOWOW('チャンピオンズリーグ'), SPOTV('UCL')],
   },
   EL: {
     // RTBF Sport (Belgian public broadcaster, BE-only): "Anderlecht - Lyon : Europa League | Le résumé", 5-9 min of the
     // Belgian clubs' games, French commentary (French original audio + asr:fr); about half are embeddable (ingest drops the rest).
-    extended: [BC('@skysport', /[:,] gli extended highlights \| Europa League\s*$/i, 'it', { cut: 'extended', checked: true }), { handle: '@RTBFsport', cut: 'extended', format: /: Europa League \| Le r[ée]sum[ée]\s*$/i, lang: 'fr', commentary: true, minSec: 240 }, BC('@ESPNMX', /\| (UEL|Europa League) \| Resumen\s*$|\| RESUMEN\s*$|^[^|]*\d+-\d+[^|]*\|.*\bEuropa League\s*$/i, 'es', { cut: 'extended', minSec: 420, checked: true }), DAZN_EN(/\| UEFA Europa League Highlights \| Matchday/i, { cut: 'extended' }), BEIN_ID('Europa League'), BEIN_ASIA('Europa League'), TOD('UEFA Europa League')],
+    extended: [BC('@skysport', /[:,] (gli extended highlights|la sintesi lunga) \| Europa League\s*$/i, 'it', { cut: 'extended', checked: true }), { handle: '@RTBFsport', cut: 'extended', format: /: Europa League \| Le r[ée]sum[ée]\s*$/i, lang: 'fr', commentary: true, minSec: 240 }, BC('@ESPNMX', /\| (UEL|Europa League) \| Resumen\s*$|\| RESUMEN\s*$|^[^|]*\d+-\d+[^|]*\|.*\bEuropa League\s*$/i, 'es', { cut: 'extended', minSec: 420, checked: true }), DAZN_EN(/\| UEFA Europa League Highlights \| Matchday/i, { cut: 'extended' }), BEIN_ID('Europa League'), BEIN_ASIA('Europa League'), TOD('UEFA Europa League')],
     short: [RTL('UEFA Europa League'), TNT('UEFA Europa League'), SKY_IT('Europa League'), ...SONY(/\| Key Moments \| UEFA Europa League 20\d\d\s*$/i), STAN('UEFA Europa League'), WOWOW('ヨーロッパリーグ'), SPOTV('UEL')],
   },
   UNL: {
