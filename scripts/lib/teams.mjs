@@ -26,7 +26,7 @@ export const NATIONS = [
   ['Republic of Ireland', 'IRL', 'ireland irlanda irlande irska'],
   ['Finland', 'FIN', 'finlandia finnland suomi finlyandiya soome finlandia'],
   ['Iceland', 'ISL', 'islandia islande island islanda islandiya islandia'],
-  ['Czechia', 'CZE', 'czech republic chequia tchequie tschechien cesko ceska republika ceska cehia cekya czechy repubblica ceca cechia tcheca tchequia republica tcheca'],
+  ['Czechia', 'CZE', 'czech republic chequia tchequie tschechien cesko ceska republika ceska cehia cekya czechy repubblica ceca cechia tcheca tchequia republica tcheca republica checa'],
   ['Slovakia', 'SVK', 'eslovaquia slovaquie slowakei slovensko slovacchia slovakien'],
   ['Slovenia', 'SVN', 'eslovenia slovenie slowenien slovenija'],
   ['Hungary', 'HUN', 'hungria hongrie ungarn ungheria magyarorszag madarska macaristan wegry ungern'],
@@ -120,7 +120,7 @@ const PHRASES = [
   // Italian (FIGC titles: "Highlights: Turchia-Italia 1-4")
   'paesi bassi', 'irlanda del nord', 'repubblica ceca', 'bosnia erzegovina', 'macedonia del nord', 'isole faroe',
   // Portuguese (ESPN Brasil: "SUÍÇA BATE A ESCÓCIA … NA NATIONS", "GEÓRGIA PERDE PARA A IRLANDA DO NORTE")
-  'irlanda do norte', 'republica tcheca', 'macedonia do norte', 'pais de gales', 'ilhas faroe',
+  'irlanda do norte', 'republica tcheca', 'republica checa', 'macedonia do norte', 'pais de gales', 'ilhas faroe',
 ];
 
 for (const n of NATIONS) {

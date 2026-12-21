@@ -286,7 +286,7 @@ export const SHARED_ALIASES = {
   CL: { 'VfB Stuttgart': ['stoccarda'], 'RB Leipzig': ['lipsia'], 'SK Slavia Praha': ['slavia praga'] },
   PL: { 'Manchester United FC': ['manchester utd'] },
   // Portuguese names (CazéTV: "MELHORES MOMENTOS: MÁLAGA 1 X 2 RACING CLUB | LALIGA 26/27", "A CORUÑA 0 X 3 REAL MADRID").
-  PD: { 'Real Racing Club de Santander': ['racing club', 'racing santander'], 'RC Deportivo La Coruña': ['a coruna', 'la coruna'] },
+  PD: { 'Real Racing Club de Santander': ['racing club', 'racing santander', 'racing'], 'RC Deportivo La Coruña': ['a coruna', 'la coruna'], 'Real Sociedad de Fútbol': ['r sociedad'] },
   EL: {
     'NEC Nijmegen': ['n e c'], 'Omonia Nicosia': ['omonoia'], 'Sturm Graz': ['sk sturm graz', 'sturn graz'], Lyon: ['olympique lyonnais'], 'RB Salzburg': ['fc salzburg', 'salzburg', 'salisburgo'],
     'Bayer Leverkusen': ['werkself'], 'Sparta Praha': ['sparta prague', 'sparta praag'], 'Rennes FC': ['stade rennais', 'srfc'], 'Dinamo Zagreb': ['zagreb'], 'OFI Crete': ['crete'], 'Olympiakos Piraeus': ['olympiacos'],
@@ -471,7 +471,8 @@ const SONY = (format, extra = {}) => [
   { handle: '@SonySportsNetwork', cut: 'short', format, lang: 'en', commentary: true, ...extra },
 ];
 const SKY_UK = (comp) => ({ handle: '@SkySportsFootball', cut: 'short', format: new RegExp(`\\| ${comp} Highlights\\s*$`, 'i'), lang: null, commentary: false });
-const DAZN_ES = (comp) => BC('@DAZNES', new RegExp(`\\| Resumen( y goles)? \\|\\s*(Highlights )?${comp}`, 'i'), 'es');
+// Spanish commentary verified 2026-12-21 from Spain: "Spanish (US) original" audio + an English auto-dub, speech track asr:es on 8 of 8.
+const DAZN_ES = (comp) => BC('@DAZNES', new RegExp(`\\| Resumen( y goles)? \\|\\s*(Highlights )?${comp}`, 'i'), 'es', { checked: true });
 // Italy only, found 2026-12-18 by YouTube search from Italy (both verified, embeddable, Italian commentary: asr:it):
 // Prime Video Sport IT, the Wednesday Champions League game it shows ("NAPOLI - ARSENAL gol e highlights | UEFA
 // Champions League", 4-5 min; its previews and NBA cuts don't fit), and Rai, Italy's Nations League games
@@ -715,7 +716,7 @@ const SHARED = {
   UNL: {
     // ITV, UK: ~12-15 min of England's games, English commentary.
     extended: [{ handle: '@ITVSport', cut: 'extended', format: /^HIGHLIGHTS - .*\| UEFA Nations League\s*$/i, lang: 'en', commentary: true, minSec: 420 }, TOD('UEFA Nations League')],
-    short: [ZDF('UEFA Nations League', 'short'), RTL('UEFA Nations League'), SKY_IT('Nations League'), RAI_UNL, BC('@DAZNES', /\| Resumen( y goles)? \| UEFA Nations League/i, 'es'),
+    short: [ZDF('UEFA Nations League', 'short'), RTL('UEFA Nations League'), SKY_IT('Nations League'), RAI_UNL, BC('@DAZNES', /\| Resumen( y goles)? \| UEFA Nations League/i, 'es', { checked: true }),
       DAZN_EN(/\| UEFA Nations League \| Highlights\s*$/i),
       // BBC, UK: ~3 min of the home nations' games, English commentary.
       { handle: '@bbcfootball', cut: 'short', format: /\| Nations League Highlights\s*$/i, lang: 'en', commentary: true }, ...SONY(/\| Highlights \| UEFA Nations League 20\d\d\s*$/i),
@@ -749,6 +750,21 @@ for (const code of ['PL', 'SA', 'UNL']) {
   SHARED[code].short.push(ESPN_BR('short'));
 }
 SHARED.CL.extended.push(TNT_BR);
+
+// Spain (found 2026-12-21 by YouTube search from Spain, GL=ES; Spain-only, embeddable, Spanish commentary: "Spanish (US)
+// original" audio + an English auto-dub, speech track asr:es).
+// DAZN Fútbol (@DAZNFutbol, DAZN's second Spanish channel, no badge but region-locked to Spain like DAZN ES): the same
+// ~3 min "Bayern Múnich vs Werder Bremen (2-0) | Resumen y goles | Highlights Bundesliga" cuts, with Champions League and
+// Nations League ones DAZN ES doesn't post ("Real Madrid vs Inter (2-1) | Resumen y goles | Highlights UEFA Champions League").
+const DAZN_FUTBOL = (comp) => BC('@DAZNFutbol', new RegExp(`\\| Resumen( y goles)? \\|\\s*(Highlights )?${comp}`, 'i'), 'es', { checked: true });
+// El Día Después (Movistar Plus+, verified): ~3 min of every LaLiga game, "Sevilla FC 2-1 Rayo Vallecano | LALIGA EA SPORTS
+// (Jornada 1) - Resumen | Movistar Plus" (Spain and Andorra).
+const MOVISTAR_PD = { handle: '@eldiadespues', cut: 'short', format: /\| LALIGA EA SPORTS \((Jornada|Matchday) \d+\) - (Resumen|Highlights) \| Movistar Plus/i, lang: 'es', commentary: true };
+// Teledeporte (RTVE, verified): 5-8 min of Spain's Nations League games, "Resumen España - Croacia (4-1) | UEFA Nations League 2026".
+const TELEDEPORTE_UNL = { handle: '@TeledeporteRTVE', cut: 'short', format: /^Resumen .*\| UEFA Nations League/i, lang: 'es', commentary: true };
+for (const [code, comp] of [['PL', 'Premier League'], ['PD', 'LALIGA(?! HYPERMOTION)'], ['SA', 'Serie A'], ['BL1', 'Bundesliga'], ['FL1', 'Ligue 1'], ['CL', 'UEFA Champions League'], ['EL', 'UEFA Europa League'], ['UNL', 'UEFA Nations League']]) SHARED[code].short.push(DAZN_FUTBOL(comp));
+SHARED.PD.short.push(MOVISTAR_PD);
+SHARED.UNL.short.push(TELEDEPORTE_UNL);
 
 /** The registered countries of a competition (empty when it has none). */
 export const sourceCountries = (code) => Object.keys(SOURCES[code] ?? {});
