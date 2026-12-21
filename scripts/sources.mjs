@@ -48,17 +48,17 @@ const PL_CLUBS = [
   ...club('@Everton', 'Everton FC', /\| Premier League highlights\s*$/i, /\| EXTENDED Premier League highlights\s*$/i),
   ...club('@FulhamFC', 'Fulham FC', /\| Premier League (Highlights|\d{4}\/\d{2})\s*$/i, /\| Extended Highlights\s*$/i),
   // Some titles carry no "highlights": "Defeat At Craven Cottage | Fulham 1-0 Hull City".
-  ...club('@hullcityofficial', 'Hull City AFC', /Premier League Highlights\s*$|^[^|]+\| [^|]*\d+-\d+[^|]*$/i, /extended highlights/i),
+  ...club('@hullcityofficial', 'Hull City AFC', /Premier League Highlights\s*$|^[^|]+\| [^|]*\d+-\d+[^|]*$|^[^|]*!\W*\s[^|]*\b\d+-\d+\b[^|]*$/i, /extended highlights/i), // also "Quick-fire Double From McBurnie! 😍 Hull City 2-0 Brighton & Hove Albion"
   // "HIGHLIGHTS | MAN CITY 3 TOWN 2": the club calls itself Town.
   ...club('@IpswichTown', 'Ipswich Town FC', /^HIGHLIGHTS \|/, /^EXTENDED HIGHLIGHTS \|/i, { aliases: { 'Ipswich Town FC': ['town'] } }),
   ...club('@LeedsUnited', 'Leeds United FC', /\| Premier League highlights\b/i, /extended highlights/i),
   ...club('@LiverpoolFC', 'Liverpool FC', /^Highlights: /, /^Extended Highlights: /),
   ...club('@mancity', 'Manchester City FC', /^HIGHLIGHTS \||\| Highlights\b/i, /^EXTENDED HIGHLIGHTS \|/i),
-  ...club('@manutd', 'Manchester United FC', /\| Highlights\s*$/i, /\| Extended Highlights\s*$/i),
+  ...club('@manutd', 'Manchester United FC', /\| Highlights( \| Premier League)?\s*$/i, /\| Extended Highlights\s*$/i),
   ...club('@NUFC', 'Newcastle United FC', /\| Premier League Highlights\s*$/i, /\| EXTENDED Premier League Highlights\s*$/i),
   ...club('@NottinghamForestFC', 'Nottingham Forest FC', /\| Premier League (\| )?Highlights/i, /Extended Highlights/i), // also "| Premier League | Highlights 📺" (Dec 2026)
   ...club('@SunderlandAFC', 'Sunderland AFC', /(?<!Extended )Premier League Highlights\s*$/i, /Extended (Premier League )?Highlights/i),
-  ...club('@TottenhamHotspur', 'Tottenham Hotspur FC', /\| Premier League Highlights\s*$/i, /Extended (Premier League )?Highlights|Premier League Extended Highlights/i),
+  ...club('@TottenhamHotspur', 'Tottenham Hotspur FC', /\| Premier League Highlights\s*$|^[^|]*\d+-\d+[^|]*\| Premier League\s*$/i, /Extended (Premier League )?Highlights|Premier League Extended Highlights/i),
 ];
 
 // La Liga club channels, checked 2026-11-24: they re-post LALIGA's ~3 min summary WITHOUT
@@ -89,7 +89,7 @@ const PD_CLUB = (handle, team, short) => ({ handle, team, cut: 'short', format: 
 const PD_CLUBS = [
   PD_CLUB('@deportivoalaves1921', 'Deportivo Alavés', /^RESUMEN \|/i),
   PD_CLUB('@AthleticClubTV', 'Athletic Club', /^Highlights \|/i),
-  PD_CLUB('@atleticodemadrid', 'Club Atlético de Madrid', /\| HIGHLIGHTS[,\s-]+(\d{2,4}\/\d{2} )?LaLiga/i),
+  PD_CLUB('@atleticodemadrid', 'Club Atlético de Madrid', /\| HIGHLIGHTS[,\s-]+(\d{2,4}\/\d{2} )?LaLiga|^[^|]*\d+-\d+[^|]*\|.*\| HIGHLIGHTS\s*$/i),
   PD_CLUB('@CAOsasunaTV', 'CA Osasuna', /\| Resumen \|/i),
   PD_CLUB('@RCCelta', 'RC Celta de Vigo', /\| (Resumen|Highlights)\b/i),
   PD_CLUB('@elchec.f.', 'Elche CF', /\| RESUMEN \|/i),
@@ -177,7 +177,7 @@ const EL_CLUBS = [
   EL_CLUB('@fcararat-armenia', 'Ararat-Armenia', /^UEFA .uropa League \|/i),
   EL_CLUB('@juventus', null, /HIGHLIGHTS EUROPA LEAGUE|Europa League Highlights/i, { lang: 'it' }),
   EL_CLUB('@acmilan', null, /^Highlights Europa League \||^Highlights \|.*\| Europa League\s*$|\| Highlights Europa League\s*$/i, { lang: 'it' }),
-  EL_CLUB('@OlympiqueLyonnais', null, /^[^:|]+ - [^:|]+ : .*\(\d+-\d+\)\s*$/, { lang: 'fr' }),
+  EL_CLUB('@OlympiqueLyonnais', null, /^[^:|]+?\s?-\s?[^:|]+ : .*\(\d+-\d+\)\s*!?\s*$/, { lang: 'fr' }),
   // "Europa Cup" is the women's competition.
   EL_CLUB('@RealSociedadTV', null, /^HIGHLIGHTS \| Europa League\b/i, { lang: null, commentary: false }),
   // Added 2026-12-12 (see above): German on Salzburg, Dutch on AZ and NEC, Czech on Sparta, Greek on Omonia,
@@ -362,8 +362,8 @@ export const SOURCES = {
       // later. The longer one wins once it is up. Their titles vary ("| Highlights | Matchday 7 –
       // Bundesliga 2026/27", "|Highlights Matchday 1 Bundesliga 26/27"); "Bundesliga 2" is the second division.
       short: [
-        { handle: '@bundesliga', cut: 'short', format: /\|\s*Highlights\b.*\bBundesliga(?!\s*2\b)/i, lang: 'en', commentary: true, minSec: 150 },
-        { handle: '@bundesliga', cut: 'short', format: /\|\s*Highlights\b.*\bBundesliga(?!\s*2\b)/i, lang: 'en', commentary: true },
+        { handle: '@bundesliga', cut: 'short', format: /\|\s*Highlights\b.*\bBundes?liga(?!\s*2\b)|\|\s*Highlights\s*\|\s*MD \d+\s*$/i, lang: 'en', commentary: true, minSec: 150 },
+        { handle: '@bundesliga', cut: 'short', format: /\|\s*Highlights\b.*\bBundes?liga(?!\s*2\b)|\|\s*Highlights\s*\|\s*MD \d+\s*$/i, lang: 'en', commentary: true },
       ],
     },
   },
@@ -406,7 +406,7 @@ export const SOURCES = {
       // ~15 min cut and a ~25 min "SUPER EXTENDED" one, US and Puerto Rico only.
       extended: [
         { handle: '@CBSSportsGolazoEurope', cut: 'extended', format: /: Extended Highlights \| UEL\b/i, lang: 'en', commentary: true },
-        { handle: '@tudn_usa', cut: 'extended', format: /^(?!.*SUPER EXTENDED)\s*HIGHLIGHTS\s*[-:|].*(Europa League|UEFA EL\b)/i, lang: 'es', commentary: true, minSec: 480 },
+        { handle: '@tudn_usa', cut: 'extended', format: /^(?!.*SUPER EXTENDED)\s*HIGHLIGHTS\s*[-:|].*(Europa League|UEFA EL\b)|^[^|]+ vs\. [^|]+ - Game Highlights\s*$/i, lang: 'es', commentary: true, minSec: 480 },
         { handle: '@tudn_usa', cut: 'extended', format: /SUPER EXTENDED (I )?HIGHLIGHTS\b.*(Europa League|UEFA EL\b)/i, lang: 'es', commentary: true, minSec: 480 },
       ],
       // No broadcaster posts a short cut that plays in the US (TNT's are UK and Ireland only, RTL's
@@ -481,7 +481,7 @@ const PRIME_IT = { handle: '@primevideosportit', cut: 'short', format: /gol e hi
 const RAI_UNL = { handle: '@rai', cut: 'short', format: /: gli Highlights \| UEFA Nations League 20\d\d\/\d\d\s*$/i, lang: 'it', commentary: true };
 // Sky Sport Italia and DAZN Italia: Italian commentary, checked 2026-12-18 from Italy (Sky: no speech track, but
 // YouTube auto-dubs all 26 sampled cuts from an "Italian original" track, so they carry speech; DAZN: asr:it on 7 of 8).
-const SKY_IT = (comp, extra = {}) => BC('@skysport', new RegExp(`^(?!.*extended).*[:,] (gol e |gli )?highlights \\| ${comp}\\s*$`, 'i'), 'it', { checked: true, ...extra });
+const SKY_IT = (comp, extra = {}) => BC('@skysport', new RegExp(`^(?!.*extended).*[:,] (gol e |gli )?highlights \\| ${comp.replace(/ /g, '\\.? ')}\\s*$`, 'i'), 'it', { checked: true, ...extra });
 // DAZN Germany titles use German names.
 const DE_NAMES = {
   'Athletic Club': ['athletic bilbao'], 'Sevilla FC': ['fc sevilla'], 'FC Barcelona': ['fc barcelona'],
@@ -562,7 +562,7 @@ const SUPERSPORT_SA = { handle: '@supersport', cut: 'short', format: /\| Match H
 // Bundesliga 2026/27" (Bundesliga 8-16 min, so mostly extended; Premier League ~2 min), also "X vs Y Highlights -
 // Premier League 2026/27 | Goals & Best Moments". English commentary (asr:en), embeddable, Pakistan and Bangladesh only.
 // Its rare "Full Match Highlights" (40+ min) are left out.
-const MYCO = (comp) => ({ handle: '@mycosportsglobal', cut: 'short', format: new RegExp(`^(?!.*\\bFull Match\\b)(?!.*\\b2\\. Bundesliga\\b)(.*\\bHighlights\\b.*\\b${comp} (20)?\\d\\d\\/\\d\\d\\b|.*\\b${comp} (20)?\\d\\d\\/\\d\\d Highlights\\b)`, 'i'), lang: 'en', commentary: true, minSec: 90, when: (u) => u.durationSec <= 1500,
+const MYCO = (comp) => ({ handle: '@mycosportsglobal', cut: 'short', format: new RegExp(`^(?!.*\\bFull Match\\b)(?!.*\\b2\\. Bundesliga\\b)(.*\\bHighlights\\b.*\\b${comp} (20)?\\d\\d\\/\\d\\d\\b|.*\\b${comp} (20)?\\d\\d\\/\\d\\d Highlights\\b|^Watch [^|]+\\| Football Highlights (20)?\\d\\d\\/\\d\\d\\s*$|^[^|]+ vs [^|]+ Highlights \\| (All )?Goals & Best Moments\\s*$)`, 'i'), lang: 'en', commentary: true, minSec: 90, when: (u) => u.durationSec <= 1500,
   aliases: { 'Borussia Mönchengladbach': ['mon gladbach'] } });
 // Japan, found 2026-12-20 by YouTube search from Japan (all embeddable, Japan only, Japanese commentary: asr:ja; titles
 // in katakana, matched through JA_NAMES and normalize()'s katakana spelling):
@@ -614,7 +614,7 @@ const SHARED = {
     extended: [BC('@CANALPLUSSPORT', /\bLe r[ée]sum[ée] de .* - Premier League/i, 'fr', { cut: 'extended', checked: true }), TOD('Premier League'),
       // Stan Sport's 10-20 min cut of its featured games ("Liverpool v Manchester United | Extended Highlights | Premier League 2026/27").
       { handle: '@stansportfc', cut: 'extended', format: /\| Extended Highlights \| Premier League (20)?\d\d\/\d\d\s*$/i, lang: 'en', commentary: true, minSec: 420 }],
-    short: [{ handle: '@SkySportsPremierLeague', cut: 'short', format: /\| Premier League Highlights\s*$/i, lang: 'en', commentary: true }, TNT('Premier League'), SKY_IT('Premier League'),
+    short: [{ handle: '@SkySportsPremierLeague', cut: 'short', format: /\| (Premier League|PL) Highlights\s*$/i, lang: 'en', commentary: true }, TNT('Premier League'), SKY_IT('Premier League'),
       // Star Sports, India: ~3 min, English commentary. Last, so it only fills games nothing else covers.
       { handle: '@starsports', cut: 'short', format: /\| Match Highlights \|.*#PLonJioStar/i, lang: 'en', commentary: true }, STAN('Premier League'), STARHUB, MYCO('Premier League'), UNEXT('プレミアリーグ'), PRIME_NL],
   },
@@ -637,7 +637,7 @@ const SHARED = {
   SA: {
     extended: [
       { handle: '@seriea', cut: 'extended', format: /^MAXI SINTESI .*EXTENDED HIGHLIGHTS/i, lang: 'it', commentary: true, checked: false, minSec: 600 },
-      BC('@DAZNFrance', /\bS[eé]rie A\s+(\d\d-\d\d|20\d\d - 20\d\d)\b.*\bDAZN\b|\bDAZN\b.*\bS[eé]rie A\s+(\d\d-\d\d|20\d\d - 20\d\d)\b/i, 'fr', { cut: 'extended', minSec: 420, checked: true }),
+      BC('@DAZNFrance', /^R[ée]sum[ée] [^|]+\| S[eé]rie A \| DAZN\s*$|\bS[eé]rie A\s+(\d\d-\d\d|20\d\d - 20\d\d)\b.*\bDAZN\b|\bDAZN\b.*\bS[eé]rie A\s+(\d\d-\d\d|20\d\d - 20\d\d)\b/i, 'fr', { cut: 'extended', minSec: 420, checked: true }),
       // ESPN MX: Spanish commentary (speech track on 7 of 8 sampled, 2026-11-26).
       BC('@ESPNMX', /\| RESUMEN\s*$|\| Resumen( \|)? Serie ?A\s*$|\bResumen\s*$|^[^|]*\b\d+-\d+\b[^|]*\|/i, 'es', { cut: 'extended', minSec: 420, checked: true }),
       // From matchday 9 DAZN's cuts run 12 minutes; titles are the same as its 4-minute ones.
@@ -695,7 +695,7 @@ const SHARED = {
       { handle: '@Ligue1', cut: 'short', format: /\(\d+-\d+\)\s*\|\s*Week \d+\s*-\s*Ligue 1\b/i, lang: 'en', commentary: true },
       // Clubs' 8-13 min cuts (they count as extended). French commentary on Lyon and PSG; none on
       // Lille; Monaco's measured borderline, so counted as none.
-      { handle: '@OlympiqueLyonnais', team: 'Olympique Lyonnais', cut: 'short', format: /^[^:|]+ - [^:|]+ : .*\(\d+-\d+\)\s*!?\s*$/, lang: 'fr', commentary: true },
+      { handle: '@OlympiqueLyonnais', team: 'Olympique Lyonnais', cut: 'short', format: /^[^:|]+?\s?-\s?[^:|]+ : .*\(\d+-\d+\)\s*!?\s*$/, lang: 'fr', commentary: true },
       { handle: '@PSG', team: 'Paris Saint-Germain FC', cut: 'short', format: /\bLE R[ÉE]SUM[ÉE] DE\b/i, lang: 'fr', commentary: true },
       { handle: '@LOSC', team: 'Lille OSC', cut: 'short', format: /^HIGHLIGHTS I /i, lang: null, commentary: false },
       DAZN_ES('Ligue 1'), SKY_UK('Ligue 1'), DAZN_DE('Ligue 1'),
@@ -732,11 +732,11 @@ const BR_SPLIT = (cut) => (cut === 'extended' ? { minSec: 420 } : { when: (u) =>
 // CazéTV (verified; LaLiga, Ligue 1, Bundesliga, Serie A and Europa League rights in Brazil): "MELHORES MOMENTOS: BARCELONA
 // 3 X 0 REAL SOCIEDAD | LALIGA 26/27 | 17ª RODADA", sometimes after a hook ("O JOGO DO ANO! MELHORES MOMENTOS: …"), 4-14 min.
 // Portuguese commentary (asr:pt).
-const CAZE = (comp, cut) => ({ handle: '@CazeTV', cut, format: new RegExp(`\\bMELHORES MOMENTOS: [^|]+\\| (?:${comp})\\b`, 'i'), lang: 'pt', commentary: true, ...BR_SPLIT(cut) });
+const CAZE = (comp, cut) => ({ handle: '@CazeTV', cut, format: new RegExp(`\\bMELHORES MOMENTOS: [^|]+\\|.*\\b(?:${comp})\\b`, 'i'), lang: 'pt', commentary: true, ...BR_SPLIT(cut) });
 // ESPN Brasil (verified; Premier League, Serie A and Nations League): storyline titles ending "| MELHORES MOMENTOS" ("SAKA
 // BRILHA DE NOVO, BRUNO GUIMARÃES ESTREIA, E ARSENAL VENCE O ASTON VILLA | MELHORES MOMENTOS"), 4-12 min, matched by teams
 // and date (cup games left out: "… PELA COPA DA LIGA INGLESA"). No caption track on the cuts sampled, so the Portuguese commentary is assumed (checked: false).
-const ESPN_BR = (cut) => ({ handle: '@espnbrasil', cut, format: /^(?!.*\b(COPA|TA[CÇ]A|AMISTOSO|SUPERCOPA|ELIMINAT[OÓ]RIAS)\b).*\|\s*MELHORES MOMENTOS\s*$/i, lang: 'pt', commentary: true, checked: false, ...BR_SPLIT(cut) });
+const ESPN_BR = (cut) => ({ handle: '@espnbrasil', cut, format: /^(?!.*\b(COPA(?! DO MUNDO)|TA[CÇ]A|AMISTOSO|SUPERCOPA|ELIMINAT[OÓ]RIAS)\b).*\|\s*MELHORES MOMENTOS\s*$/i, lang: 'pt', commentary: true, checked: false, ...BR_SPLIT(cut) });
 // TNT Sports Brasil (verified; Champions League rights): "ARSENAL 2X4 REAL MADRID | COMPACTO DA PARTIDA | FASE DE LIGA |
 // CHAMPIONS LEAGUE 2026/27", 14-18 min of the games it shows, Portuguese commentary (asr:pt). Its "| JOGO COMPLETO |" full
 // matches, live narrations and 4-8 min storyline cuts ("… NA CHAMPIONS | SPORTING 2 X 2 MANCHESTER UNITED") stay out.
@@ -759,7 +759,7 @@ SHARED.CL.extended.push(TNT_BR);
 const DAZN_FUTBOL = (comp) => BC('@DAZNFutbol', new RegExp(`\\| Resumen( y goles)? \\|\\s*(Highlights )?${comp}`, 'i'), 'es', { checked: true });
 // El Día Después (Movistar Plus+, verified): ~3 min of every LaLiga game, "Sevilla FC 2-1 Rayo Vallecano | LALIGA EA SPORTS
 // (Jornada 1) - Resumen | Movistar Plus" (Spain and Andorra).
-const MOVISTAR_PD = { handle: '@eldiadespues', cut: 'short', format: /\| LALIGA EA SPORTS \((Jornada|Matchday) \d+\) - (Resumen|Highlights) \| Movistar Plus/i, lang: 'es', commentary: true };
+const MOVISTAR_PD = { handle: '@eldiadespues', cut: 'short', format: /\|\s*LALIGA EA SPORTS \((Jornada|Matchday) \d+\)\s*-\s*(Resumen|Highlights)\b/i, lang: 'es', commentary: true };
 // Teledeporte (RTVE, verified): 5-8 min of Spain's Nations League games, "Resumen España - Croacia (4-1) | UEFA Nations League 2026".
 const TELEDEPORTE_UNL = { handle: '@TeledeporteRTVE', cut: 'short', format: /^Resumen .*\| UEFA Nations League/i, lang: 'es', commentary: true };
 for (const [code, comp] of [['PL', 'Premier League'], ['PD', 'LALIGA(?! HYPERMOTION)'], ['SA', 'Serie A'], ['BL1', 'Bundesliga'], ['FL1', 'Ligue 1'], ['CL', 'UEFA Champions League'], ['EL', 'UEFA Europa League'], ['UNL', 'UEFA Nations League']]) SHARED[code].short.push(DAZN_FUTBOL(comp));
