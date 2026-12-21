@@ -285,6 +285,8 @@ export const SHARED_ALIASES = {
   // Italian names (Sky Sport Italia: "Como-Lipsia 4-1: gol e highlights | Champions League", "Manchester Utd-Bournemouth").
   CL: { 'VfB Stuttgart': ['stoccarda'], 'RB Leipzig': ['lipsia'], 'SK Slavia Praha': ['slavia praga'] },
   PL: { 'Manchester United FC': ['manchester utd'] },
+  // Portuguese names (CazéTV: "MELHORES MOMENTOS: MÁLAGA 1 X 2 RACING CLUB | LALIGA 26/27", "A CORUÑA 0 X 3 REAL MADRID").
+  PD: { 'Real Racing Club de Santander': ['racing club', 'racing santander'], 'RC Deportivo La Coruña': ['a coruna', 'la coruna'] },
   EL: {
     'NEC Nijmegen': ['n e c'], 'Omonia Nicosia': ['omonoia'], 'Sturm Graz': ['sk sturm graz', 'sturn graz'], Lyon: ['olympique lyonnais'], 'RB Salzburg': ['fc salzburg', 'salzburg', 'salisburgo'],
     'Bayer Leverkusen': ['werkself'], 'Sparta Praha': ['sparta prague', 'sparta praag'], 'Rennes FC': ['stade rennais', 'srfc'], 'Dinamo Zagreb': ['zagreb'], 'OFI Crete': ['crete'], 'Olympiakos Piraeus': ['olympiacos'],
@@ -722,6 +724,31 @@ const SHARED = {
       BEIN_AU(/\| UEFA Nations League \| Match Highlights?\s*$/i), DAZN_JP('UEFAネーションズリーグ'), NOS_UNL, SPOTV('네이션스리그')],
   },
 };
+
+// Brazil (found 2026-12-21 by YouTube search from Brazil, GL=BR; all Brazil-only, embeddable, Portuguese commentary).
+// A cut of 7 min or more counts as extended, a shorter one as short (same title format).
+const BR_SPLIT = (cut) => (cut === 'extended' ? { minSec: 420 } : { when: (u) => u.durationSec < 420 });
+// CazéTV (verified; LaLiga, Ligue 1, Bundesliga, Serie A and Europa League rights in Brazil): "MELHORES MOMENTOS: BARCELONA
+// 3 X 0 REAL SOCIEDAD | LALIGA 26/27 | 17ª RODADA", sometimes after a hook ("O JOGO DO ANO! MELHORES MOMENTOS: …"), 4-14 min.
+// Portuguese commentary (asr:pt).
+const CAZE = (comp, cut) => ({ handle: '@CazeTV', cut, format: new RegExp(`\\bMELHORES MOMENTOS: [^|]+\\| (?:${comp})\\b`, 'i'), lang: 'pt', commentary: true, ...BR_SPLIT(cut) });
+// ESPN Brasil (verified; Premier League, Serie A and Nations League): storyline titles ending "| MELHORES MOMENTOS" ("SAKA
+// BRILHA DE NOVO, BRUNO GUIMARÃES ESTREIA, E ARSENAL VENCE O ASTON VILLA | MELHORES MOMENTOS"), 4-12 min, matched by teams
+// and date (cup games left out: "… PELA COPA DA LIGA INGLESA"). No caption track on the cuts sampled, so the Portuguese commentary is assumed (checked: false).
+const ESPN_BR = (cut) => ({ handle: '@espnbrasil', cut, format: /^(?!.*\b(COPA|TA[CÇ]A|AMISTOSO|SUPERCOPA|ELIMINAT[OÓ]RIAS)\b).*\|\s*MELHORES MOMENTOS\s*$/i, lang: 'pt', commentary: true, checked: false, ...BR_SPLIT(cut) });
+// TNT Sports Brasil (verified; Champions League rights): "ARSENAL 2X4 REAL MADRID | COMPACTO DA PARTIDA | FASE DE LIGA |
+// CHAMPIONS LEAGUE 2026/27", 14-18 min of the games it shows, Portuguese commentary (asr:pt). Its "| JOGO COMPLETO |" full
+// matches, live narrations and 4-8 min storyline cuts ("… NA CHAMPIONS | SPORTING 2 X 2 MANCHESTER UNITED") stay out.
+const TNT_BR = { handle: '@TNTSportsBR', cut: 'extended', format: /\|\s*COMPACTO DA PARTIDA\s*\|.*\bCHAMPIONS\b/i, lang: 'pt', commentary: true, minSec: 420 };
+for (const [code, comp] of [['PD', 'LALIGA'], ['SA', 'S[EÉ]RIE A'], ['BL1', 'BUNDESLIGA'], ['FL1', 'LIGUE 1'], ['EL', 'EUROPA LEAGUE']]) {
+  SHARED[code].extended.push(CAZE(comp, 'extended'));
+  SHARED[code].short.push(CAZE(comp, 'short'));
+}
+for (const code of ['PL', 'SA', 'UNL']) {
+  SHARED[code].extended.push(ESPN_BR('extended'));
+  SHARED[code].short.push(ESPN_BR('short'));
+}
+SHARED.CL.extended.push(TNT_BR);
 
 /** The registered countries of a competition (empty when it has none). */
 export const sourceCountries = (code) => Object.keys(SOURCES[code] ?? {});

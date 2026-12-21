@@ -1,19 +1,19 @@
 // National teams: canonical names (as football-data.org spells them where known),
 // FIFA codes, and the other names broadcasters use in titles (English variants and
-// the Spanish/French/German/Italian names that show up on federation channels).
+// the Spanish/French/German/Italian/Portuguese names that show up on federation channels).
 // Used for World Cup / Euros fixture matching and for discovering Nations League
 // matches from video titles.
 
 export const NATIONS = [
   ['England', 'ENG', 'inglaterra angleterre inghilterra engleska ingiltere anglia'],
   ['Spain', 'ESP', 'espana espagne spagna spanien spanija spanjolska ispanya hiszpania'],
-  ['Germany', 'GER', 'alemania deutschland allemagne germania njemacka nemacka almanya niemcy nemecko duitsland'],
+  ['Germany', 'GER', 'alemania deutschland allemagne germania njemacka nemacka almanya niemcy nemecko duitsland alemanha'],
   ['France', 'FRA', 'francia frankreich fransa francja francie francuska'],
   ['Italy', 'ITA', 'italia italie italien italija italya'],
   ['Portugal', 'POR', 'portogallo portugalija portekiz portugalia'],
-  ['Netherlands', 'NED', 'holland paises bajos pays bas niederlande olanda nederland holandija holandia hollandia hollanda nizozemska nizozemsko paesi bassi'],
+  ['Netherlands', 'NED', 'holland paises bajos pays bas niederlande olanda nederland holandija holandia hollandia hollanda nizozemska nizozemsko paesi bassi holanda'],
   ['Belgium', 'BEL', 'belgica belgique belgien belgio belgija belcika belgia'],
-  ['Switzerland', 'SUI', 'suiza suisse schweiz svizzera nati svicarska isvicre szwajcaria elvetia svica svycarsko svajciarsko sveits svajc'],
+  ['Switzerland', 'SUI', 'suiza suisse schweiz svizzera nati svicarska isvicre szwajcaria elvetia svica svycarsko svajciarsko sveits svajc suica'],
   ['Croatia', 'CRO', 'croacia croatie kroatien croazia hrvatska hrvatska hirvatistan chorwacja'],
   ['Denmark', 'DEN', 'dinamarca danemark daenemark danimarca danmark danska danimarka dania'],
   ['Norway', 'NOR', 'noruega norvege norwegen norvegia norge norveska norvec norwegia'],
@@ -21,21 +21,21 @@ export const NATIONS = [
   ['Poland', 'POL', 'polonia pologne polen polska polska poljska polonya'],
   ['Austria', 'AUT', 'osterreich autriche oesterreich austrija avusturya'],
   ['Scotland', 'SCO', 'escocia ecosse schottland scozia skotska iskocya szkocja'],
-  ['Wales', 'WAL', 'gales pays de galles vels galler walia galles'],
-  ['Northern Ireland', 'NIR', 'irlanda del norte irlanda del nord'],
+  ['Wales', 'WAL', 'gales pays de galles vels galler walia galles pais de gales'],
+  ['Northern Ireland', 'NIR', 'irlanda del norte irlanda del nord irlanda do norte'],
   ['Republic of Ireland', 'IRL', 'ireland irlanda irlande irska'],
-  ['Finland', 'FIN', 'finlandia finnland suomi finlyandiya soome'],
-  ['Iceland', 'ISL', 'islandia islande island islanda islandiya'],
-  ['Czechia', 'CZE', 'czech republic chequia tchequie tschechien cesko ceska republika ceska cehia cekya czechy repubblica ceca cechia'],
+  ['Finland', 'FIN', 'finlandia finnland suomi finlyandiya soome finlandia'],
+  ['Iceland', 'ISL', 'islandia islande island islanda islandiya islandia'],
+  ['Czechia', 'CZE', 'czech republic chequia tchequie tschechien cesko ceska republika ceska cehia cekya czechy repubblica ceca cechia tcheca tchequia republica tcheca'],
   ['Slovakia', 'SVK', 'eslovaquia slovaquie slowakei slovensko slovacchia slovakien'],
   ['Slovenia', 'SVN', 'eslovenia slovenie slowenien slovenija'],
   ['Hungary', 'HUN', 'hungria hongrie ungarn ungheria magyarorszag madarska macaristan wegry ungern'],
-  ['Romania', 'ROU', 'rumania roumanie rumanien romania rumunija rumunsko'],
+  ['Romania', 'ROU', 'rumania roumanie rumanien romania rumunija rumunsko romenia'],
   ['Bulgaria', 'BUL', 'bulgarie bulgarien bulgaaria bolgariya'],
-  ['Serbia', 'SRB', 'serbie serbien srbija sirbistan'],
+  ['Serbia', 'SRB', 'serbie serbien srbija sirbistan servia'],
   ['Montenegro', 'MNE', 'crna gora mavrovounio chernogoriya'],
   ['Bosnia-Herzegovina', 'BIH', 'bosnia and herzegovina bosnia bosnia herzegovina bosnia erzegovina bosnien bosna'],
-  ['North Macedonia', 'MKD', 'fyr macedonia macedonia del norte macedonia del nord nordmazedonien severna makedonija macedonia makedonija'],
+  ['North Macedonia', 'MKD', 'fyr macedonia macedonia del norte macedonia del nord nordmazedonien severna makedonija macedonia makedonija macedonia do norte'],
   ['Albania', 'ALB', 'albanie albanien arnavutluk shqiperia albaniya'],
   ['Kosovo', 'KVX', ''],
   ['Greece', 'GRE', 'grecia grece griechenland ellada hellas grcka yunanistan grecja griekenland'],
@@ -43,13 +43,13 @@ export const NATIONS = [
   ['Cyprus', 'CYP', 'chipre chypre zypern cipro kypros kipr kipar'],
   ['Israel', 'ISR', 'israele izrail iisrael'],
   ['Ukraine', 'UKR', 'ucrania ukraine ukraina ucraina'],
-  ['Belarus', 'BLR', 'bielorrusia bielorussia'],
-  ['Russia', 'RUS', 'rusia'],
+  ['Belarus', 'BLR', 'bielorrusia bielorussia bielorrussia'],
+  ['Russia', 'RUS', 'rusia russia'],
   ['Georgia', 'GEO', ''],
   ['Armenia', 'ARM', 'armeenia armeniya'],
-  ['Azerbaijan', 'AZE', 'azerbaiyan azerbaigian'],
-  ['Kazakhstan', 'KAZ', 'kazajistan kazakistan kazachstan kasachstan'],
-  ['Estonia', 'EST', 'eesti'],
+  ['Azerbaijan', 'AZE', 'azerbaiyan azerbaigian azerbaijao'],
+  ['Kazakhstan', 'KAZ', 'kazajistan kazakistan kazachstan kasachstan cazaquistao'],
+  ['Estonia', 'EST', 'eesti estonia'],
   ['Latvia', 'LVA', 'letonia lettonia latvija'],
   ['Lithuania', 'LTU', 'lituania litauen lietuva'],
   ['Moldova', 'MDA', 'moldavsko moldavia moldavie moldawien'],
@@ -59,7 +59,7 @@ export const NATIONS = [
   ['Andorra', 'AND', ''],
   ['San Marino', 'SMR', ''],
   ['Gibraltar', 'GIB', ''],
-  ['Faroe Islands', 'FRO', 'islas feroes islas feroe faroe isole faroe faerske ostrovy foroyar faroer faroarna faeroerne'],
+  ['Faroe Islands', 'FRO', 'islas feroes islas feroe faroe isole faroe faerske ostrovy foroyar faroer faroarna faeroerne ilhas faroe'],
   // Rest of the world (World Cup)
   ['Brazil', 'BRA', 'brasil bresil brasilien'],
   ['Argentina', 'ARG', 'argentine argentinien'],
@@ -119,6 +119,8 @@ const PHRASES = [
   'faerske ostrovy', 'islas feroes', 'severna makedonija', 'crna gora',
   // Italian (FIGC titles: "Highlights: Turchia-Italia 1-4")
   'paesi bassi', 'irlanda del nord', 'repubblica ceca', 'bosnia erzegovina', 'macedonia del nord', 'isole faroe',
+  // Portuguese (ESPN Brasil: "SUÍÇA BATE A ESCÓCIA … NA NATIONS", "GEÓRGIA PERDE PARA A IRLANDA DO NORTE")
+  'irlanda do norte', 'republica tcheca', 'macedonia do norte', 'pais de gales', 'ilhas faroe',
 ];
 
 for (const n of NATIONS) {
