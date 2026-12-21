@@ -160,6 +160,7 @@ const TUDN_NAMES = { 'Club Brugge KV': ['brujas', 'club brujas'], 'SK Slavia Pra
 const EL_CLUB = (handle, team, short, { lang = 'en', commentary = true } = {}) => ({ handle, ...(team ? { team } : {}), cut: 'short', format: short, lang, commentary });
 const EL_CLUBS = [
   EL_CLUB('@SunderlandAFC', 'Sunderland', /\| Europa League Highlights\s*$/i),
+  EL_CLUB('@CelticFC', 'Celtic', /^Match Highlights \| [^|]+ v [^|]+\(\d\d\/\d\d\/\d\d\)\s*$/i), // "Match Highlights | Torreense v Celtic (27/11/26)", ~2.5 min, English (asr:en); its "On The Match with …" are interviews
   // "<storyline> | AFC Bournemouth 3-0 Sturm Graz", no "highlights".
   EL_CLUB('@afcbournemouth', 'Bournemouth', /^[^|]+\| [^|]*\d+-\d+[^|]*$/),
   EL_CLUB('@OfficialCPFC', 'Crystal Palace', /\d+-\d+[^|]*\| (UEFA )?Europa League\b/i),
