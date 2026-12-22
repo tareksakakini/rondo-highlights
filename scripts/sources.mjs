@@ -54,7 +54,7 @@ const PL_CLUBS = [
   ...club('@LeedsUnited', 'Leeds United FC', /\| Premier League highlights\b/i, /extended highlights/i),
   ...club('@LiverpoolFC', 'Liverpool FC', /^Highlights: /, /^Extended Highlights: /),
   ...club('@mancity', 'Manchester City FC', /^HIGHLIGHTS \||\| Highlights\b/i, /^EXTENDED HIGHLIGHTS \|/i),
-  ...club('@manutd', 'Manchester United FC', /\| Highlights( \| Premier League)?\s*$/i, /\| Extended Highlights\s*$/i),
+  ...club('@manutd', 'Manchester United FC', /\| Highlights( \| Premier League)?\s*$/i, /\| Extended Highlights( \| Premier League)?\s*$/i),
   ...club('@NUFC', 'Newcastle United FC', /\| Premier League Highlights\s*$/i, /\| EXTENDED Premier League Highlights\s*$/i),
   ...club('@NottinghamForestFC', 'Nottingham Forest FC', /\| Premier League (\| )?Highlights/i, /Extended Highlights/i), // also "| Premier League | Highlights 📺" (Dec 2026)
   ...club('@SunderlandAFC', 'Sunderland AFC', /(?<!Extended )Premier League Highlights\s*$/i, /Extended (Premier League )?Highlights/i),
@@ -88,7 +88,7 @@ const FL1_CLUBS = [
 const PD_CLUB = (handle, team, short) => ({ handle, team, cut: 'short', format: short, lang: null, commentary: false });
 const PD_CLUBS = [
   PD_CLUB('@deportivoalaves1921', 'Deportivo Alavés', /^RESUMEN \|/i),
-  PD_CLUB('@AthleticClubTV', 'Athletic Club', /^Highlights \|/i),
+  PD_CLUB('@AthleticClubTV', 'Athletic Club', /^(Highlights|RESUMEN) \|/i),
   PD_CLUB('@atleticodemadrid', 'Club Atlético de Madrid', /\| HIGHLIGHTS[,\s-]+(\d{2,4}\/\d{2} )?LaLiga|^[^|]*\d+-\d+[^|]*\|.*\| HIGHLIGHTS\s*$/i),
   PD_CLUB('@CAOsasunaTV', 'CA Osasuna', /\| Resumen \|/i),
   PD_CLUB('@RCCelta', 'RC Celta de Vigo', /\| (Resumen|Highlights)\b/i),
@@ -626,7 +626,7 @@ const SHARED = {
   PD: {
     // DAZN France's La Liga cuts carry stadium sound, not commentary: 141 of 145 have no speech track
     // (checked 2026-11-25 from Canada; one has French commentary). Its 4-6 minute and teaser cuts aren't extended.
-    extended: [BC('@DAZNFrance', /^(?!Ref Cam\b)(.*\bLALIGA \d\d-\d\d\b.*\bDAZN\b|.*\bDAZN\b.*\bLALIGA \d\d-\d\d\b)/i, null, { commentary: false, checked: true, cut: 'extended', minSec: 420, aliases: { 'FC Barcelona': ['fc barcelone', 'barcelone'], 'Sevilla FC': ['fc seville', 'seville'] } }),
+    extended: [BC('@DAZNFrance', /^(?!Ref Cam\b)(.*\bLALIGA \d\d-\d\d\b.*\bDAZN\b|.*\bDAZN\b.*\bLALIGA \d\d-\d\d\b|[^|]+\| [^|]+ vs\.? [^|]+ \| R[ée]sum[ée]\s*$)/i, null, { commentary: false, checked: true, cut: 'extended', minSec: 420, aliases: { 'FC Barcelona': ['fc barcelone', 'barcelone'], 'Sevilla FC': ['fc seville', 'seville'] } }),
       // FanCode, India (2026-11-26): 7-17 min cuts. Its titles rarely name the competition ("Getafe Edge Racing
       // Santander 1-0 After Salinas Misses Penalty | Extended Highlights"), and it also posts friendlies and other
       // leagues, so these are matched by teams and date alone. Commentary by length: the 12.2-12.4 min cuts have no
@@ -828,7 +828,7 @@ SHARED.EL.short.push(CANAL_AT('UEL'));
 
 // Czechia (and Slovakia, where Nova Sport and CANAL+ CZ&SK also play). Nova Sport (@NovaSportofficial, TV Nova's sports
 // channel): "UCL: Arsenal FC - Real Madrid | sestřih zápasu" (also "sestřih utkání"), 5 min until October, 8 min since, and
-// "UEL: …" 2-3 min of the Czech clubs' games; Czech commentary (asr:cs); CZ+SK (Czech clubs' games CZ only). Its UECL
+// "UEL: …" 2-3 min of the Czech clubs' games (the first matchday's titles in September have no "UCL:"/"UEL:" prefix); Czech commentary (asr:cs); CZ+SK (Czech clubs' games CZ only). Its UECL
 // cuts, studio shows ("VE SKLUZU") and #NovaSport clips stay out. CANAL+ Sport CZ&SK (@canalplussportczsk): "HIGHLIGHTS:
 // Chelsea vs Aston Villa | VAR v hlavní roli! …", Premier League, 4-12 min, Czech or Slovak commentary (asr:cs, some
 // asr:sk), CZ+SK; the title names no competition (its tennis "HIGHLIGHTS: Bejlek vs Sabalenka" pair with no game). ČT sport
@@ -841,8 +841,8 @@ const CS_NAMES = {
   'PAE AEK': ['aek ateny'], 'Club Brugge KV': ['bruggy', 'club bruggy'], 'FC Internazionale Milano': ['inter milan'], 'FK Shakhtar Donetsk': ['sachtar doneck', 'sachtar'],
   'Sparta Praha': ['sparta prague'],
 };
-const NOVA = (comp, cut) => ({ handle: '@NovaSportofficial', cut, format: new RegExp(`^${comp}: [^|]+ \\| sestřih (zápasu|utkání)\\s*$`, 'i'), lang: 'cs', commentary: true, aliases: CS_NAMES, ...CZ_SPLIT(cut) });
-const CANAL_CZ = (cut) => ({ handle: '@canalplussportczsk', cut, format: /^HIGHLIGHTS: [^|]+ vs\.? [^|]+\|/i, lang: 'cs', commentary: true, ...CZ_SPLIT(cut) });
+const NOVA = (comp, cut) => ({ handle: '@NovaSportofficial', cut, format: new RegExp(`^(${comp}: )?[^|:]+ \\| sestřih (zápasu|utkání)\\s*$`, 'i'), lang: 'cs', commentary: true, aliases: CS_NAMES, ...CZ_SPLIT(cut) });
+const CANAL_CZ = (cut) => ({ handle: '@canalplussportczsk', cut, format: /^HIGHLIGHTS: [^|]+ (vs\.?|–|-) [^|]+\|/i, lang: 'cs', commentary: true, ...CZ_SPLIT(cut) });
 const CT_UNL = (cut) => ({ handle: '@CTsportCZ', cut, format: /^SESTŘIH( (a|&) OHLASY)?: [^|]+ \| Liga národů\s*$/i, lang: 'cs', commentary: true, ...CZ_SPLIT(cut) });
 SHARED.CL.extended.push(NOVA('UCL', 'extended')); SHARED.CL.short.push(NOVA('UCL', 'short'));
 SHARED.EL.extended.push(NOVA('UEL', 'extended')); SHARED.EL.short.push(NOVA('UEL', 'short'));
