@@ -817,7 +817,7 @@ const SETANTA_UA = { cut: 'extended', format: /^[^|]+ VS [^|]+ - Огляд ма
 SHARED.PL.extended.push({ handle: '@SetantaSportsPremierLeague', ...SETANTA_UA }, { handle: '@SetantaSportsFootball', ...SETANTA_UA });
 SHARED.BL1.extended.push({ handle: '@SetantaSportsFootball', ...SETANTA_UA });
 
-// Austria. CANAL+ Sport Austria (@canalplussportaustria, Sky Österreich's successor, holds the UEFA club rights there):
+// Austria. CANAL+ Sport Austria (@canalplussportaustria, canalplus.at; no badge, but its cuts are Austria-only, like DAZN Fútbol's in Spain):
 // "Highlights: FC Barcelona - Manchester City  (6. Spieltag | UCL-Ligaphase)", the same with "UEL-Ligaphase", 3-4.5 min,
 // German commentary (German original audio, asr:de), Austria-only, embeddable. Its "Torparade" goal round-ups, interviews
 // ("Im Interview:", "Stimmen nach dem Spiel:") and Conference League cuts stay out. ServusTV's cuts (@ServusTVOn_Fußball)
