@@ -826,6 +826,29 @@ const CANAL_AT = (comp) => ({ handle: '@canalplussportaustria', cut: 'short', fo
 SHARED.CL.short.push(CANAL_AT('UCL'));
 SHARED.EL.short.push(CANAL_AT('UEL'));
 
+// Czechia (and Slovakia, where Nova Sport and CANAL+ CZ&SK also play). Nova Sport (@NovaSportofficial, TV Nova's sports
+// channel): "UCL: Arsenal FC - Real Madrid | sestřih zápasu" (also "sestřih utkání"), 5 min until October, 8 min since, and
+// "UEL: …" 2-3 min of the Czech clubs' games; Czech commentary (asr:cs); CZ+SK (Czech clubs' games CZ only). Its UECL
+// cuts, studio shows ("VE SKLUZU") and #NovaSport clips stay out. CANAL+ Sport CZ&SK (@canalplussportczsk): "HIGHLIGHTS:
+// Chelsea vs Aston Villa | VAR v hlavní roli! …", Premier League, 4-12 min, Czech or Slovak commentary (asr:cs, some
+// asr:sk), CZ+SK; the title names no competition (its tennis "HIGHLIGHTS: Bejlek vs Sabalenka" pair with no game). ČT sport
+// (@CTsportCZ, Czech public TV, verified): "SESTŘIH: Česko – Anglie | Liga národů", 3-12 min of the Nations League games it
+// shows, Czech commentary, CZ only ("Liga mistryň" is the women's Champions League; its other sports stay out).
+// 7 min and longer count as extended.
+const CZ_SPLIT = (cut) => (cut === 'extended' ? { minSec: 420 } : { when: (u) => u.durationSec < 420 });
+const CS_NAMES = {
+  'FC Bayern München': ['bayern mnichov', 'mnichov'], 'RB Leipzig': ['rb lipsko', 'lipsko'], 'SSC Napoli': ['neapol', 'ssc neapol'], 'AS Roma': ['as rim', 'rim'],
+  'PAE AEK': ['aek ateny'], 'Club Brugge KV': ['bruggy', 'club bruggy'], 'FC Internazionale Milano': ['inter milan'], 'FK Shakhtar Donetsk': ['sachtar doneck', 'sachtar'],
+  'Sparta Praha': ['sparta prague'],
+};
+const NOVA = (comp, cut) => ({ handle: '@NovaSportofficial', cut, format: new RegExp(`^${comp}: [^|]+ \\| sestřih (zápasu|utkání)\\s*$`, 'i'), lang: 'cs', commentary: true, aliases: CS_NAMES, ...CZ_SPLIT(cut) });
+const CANAL_CZ = (cut) => ({ handle: '@canalplussportczsk', cut, format: /^HIGHLIGHTS: [^|]+ vs\.? [^|]+\|/i, lang: 'cs', commentary: true, ...CZ_SPLIT(cut) });
+const CT_UNL = (cut) => ({ handle: '@CTsportCZ', cut, format: /^SESTŘIH( (a|&) OHLASY)?: [^|]+ \| Liga národů\s*$/i, lang: 'cs', commentary: true, ...CZ_SPLIT(cut) });
+SHARED.CL.extended.push(NOVA('UCL', 'extended')); SHARED.CL.short.push(NOVA('UCL', 'short'));
+SHARED.EL.extended.push(NOVA('UEL', 'extended')); SHARED.EL.short.push(NOVA('UEL', 'short'));
+SHARED.PL.extended.push(CANAL_CZ('extended')); SHARED.PL.short.push(CANAL_CZ('short'));
+SHARED.UNL.extended.push(CT_UNL('extended')); SHARED.UNL.short.push(CT_UNL('short'));
+
 /** The registered countries of a competition (empty when it has none). */
 export const sourceCountries = (code) => Object.keys(SOURCES[code] ?? {});
 
