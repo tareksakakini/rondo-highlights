@@ -848,6 +848,11 @@ SHARED.CL.extended.push(NOVA('UCL', 'extended')); SHARED.CL.short.push(NOVA('UCL
 SHARED.EL.extended.push(NOVA('UEL', 'extended')); SHARED.EL.short.push(NOVA('UEL', 'short'));
 SHARED.PL.extended.push(CANAL_CZ('extended')); SHARED.PL.short.push(CANAL_CZ('short'));
 SHARED.UNL.extended.push(CT_UNL('extended')); SHARED.UNL.short.push(CT_UNL('short'));
+// Slovakia. Voyo SK (@Voyo_SK, Markíza's streaming service): "FC Barcelona 2:1 Manchester City | zostrih zápasu | Liga majstrov
+// UEFA 26/27 | Voyo", 7-10 min, SK-only, Slavic commentary (YouTube's speech track reads it as Czech, asr:cs, so tagged 'cs');
+// its Niké liga cuts, trailers ("… v stredu 19. 8. o 20:15 na Voyo") and Nations League promos stay out.
+const VOYO_SK = (cut) => ({ handle: '@Voyo_SK', cut, format: /^[^|]+ \| zostrih zápasu \| Liga majstrov UEFA\b/i, lang: 'cs', commentary: true, aliases: { ...CS_NAMES, 'FC Internazionale Milano': ['inter milano', 'inter milan'] }, ...CZ_SPLIT(cut) });
+SHARED.CL.extended.push(VOYO_SK('extended')); SHARED.CL.short.push(VOYO_SK('short'));
 
 /** The registered countries of a competition (empty when it has none). */
 export const sourceCountries = (code) => Object.keys(SOURCES[code] ?? {});
