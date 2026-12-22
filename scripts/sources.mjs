@@ -793,6 +793,30 @@ SHARED.UNL.short.push({ handle: '@Polsat_Sport', cut: 'short', format: /^SKR[OÓ
 // NARODÓW, 6. KOLEJKA. | EMOCJE WE WROCŁAWIU!" (its commentators' reaction clips stay out).
 SHARED.UNL.short.push({ handle: '@tvp_sport', cut: 'short', format: /^SKR[OÓ]T: [^|]+\| LIGA NARODÓW\b/i, lang: 'pl', commentary: true });
 
+// Ukraine. Setanta Sports (Eurasia) posts each game three times: a Ukrainian-commentary cut that plays only in Ukraine
+// ("Челсі VS Астон Вiлла - Огляд матчу", 6-9 min) and two Russian ones ("… - Обзор") for Kazakhstan and the rest of
+// Central Asia, AZ and MD; only the Ukrainian ones are read here. Premier League on @SetantaSportsPremierLeague (Arsenal,
+// Aston Villa, Everton, Brentford and others, ~55 games so far), Dortmund's and Bayern's Bundesliga games on
+// @SetantaSportsFootball (its LaLiga live replays and English cup games stay out). Titles spell the clubs in Ukrainian,
+// some with a Latin "i" ("Вiлла"), which normalize() reads the same. Футбол 2.0 and MEGOGO Sport, the other Ukrainian
+// broadcasters with match cuts (LaLiga, Serie A, Champions League), disable embedding.
+const UK_NAMES = {
+  'AFC Bournemouth': ['борнмут'], 'Arsenal FC': ['арсенал'], 'Aston Villa FC': ['астон вілла'], 'Brentford FC': ['брентфорд'],
+  'Brighton & Hove Albion FC': ['брайтон'], 'Chelsea FC': ['челсі', 'челси'], 'Coventry City FC': ['ковентрі', 'ковентрі сіті'],
+  'Crystal Palace FC': ['крістал пелес', 'кристал пелес'], 'Everton FC': ['евертон'], 'Fulham FC': ['фулгем'], 'Hull City AFC': ['галл', 'халл', 'галл сіті'],
+  'Ipswich Town FC': ['іпсвіч', 'іпсвіч таун'], 'Leeds United FC': ['лідс'], 'Liverpool FC': ['ліверпуль'], 'Manchester City FC': ['манчестер сіті'],
+  'Manchester United FC': ['манчестер юнайтед'], 'Newcastle United FC': ['ньюкасл', 'ньюкасл юнайтед'], 'Nottingham Forest FC': ['ноттінгем', 'ноттінгем форест'],
+  'Sunderland AFC': ['сандерленд'], 'Tottenham Hotspur FC': ['тоттенгем'], 'West Ham United FC': ['вест гем'], 'Wolverhampton Wanderers FC': ['вулвергемптон', 'вулвз'],
+  'FC Bayern München': ['баварія', 'баварія мюнхен'], 'Borussia Dortmund': ['боруссія дортмунд', 'боруссія д'], 'Bayer 04 Leverkusen': ['баєр', 'баєр леверкузен'],
+  'SV Werder Bremen': ['вердер', 'вердер бремен'], '1. FC Union Berlin': ['уніон берлін', 'уніон'], 'Hamburger SV': ['гамбург'], 'VfB Stuttgart': ['штутгарт'],
+  'Borussia Mönchengladbach': ['боруссія менхенгладбах', 'боруссія м'], 'Eintracht Frankfurt': ['айнтрахт'], 'RB Leipzig': ['лейпциг'], 'SC Freiburg': ['фрайбург'],
+  'TSG 1899 Hoffenheim': ['гоффенгайм'], 'FC Augsburg': ['аугсбург'], '1. FC Köln': ['кельн'], '1. FSV Mainz 05': ['майнц'], 'FC Schalke 04': ['шальке'],
+  'SV 07 Elversberg': ['ельферсберг'], 'SC Paderborn 07': ['падерборн'],
+};
+const SETANTA_UA = { cut: 'extended', format: /^[^|]+ VS [^|]+ - Огляд матчу\s*$/i, lang: 'uk', commentary: true, minSec: 240, aliases: UK_NAMES };
+SHARED.PL.extended.push({ handle: '@SetantaSportsPremierLeague', ...SETANTA_UA }, { handle: '@SetantaSportsFootball', ...SETANTA_UA });
+SHARED.BL1.extended.push({ handle: '@SetantaSportsFootball', ...SETANTA_UA });
+
 /** The registered countries of a competition (empty when it has none). */
 export const sourceCountries = (code) => Object.keys(SOURCES[code] ?? {});
 

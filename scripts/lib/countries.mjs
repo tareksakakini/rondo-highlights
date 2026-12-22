@@ -38,6 +38,7 @@ const OFFICIAL = {
   ja: 'JP',
   ko: 'KR',
   pl: 'PL',
+  uk: 'UA',
 };
 // English is official (and the main language) here, so it comes first, before any other official language.
 const ENGLISH_OFFICIAL = new Set(['US', 'GB', 'CA', 'IE', 'AU', 'NZ', 'MT', 'RW', 'MU', 'SC', 'VU', 'PR', 'SX', 'SG', 'NG', 'GH', 'KE', 'ZA', 'JM', 'TT']);
