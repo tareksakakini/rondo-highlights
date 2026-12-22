@@ -35,6 +35,8 @@ const OFFICIAL = {
   sk: 'SK',
   sl: 'SI',
   id: 'ID',
+  ja: 'JP',
+  ko: 'KR',
   pl: 'PL',
 };
 // English is official (and the main language) here, so it comes first, before any other official language.
