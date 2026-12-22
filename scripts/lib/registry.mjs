@@ -4,9 +4,11 @@
 //
 // Production uses it for the countries in REGISTRY_COUNTRIES (scripts/config.mjs): each match then
 // carries `sel`, that country's ranked videos, and the site plays from it instead of the default
-// list. Every other country keeps the default list (today's matcher).
+// list. Every other country gets `sel['*']` (ELSEWHERE): the ranking from every country's sources
+// (slotsFor's inherited lists, English commentary first), then whatever else the default matcher
+// found, with the channels that refuse embeds nearly everywhere tested last (see elsewhereList).
 
-import { MATCH_WINDOW_HOURS } from '../config.mjs';
+import { MATCH_WINDOW_HOURS, EMBED_BLOCKED, REGISTRY_COUNTRIES } from '../config.mjs';
 import { slotsFor, SHARED_ALIASES } from '../sources.mjs';
 import { withEmbedBlocks, matchVideosToFixtures, isFirstTeam, detectComps, normalize, EXTENDED_MIN_SEC, hasInterviews } from './match.mjs';
 
@@ -111,4 +113,35 @@ export function registryHandles(code, countries) {
     for (const s of [...(slots.extended ?? []), ...(slots.short ?? [])]) if (s.handle) out.add(s.handle);
   }
   return out;
+}
+
+/** The `sel` key for every country without a list of its own. */
+export const ELSEWHERE = '*';
+
+/**
+ * Channels (ids) that refuse embeds in at least half the countries tested (EMBED_BLOCKED over
+ * REGISTRY_COUNTRIES): in a country nobody tested they most likely refuse too, so they go last.
+ */
+export function widelyRefused(table = EMBED_BLOCKED, tested = REGISTRY_COUNTRIES) {
+  const out = new Set();
+  for (const [id, ccs] of Object.entries(table)) if (ccs.filter((c) => tested.includes(c)).length * 2 >= tested.length) out.add(id);
+  return out;
+}
+
+/**
+ * The list for countries without their own: the registry's pool for ELSEWHERE, then the default
+ * matcher's videos it doesn't have (so no country loses a cut it had), each as [videoId, 's'|'e'];
+ * videos of widely refused channels after all the others, order kept otherwise.
+ */
+export function elsewhereList(pool, defaults, refused = widelyRefused()) {
+  const seen = new Set();
+  const all = [];
+  for (const h of [...pool, ...defaults]) {
+    if (seen.has(h.videoId)) continue;
+    seen.add(h.videoId);
+    all.push(h);
+  }
+  const late = (h) => (refused.has(h.channelId) ? 1 : 0);
+  return all.map((h, i) => [h, i]).sort((a, b) => late(a[0]) - late(b[0]) || a[1] - b[1])
+    .map(([h]) => [h.videoId, h.kind === 'short' ? 's' : 'e']);
 }

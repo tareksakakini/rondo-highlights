@@ -61,13 +61,15 @@ export const setSelectionRegion = (region: string | null) => { selRegion = regio
 
 const forRegion = new WeakMap<Match, Map<string, Highlight[]>>();
 /**
- * The match's videos for a visitor in `region`, best first: the source registry's ranking where the
- * match has one for that country (`sel`), otherwise the default list (every video but the registry's
- * own `alt` ones). Same array for the same match and country, so it's safe in memos.
+ * The match's videos for a visitor in `region`, best first: the source registry's ranking for that
+ * country where the match has one (`sel`), else its ranking for every other country (`sel['*']`,
+ * also for an unknown region), else the default list (every video but the registry's own `alt` ones).
+ * Same array for the same match and country, so it's safe in memos.
  */
 export function videosFor(m: Match, region: string | null = selRegion): Highlight[] {
-  const ranked = region ? m.sel?.[region] : undefined;
-  const key = ranked ? (region as string) : '';
+  const own = region ? m.sel?.[region] : undefined;
+  const ranked = own ?? m.sel?.['*'];
+  const key = own ? (region as string) : ranked ? '*' : '';
   let byRegion = forRegion.get(m);
   if (!byRegion) forRegion.set(m, (byRegion = new Map()));
   const hit = byRegion.get(key);

@@ -52,3 +52,11 @@ test('health.json round-trips, one point per line', () => {
   assert.deepEqual(JSON.parse(text), f);
   assert.equal(text.trim().split('\n').length, 4);
 });
+
+test("videosFor: a country's own ranking, else the '*' one, else the default list", async () => {
+  const { videosFor } = await import('../scripts/lib/health.mjs');
+  const m = { highlights: [{ videoId: 'a', kind: 'short' }, { videoId: 'b', kind: 'extended', alt: 1 }], sel: { US: [['a', 's']], '*': [['b', 'e'], ['a', 's']] } };
+  assert.deepEqual(videosFor(m, 'US').map((h) => h.videoId), ['a']);
+  assert.deepEqual(videosFor(m, 'AT').map((h) => h.videoId), ['b', 'a']);
+  assert.deepEqual(videosFor({ highlights: m.highlights }, 'AT').map((h) => h.videoId), ['a']);
+});

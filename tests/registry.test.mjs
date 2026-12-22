@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { matchSource } from '../scripts/lib/registry.mjs';
+import { matchSource, elsewhereList, widelyRefused } from '../scripts/lib/registry.mjs';
 
 const fixture = (id, home, away, utcDate, h, a) => ({ id, utcDate, status: 'FINISHED', homeTeam: { name: home }, awayTeam: { name: away }, score: { fullTime: { home: h, away: a } } });
 const upload = (videoId, title, publishedAt) => ({ videoId, title, publishedAt, durationSec: 120, channelId: 'UC_lev', embeddable: true });
@@ -17,4 +17,17 @@ test('selfNamed: a club channel title that names only the opponent matches that 
   // Without selfNamed the opponent-only title matches nothing.
   const plain = matchSource('EL', { ...s, selfNamed: false }, fixtures, [upload('a', '4–0 at Lech Poznan | Highlights: Schick brace', '2026-10-15T22:00:00Z')]);
   assert.equal(plain.size, 0);
+});
+
+test('widelyRefused: channels refused in at least half the tested countries', () => {
+  const table = { A: ['US', 'GB', 'DE'], B: ['US', 'GB'], C: ['US'], D: ['FR', 'IT'], E: ['FR'] };
+  assert.deepEqual([...widelyRefused(table, ['US', 'GB', 'DE', 'FR'])].sort(), ['A', 'B']);
+});
+
+test('elsewhereList: the registry pool, then the default list\'s other videos, widely refused channels last', () => {
+  const h = (videoId, kind, channelId) => ({ videoId, kind, channelId });
+  const pool = [h('lal', 'extended', 'LALIGA'), h('dazn', 'extended', 'DAZN'), h('espn', 'short', 'ESPN')];
+  const defaults = [h('espn', 'short', 'ESPN'), h('club', 'short', 'CLUB')];
+  assert.deepEqual(elsewhereList(pool, defaults, new Set(['LALIGA'])), [['dazn', 'e'], ['espn', 's'], ['club', 's'], ['lal', 'e']]);
+  assert.deepEqual(elsewhereList([], defaults, new Set()), [['espn', 's'], ['club', 's']]);
 });

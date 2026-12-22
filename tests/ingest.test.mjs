@@ -26,6 +26,9 @@ test('ingest end-to-end against mocked APIs; a second run changes nothing', () =
   // The source registry ranks every match for its countries (scripts/config.mjs REGISTRY_COUNTRIES).
   assert.ok(pl.matches.every((m) => m.sel && Array.isArray(m.sel.US) && Array.isArray(m.sel.GB)), 'every match carries the registry ranking');
   assert.ok(pl.matches.some((m) => m.sel.US.length), 'some US rankings are filled');
+  // Every other country: sel['*'], the registry's sources ranked together plus the default list's other videos.
+  assert.ok(pl.matches.every((m) => Array.isArray(m.sel['*'])), "every match carries the ranking for the other countries");
+  for (const m of pl.matches) for (const h of m.highlights.filter((x) => !x.alt)) assert.ok(m.sel['*'].some(([id]) => id === h.videoId), 'no default-list video is dropped for the other countries');
   for (const m of pl.matches) for (const [id, k] of Object.values(m.sel).flat()) assert.ok(m.highlights.some((h) => h.videoId === id) && /^[se]$/.test(k), 'ranked videos are stored with the match');
   // Second run: Highlightly is down, but the day-old cache is fresh enough, so nothing changes.
   const again = run({ KEEP: '1', HL_DOWN: '1' });

@@ -13,7 +13,7 @@ export interface Highlight {
   allow?: string[];
   /** Playable everywhere except these countries. */
   block?: string[];
-  /** Only the source registry plays this video (in the countries of the match's `sel`), not the default list. */
+  /** Only the source registry plays this video (in the countries of the match's `sel`, '*' for all the others), not the default list. */
   alt?: 1;
 }
 
@@ -36,7 +36,8 @@ export interface Match {
   highlights: Highlight[];
   /**
    * The source registry's ranking for countries checked by hand: country -> [videoId, 's' short | 'e' extended],
-   * best first. Visitors there play from it instead of the default list (`highlights` without `alt` ones).
+   * best first; '*' is the ranking for every other country. Visitors play from it instead of the default list
+   * (`highlights` without `alt` ones), which stays for matches without a `sel`.
    */
   sel?: Record<string, [string, 's' | 'e'][]>;
 }

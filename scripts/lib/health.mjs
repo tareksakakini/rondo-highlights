@@ -20,7 +20,8 @@
 // short cut, an extended cut, any cut that plays there (base 36, so 10 is "a").
 //
 // Per country, the videos counted are the ones the site offers there (videosFor: the source
-// registry's ranking for REGISTRY_COUNTRIES, the default list elsewhere).
+// registry's ranking for REGISTRY_COUNTRIES, its '*' ranking elsewhere, the default list where a
+// match has neither).
 // A cut counts in a country when YouTube lets it play there (allow/block lists, which
 // already include channels known to refuse embeds there: config EMBED_BLOCKED). "Short"
 // counts what the site's Short button plays by default: a short cut, or else the key
@@ -67,7 +68,7 @@ const playsIn = (h, cc) => (h.allow ? h.allow.includes(cc) : h.block ? !h.block.
  * leaves out the registry's own `alt` videos.
  */
 export function videosFor(m, cc) {
-  const ranked = m.sel?.[cc];
+  const ranked = m.sel?.[cc] ?? m.sel?.['*']; // '*': every country without its own (registry ELSEWHERE)
   if (!ranked) return (m.highlights ?? []).filter((h) => !h.alt);
   const byId = new Map((m.highlights ?? []).map((h) => [h.videoId, h]));
   return ranked.map(([id, k]) => byId.get(id) && { ...byId.get(id), kind: k === 's' ? 'short' : 'extended' }).filter(Boolean);

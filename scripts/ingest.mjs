@@ -41,7 +41,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { COMPETITIONS, MATCH_WINDOW_HOURS, DEFAULT_LOOKBACK_DAYS, MAX_PAGES_PER_CHANNEL, REGISTRY_COUNTRIES } from './config.mjs';
 import { withEmbedBlocks, looksLikeMatchHighlight, highlightLength, matchVideosToFixtures, buildCompetition, indexFor, titleCandidate, slimHighlight } from './lib/match.mjs';
-import { fitsSource, rankedPools, registryHandles, matchSource } from './lib/registry.mjs';
+import { fitsSource, rankedPools, registryHandles, matchSource, ELSEWHERE, elsewhereList, widelyRefused } from './lib/registry.mjs';
 import { slotsFor } from './sources.mjs';
 import { isExcludedMatch } from './lib/excluded.mjs';
 import { makeRegistry, buildFromVideos } from './lib/videos.mjs';
@@ -404,7 +404,8 @@ function withoutRegistry(previous) {
  * source channel of the competition, adds the videos stored earlier, ranks each match's videos per
  * country and stores the ranking on the match as `sel: { US: [[videoId, 's'|'e'], ...] }`. Videos
  * only the registry uses are added to the match's highlights with `alt: 1`, after the default ones,
- * so the default list (every other country) stays what the default matcher chose.
+ * so the default list stays what the default matcher chose. Every other country gets `sel['*']`
+ * (ELSEWHERE, elsewhereList): every country's sources ranked together, then the default list's other videos.
  */
 async function applyRegistry(comp, fixtures, built, previous, sinceMs, YT, maxPages) {
   const countries = REGISTRY_COUNTRIES.filter((cc) => slotsFor(comp.code, cc));
@@ -489,6 +490,8 @@ async function applyRegistry(comp, fixtures, built, previous, sinceMs, YT, maxPa
     return matched.get(s);
   };
   const pools = new Map(countries.map((cc) => [cc, rankedPools(comp.code, cc, fx, uploadsBy, { matchesOf })]));
+  const elsewhere = rankedPools(comp.code, ELSEWHERE, fx, uploadsBy, { matchesOf });
+  const refused = widelyRefused();
 
   // 4. Attach: `sel` per match, and the registry-only videos as `alt`.
   let ranked = 0;
@@ -507,11 +510,20 @@ async function applyRegistry(comp, fixtures, built, previous, sinceMs, YT, maxPa
           added++;
         }
       }
+      const pool = elsewhere?.get(m.id) ?? [];
+      for (const h of pool) {
+        if (have.has(h.videoId)) continue;
+        have.add(h.videoId);
+        m.highlights.push({ ...slimHighlight({ ...h, priority: 99 }), alt: 1 });
+        added++;
+      }
+      const byId = new Map(m.highlights.map((h) => [h.videoId, h]));
+      sel[ELSEWHERE] = elsewhereList(pool.map((h) => ({ ...h, channelId: h.channelId ?? byId.get(h.videoId)?.channelId })), m.highlights.filter((h) => !h.alt), refused);
       if (Object.values(sel).some((l) => l.length)) ranked++;
       m.sel = sel;
     }
   }
-  log(`  registry (${countries.join(', ')}): ${handles.size} channels${rested ? ` (${rested} read recently, not again)` : ''}, ${ranked} matches ranked, ${added} video(s) only the registry uses`);
+  log(`  registry (${countries.join(', ')}, and ${ELSEWHERE} for the rest): ${handles.size} channels${rested ? ` (${rested} read recently, not again)` : ''}, ${ranked} matches ranked, ${added} video(s) only the registry uses`);
   return { files: built.files, index: indexFor(comp, built.index.season, built.files) };
 }
 

@@ -5,13 +5,13 @@
 //
 //   current   today's ingest (scripts/ingest.mjs collectCandidates + the matcher), replayed:
 //             the same pool for every country, ordered short first, then channel priority
-//   registry  scripts/sources.mjs where a competition and country have sources; today's
-//             matcher everywhere else
+//   registry  scripts/sources.mjs as production uses it: REGISTRY_COUNTRIES their own ranking,
+//             every other country the ELSEWHERE ('*') one; today's matcher where a competition has no sources
 
-import { COMPETITIONS, MATCH_WINDOW_HOURS } from '../../scripts/config.mjs';
+import { COMPETITIONS, MATCH_WINDOW_HOURS, REGISTRY_COUNTRIES } from '../../scripts/config.mjs';
 import { SOURCES, COUNTRIES, slotsFor } from '../../scripts/sources.mjs';
 import { titleCandidate, withEmbedBlocks, matchVideosToFixtures } from '../../scripts/lib/match.mjs';
-import { matchSource, rankedPools } from '../../scripts/lib/registry.mjs';
+import { matchSource, rankedPools, ELSEWHERE, elsewhereList, widelyRefused } from '../../scripts/lib/registry.mjs';
 import { isExcludedMatch } from '../../scripts/lib/excluded.mjs';
 import { pickCut, availableIn } from './picks.mjs';
 import { embedChecks, refusalProne } from './embeds.mjs';
@@ -81,11 +81,26 @@ export function selectRegistry(fixturesByComp, uploads, opts = {}) {
       if (!matched.has(s)) matched.set(s, matchSource(code, s, fixtures, uploadsBy.get(s.handle) ?? [], opts.channelTitles?.[s.handle]?.title ?? s.handle));
       return matched.get(s);
     };
-    for (const cc of ccs) {
+    // As in production: a country of REGISTRY_COUNTRIES (or with its own list) gets its own ranking,
+    // every other country the ELSEWHERE one (elsewhereList: all sources, then the default list's rest).
+    const own = (cc) => REGISTRY_COUNTRIES.includes(cc) || !!countries[cc];
+    for (const cc of [...ccs.filter(own), ELSEWHERE]) {
       const slots = slotsFor(code, cc);
       if (!slots) continue;
       const pools = rankedPools(code, cc, fixtures, uploadsBy, { channelTitles: opts.channelTitles, matchesOf });
       perCountry.set(cc, pools);
+    }
+    if (perCountry.has(ELSEWHERE)) {
+      const pools = perCountry.get(ELSEWHERE);
+      const refused = widelyRefused();
+      const combined = new Map();
+      for (const [id, cur] of current.get(code) ?? []) pools.has(id) || pools.set(id, []);
+      for (const [id, pool] of pools) {
+        const all = new Map([...pool, ...(current.get(code)?.get(id) ?? [])].map((h) => [h.videoId, h]));
+        combined.set(id, elsewhereList(pool, current.get(code)?.get(id) ?? [], refused).map(([v, k]) => ({ ...all.get(v), kind: k === 's' ? 'short' : 'extended' })));
+      }
+      for (const cc of ccs.filter((c) => !own(c))) perCountry.set(cc, combined);
+      perCountry.set(ELSEWHERE, combined);
     }
     reg.set(code, perCountry);
   }
@@ -96,7 +111,7 @@ export function selectRegistry(fixturesByComp, uploads, opts = {}) {
    * best-ranked extended cut with chapters, then the remaining short sources, then the extended cut.
    */
   const pick = (code, id, cc, want, condensed) => {
-    const slots = reg.get(code)?.has(cc) ? slotsFor(code, cc) : null;
+    const slots = reg.get(code)?.has(cc) ? slotsFor(code, REGISTRY_COUNTRIES.includes(cc) || SOURCES[code]?.[cc] ? cc : ELSEWHERE) : null;
     if (!slots) return pickCut(current.get(code)?.get(id) ?? [], want, condensed, cc);
     const pool = poolFor(code, id, cc).filter((h) => availableIn(h, cc) && !untestedHere(h, cc));
     const ext = pool.filter((h) => h.kind === 'extended');
