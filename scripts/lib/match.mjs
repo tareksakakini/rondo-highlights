@@ -40,6 +40,7 @@ export function normalize(s) {
     .normalize('NFD')
     .replace(/[̀-ͯ]/g, '')
     .replace(/ø/gi, 'o')
+    .replace(/ł/gi, 'l') // Polish ł has no decomposition ("WŁOCHY", "BIAŁYSTOK")
     .replace(/ß/g, 'ss')
     .toLowerCase()
     .replace(/[\u0370-\u03ff\u0400-\u04ff]/g, (ch) => TRANSLIT[ch] ?? '')

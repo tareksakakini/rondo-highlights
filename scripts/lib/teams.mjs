@@ -9,7 +9,7 @@ export const NATIONS = [
   ['Spain', 'ESP', 'espana espagne spagna spanien spanija spanjolska ispanya hiszpania'],
   ['Germany', 'GER', 'alemania deutschland allemagne germania njemacka nemacka almanya niemcy nemecko duitsland alemanha'],
   ['France', 'FRA', 'francia frankreich fransa francja francie francuska'],
-  ['Italy', 'ITA', 'italia italie italien italija italya'],
+  ['Italy', 'ITA', 'italia italie italien italija italya wlochy'],
   ['Portugal', 'POR', 'portogallo portugalija portekiz portugalia'],
   ['Netherlands', 'NED', 'holland paises bajos pays bas niederlande olanda nederland holandija holandia hollandia hollanda nizozemska nizozemsko paesi bassi holanda'],
   ['Belgium', 'BEL', 'belgica belgique belgien belgio belgija belcika belgia'],

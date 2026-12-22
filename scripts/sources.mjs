@@ -246,6 +246,10 @@ const UNL_FEDS = [
   UNL_FED('@EJLTV', 'Estonia', /\| UEFA Rahvuste Liiga\b/i),
   // Cyprus (Cyprus FA): ~3 min "ΚΥΠΡΟΣ - ΛΕΤΟΝΙΑ 2-1 (05/10/2026)", Greek titles, one game so far.
   UNL_FED('@ΚΥΠΡΙΑΚΗΟΜΟΣΠΟΝΔΙΑΠΟΔΟΣΦΑΙΡΟΥ', 'Cyprus', /ΚΥΠΡΟΣ.*\d+\s*-\s*\d+ \(\d\d\/\d\d\/\d{4}\)/),
+  // Poland (@LaczynaspikaTV, the Polish FA's "Łączy nas piłka", added 2026-12-21): 2-4 min "Liga Narodów: Skrót meczu 🇵🇱
+  // POLSKA - SZWECJA 🇸🇪" of each game, playable everywhere. No speech track and the audio check didn't run cleanly, so it
+  // counts as no commentary (behind TVP's and Polsat's Polish-commentary cuts of the same games).
+  UNL_FED('@LaczynaspikaTV', 'Poland', /^Liga Narodów: Skrót meczu\b/i),
 ];
 
 // Team names that titles use instead of the fixture's, shared by every source of a competition (a
@@ -283,10 +287,11 @@ export const SHARED_ALIASES = {
     'US Lecce': ['ليتشي'], 'Como 1907': ['كومو'],
   }),
   // Italian names (Sky Sport Italia: "Como-Lipsia 4-1: gol e highlights | Champions League", "Manchester Utd-Bournemouth").
-  CL: { 'VfB Stuttgart': ['stoccarda'], 'RB Leipzig': ['lipsia'], 'SK Slavia Praha': ['slavia praga'] },
+  // Polish ones (CANAL+ SPORT Polska: "REAL - RB LIPSK, SKRÓT MECZU", "ROMA - REAL MADRYT").
+  CL: { 'VfB Stuttgart': ['stoccarda'], 'RB Leipzig': ['lipsia', 'rb lipsk', 'lipsk'], 'SK Slavia Praha': ['slavia praga'], 'Real Madrid CF': ['real madryt'] },
   PL: { 'Manchester United FC': ['manchester utd'] },
-  // Portuguese names (CazéTV: "MELHORES MOMENTOS: MÁLAGA 1 X 2 RACING CLUB | LALIGA 26/27", "A CORUÑA 0 X 3 REAL MADRID").
-  PD: { 'Real Racing Club de Santander': ['racing club', 'racing santander', 'racing'], 'RC Deportivo La Coruña': ['a coruna', 'la coruna'], 'Real Sociedad de Fútbol': ['r sociedad'] },
+  // Portuguese names (CazéTV: "MELHORES MOMENTOS: MÁLAGA 1 X 2 RACING CLUB | LALIGA 26/27", "A CORUÑA 0 X 3 REAL MADRID"), Polish "REAL MADRYT".
+  PD: { 'Real Racing Club de Santander': ['racing club', 'racing santander', 'racing'], 'RC Deportivo La Coruña': ['a coruna', 'la coruna'], 'Real Sociedad de Fútbol': ['r sociedad'], 'Real Madrid CF': ['real madryt'] },
   EL: {
     'NEC Nijmegen': ['n e c'], 'Omonia Nicosia': ['omonoia'], 'Sturm Graz': ['sk sturm graz', 'sturn graz'], Lyon: ['olympique lyonnais'], 'RB Salzburg': ['fc salzburg', 'salzburg', 'salisburgo'],
     'Bayer Leverkusen': ['werkself'], 'Sparta Praha': ['sparta prague', 'sparta praag'], 'Rennes FC': ['stade rennais', 'srfc'], 'Dinamo Zagreb': ['zagreb'], 'OFI Crete': ['crete'], 'Olympiakos Piraeus': ['olympiacos'],
@@ -765,6 +770,28 @@ const TELEDEPORTE_UNL = { handle: '@TeledeporteRTVE', cut: 'short', format: /^Re
 for (const [code, comp] of [['PL', 'Premier League'], ['PD', 'LALIGA(?! HYPERMOTION)'], ['SA', 'Serie A'], ['BL1', 'Bundesliga'], ['FL1', 'Ligue 1'], ['CL', 'UEFA Champions League'], ['EL', 'UEFA Europa League'], ['UNL', 'UEFA Nations League']]) SHARED[code].short.push(DAZN_FUTBOL(comp));
 SHARED.PD.short.push(MOVISTAR_PD);
 SHARED.UNL.short.push(TELEDEPORTE_UNL);
+
+// Poland (found 2026-12-21 by YouTube search from Poland, GL=PL; all Poland-only, embeddable, Polish commentary: speech
+// track asr:pl on each).
+// CANAL+ SPORT Polska (@canalplussportpolska, verified; Premier League, LaLiga and Champions League rights): 8-12 min of
+// every Premier League game and the big LaLiga and Champions League ones, titled after a hook: "VILLA ZDOBYWA STAMFORD
+// BRIDGE! CZERWONA, NIEUZNANE GOLE I DUBLET! CHELSEA - ASTON VILLA, SKRÓT MECZU" (or ", SKRÓT"). The title names no
+// competition (Ekstraklasa, darts and KSW come the same way), so teams and date decide; its "REAL" is Real Madrid,
+// "BORUSSIA" Dortmund, "SOCIEDAD" Real Sociedad. Archive replays ("GÓRNIK - WISŁA KRAKÓW, SEZON 2017/18, SKRÓT",
+// "CHELSEA - MAN UTD, 12/13, SKRÓT") stay out.
+const CANAL_PL = {
+  handle: '@canalplussportpolska', cut: 'extended', format: /^(?!.*(SEZON \d{4}\/\d\d|, (\d\d)?\d\d\/\d\d,)).*[,\s]SKR[OÓ]T( MECZU)?\s*$/i, lang: 'pl', commentary: true, minSec: 420,
+  aliases: { 'Real Madrid CF': ['real'], 'Borussia Dortmund': ['borussia'], 'SK Slavia Praha': ['slavia'], 'ŠK Slovan Bratislava': ['slovan'], 'Real Sociedad de Fútbol': ['sociedad'], 'Rayo Vallecano de Madrid': ['rayo'] },
+};
+for (const code of ['PL', 'PD', 'CL']) SHARED[code].extended.push(CANAL_PL);
+// Polsat Sport (@Polsat_Sport, verified; Europa League rights): ~10 min of the Polish clubs' Europa League games and a few
+// others ("SKRÓT: JAGIELLONIA BIAŁYSTOK - CRYSTAL PALACE | 6. KOLEJKA | LIGA EUROPY", "BENFICA - LECH POZNAŃ | SKRÓT MECZU |
+// LIGA EUROPY"), and some 3 min Nations League cuts ("SKRÓT MECZU: NIEMCY - HOLANDIA | LIGA NARODÓW").
+SHARED.EL.extended.push({ handle: '@Polsat_Sport', cut: 'extended', format: /^(SKR[OÓ]T: [^|]+\|.*\bLIGA EUROP[YU]|[^|:]+\| SKR[OÓ]T MECZU \| LIGA EUROPY)\s*$/i, lang: 'pl', commentary: true, minSec: 420 });
+SHARED.UNL.short.push({ handle: '@Polsat_Sport', cut: 'short', format: /^SKR[OÓ]T MECZU: [^|]+ [|I] LIGA NARODÓW\s*$/i, lang: 'pl', commentary: true });
+// TVP Sport (@tvp_sport, verified): ~3 min of Poland's and the big Nations League games, "SKRÓT: POLSKA - SZWECJA | LIGA
+// NARODÓW, 6. KOLEJKA. | EMOCJE WE WROCŁAWIU!" (its commentators' reaction clips stay out).
+SHARED.UNL.short.push({ handle: '@tvp_sport', cut: 'short', format: /^SKR[OÓ]T: [^|]+\| LIGA NARODÓW\b/i, lang: 'pl', commentary: true });
 
 /** The registered countries of a competition (empty when it has none). */
 export const sourceCountries = (code) => Object.keys(SOURCES[code] ?? {});
