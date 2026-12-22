@@ -817,6 +817,15 @@ const SETANTA_UA = { cut: 'extended', format: /^[^|]+ VS [^|]+ - Огляд ма
 SHARED.PL.extended.push({ handle: '@SetantaSportsPremierLeague', ...SETANTA_UA }, { handle: '@SetantaSportsFootball', ...SETANTA_UA });
 SHARED.BL1.extended.push({ handle: '@SetantaSportsFootball', ...SETANTA_UA });
 
+// Austria. CANAL+ Sport Austria (@canalplussportaustria, Sky Österreich's successor, holds the UEFA club rights there):
+// "Highlights: FC Barcelona - Manchester City  (6. Spieltag | UCL-Ligaphase)", the same with "UEL-Ligaphase", 3-4.5 min,
+// German commentary (German original audio, asr:de), Austria-only, embeddable. Its "Torparade" goal round-ups, interviews
+// ("Im Interview:", "Stimmen nach dem Spiel:") and Conference League cuts stay out. ServusTV's cuts (@ServusTVOn_Fußball)
+// disable embedding; Sky Sport Austria and ORF Sport post no cuts of these competitions.
+const CANAL_AT = (comp) => ({ handle: '@canalplussportaustria', cut: 'short', format: new RegExp(`^Highlights: [^|()]+ \\([^)]*\\b${comp}\\b[^)]*\\)`, 'i'), lang: 'de', commentary: true, aliases: { ...DE_NAMES, 'Sparta Praha': ['sparta'], 'Dinamo Zagreb': ['dinamo'] } });
+SHARED.CL.short.push(CANAL_AT('UCL'));
+SHARED.EL.short.push(CANAL_AT('UEL'));
+
 /** The registered countries of a competition (empty when it has none). */
 export const sourceCountries = (code) => Object.keys(SOURCES[code] ?? {});
 
