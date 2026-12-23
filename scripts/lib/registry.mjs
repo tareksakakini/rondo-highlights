@@ -37,10 +37,12 @@ const withAliases = (f, aliases) => {
  * A club's source keeps only that club's matches. `uploads` are that channel's videos with
  * details (durationSec, allow/block, channelId).
  */
+// `hintText(title)`: the part of a title that names competitions (a source whose storyline segment mentions other
+// competitions, "… EN PUESTOS DE CHAMPIONS LEAGUE | AC Milan 5-1 Frosinone | RESUMEN").
 export function matchSource(code, s, fixtures, uploads, channelTitle = s.handle) {
   const vids = uploads
     .filter((u) => !u.live && !u.vertical && fitsSource(s, u.title) && isFirstTeam(u.title) && !(u.durationSec < (s.minSec ?? 0)) && (!s.when || s.when(u)))
-    .filter((u) => { const hints = detectComps(u.title); return !hints.size || hints.has(code); })
+    .filter((u) => { const hints = detectComps(s.hintText ? s.hintText(u.title) : u.title); return !hints.size || hints.has(code); })
     .map((u) => withEmbedBlocks({ ...u, channel: u.channel ?? channelTitle, priority: 0 }, u.channelId));
   if (!vids.length) return new Map();
   const shared = SHARED_ALIASES[code];

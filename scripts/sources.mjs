@@ -36,7 +36,7 @@ const club = (handle, team, short, extended, extra = {}) => [
 // (Spurs by audio, its captions are off). Formats from their 2026/27 uploads.
 const PL_CLUBS = [
   ...club('@arsenal', 'Arsenal FC', /(^|\| )HIGHLIGHTS \|/, /EXTENDED HIGHLIGHTS/i),
-  ...club('@avfcofficial', 'Aston Villa FC', /\| Premier League Hi\w*ts\s*$|\| HIGHLIGHTS\s*$/i, /\| Premier League Extended Highlights\s*$/i),
+  ...club('@avfcofficial', 'Aston Villa FC', /\| Premier League Hi\w*ts\s*$|\| HIGHLIGHTS\s*$/i, /\| (Premier League Extended|Extended Premier League) Highlights\s*$/i),
   // Titled "<storyline> | AFC Bournemouth 2-0 Leeds United", no "highlights".
   ...club('@afcbournemouth', 'AFC Bournemouth', /^[^|]+\| [^|]*\d+-\d+[^|]*$/, /extended highlights/i),
   // Since December 2026 also "<storyline> | MATCH HIGHLIGHTS" and "<storyline> | Brentford 1-1 Arsenal | … | Highlights".
@@ -834,6 +834,20 @@ SHARED.EL.short.push(CANAL_AT('UEL'));
 // League cuts stay out.
 const ORF_UNL = { handle: '@orfsport', cut: 'extended', format: /^Highlights \| [^|]+ vs\.? [^|]+ \| (UEFA )?Nations League\b/i, lang: 'de', commentary: true, minSec: 420 };
 SHARED.UNL.extended.push(ORF_UNL);
+
+// Colombia and the rest of Spanish-speaking South America (found 2026-12-23 by YouTube search from Colombia, GL=CO). ESPN Fans
+// (@ESPNFans, ESPN South America) and ESPN Centroamérica (@ESPNCentroamérica): 10-15 min "RESUMEN" cuts of the Premier League,
+// Serie A, Bundesliga, Ligue 1, Champions League, Europa League and Nations League, Spanish commentary (asr:es), embeddable,
+// each allowed in 9-17 Latin American countries (CO AR EC PE VE …, some also MX). Titles mostly name no competition:
+// "EL CHELSEA DEL DIBU Y BARCO CAYÓ ANTE EL VILLA | Chelsea 0-2 Aston Villa | RESUMEN | Premier League",
+// "SPORTING LISBOA 2-0 LENS | CHAMPIONS LEAGUE | RESUMEN", "LASK 3-6 LIVERPOOL | <storyline> | RESUMEN",
+// "AS Roma vs Fiorentina | <storyline> | Resumen Serie A", and since late October ESPN Centroamérica's "RESUMEN: ROMA 0-3
+// JUVENTUS | SERIE A | <storyline>"; the game is found by its teams, date and score. Women's games
+// ("Paris FC W 2-2 Arsenal W"), NBA, tennis, F1 and #Shorts stay out.
+const ESPN_SA = { cut: 'extended', format: /^(?!.*(\bW \d|\bW \||#Shorts|\bNBA\b|\bF[ÓO]RMULA\b|\bMOTOGP\b|\bP[ÁA]DEL\b|\bFEMENIL\b|\bFEMENINA\b|\bAMISTOSO\b)).*(^RESUMEN:|\|\s*RESUMEN!?\s*((Serie A|Premier League|Bundesliga|Ligue 1|Champions League)\s*)?(\||$))/i, lang: 'es', commentary: true, minSec: 420,
+  // the storyline segment ("… EN PUESTOS DE CHAMPIONS LEAGUE", "… EN LA LIGA A") doesn't name the game's competition
+  hintText: (t) => t.split('|').filter((seg) => /\d+\s*-\s*\d+/.test(seg) || seg.trim().split(/\s+/).length <= 4).join('|') };
+for (const code of ['PL', 'PD', 'SA', 'BL1', 'FL1', 'CL', 'EL', 'UNL']) SHARED[code].extended.push({ handle: '@ESPNFans', ...ESPN_SA }, { handle: '@ESPNCentroamérica', ...ESPN_SA });
 
 // Czechia (and Slovakia, where Nova Sport and CANAL+ CZ&SK also play). Nova Sport (@NovaSportofficial, TV Nova's sports
 // channel): "UCL: Arsenal FC - Real Madrid | sestřih zápasu" (also "sestřih utkání"), 5 min until October, 8 min since, and
