@@ -23,7 +23,7 @@ export const NATIONS = [
   ['Scotland', 'SCO', 'escocia ecosse schottland scozia skotska iskocya szkocja'],
   ['Wales', 'WAL', 'gales pays de galles vels galler walia galles pais de gales'],
   ['Northern Ireland', 'NIR', 'irlanda del norte irlanda del nord irlanda do norte'],
-  ['Republic of Ireland', 'IRL', 'ireland irlanda irlande irska'],
+  ['Republic of Ireland', 'IRL', 'ireland irlanda irlande irska irland'],
   ['Finland', 'FIN', 'finlandia finnland suomi finlyandiya soome finlandia'],
   ['Iceland', 'ISL', 'islandia islande island islanda islandiya islandia'],
   ['Czechia', 'CZE', 'czech republic chequia tchequie tschechien cesko ceska republika ceska cehia cekya czechy repubblica ceca cechia tcheca tchequia republica tcheca republica checa'],

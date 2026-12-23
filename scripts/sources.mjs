@@ -821,10 +821,16 @@ SHARED.BL1.extended.push({ handle: '@SetantaSportsFootball', ...SETANTA_UA });
 // "Highlights: FC Barcelona - Manchester City  (6. Spieltag | UCL-Ligaphase)", the same with "UEL-Ligaphase", 3-4.5 min,
 // German commentary (German original audio, asr:de), Austria-only, embeddable. Its "Torparade" goal round-ups, interviews
 // ("Im Interview:", "Stimmen nach dem Spiel:") and Conference League cuts stay out. ServusTV's cuts (@ServusTVOn_Fußball)
-// disable embedding; Sky Sport Austria and ORF Sport post no cuts of these competitions.
+// disable embedding; Sky Sport Austria posts no cuts of these competitions.
 const CANAL_AT = (comp) => ({ handle: '@canalplussportaustria', cut: 'short', format: new RegExp(`^Highlights: [^|()]+ \\([^)]*\\b${comp}\\b[^)]*\\)`, 'i'), lang: 'de', commentary: true, aliases: { ...DE_NAMES, 'Sparta Praha': ['sparta'], 'Dinamo Zagreb': ['dinamo'] } });
 SHARED.CL.short.push(CANAL_AT('UCL'));
 SHARED.EL.short.push(CANAL_AT('UEL'));
+// ORF Sport (@orfsport, Austrian public TV; found 2026-12-23 by YouTube search from Austria, GL=AT): "Highlights | Österreich
+// vs. Kosovo | Nations League 2026" (also "| UEFA Nations League 2026"), 9-13 min of Austria's Nations League games, German
+// commentary (asr:de), Austria-only, embeddable. Its interviews ("Rangnick: …"), vertical goal clips and women's / Conference
+// League cuts stay out.
+const ORF_UNL = { handle: '@orfsport', cut: 'extended', format: /^Highlights \| [^|]+ vs\.? [^|]+ \| (UEFA )?Nations League\b/i, lang: 'de', commentary: true, minSec: 420 };
+SHARED.UNL.extended.push(ORF_UNL);
 
 // Czechia (and Slovakia, where Nova Sport and CANAL+ CZ&SK also play). Nova Sport (@NovaSportofficial, TV Nova's sports
 // channel): "UCL: Arsenal FC - Real Madrid | sestřih zápasu" (also "sestřih utkání"), 5 min until October, 8 min since, and
