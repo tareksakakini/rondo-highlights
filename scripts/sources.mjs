@@ -147,6 +147,9 @@ const CL_CLUBS = [
   CL_CLUB('@LOSC', 'Lille OSC', /^(?!.*\bconf[ée]rence\b)(?=.*\bChampions League\b)(?=.*(?:\(\d{1,2}-\d{1,2}\)|\bhighlights\b))/i, { lang: 'fr', commentary: true }),
   // "📺 ÖZET | Lille 2-4 Galatasaray (Spikersiz Doğal Ambiyans) #LOSCvGS #UCL": no commentator, by its own title.
   CL_CLUB('@Galatasaray', 'Galatasaray SK', /ÖZET \|.*#UCL\b/i),
+  // Fenerbahçe: "Maç Özeti: Shakhtar Donetsk 0-1 Fenerbahçe | UEFA Şampiyonlar Ligi 5. hafta", ~2 min, no caption track (no
+  // commentary assumed), plays in 249 countries; its press conferences ("… Basın Toplantısı | …") and live streams stay out.
+  CL_CLUB('@Fenerbahce', 'Fenerbahçe SK', /^Maç Özeti: [^|]+\| UEFA Şampiyonlar Ligi\b/i),
 ];
 
 const TUDN_NAMES = { 'Club Brugge KV': ['brujas', 'club brujas'], 'SK Slavia Praha': ['slavia praga'] };
