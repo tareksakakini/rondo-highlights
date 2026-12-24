@@ -845,8 +845,9 @@ SHARED.UNL.extended.push(ORF_UNL);
 // JUVENTUS | SERIE A | <storyline>"; the game is found by its teams, date and score. Women's games
 // ("Paris FC W 2-2 Arsenal W"), NBA, tennis, F1 and #Shorts stay out.
 const ESPN_SA = { cut: 'extended', format: /^(?!.*(\bW \d|\bW \||#Shorts|\bNBA\b|\bF[ÓO]RMULA\b|\bMOTOGP\b|\bP[ÁA]DEL\b|\bFEMENIL\b|\bFEMENINA\b|\bAMISTOSO\b)).*(^RESUMEN:|\|\s*RESUMEN!?\s*((Serie A|Premier League|Bundesliga|Ligue 1|Champions League)\s*)?(\||$))/i, lang: 'es', commentary: true, minSec: 420,
-  // the storyline segment ("… EN PUESTOS DE CHAMPIONS LEAGUE", "… EN LA LIGA A") doesn't name the game's competition
-  hintText: (t) => t.split('|').filter((seg) => /\d+\s*-\s*\d+/.test(seg) || seg.trim().split(/\s+/).length <= 4).join('|') };
+  // the storyline segment ("… EN PUESTOS DE CHAMPIONS LEAGUE", "… EN LA LIGA A") doesn't name the game's competition,
+  // even when it carries the score ("JUVENTUS consigue empatar 1-1 con CAGLIARI Y SIGUE EN PUESTOS DE CHAMPIONS LEAGUE")
+  hintText: (t) => t.split('|').filter((seg) => { const n = seg.trim().split(/\s+/).length; return n <= 4 || (n <= 8 && /\d+\s*-\s*\d+/.test(seg)); }).join('|') };
 for (const code of ['PL', 'PD', 'SA', 'BL1', 'FL1', 'CL', 'EL', 'UNL']) SHARED[code].extended.push({ handle: '@ESPNFans', ...ESPN_SA }, { handle: '@ESPNCentroamérica', ...ESPN_SA });
 
 // Czechia (and Slovakia, where Nova Sport and CANAL+ CZ&SK also play). Nova Sport (@NovaSportofficial, TV Nova's sports
