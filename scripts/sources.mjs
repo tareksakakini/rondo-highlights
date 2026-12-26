@@ -820,6 +820,27 @@ const SETANTA_UA = { cut: 'extended', format: /^[^|]+ VS [^|]+ - Огляд ма
 SHARED.PL.extended.push({ handle: '@SetantaSportsPremierLeague', ...SETANTA_UA }, { handle: '@SetantaSportsFootball', ...SETANTA_UA });
 SHARED.BL1.extended.push({ handle: '@SetantaSportsFootball', ...SETANTA_UA });
 
+// Kazakhstan (2026-12-26). The same two Setanta channels' Russian-commentary cuts ("Фулхэм VS Брентфорд - Обзор", 7-9 min,
+// Russian original audio, asr:ru, plus an English auto-dub), one upload for KZ only and a twin for AZ/KG/MD/TJ/TM/UZ.
+// Premier League ~60 games, Dortmund's and Bayern's Bundesliga games; both play on the site from KZ. Its LaLiga cuts
+// refuse embeds there (LaLiga's rights), so LaLiga isn't listed; its live replays ("- Прямая трансляция") stay out.
+const RU_NAMES = {
+  'AFC Bournemouth': ['борнмут'], 'Arsenal FC': ['арсенал'], 'Aston Villa FC': ['астон вилла'], 'Brentford FC': ['брентфорд'],
+  'Brighton & Hove Albion FC': ['брайтон'], 'Chelsea FC': ['челси'], 'Coventry City FC': ['ковентри', 'ковентри сити'],
+  'Crystal Palace FC': ['кристал пэлас', 'кристал пелас'], 'Everton FC': ['эвертон'], 'Fulham FC': ['фулхэм', 'фулхем'], 'Hull City AFC': ['халл', 'халл сити'],
+  'Ipswich Town FC': ['ипсвич', 'ипсвич таун'], 'Leeds United FC': ['лидс', 'лидс юнайтед'], 'Liverpool FC': ['ливерпуль'], 'Manchester City FC': ['манчестер сити'],
+  'Manchester United FC': ['манчестер юнайтед'], 'Newcastle United FC': ['ньюкасл', 'ньюкасл юнайтед'], 'Nottingham Forest FC': ['ноттингем', 'ноттингем форест'],
+  'Sunderland AFC': ['сандерленд'], 'Tottenham Hotspur FC': ['тоттенхэм', 'тоттенхем'],
+  'FC Bayern München': ['бавария', 'бавария мюнхен'], 'Borussia Dortmund': ['боруссия дортмунд', 'боруссия д', 'дортмунд'], 'Bayer 04 Leverkusen': ['байер', 'байер леверкузен'],
+  'SV Werder Bremen': ['вердер', 'вердер бремен'], '1. FC Union Berlin': ['унион берлин', 'унион'], 'Hamburger SV': ['гамбург'], 'VfB Stuttgart': ['штутгарт'],
+  'Borussia Mönchengladbach': ['боруссия менхенгладбах', 'боруссия м'], 'Eintracht Frankfurt': ['айнтрахт'], 'RB Leipzig': ['лейпциг'], 'SC Freiburg': ['фрайбург'],
+  'TSG 1899 Hoffenheim': ['хоффенхайм'], 'FC Augsburg': ['аугсбург'], '1. FC Köln': ['кельн'], '1. FSV Mainz 05': ['майнц'], 'FC Schalke 04': ['шальке'],
+  'SV 07 Elversberg': ['эльферсберг', 'эльверсберг'], 'SC Paderborn 07': ['падерборн', 'падерборн 07'],
+};
+const SETANTA_RU = { cut: 'extended', format: /^[^|]+ VS [^|]+ - Обзор( матча)?\s*$/i, lang: 'ru', commentary: true, minSec: 240, aliases: RU_NAMES };
+SHARED.PL.extended.push({ handle: '@SetantaSportsPremierLeague', ...SETANTA_RU }, { handle: '@SetantaSportsFootball', ...SETANTA_RU });
+SHARED.BL1.extended.push({ handle: '@SetantaSportsFootball', ...SETANTA_RU });
+
 // Austria. CANAL+ Sport Austria (@canalplussportaustria, canalplus.at; no badge, but its cuts are Austria-only, like DAZN Fútbol's in Spain):
 // "Highlights: FC Barcelona - Manchester City  (6. Spieltag | UCL-Ligaphase)", the same with "UEL-Ligaphase", 3-4.5 min,
 // German commentary (German original audio, asr:de), Austria-only, embeddable. Its "Torparade" goal round-ups, interviews
