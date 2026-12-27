@@ -26,6 +26,7 @@
 import { ALL_COUNTRIES, langPrefFor } from './lib/countries.mjs';
 import { JA_NAMES } from './lib/ja-names.mjs';
 import { KO_NAMES } from './lib/ko-names.mjs';
+import { EL_NAMES } from './lib/el-names.mjs';
 
 const club = (handle, team, short, extended, extra = {}) => [
   { handle, team, cut: 'short', format: short, lang: 'en', commentary: true, ...extra },
@@ -898,6 +899,21 @@ SHARED.UNL.extended.push(CT_UNL('extended')); SHARED.UNL.short.push(CT_UNL('shor
 // its Niké liga cuts, trailers ("… v stredu 19. 8. o 20:15 na Voyo") and Nations League promos stay out.
 const VOYO_SK = (cut) => ({ handle: '@Voyo_SK', cut, format: /^[^|]+ \| zostrih zápasu \| Liga majstrov UEFA\b/i, lang: 'cs', commentary: true, aliases: { ...CS_NAMES, 'FC Internazionale Milano': ['inter milano', 'inter milan'] }, ...CZ_SPLIT(cut) });
 SHARED.CL.extended.push(VOYO_SK('extended')); SHARED.CL.short.push(VOYO_SK('short'));
+// Greece, found 2026-12-27 from Greece. Magenta Sport GR (@magentasportgr, verified; MagentaTV, until autumn COSMOTE TV,
+// Greece's LaLiga, Serie A, Champions League and Europa League rights holder): "Αθλέτικ Μπιλμπάο - Μπέτις 2 - 1 | Highlights -
+// LaLiga EA SPORTS 2026/27 - 21/12/2026 | MagentaTV" (also "- Serie A 2026/27 -", "- UEFA Champions League 26/27 -",
+// "- UEFA Europa League 2026/27 -"), 2-9 min, embeddable, GR-only, Greek commentary. Its basketball ("Basketball Champions
+// League"), tennis and women's cuts, press conferences and draw shows stay out. Novasports (@novasports, verified): Premier
+// League "Φούλαμ – Μπράιτον: 0-4 (MD17, 26/12/2026)" and Nations League "Ιταλία – Τουρκία: 3-1 (MD 4 Nations League, …)",
+// 2-17 min, GR-only, about half not embeddable; titles name no competition (its Super League, Eredivisie and basketball
+// cuts pair with no fixture of these competitions). Greek names through EL_NAMES; speech tracks asr:el (checked 2026-12-27). 7 min and longer count as extended.
+const GR_SPLIT = (cut) => (cut === 'extended' ? { minSec: 420 } : { when: (u) => u.durationSec < 420 });
+const MAGENTA = (comp, cut) => ({ handle: '@magentasportgr', cut, format: new RegExp(`^(?!.*Γυναικ)[^|]+ \\d+ ?- ?\\d+ \\| Highlights - ${comp} `, 'i'), lang: 'el', commentary: true, aliases: EL_NAMES, ...GR_SPLIT(cut) });
+const NOVASPORTS = (cut) => ({ handle: '@novasports', cut, format: /^(?!.*Γυναικ)[^|:()]+ ?[-–] ?[^|:()]+:? \d+ ?- ?\d+\s*\(MD ?\d+\b[^)]*\)\s*$/i, lang: 'el', commentary: true, aliases: EL_NAMES, ...GR_SPLIT(cut) });
+for (const [code, comp] of [['PD', 'LaLiga'], ['SA', 'Serie A'], ['CL', 'UEFA Champions League'], ['EL', 'UEFA Europa League']]) {
+  SHARED[code].extended.push(MAGENTA(comp, 'extended')); SHARED[code].short.push(MAGENTA(comp, 'short'));
+}
+for (const code of ['PL', 'UNL']) { SHARED[code].extended.push(NOVASPORTS('extended')); SHARED[code].short.push(NOVASPORTS('short')); }
 
 /** The registered countries of a competition (empty when it has none). */
 export const sourceCountries = (code) => Object.keys(SOURCES[code] ?? {});
