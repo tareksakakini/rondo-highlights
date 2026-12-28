@@ -1188,23 +1188,6 @@ for (const cut of ['extended', 'short']) {
   SHARED.EL[cut].push(TRS('@trtspor', cut, /^Avrupa Ligi \d+\. Hafta \| [^|]+ \(Özet\)/i));
 }
 
-// Sponitor (@Sponitor, verified; a sports media site, not a rights holder), added 2026-12-28 at Tarek's word as a last-resort
-// fallback: `fallback: true` ranks it after every other source in every country, so it only plays where nothing licensed does.
-// "Bayern München - Stuttgart | 5-1 | Zusammenfassung | Bundesliga 2026-27 | bayern stuttgart", ~3 min, 1080p, up ~2 h after
-// kickoff, embeddable everywhere (played in US, HU and KE on the site). Each game comes twice: a "Highlights" upload with English
-// commentary as its original audio (plus YouTube's auto-dubs) and one with local commentary ("Gli Highlights", "Résumé",
-// "Zusammenfassung", "Maç Özeti" …). Women's, youth and 2. Bundesliga cuts stay out. If an ad network ever objects to unlicensed
-// footage, this is the source to drop.
-const SPONITOR_TAGS = { PL: 'Premier League', PD: 'La ?Liga', SA: 'Serie A', BL1: 'Bundesliga(?! 2(?!\\d))', FL1: 'Ligue 1|Ligue Un',
-  CL: 'Champions League|Ligue des [Cc]hampions|Şampiyonlar Ligi', EL: 'Europa League|Ligue Europa|Avrupa Ligi',
-  UNL: '(UEFA )?Nations League|Ligue des Nations|UEFA Uluslar Ligi|Liga de Naciones|Liga Narodów UEFA|Πρωτάθλημα Εθνών' };
-const SPONITOR_LANGS = [['en', 'Highlights'], ['it', 'Gli Highlights|Sintesi'], ['fr', 'Résumé'], ['de', 'Zusammenfassung'], ['tr', 'Maç [ÖöOo]zeti'],
-  ['es', 'Resumen'], ['pl', 'Skrót'], ['el', 'Στιγμιότυπα']];
-const SPONITOR = (code, lang, kw) => ({ handle: '@Sponitor', cut: 'short', fallback: true, lang, commentary: true,
-  format: new RegExp(`^(?!.*(Women|Féminin|U\\d\\d|Bundesliga 2(?!\\d)|2\\. ?Bundesliga))[^|]+ \\| \\d+ ?- ?\\d+( \\([^)]*\\))? \\| (${kw}) ?\\| ?(${SPONITOR_TAGS[code]})`, 'iu'),
-  when: (u) => u.durationSec <= 420 });
-for (const code of Object.keys(SPONITOR_TAGS)) for (const [lang, kw] of SPONITOR_LANGS) SHARED[code].short.push(SPONITOR(code, lang, kw));
-
 /** The registered countries of a competition (empty when it has none). */
 export const sourceCountries = (code) => Object.keys(SOURCES[code] ?? {});
 
@@ -1247,8 +1230,7 @@ export function slotsFor(code, cc) {
         if (!seen.has(key)) { seen.add(key); all.push(src); }
       }
     }
-    // `fallback` sources (not rights holders) come after every other source, whatever their commentary.
-    return all.map((src, i) => [src, i]).sort((a, b) => !!a[0].fallback - !!b[0].fallback || commentaryTier(a[0], cc) - commentaryTier(b[0], cc) || a[1] - b[1]).map(([src]) => src);
+    return all.map((src, i) => [src, i]).sort((a, b) => commentaryTier(a[0], cc) - commentaryTier(b[0], cc) || a[1] - b[1]).map(([src]) => src);
   };
   return { extended: build('extended'), short: build('short'), inherited: true };
 }
