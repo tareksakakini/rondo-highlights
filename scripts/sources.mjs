@@ -981,6 +981,55 @@ for (const [code, comp] of [['PD', 'LaLiga'], ['SA', 'Serie A'], ['CL', 'UEFA Ch
 }
 for (const code of ['PL', 'UNL']) { SHARED[code].extended.push(NOVASPORTS('extended')); SHARED[code].short.push(NOVASPORTS('short')); }
 
+// Bulgaria, found 2026-12-27 (read with --handles that night). Gong.bg (@Gong_bg, the news site of Bulgaria's Diema/MAX Sport
+// broadcaster): Premier League, Bundesliga and Nations League "репортаж" cuts, "Манчестър Юнайтед - Нотингам Форест 2:0 /репортаж,
+// 17.кръг/", "България - Исландия 0:5 /репортаж, Лига на нациите/", 2-12 min, embeddable, mostly BG-only, Bulgarian commentary (asr:bg 4/4, 2026-12-28).
+// Its Bulgarian league cuts ("Левски - ЦСКА", their 20-min "разширен репортаж" ones not embeddable) pair with no fixture here.
+// 7 min and longer count as extended. Bulgarian names through BG_NAMES (normalize() spells Cyrillic in Latin letters).
+const BG_NAMES = {
+  'AFC Bournemouth': ['борнмут'], 'Arsenal FC': ['арсенал'], 'Aston Villa FC': ['астън вила'], 'Brentford FC': ['брентфорд'], 'Brighton & Hove Albion FC': ['брайтън'],
+  'Chelsea FC': ['челси'], 'Coventry City FC': ['ковънтри', 'ковънтри сити'], 'Crystal Palace FC': ['кристъл палас'], 'Everton FC': ['евертън'], 'Fulham FC': ['фулъм'],
+  'Hull City AFC': ['хъл', 'хъл сити'], 'Ipswich Town FC': ['ипсуич', 'ипсуич таун'], 'Leeds United FC': ['лийдс', 'лийдс юнайтед'], 'Liverpool FC': ['ливърпул'],
+  'Manchester City FC': ['манчестър сити'], 'Manchester United FC': ['манчестър юнайтед'], 'Newcastle United FC': ['нюкасъл', 'нюкасъл юнайтед'],
+  'Nottingham Forest FC': ['нотингам форест', 'нотингам'], 'Sunderland AFC': ['съндърланд'], 'Tottenham Hotspur FC': ['тотнъм'],
+  'FC Bayern München': ['байерн', 'байерн мюнхен'], 'Borussia Dortmund': ['борусия дортмунд', 'дортмунд'], 'Bayer 04 Leverkusen': ['байер леверкузен', 'леверкузен'],
+  'SV Werder Bremen': ['вердер бремен', 'вердер'], '1. FC Union Berlin': ['унион берлин', 'унион'], 'Hamburger SV': ['хамбургер', 'хамбург'], 'VfB Stuttgart': ['щутгарт'],
+  'Borussia Mönchengladbach': ['борусия мьонхенгладбах', 'мьонхенгладбах', 'гладбах'], 'Eintracht Frankfurt': ['айнтрахт франкфурт', 'айнтрахт'], 'RB Leipzig': ['лайпциг', 'рб лайпциг'],
+  'SC Freiburg': ['фрайбург'], 'TSG 1899 Hoffenheim': ['хофенхайм'], 'FC Augsburg': ['аугсбург'], '1. FC Köln': ['кьолн'], '1. FSV Mainz 05': ['майнц'],
+  'FC Schalke 04': ['шалке', 'шалке 04'], 'SV 07 Elversberg': ['елверсберг'], 'SC Paderborn 07': ['падерборн'],
+  Albania: ['албания'], Andorra: ['андора'], Armenia: ['армения'], Austria: ['австрия'], Azerbaijan: ['азербайджан'], Belarus: ['беларус'], Belgium: ['белгия'],
+  'Bosnia & Herzegovina': ['босна и херцеговина', 'босна'], Bulgaria: ['българия'], Croatia: ['хърватия'], Cyprus: ['кипър'], 'Czech Republic': ['чехия'], Denmark: ['дания'],
+  England: ['англия'], Estonia: ['естония'], 'Faroe Islands': ['фарьорски острови', 'фарьорските острови'], Finland: ['финландия'], France: ['франция'], Georgia: ['грузия'],
+  Germany: ['германия'], Gibraltar: ['гибралтар'], Greece: ['гърция'], Hungary: ['унгария'], Iceland: ['исландия'], Israel: ['израел'], Italy: ['италия'], Kazakhstan: ['казахстан'],
+  'Kosovo National Team': ['косово'], Latvia: ['латвия'], Liechtenstein: ['лихтенщайн'], Lithuania: ['литва'], Luxembourg: ['люксембург'], Malta: ['малта'], Moldova: ['молдова'],
+  Montenegro: ['черна гора'], Netherlands: ['нидерландия', 'холандия'], 'North Macedonia': ['северна македония', 'македония'], 'Northern Ireland': ['северна ирландия'],
+  Norway: ['норвегия'], Poland: ['полша'], Portugal: ['португалия'], 'Republic of Ireland': ['ирландия'], Romania: ['румъния'], 'San Marino': ['сан марино'],
+  Scotland: ['шотландия'], Serbia: ['сърбия'], Slovakia: ['словакия'], Slovenia: ['словения'], Spain: ['испания'], Sweden: ['швеция'], Switzerland: ['швейцария'],
+  Turkey: ['турция'], Ukraine: ['украйна'], Wales: ['уелс'],
+};
+const BG_SPLIT = (cut) => (cut === 'extended' ? { minSec: 420 } : { when: (u) => u.durationSec < 420 });
+const GONG = (cut) => ({ handle: '@Gong_bg', cut, format: /^[^/]+ \d+:\d+ \/репортаж(, ?(\d+\.? ?кръг|Лига на нациите))?\/\s*$/i, lang: 'bg', commentary: true, aliases: BG_NAMES, ...BG_SPLIT(cut) });
+for (const code of ['PL', 'BL1', 'UNL']) for (const cut of ['extended', 'short']) SHARED[code][cut].push(GONG(cut));
+
+// Kazakhstan, found 2026-12-27 (read with --handles that night). QAZSPORT TV (@QAZSPORTTV, the state sports channel):
+// Nations League cuts "Грузия – Украина І УЕФА Ұлттар Лигасы | B лигасы | Шолу | Обзор", 5-12 min, embeddable, KZ-only,
+// commentary YouTube's speech track reads as Russian (asr:ru 4/4, 2026-12-28), so tagged 'ru'. Its youth ("U21"), women's ("Әйелдер"), futsal and Kazakh league cuts stay
+// out. Titles carry no score. Country names as it writes them (mostly the Russian forms, some Kazakh) through KK_NAMES.
+const KK_NAMES = {
+  Albania: ['албания'], Andorra: ['андорра'], Armenia: ['армения'], Austria: ['австрия'], Azerbaijan: ['азербайджан', 'әзірбайжан'], Belarus: ['беларусь'], Belgium: ['бельгия'],
+  'Bosnia & Herzegovina': ['босния и герцеговина', 'босния'], Bulgaria: ['болгария'], Croatia: ['хорватия'], Cyprus: ['кипр'], 'Czech Republic': ['чехия'], Denmark: ['дания'],
+  England: ['англия'], Estonia: ['эстония'], 'Faroe Islands': ['фарер аралдары', 'фарерские острова', 'фареры'], Finland: ['финляндия'], France: ['франция'], Georgia: ['грузия'],
+  Germany: ['германия'], Gibraltar: ['гибралтар'], Greece: ['греция'], Hungary: ['венгрия'], Iceland: ['исландия'], Israel: ['израиль'], Italy: ['италия'],
+  Kazakhstan: ['қазақстан', 'казахстан'], 'Kosovo National Team': ['косово'], Latvia: ['латвия'], Liechtenstein: ['лихтенштейн'], Lithuania: ['литва'], Luxembourg: ['люксембург'],
+  Malta: ['мальта'], Moldova: ['молдова'], Montenegro: ['черногория'], Netherlands: ['нидерланды'], 'North Macedonia': ['солтүстік македония', 'северная македония'],
+  'Northern Ireland': ['солтүстік ирландия', 'северная ирландия'], Norway: ['норвегия'], Poland: ['польша'], Portugal: ['португалия'], 'Republic of Ireland': ['ирландия'],
+  Romania: ['румыния'], 'San Marino': ['сан-марино', 'сан марино'], Scotland: ['шотландия'], Serbia: ['сербия'], Slovakia: ['словакия'], Slovenia: ['словения'], Spain: ['испания'],
+  Sweden: ['швеция'], Switzerland: ['швейцария'], Turkey: ['түркия', 'турция'], Ukraine: ['украина'], Wales: ['уэльс'],
+};
+const KZ_SPLIT = (cut) => (cut === 'extended' ? { minSec: 420 } : { when: (u) => u.durationSec < 420 });
+const QAZSPORT_UNL = (cut) => ({ handle: '@QAZSPORTTV', cut, format: /^(?!.*(U\d\d|Әйелдер|Футзал))[^|]+?\s[І|]\s*УЕФА Ұлттар Лигасы .*Шолу/i, lang: 'ru', commentary: true, aliases: KK_NAMES, ...KZ_SPLIT(cut) });
+SHARED.UNL.extended.push(QAZSPORT_UNL('extended')); SHARED.UNL.short.push(QAZSPORT_UNL('short'));
+
 /** The registered countries of a competition (empty when it has none). */
 export const sourceCountries = (code) => Object.keys(SOURCES[code] ?? {});
 

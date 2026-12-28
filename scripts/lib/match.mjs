@@ -12,6 +12,9 @@ import { EMBED_BLOCKED } from '../config.mjs';
 const TRANSLIT = Object.fromEntries([
   ...'а a б b в v г g д d е e ё e ж zh з z и i й y к k л l м m н n о o п p р r с s т t у u ф f х h ц ts ч ch ш sh щ sht ъ a ы y ь _ э e ю yu я ya є ye і i ї yi ґ g ђ dj ј j љ lj њ nj ћ c џ dz ә a ғ g қ k ң n ө o ұ u ү u һ h'
     .split(' ').reduce((acc, x, i, a) => (i % 2 ? acc : [...acc, [x, a[i + 1] === '_' ? '' : a[i + 1]]]), []),
+  // Georgian (Mkhedruli), for Setanta's Georgian-commentary titles ("კრისტალ პალასი VS არსენალი - მიმოხილვა").
+  ...'ა a ბ b გ g დ d ე e ვ v ზ z თ t ი i კ k ლ l მ m ნ n ო o პ p ჟ zh რ r ს s ტ t უ u ფ p ქ k ღ gh ყ q შ sh ჩ ch ც ts ძ dz წ ts ჭ ch ხ kh ჯ j ჰ h'
+    .split(' ').reduce((acc, x, i, a) => (i % 2 ? acc : [...acc, [x, a[i + 1]]]), []),
   ...'α a β v γ g δ d ε e ζ z η i θ th ι i κ k λ l μ m ν n ξ x ο o π p ρ r σ s ς s τ t υ y φ f χ ch ψ ps ω o'
     .split(' ').reduce((acc, x, i, a) => (i % 2 ? acc : [...acc, [x, a[i + 1]]]), []),
   // Arabic, consonants as written (short vowels and hamza seats are dropped by the NFD step below; ج and غ both
@@ -45,6 +48,7 @@ export function normalize(s) {
     .toLowerCase()
     .replace(/[\u0370-\u03ff\u0400-\u04ff]/g, (ch) => TRANSLIT[ch] ?? '')
     .replace(/[\u0600-\u06ff]/g, (ch) => TRANSLIT[ch] ?? '')
+    .replace(/[\u10d0-\u10ff]/g, (ch) => TRANSLIT[ch] ?? '')
     .replace(/(?<=[a-z0-9])['’`]s\b/g, '') // possessive: "Liverpool's defense" names Liverpool
     .replace(/['’`]/g, '')
     .replace(/&/g, ' and ')
@@ -322,8 +326,8 @@ export function looksLikeMatchHighlight(title, { fixtures = false, channelId } =
   if (NOT_FIRST_TEAM_RE.test(t) || EXCLUDE_RE.test(t) || (!fixtures && CLASSIC_RE.test(t))) return false;
   // Interviews alone are left out; highlights with interviews after them are kept (and ranked last, see hasInterviews).
   if (INTERVIEW_RE.test(t) && !HIGHLIGHT_WITH_INTERVIEWS_RE.test(t)) return false;
-  // ハイライト, 하이라이트: "highlight" in Japanese and Korean (\b doesn't work around kana, so it gets its own test).
-  if (HIGHLIGHT_RE.test(t) || HIGHLIGHT_LOCAL_RE.test(t) || /ハイライト|하이라이트/.test(title) || titledHighlight(title, channelId)) return true;
+  // ハイライト, 하이라이트, მიმოხილვა: "highlight"/"review" in Japanese, Korean and Georgian (\b doesn't work around them, so they get their own test).
+  if (HIGHLIGHT_RE.test(t) || HIGHLIGHT_LOCAL_RE.test(t) || /ハイライト|하이라이트|მიმოხილვა/.test(title) || titledHighlight(title, channelId)) return true;
   return !QUOTE_OPEN_RE.test(t) && (INLINE_SCORE_RE.test(t) || PAREN_SCORE_RE.test(t));
 }
 
