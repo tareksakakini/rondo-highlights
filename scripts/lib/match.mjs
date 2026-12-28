@@ -44,6 +44,7 @@ export function normalize(s) {
     .replace(/[̀-ͯ]/g, '')
     .replace(/ø/gi, 'o')
     .replace(/ł/gi, 'l') // Polish ł has no decomposition ("WŁOCHY", "BIAŁYSTOK")
+    .replace(/[əƏ]/g, 'e').replace(/ı/g, 'i') // Azerbaijani ə and dotless ı have none either ("Fənərbağça", "Qazaxıstan")
     .replace(/ß/g, 'ss')
     .toLowerCase()
     .replace(/[\u0370-\u03ff\u0400-\u04ff]/g, (ch) => TRANSLIT[ch] ?? '')

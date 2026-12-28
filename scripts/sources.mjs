@@ -952,7 +952,7 @@ const SRHR_NAMES = {
 };
 const YU_SPLIT = (cut) => (cut === 'extended' ? { minSec: 420 } : { when: (u) => u.durationSec < 420 });
 const ARENA = (comp, cut) => ({ handle: '@TVArenaSport', cut, format: new RegExp(`^[^|]+ \\d+:\\d+ \\| ${comp} \\(\\d+\\. ?kolo\\)`, 'i'), lang: 'sr', commentary: true, checked: false, aliases: SRHR_NAMES, ...YU_SPLIT(cut) });
-const SPORTKLUB_FORMAT = /^(?!.*\b(Basket\w*|Beko|NBA|EUROL\w*|EVROL\w*|Euroleauge|KO[ŠS]ARK\w*|Golovi|GOLOVI|Najbolji|U\d\d|[ŽZ]ENE)\b)(?=.*\d+:\d+|.*\bvs\.? )(?=.*\b(Game High\w*|Sa[žz]etak|Pregled Utakmice)\b)/i;
+const SPORTKLUB_FORMAT = /^(?!.*\b(Basket\w*|Beko|NBA|EUROL\w*|EVROL\w*|Euroleauge|KO[ŠS]ARK\w*|Golovi|GOLOVI|Najbolji|U\d\d|[ŽZ]ENE)\b)(?=.*\d+:\d+|.*\bvs\.? |.* - Game High|.*\b(Sa[žz]etak|Pregled) Utakmice\b)(?=.*\b(Game High\w*|Match High\w*|Sa[žz]etak|Pregled Utakmice)\b)/i;
 // Their titles name the competition in Serbian/Croatian, which detectComps doesn't read: a title tagged with another competition
 // stays out of each list ("Feyenoord vs. Inter Milan 0:3 // LIGA ŠAMPIONA" would otherwise pair with Milan-Inter in Serie A).
 const YU_TAGS = { PL: 'PREMIER LEAGUE|PREMIJER', PD: 'LA ?LIGA|PRIMERA', SA: 'SERIE A', BL1: 'BUNDESLIGA', FL1: 'LIGUE 1', CL: 'LIGA [ŠS]AMPIONA|LIGA PRVAKA|CHAMPIONS LEAGUE', EL: 'LIGA EVROPE|LIGA EUROPE|EUROPA LEAGUE', UNL: 'LIGA NACIJA|NATIONS LEAGUE' };
@@ -998,10 +998,10 @@ const BG_NAMES = {
   'SC Freiburg': ['фрайбург'], 'TSG 1899 Hoffenheim': ['хофенхайм'], 'FC Augsburg': ['аугсбург'], '1. FC Köln': ['кьолн'], '1. FSV Mainz 05': ['майнц'],
   'FC Schalke 04': ['шалке', 'шалке 04'], 'SV 07 Elversberg': ['елверсберг'], 'SC Paderborn 07': ['падерборн'],
   Albania: ['албания'], Andorra: ['андора'], Armenia: ['армения'], Austria: ['австрия'], Azerbaijan: ['азербайджан'], Belarus: ['беларус'], Belgium: ['белгия'],
-  'Bosnia & Herzegovina': ['босна и херцеговина', 'босна'], Bulgaria: ['българия'], Croatia: ['хърватия'], Cyprus: ['кипър'], 'Czech Republic': ['чехия'], Denmark: ['дания'],
+  'Bosnia-Herzegovina': ['босна и херцеговина', 'босна'], Bulgaria: ['българия'], Croatia: ['хърватия'], Cyprus: ['кипър'], Czechia: ['чехия'], Denmark: ['дания'],
   England: ['англия'], Estonia: ['естония'], 'Faroe Islands': ['фарьорски острови', 'фарьорските острови'], Finland: ['финландия'], France: ['франция'], Georgia: ['грузия'],
   Germany: ['германия'], Gibraltar: ['гибралтар'], Greece: ['гърция'], Hungary: ['унгария'], Iceland: ['исландия'], Israel: ['израел'], Italy: ['италия'], Kazakhstan: ['казахстан'],
-  'Kosovo National Team': ['косово'], Latvia: ['латвия'], Liechtenstein: ['лихтенщайн'], Lithuania: ['литва'], Luxembourg: ['люксембург'], Malta: ['малта'], Moldova: ['молдова'],
+  Kosovo: ['косово'], Latvia: ['латвия'], Liechtenstein: ['лихтенщайн'], Lithuania: ['литва'], Luxembourg: ['люксембург'], Malta: ['малта'], Moldova: ['молдова'],
   Montenegro: ['черна гора'], Netherlands: ['нидерландия', 'холандия'], 'North Macedonia': ['северна македония', 'македония'], 'Northern Ireland': ['северна ирландия'],
   Norway: ['норвегия'], Poland: ['полша'], Portugal: ['португалия'], 'Republic of Ireland': ['ирландия'], Romania: ['румъния'], 'San Marino': ['сан марино'],
   Scotland: ['шотландия'], Serbia: ['сърбия'], Slovakia: ['словакия'], Slovenia: ['словения'], Spain: ['испания'], Sweden: ['швеция'], Switzerland: ['швейцария'],
@@ -1017,10 +1017,10 @@ for (const code of ['PL', 'BL1', 'UNL']) for (const cut of ['extended', 'short']
 // out. Titles carry no score. Country names as it writes them (mostly the Russian forms, some Kazakh) through KK_NAMES.
 const KK_NAMES = {
   Albania: ['албания'], Andorra: ['андорра'], Armenia: ['армения'], Austria: ['австрия'], Azerbaijan: ['азербайджан', 'әзірбайжан'], Belarus: ['беларусь'], Belgium: ['бельгия'],
-  'Bosnia & Herzegovina': ['босния и герцеговина', 'босния'], Bulgaria: ['болгария'], Croatia: ['хорватия'], Cyprus: ['кипр'], 'Czech Republic': ['чехия'], Denmark: ['дания'],
+  'Bosnia-Herzegovina': ['босния и герцеговина', 'босния'], Bulgaria: ['болгария'], Croatia: ['хорватия'], Cyprus: ['кипр'], Czechia: ['чехия'], Denmark: ['дания'],
   England: ['англия'], Estonia: ['эстония'], 'Faroe Islands': ['фарер аралдары', 'фарерские острова', 'фареры'], Finland: ['финляндия'], France: ['франция'], Georgia: ['грузия'],
   Germany: ['германия'], Gibraltar: ['гибралтар'], Greece: ['греция'], Hungary: ['венгрия'], Iceland: ['исландия'], Israel: ['израиль'], Italy: ['италия'],
-  Kazakhstan: ['қазақстан', 'казахстан'], 'Kosovo National Team': ['косово'], Latvia: ['латвия'], Liechtenstein: ['лихтенштейн'], Lithuania: ['литва'], Luxembourg: ['люксембург'],
+  Kazakhstan: ['қазақстан', 'казахстан'], Kosovo: ['косово'], Latvia: ['латвия'], Liechtenstein: ['лихтенштейн'], Lithuania: ['литва'], Luxembourg: ['люксембург'],
   Malta: ['мальта'], Moldova: ['молдова'], Montenegro: ['черногория'], Netherlands: ['нидерланды'], 'North Macedonia': ['солтүстік македония', 'северная македония'],
   'Northern Ireland': ['солтүстік ирландия', 'северная ирландия'], Norway: ['норвегия'], Poland: ['польша'], Portugal: ['португалия'], 'Republic of Ireland': ['ирландия'],
   Romania: ['румыния'], 'San Marino': ['сан-марино', 'сан марино'], Scotland: ['шотландия'], Serbia: ['сербия'], Slovakia: ['словакия'], Slovenia: ['словения'], Spain: ['испания'],
@@ -1029,6 +1029,142 @@ const KK_NAMES = {
 const KZ_SPLIT = (cut) => (cut === 'extended' ? { minSec: 420 } : { when: (u) => u.durationSec < 420 });
 const QAZSPORT_UNL = (cut) => ({ handle: '@QAZSPORTTV', cut, format: /^(?!.*(U\d\d|Әйелдер|Футзал))[^|]+?\s[І|]\s*УЕФА Ұлттар Лигасы .*Шолу/i, lang: 'ru', commentary: true, aliases: KK_NAMES, ...KZ_SPLIT(cut) });
 SHARED.UNL.extended.push(QAZSPORT_UNL('extended')); SHARED.UNL.short.push(QAZSPORT_UNL('short'));
+
+// Hungary, found 2026-12-28 from Hungary (YouTube search, then one batched read). M4 Sport (@M4Sport-Hivatalos, verified, the
+// public broadcaster MTVA): Hungary's Nations League games and Ferencváros' Europa League games, "Nemzetek Ligája:
+// Magyarország–Georgia 1–0 | összefoglaló", "Európa-liga: AC Milan–Ferencváros 0–2 | hosszú összefoglaló" (also "rövid" 2-4 min,
+// plain 7-9 min, "hosszú" or "26 perces" 8-26 min), HU-only, some not embeddable, Hungarian commentary. Its previews
+// ("Nemzetek Ligája-előzetes") and goal clips stay out. 7 min and longer count as extended.
+const HU_NAMES = { Hungary: ['magyarorszag'], Ukraine: ['ukrajna'], 'Northern Ireland': ['eszak irorszag'], Georgia: ['grúzia', 'georgia'], 'Ferencvárosi TC': ['ferencvarosi tc', 'ferencvaros'] };
+const HU_SPLIT = (cut) => (cut === 'extended' ? { minSec: 420 } : { when: (u) => u.durationSec < 420 });
+const M4 = (comp, cut) => ({ handle: '@M4Sport-Hivatalos', cut, format: new RegExp(`^${comp}: [^|]+ \\d+ ?[–-] ?\\d+ \\| ((rövid|hosszú|\\d+ perces) )?összefoglaló\\s*$`, 'i'), lang: 'hu', commentary: true, aliases: HU_NAMES, ...HU_SPLIT(cut) });
+for (const [code, comp] of [['UNL', 'Nemzetek Ligája'], ['EL', 'Európa-liga']]) for (const cut of ['extended', 'short']) SHARED[code][cut].push(M4(comp, cut));
+// Uzbekistan, found 2026-12-28 from Uzbekistan. Qsport Uzbekistan (@QsportUzbekistan, the region's UEFA club competitions rights
+// holder; no badge, 0.1-1.3M views a cut): every Champions League game and the bigger Europa League ones, "Арсенал — Реал Мадрид.
+// Обзор матча Лиги чемпионов. 10.12.2026", "Ренн — Динамо Загреб. Хайлайты матча Лиги Европы. 10.12.2026", 10-15 min, UZ-only,
+// Russian commentary. Its retro cuts ("QSPORT РЕТРО"), Conference League, Portuguese league and women's cuts stay out.
+// Europa League clubs as Qsport writes them (keyed by the fixture feed's names).
+const RU_EL_NAMES = {
+  'AC Milan': ['милан'], Sunderland: ['сандерленд'], Bournemouth: ['борнмут'], Marseille: ['марсель'], 'Levski Sofia': ['левски'], 'RB Salzburg': ['зальцбург', 'рб зальцбург'],
+  'Dinamo Zagreb': ['динамо загреб'], 'Bayer Leverkusen': ['байер', 'байер леверкузен'], 'Rennes FC': ['ренн'], 'Ferencvárosi TC': ['ференцварош'], Plzen: ['виктория пльзень', 'пльзень'],
+  'Sparta Praha': ['спарта', 'спарта прага'], 'Ararat-Armenia': ['арарат', 'арарат-армения'], Juventus: ['ювентус'], Lyon: ['лион'], Benfica: ['бенфика'], Besiktas: ['бешикташ'],
+  'Celta de Vigo': ['сельта'], 'Real Sociedad': ['реал сосьедад'], 'Crystal Palace': ['кристал пэлас'], 'Hapoel Beer Sheva': ['хапоэль беэр-шева', 'хапоэль'], 'Olympiakos Piraeus': ['олимпиакос'],
+  'AZ Alkmaar': ['аз алкмаар', 'аз'], Anderlecht: ['андерлехт'], Celtic: ['селтик'], '1899 Hoffenheim': ['хоффенхайм'], 'Sturm Graz': ['штурм'], 'Union Saint-Gilloise': ['юнион сен-жилуаз', 'юнион'],
+  'Lech Poznan': ['лех'], Jagiellonia: ['ягеллония'], 'NEC Nijmegen': ['неймеген', 'нек'], 'Omonia Nicosia': ['омония'], 'OFI Crete': ['офи'], Celje: ['целе'], Lillestrøm: ['лиллестрём'], Torreense: ['торреенсе'],
+};
+const QSPORT = (handle, comp) => ({ handle, cut: 'extended', format: new RegExp(`^(?!.*РЕТРО)[^.|]+ — [^.|]+\\. (Обзор|Хайлайты) матча Лиги ${comp}`, 'i'), lang: 'ru', commentary: true, minSec: 300, aliases: { ...RU_NAMES, ...RU_EL_NAMES } });
+SHARED.CL.extended.push(QSPORT('@QsportUzbekistan', 'чемпионов')); SHARED.EL.extended.push(QSPORT('@QsportUzbekistan', 'Европы'));
+// Its Kyrgyzstan and Kazakhstan channels (found 2026-12-28 from Kyrgyzstan): Qsport KG (@qsport-kg, KG-only) and Qsport TV
+// (@qsport-tv, KZ, the Champions and Europa League ones KZ+TJ): Serie A, Champions League and Europa League cuts titled in Kyrgyz
+// or Kazakh, "Брюгге — Астон Вилла. Чемпиондор лигасынын матчына обзор. 08.09.2026", "Интер — Монца. А Сериясы матчының шолуы.
+// 1-тур. 22.08.2026", 8-15 min. Speech tracks read 2026-12-28 from KG and KZ: mostly Russian (asr:ru; an Uzbek or English one here and there), as on the Uzbek channel (asr:ru 3/4). Women's
+// ("Женской", "әйелдер"), Portuguese league and Conference League cuts stay out.
+const QSPORT_CA = (handle, comp) => ({ handle, cut: 'extended', format: new RegExp(`^(?!.*(РЕТРО|Женск|әйелдер|аялдар))[^.|]+ [—–-] [^.|]+\\. (${comp})`, 'i'), lang: 'ru', commentary: true, minSec: 300, aliases: { ...RU_NAMES, ...RU_EL_NAMES } });
+for (const h of ['@qsport-kg', '@qsport-tv']) {
+  SHARED.SA.extended.push(QSPORT_CA(h, 'А Сериясы'));
+  SHARED.CL.extended.push(QSPORT_CA(h, 'Чемпиондор лига|Чемпиондар лига'));
+  SHARED.EL.extended.push(QSPORT_CA(h, 'Европа лига|Еуропа лига'));
+}
+// Azerbaijan, found 2026-12-28 from Azerbaijan. CBC Sport (@CBCSport, verified) and İctimai TV (@ictimaitvofficial, verified, the
+// public broadcaster): Champions League, Europa League and Nations League cuts, "Mançester Yunayted - Roma | UEFA Çempionlar Liqası |
+// İCMAL", "UEFA Çempionlar Liqası | Arsenal - Real Madrid | İCMAL", 10-13 min, AZ-only, Azerbaijani commentary; CBC's Nations League
+// cuts marked "ŞƏRHSİZ İCMAL" ("summary without commentary") carry none (speech tracks read 2026-12-28 from Azerbaijan: asr:az, or asr:tr, on the others; none on those). Its Azerbaijani league cuts pair with no fixture here.
+const AZ_NAMES = {
+  'Manchester United FC': ['mancester yunayted'], 'Manchester City FC': ['mancester siti'], 'Liverpool FC': ['liverpul'], 'Juventus FC': ['yuventus'], 'FC Barcelona': ['barselona'],
+  'Paris Saint-Germain FC': ['psj'], 'FC Bayern München': ['bayern munhen', 'bavariya'], 'Borussia Dortmund': ['borussiya dortmund'], 'RB Leipzig': ['leypsiq'],
+  'Galatasaray SK': ['qalatasaray'], 'Fenerbahçe SK': ['fenerbagca'], 'FK Bodø/Glimt': ['budo qlimt', 'bude qlimt'], 'Viking FK': ['vikinq'], 'Celtic FC': ['seltik'], Celtic: ['seltik'],
+  'Olympique de Marseille': ['marsel'], Marseille: ['marsel'], 'Crystal Palace': ['kristal pelas'], 'TSG 1899 Hoffenheim': ['hoffenhaym'], '1899 Hoffenheim': ['hoffenhaym'],
+  'Real Betis Balompié': ['real betis'], 'Sporting Clube de Portugal': ['sportinq'], 'Villarreal CF': ['vilyarreal'], 'Club Atlético de Madrid': ['atletiko madrid', 'atletiko'],
+  'Hapoel Beer Sheva': ['hapoel ber seva'], 'SSC Napoli': ['napoli'], 'FC Internazionale Milano': ['inter'], 'PAE AEK': ['aek'], 'Club Brugge KV': ['brugge'], 'FC Porto': ['porto'],
+  'SK Slavia Praha': ['slaviya'], 'FK Shakhtar Donetsk': ['saxtyor'], 'Lille OSC': ['lill'], 'AS Monaco FC': ['monako'], 'SL Benfica': ['benfika'], 'PSV': ['psv'],
+  Bournemouth: ['bornmut'], 'AFC Bournemouth': ['bornmut'], 'Fenerbahçe SK': ['fenerbagca'], 'Como 1907': ['komo'], 'RB Salzburg': ['zalsburq'], 'Levski Sofia': ['levski sofiya', 'levski'], 'Ferencvárosi TC': ['ferentsvaros'], 'AC Milan': ['milan'],
+  Kazakhstan: ['qazaxistan'], Belarus: ['belarusiya', 'belarus'], Albania: ['albaniya'], 'Faroe Islands': ['farer adalari'], Austria: ['avstriya'], Montenegro: ['monteneqro'], Latvia: ['latviya'],
+  Cyprus: ['kipr'], Israel: ['israil'], Finland: ['finlandiya'], Moldova: ['moldova'], Kosovo: ['kosovo'], Scotland: ['sotlandiya'], Wales: ['uels'], Poland: ['polsa'], Greece: ['yunanistan'],
+  Serbia: ['serbiya'], Switzerland: ['isvecre'], Georgia: ['gurcustan'], Hungary: ['macaristan'], Iceland: ['islandiya'], Ireland: ['irlandiya'], 'Republic of Ireland': ['irlandiya'],
+  'Northern Ireland': ['simali irlandiya'], Czechia: ['cexiya'], Slovakia: ['slovakiya'], Slovenia: ['sloveniya'], Romania: ['rumuniya'], Bulgaria: ['bolqariya'], Lithuania: ['litva'],
+  Estonia: ['estoniya'], 'North Macedonia': ['simali makedoniya'], 'Bosnia-Herzegovina': ['bosniya ve herseqovina'], Armenia: ['ermenistan'], Luxembourg: ['luksemburq'],
+  Norway: ['norvec'], Denmark: ['danimarka'], Turkey: ['turkiye'], France: ['fransa'], Italy: ['italiya'], Belgium: ['belcika'], Portugal: ['portuqaliya'], Croatia: ['xorvatiya'],
+  England: ['ingiltere', 'ingiltərə'], Spain: ['ispaniya'], Germany: ['almaniya'], Netherlands: ['niderland'], Sweden: ['isvec'], Azerbaijan: ['azerbaycan'], Ukraine: ['ukrayna'],
+};
+const AZ_TAG = { CL: 'Çempionlar', EL: 'Avropa', UNL: 'Millətlər' };
+const CBC = (code, silent) => ({ handle: '@CBCSport', cut: 'extended', format: new RegExp(`^[^|]+ \\| UEFA ${AZ_TAG[code]} Liqası[^|]*\\| ${silent ? 'ŞƏRHSİZ ' : ''}İCMAL\\s*$`, 'i'), lang: silent ? null : 'az', commentary: !silent, minSec: 300, aliases: AZ_NAMES });
+const ICTIMAI = (code) => ({ handle: '@ictimaitvofficial', cut: 'extended', format: new RegExp(`^UEFA ${AZ_TAG[code]} Liqası \\|[^|]*\\|? ?[^|]+ \\| İCMAL\\s*$`, 'i'), lang: 'az', commentary: true, minSec: 300, aliases: AZ_NAMES });
+for (const code of ['CL', 'EL', 'UNL']) SHARED[code].extended.push(CBC(code, false), ICTIMAI(code), CBC(code, true));
+
+
+// Georgia, found 2026-12-27 (searched from Georgia), read 2026-12-28. Setanta Sports' Georgian-commentary twins on the same two
+// channels: "კრისტალ პალასი VS არსენალი - მიმოხილვა" ("review"), 5-12 min, GE-only, ~150 Premier League cuts on
+// @SetantaSportsPremierLeague and ~260 LaLiga, Serie A, Bundesliga, Ligue 1 and Champions League cuts on @SetantaSportsFootball.
+// Its cup, friendly and Georgian club (Iberia 1999) cuts pair with no fixture here. Georgian names through KA_NAMES, read
+// 2026-12-28 by pairing each title with the fixture that kicked off before it whose names spell closest (checked by eye; Ligue 1
+// and a few others added by hand). normalize() spells Georgian letters in Latin ones.
+const KA_NAMES = {
+  '1. FC Köln': ['კიოლნი'], '1. FC Union Berlin': ['უნიონ ბერლინი', 'უნიონი'], '1. FSV Mainz 05': ['მაინცი'], 'AC Milan': ['მილანი'],
+  'AC Monza': ['მონცა'], 'ACF Fiorentina': ['ფიორენტინა'], 'AFC Bournemouth': ['ბორნმუთი'], 'AJ Auxerre': ['ოსერი'], 'AS Monaco FC': ['მონაკო'],
+  'AS Roma': ['რომა'], 'Angers SCO': ['ანჟე'], 'Arsenal FC': ['არსენალი'], 'Aston Villa FC': ['ასტონ ვილა'], 'Atalanta BC': ['ატალანტა'],
+  'Athletic Club': ['ატლეტიკ ბილბაო'], 'Bayer 04 Leverkusen': ['ლევერკუზენი'], 'Bologna FC 1909': ['ბოლონია'], 'Borussia Dortmund': ['დორტმუნდი'],
+  'Borussia Mönchengladbach': ['მიონხენგლადბახი', 'გლადბახი'], 'Brentford FC': ['ბრენტფორდი'], 'Brighton & Hove Albion FC': ['ბრაიტონი'],
+  'CA Osasuna': ['ოსასუნა'], 'Cagliari Calcio': ['კალიარი'], 'Chelsea FC': ['ჩელსი'], 'Club Atlético de Madrid': ['ატლეტიკო', 'ატლეტიკო მადრიდი'],
+  'Club Brugge KV': ['ბრიუგე'], 'Como 1907': ['კომო'], 'Coventry City FC': ['ქოვენთრი'], 'Crystal Palace FC': ['კრისტალ პალასი'],
+  'Deportivo Alavés': ['ალავესი'], 'ES Troyes AC': ['ტრუა'], 'Eintracht Frankfurt': ['აინტრახტი'], 'Elche CF': ['ელჩე'], 'Everton FC': ['ევერტონი'],
+  'FC Augsburg': ['აუგსბურგი'], 'FC Barcelona': ['ბარსელონა'], 'FC Bayern München': ['ბაიერნი'], 'FC Internazionale Milano': ['ინტერი'],
+  'FC Lorient': ['ლორიანი'], 'FC Nantes': ['ნანტი'], 'FC Porto': ['პორტუ'], 'FC Schalke 04': ['შალკე 04', 'შალკე'], 'FK Bodø/Glimt': ['ბუდე/გლიმტი'],
+  'FK Shakhtar Donetsk': ['შახტარი'], 'Fenerbahçe SK': ['ფენერბაჰჩე'], 'Feyenoord Rotterdam': ['ფეიენოორდი'],
+  'Frosinone Calcio': ['ფროზინონე', 'ფროსინონე'], 'Fulham FC': ['ფულემი'], 'Galatasaray SK': ['გალათასარაი'], 'Genoa CFC': ['ჯენოა'],
+  'Getafe CF': ['ხეტაფე'], 'Hamburger SV': ['ჰამბურგი'], 'Hull City AFC': ['ჰალი'], 'Ipswich Town FC': ['იფსვიჩი', 'იპსვიჩი თაუნი', 'იპსვიჩი'],
+  'Juventus FC': ['იუვენტუსი'], 'LASK Linz': ['ლასკი'], 'Le Havre AC': ['ლე ავრი'], 'Le Mans FC': ['ლე მანი'], 'Leeds United FC': ['ლიდსი'],
+  'Levante UD': ['ლევანტე'], 'Lille OSC': ['ლილი'], 'Liverpool FC': ['ლივერპული'], 'Manchester City FC': ['მანჩესტერ სიტი'],
+  'Manchester United FC': ['მანჩესტერ იუნაიტედი'], 'Málaga CF': ['მალაგა'], 'Newcastle United FC': ['ნიუკასლი'], 'Nottingham Forest FC': ['ნოტინგემი'],
+  'OGC Nice': ['ნიცა'], 'Olympique Lyonnais': ['ლიონი'], 'Olympique de Marseille': ['მარსელი'], 'PAE AEK': ['აეკი'], 'PSV': ['პსვ'],
+  'Paris FC': ['პარიზი'], 'Paris Saint-Germain FC': ['პსჟ'], 'Parma Calcio 1913': ['პარმა'], 'RB Leipzig': ['ლაიფციგი'], 'RC Celta de Vigo': ['სელტა'],
+  'RC Deportivo La Coruña': ['დეპორტივო'], 'RC Strasbourg Alsace': ['სტრასბური'], 'RCD Espanyol de Barcelona': ['ესპანიოლი'],
+  'Racing Club de Lens': ['ლანსი'], 'Rayo Vallecano de Madrid': ['რაიო ვალიეკანო'], 'Real Betis Balompié': ['ბეტისი'],
+  'Real Madrid CF': ['რეალი', 'რეალ მადრიდი'], 'Real Racing Club de Santander': ['რასინგი', 'რასინგ სანტანდერი'],
+  'Real Sociedad de Fútbol': ['სოსიედადი', 'რეალ სოსიედადი'], 'SC Paderborn 07': ['პადერბორნი'], 'SK Slavia Praha': ['სლავია პრაღა'],
+  'SS Lazio': ['ლაციო'], 'SSC Napoli': ['ნაპოლი'], 'SV 07 Elversberg': ['ელფერსბერგი'], 'SV Werder Bremen': ['ვერდერი'], 'Sabah FK': ['საბაჰი'],
+  'Sevilla FC': ['სევილია'], 'Sporting Clube de Portugal': ['სპორტინგი', 'ლისაბონის სპორტინგი'], 'Stade Brestois 29': ['ბრესტი'],
+  'Stade Rennais FC 1901': ['რენი'], 'Sunderland AFC': ['სანდერლენდი'], 'TSG 1899 Hoffenheim': ['ჰოფენჰაიმი'], 'Torino FC': ['ტორინო'],
+  'Tottenham Hotspur FC': ['ტოტენჰემი'], 'Toulouse FC': ['ტულუზა'], 'US Lecce': ['ლეჩე'], 'US Sassuolo Calcio': ['სასუოლო'],
+  'Udinese Calcio': ['უდინეზე'], 'Valencia CF': ['ვალენსია'], 'Venezia FC': ['ვენეცია'], 'VfB Stuttgart': ['შტუტგარტი'], 'Viking FK': ['ვიკინგი'],
+  'Villarreal CF': ['ვილიარეალი'], 'West Ham United FC': ['ვესტ ჰემი'], 'Wolverhampton Wanderers FC': ['ვულვერჰემპტონი'],
+  'ŠK Slovan Bratislava': ['სლოვანი', 'სლოვან ბრატისლავა'],
+};
+// Speech tracks read 2026-12-28 from Georgia: Georgian on the Premier League channel's cuts (asr:ka 4/4), English on the Football
+// channel's (asr:en 4/4, plus YouTube's auto-dubs), so those are tagged 'en'.
+const SETANTA_KA = { cut: 'extended', format: /^[^|]+ VS [^|]+ ?- ?მიმოხილვა\s*$/i, lang: 'ka', commentary: true, minSec: 240, aliases: KA_NAMES };
+SHARED.PL.extended.push({ handle: '@SetantaSportsPremierLeague', ...SETANTA_KA }, { handle: '@SetantaSportsFootball', ...SETANTA_KA, lang: 'en' });
+for (const code of ['PD', 'SA', 'BL1', 'FL1', 'CL', 'EL']) SHARED[code].extended.push({ handle: '@SetantaSportsFootball', ...SETANTA_KA, lang: 'en' });
+
+// French-speaking Africa, found 2026-12-28 from Burkina Faso. CANAL+ Sport Afrique (@canalplussportafr, verified): Premier League,
+// LaLiga, Bundesliga, Ligue 1 and Champions League cuts for ~25 African countries (BF BI BJ CD CF CG CI CM CV DJ GA GN MG ML NE
+// SN TD TG …), "Man United vs Nottingham Highlights - Premier League 2026-27 (Matchweek 17)", "Résumé Atlético de Madrid / Málaga
+// - LaLiga 2026-2027 (J01)", storyline titles "Liverpool arrache le match nul … face à Newcastle - PL 2026/27 (J1)" (only those
+// naming both teams pair), 3-10 min, French and English audio tracks (read 2026-12-28 from Burkina Faso). Its talk shows ("LGB", "TDA"), NBA and
+// "Soirée des Champions" stay out. 7 min and longer count as extended.
+const AFR_SPLIT = (cut) => (cut === 'extended' ? { minSec: 420 } : { when: (u) => u.durationSec < 420 });
+const CANAL_AFR = (tag, cut) => ({ handle: '@canalplussportafr', cut, format: new RegExp(`^(?!.*(NBA|LGB|TDA|Soirée des Champions|Féminine)).*(-|\\s)\\s*(\\d{4}[-/ ]+\\d{2,4} )?(${tag})(\\s*-)?( \\d{4}\\s*[-/ ]\\s*\\d{2,4})?( \\((J|Matchday|Matchweek) ?\\d+\\)?)?\\s*$`, 'i'), lang: 'fr', commentary: true, minSec: 120, ...AFR_SPLIT(cut) });
+for (const [code, tag] of [['PL', 'Premier League|PL'], ['PD', 'LaLiga|La Liga|Liga'], ['BL1', 'Bundesliga'], ['FL1', 'Ligue 1'], ['CL', 'Champions League|Ligue des Champions|LDC']]) {
+  for (const cut of ['extended', 'short']) SHARED[code][cut].push(CANAL_AFR(tag, cut));
+}
+
+// Portugal, found 2026-12-28 (a search from Angola): DAZN Portugal (@DAZNPortugal; no badge, its cuts PT-only like DAZN's other
+// countries'): Premier League, LaLiga, Bundesliga, Champions League and Europa League cuts, "Resumo | Lyon 1-2 Fenerbahçe |
+// Champions League 26/27", 8-11 min, Portuguese and English audio tracks (read 2026-12-28 from Portugal). Its Formula 1 and play-off cuts stay out.
+const DAZN_PT = (comp) => ({ handle: '@DAZNPortugal', cut: 'extended', format: new RegExp(`^(Resumo|Highlights|Summary) \\| [^|]+ \\d+-\\d+ [^|]+?\\s*\\| (${comp}) \\d\\d/\\d\\d\\s*$`, 'i'), lang: 'pt', commentary: true, minSec: 300 });
+for (const [code, comp] of [['PL', 'Premier League'], ['PD', 'LALIGA|LaLiga'], ['BL1', 'Bundesliga'], ['CL', 'Champions League'], ['EL', 'Europa League']]) SHARED[code].extended.push(DAZN_PT(comp));
+// Albania and Kosovo's Nations League games, found 2026-12-28 from Albania: Klan Kosova (@KlanKosovaOfficial, verified, a Kosovo
+// broadcaster), "Highlights, Bjellorusi - Shqipëri", "Highlights: Irlandë-Kosovë", 4-6 min, blocked everywhere but Albania and Kosovo, Albanian
+// commentary (asr:sq, 2026-12-28); its Kosovo league cuts pair with no fixture here. Latvia's federation (@LFFTV): "Kopsavilkums |
+// Latvija - Melnkalne | 02.10.2026.", 2 min, everywhere. Country names in Albanian and Latvian.
+const SQ_NAMES = {
+  Albania: ['shqiperi', 'shqiperia'], Kosovo: ['kosova', 'kosove'], Finland: ['finlande', 'finlanda'], Israel: ['izraeli', 'izrael'], Belarus: ['bjellorusi', 'bjellorusia'],
+  'Republic of Ireland': ['irlande', 'irlanda'], Andorra: ['andorre', 'andorra'], Latvia: ['letoni', 'letonia'], Iceland: ['islande', 'islanda'], Austria: ['austri', 'austria'],
+  Cyprus: ['qipro'], Romania: ['rumani', 'rumania'], Switzerland: ['zvicer', 'zvicra'], Slovenia: ['slloveni', 'sllovenia'], 'San Marino': ['san marino'], Malta: ['malte', 'malta'],
+  Montenegro: ['mali i zi'], Serbia: ['serbi', 'serbia'], 'North Macedonia': ['maqedonia e veriut', 'maqedoni e veriut'], Poland: ['poloni', 'polonia'], Turkey: ['turqi', 'turqia'],
+};
+const KLAN_UNL = (cut) => ({ handle: '@KlanKosovaOfficial', cut, format: /^Highlights\s*[,:]\s*[^|]+ ?- ?[^|]+$/i, lang: 'sq', commentary: true, aliases: SQ_NAMES, ...(cut === 'extended' ? { minSec: 420 } : { when: (u) => u.durationSec < 420 }) });
+SHARED.UNL.extended.push(KLAN_UNL('extended')); SHARED.UNL.short.push(KLAN_UNL('short'));
+SHARED.UNL.short.push({ ...UNL_FED('@LFFTV', 'Latvia', /^Kopsavilkums \| [^|]+ - [^|]+ \| \d/i), aliases: { Latvia: ['latvija'], Cyprus: ['kipra'], Armenia: ['armenija'], Montenegro: ['melnkalne'] } });
 
 /** The registered countries of a competition (empty when it has none). */
 export const sourceCountries = (code) => Object.keys(SOURCES[code] ?? {});

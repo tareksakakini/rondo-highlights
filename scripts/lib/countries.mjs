@@ -42,6 +42,10 @@ const OFFICIAL = {
   uk: 'UA',
   ru: 'RU BY KZ KG',
   bg: 'BG',
+  hu: 'HU',
+  az: 'AZ',
+  ka: 'GE',
+  sq: 'AL XK',
 };
 // English is official (and the main language) here, so it comes first, before any other official language.
 const ENGLISH_OFFICIAL = new Set(['US', 'GB', 'CA', 'IE', 'AU', 'NZ', 'MT', 'RW', 'MU', 'SC', 'VU', 'PR', 'SX', 'SG', 'NG', 'GH', 'KE', 'ZA', 'JM', 'TT']);
