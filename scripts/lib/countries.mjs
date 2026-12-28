@@ -32,6 +32,7 @@ const OFFICIAL = {
   ro: 'RO MD',
   cs: 'CZ',
   hr: 'HR BA',
+  sr: 'RS BA ME',
   sk: 'SK',
   sl: 'SI',
   id: 'ID',

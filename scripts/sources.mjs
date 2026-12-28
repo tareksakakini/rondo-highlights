@@ -84,6 +84,12 @@ const FL1_CLUBS = [
   // "Angers SCO-Racing (1-0) : le résumé du match 📺⚽️": 8-15 min (so extended), no speech track. It calls itself
   // "Racing", so selfNamed; its 90-second "𝟵𝟬’ 𝘁𝗼𝗽 𝗰𝗵𝗿𝗼𝗻𝗼" cuts don't name the opponent's full name and stay out.
   { ...FL1_CLUB('@RcstrasbourgalsaceFr', 'RC Strasbourg Alsace', /\(\d+-\d+\)\s*:\s*le r[ée]sum[ée] du match/i), selfNamed: true },
+  // Rennes (found 2026-12-27 by gap-scan: its cuts play everywhere): "J14 | Match de princes et succès puissance 4 contre Monaco
+  // (4-2)", "J9 | OGCN/SRFC - Soirée sans à Nice (5-2)", 2-7 min, no speech track. Titles name only the opponent (selfNamed),
+  // sometimes by initials (OGCN, FCL, RCSA) or not at all ("derby", "angevin": those stay unmatched). Press conferences and
+  // reactions ("Conférence", "réactions") and its women's (D3F) and reserve (N2) games stay out.
+  { ...FL1_CLUB('@StadeRennaisFCOfficiel', 'Stade Rennais FC 1901', /^J\d+\s*[|-]\s*(?!.*\b(R[ée]actions?|Conf[ée]rence|D3F|N2|U1\d)\b).*\(\d+-\d+\)\s*$/i), selfNamed: true,
+    aliases: { 'Stade Rennais FC 1901': ['srfc', 'rennes'], 'OGC Nice': ['ogcn'], 'FC Lorient': ['fcl'], 'RC Strasbourg Alsace': ['rcsa'], 'Olympique de Marseille': ['om'], 'Paris Saint-Germain FC': ['psg', 'paris sg'] } },
 ];
 
 const PD_CLUB = (handle, team, short) => ({ handle, team, cut: 'short', format: short, lang: null, commentary: false });
@@ -504,6 +510,9 @@ const DAZN_DE = (comp) => BC('@DAZNFussball', new RegExp(`\\| ${comp} \\| DAZN H
 // Lorient; none on Parma, Genoa, Cagliari, Monza, Bologna, Roma, Atalanta, Brest, Bremen (crowd and interviews).
 const CLUB = (handle, team, format, lang = null) => ({ handle, team, cut: 'short', format, lang, commentary: !!lang });
 const SA_CLUBS = [
+  // Napoli (found 2026-12-27 by gap-scan): from December it posts ~3 min cuts of its Serie A games, older rounds included
+  // ("Highlights | Napoli - Lecce 0-1 | Serie A - 14ª giornata"), embeddable everywhere; commentary not checked yet.
+  CLUB('@sscnapoli', 'SSC Napoli', /^Highlights \| [^|]+ \d+-\d+ \| Serie A\b/i),
   CLUB('@OfficialSSLazio', 'SS Lazio', /HIGHLIGHTS \| SERIE A/i, 'it'),
   CLUB('@FiorentinaOfficial', 'ACF Fiorentina', /(^|- )Highlights: /i, 'it'),
   CLUB('@udinesecalcio', 'Udinese Calcio', /\| Highlights \| Serie A/i, 'it'),
@@ -836,11 +845,32 @@ const RU_NAMES = {
   'SV Werder Bremen': ['вердер', 'вердер бремен'], '1. FC Union Berlin': ['унион берлин', 'унион'], 'Hamburger SV': ['гамбург'], 'VfB Stuttgart': ['штутгарт'],
   'Borussia Mönchengladbach': ['боруссия менхенгладбах', 'боруссия м'], 'Eintracht Frankfurt': ['айнтрахт'], 'RB Leipzig': ['лейпциг'], 'SC Freiburg': ['фрайбург'],
   'TSG 1899 Hoffenheim': ['хоффенхайм'], 'FC Augsburg': ['аугсбург'], '1. FC Köln': ['кельн'], '1. FSV Mainz 05': ['майнц'], 'FC Schalke 04': ['шальке'],
-  'SV 07 Elversberg': ['эльферсберг', 'эльверсберг'], 'SC Paderborn 07': ['падерборн', 'падерборн 07'],
+  'SV 07 Elversberg': ['эльферсберг', 'эльверсберг'], 'SC Paderborn 07': ['падерборн', 'падерборн 07'],  // LaLiga, Serie A and Champions League names, read 2026-12-27 from Setanta Football's titles (paired with the fixture
+  // that kicked off just before each upload, then checked by eye).
+  'Athletic Club': ['атлетик бильбао', 'атлетик'], 'CA Osasuna': ['осасуна'], 'Club Atlético de Madrid': ['атлетико'], 'Deportivo Alavés': ['алавес'],
+  'Elche CF': ['эльче'], 'FC Barcelona': ['барселона'], 'Getafe CF': ['хетафе'], 'Levante UD': ['леванте'], 'Málaga CF': ['малага'], 'RC Celta de Vigo': ['сельта'],
+  'RC Deportivo La Coruña': ['депортиво', 'депортиво ла-корунья'], 'RCD Espanyol de Barcelona': ['эспаньол'], 'Rayo Vallecano de Madrid': ['райо вальекано', 'райо'],
+  'Real Betis Balompié': ['бетис'], 'Real Madrid CF': ['реал мадрид', 'реал'], 'Real Racing Club de Santander': ['расинг'], 'Real Sociedad de Fútbol': ['реал сосьедад'],
+  'Sevilla FC': ['севилья'], 'Valencia CF': ['валенсия'], 'Villarreal CF': ['вильярреал'],
+  'AC Milan': ['милан'], 'AC Monza': ['монца'], 'ACF Fiorentina': ['фиорентина'], 'AS Roma': ['рома'], 'Atalanta BC': ['аталанта'], 'Bologna FC 1909': ['болонья'],
+  'Cagliari Calcio': ['кальяри'], 'Como 1907': ['комо'], 'FC Internazionale Milano': ['интер'], 'Frosinone Calcio': ['фрозиноне'], 'Genoa CFC': ['дженоа'],
+  'Juventus FC': ['ювентус'], 'Parma Calcio 1913': ['парма'], 'SS Lazio': ['лацио'], 'SSC Napoli': ['наполи'], 'Torino FC': ['торино'], 'US Lecce': ['лечче'],
+  'US Sassuolo Calcio': ['сассуоло'], 'Udinese Calcio': ['удинезе'], 'Venezia FC': ['венеция'],
+  'Club Brugge KV': ['брюгге', 'клуб брюгге'], 'FC Porto': ['порту'], 'FK Bodø/Glimt': ['будё/глимт', 'будё-глимт', 'будё'], 'FK Shakhtar Donetsk': ['шахтер', 'шахтёр'],
+  'Fenerbahçe SK': ['фенербахче'], 'Feyenoord Rotterdam': ['фейеноорд'], 'Galatasaray SK': ['галатасарай'], 'LASK Linz': ['ласк'], 'Lille OSC': ['лилль'],
+  'PAE AEK': ['аек'], 'PSV': ['псв'], 'Paris Saint-Germain FC': ['псж', 'пcж'], 'Racing Club de Lens': ['ланс'], 'SK Slavia Praha': ['славия прага', 'славия'],
+  'Sabah FK': ['сабах'], 'Sporting Clube de Portugal': ['спортинг', 'спортинг лиссабон'], 'Viking FK': ['викинг'], 'ŠK Slovan Bratislava': ['слован братислава', 'ск слован братислава', 'слован'],
 };
 const SETANTA_RU = { cut: 'extended', format: /^[^|]+ VS [^|]+ - Обзор( матча)?\s*$/i, lang: 'ru', commentary: true, minSec: 240, aliases: RU_NAMES };
 SHARED.PL.extended.push({ handle: '@SetantaSportsPremierLeague', ...SETANTA_RU }, { handle: '@SetantaSportsFootball', ...SETANTA_RU });
 SHARED.BL1.extended.push({ handle: '@SetantaSportsFootball', ...SETANTA_RU });
+// Setanta Football's Russian cuts of LaLiga (uploads for KZ, for AZ/KG/TJ/TM/UZ and for MD), Serie A (AZ/MD/UZ) and the Champions
+// League (MD), found 2026-12-27 by the gap hunt in the corpus: 8-11 min, same title format. The KZ-only LaLiga uploads refuse
+// embeds there (tested 2026-12-26), and so do the AZ/KG/TJ/TM/UZ ones (AZ and UZ, 2026-12-27): only the MD uploads are listed
+// (they play there, as do the Serie A cuts in AZ/MD/UZ and the Champions League cuts in MD; logged as @SetantaSportsFootball#LaLiga etc.).
+SHARED.PD.extended.push({ handle: '@SetantaSportsFootball', ...SETANTA_RU, when: (u) => u.allow?.length === 1 && u.allow[0] === 'MD' });
+SHARED.SA.extended.push({ handle: '@SetantaSportsFootball', ...SETANTA_RU });
+SHARED.CL.extended.push({ handle: '@SetantaSportsFootball', ...SETANTA_RU });
 
 // Austria. CANAL+ Sport Austria (@canalplussportaustria, canalplus.at; no badge, but its cuts are Austria-only, like DAZN Fútbol's in Spain):
 // "Highlights: FC Barcelona - Manchester City  (6. Spieltag | UCL-Ligaphase)", the same with "UEL-Ligaphase", 3-4.5 min,
@@ -899,6 +929,42 @@ SHARED.UNL.extended.push(CT_UNL('extended')); SHARED.UNL.short.push(CT_UNL('shor
 // its Niké liga cuts, trailers ("… v stredu 19. 8. o 20:15 na Voyo") and Nations League promos stay out.
 const VOYO_SK = (cut) => ({ handle: '@Voyo_SK', cut, format: /^[^|]+ \| zostrih zápasu \| Liga majstrov UEFA\b/i, lang: 'cs', commentary: true, aliases: { ...CS_NAMES, 'FC Internazionale Milano': ['inter milano', 'inter milan'] }, ...CZ_SPLIT(cut) });
 SHARED.CL.extended.push(VOYO_SK('extended')); SHARED.CL.short.push(VOYO_SK('short'));
+// ITV Sport (found 2026-12-27 by gap-scan): one or two Ligue 1 games a week for the UK ("HIGHLIGHTS - Hakimi Hat-trick! | Le Havre v
+// PSG | Ligue 1 x ITV Sport", 3-6 min, GB/GG/IM/JE), English commentary like its Nations League cuts.
+SHARED.FL1.short.push({ handle: '@ITVSport', cut: 'short', format: /^HIGHLIGHTS - .*\| Ligue 1 x ITV Sport\s*$/i, lang: 'en', commentary: true });
+// Former Yugoslavia (BA HR ME MK RS SI), found 2026-12-27 by the gap hunt from Serbia (YouTube search, then one batched read):
+// Arena Sport TV (@TVArenaSport): every competition, "Union Berlin - Hoffenheim 1:5 | BUNDESLIGA (14. kolo) | 20. decembar 2026.",
+// 5-11 min; Sport Klub Hrvatska (@sportklubhrvatska3019) and Sport Klub (@sportklub, Serbia): "VfB Stuttgart vs. Borussia
+// Monchengladbach - Game Highlights", "Turska vs Belgija 1:2 - Sažetak // LIGA NACIJA - 5. kolo // SPORT KLUB", "… // Pregled
+// Utakmice // …", 3 or 8 min. All embeddable in those six countries only; Serbian/Croatian commentary (checked: false until
+// heard). Their basketball (NBA, EuroLeague: same "Game Highlights" words), goals-only ("Golovi") and best-moments ("Najbolji
+// momenti") clips stay out. 7 min and longer count as extended. Country names in Serbian and Croatian through SRHR_NAMES.
+const SRHR_NAMES = {
+  Albania: ['albanija'], Andorra: ['andora'], Armenia: ['armenija', 'jermenija'], Austria: ['austrija'], Azerbaijan: ['azerbejdzan'], Belarus: ['bjelorusija', 'belorusija'],
+  Belgium: ['belgija'], 'Bosnia & Herzegovina': ['bosna i hercegovina', 'bih'], Bulgaria: ['bugarska'], Croatia: ['hrvatska'], Cyprus: ['kipar'], 'Czech Republic': ['ceska'],
+  Denmark: ['danska'], England: ['engleska'], Estonia: ['estonija'], 'Faroe Islands': ['farska ostrva', 'farski otoci', 'farski otoci'], Finland: ['finska'], France: ['francuska'],
+  Georgia: ['gruzija'], Germany: ['njemacka', 'nemacka'], Greece: ['grcka'], Hungary: ['madarska'], Iceland: ['island'], Israel: ['izrael'], Italy: ['italija'],
+  Kazakhstan: ['kazahstan'], 'Kosovo National Team': ['kosovo'], Latvia: ['latvija', 'letonija'], Liechtenstein: ['lihtenstajn'], Lithuania: ['litva', 'litvanija'],
+  Luxembourg: ['luksemburg'], Moldova: ['moldavija'], Montenegro: ['crna gora'], Netherlands: ['nizozemska', 'holandija'], 'North Macedonia': ['sjeverna makedonija', 'severna makedonija', 'makedonija', 'macedonia'],
+  'Northern Ireland': ['sjeverna irska', 'severna irska'], Norway: ['norveska'], Poland: ['poljska'], 'Republic of Ireland': ['irska'], Romania: ['rumunjska', 'rumunija'],
+  Scotland: ['skotska'], Serbia: ['srbija'], Slovakia: ['slovacka'], Slovenia: ['slovenija'], Spain: ['spanjolska', 'spanija'], Sweden: ['svedska'],
+  Switzerland: ['svicarska', 'svajcarska'], Turkey: ['turska'], Ukraine: ['ukrajina'], Wales: ['vels'],
+};
+const YU_SPLIT = (cut) => (cut === 'extended' ? { minSec: 420 } : { when: (u) => u.durationSec < 420 });
+const ARENA = (comp, cut) => ({ handle: '@TVArenaSport', cut, format: new RegExp(`^[^|]+ \\d+:\\d+ \\| ${comp} \\(\\d+\\. ?kolo\\)`, 'i'), lang: 'sr', commentary: true, checked: false, aliases: SRHR_NAMES, ...YU_SPLIT(cut) });
+const SPORTKLUB_FORMAT = /^(?!.*\b(Basket\w*|Beko|NBA|EUROL\w*|EVROL\w*|Euroleauge|KO[ŠS]ARK\w*|Golovi|GOLOVI|Najbolji|U\d\d|[ŽZ]ENE)\b)(?=.*\d+:\d+|.*\bvs\.? )(?=.*\b(Game High\w*|Sa[žz]etak|Pregled Utakmice)\b)/i;
+// Their titles name the competition in Serbian/Croatian, which detectComps doesn't read: a title tagged with another competition
+// stays out of each list ("Feyenoord vs. Inter Milan 0:3 // LIGA ŠAMPIONA" would otherwise pair with Milan-Inter in Serie A).
+const YU_TAGS = { PL: 'PREMIER LEAGUE|PREMIJER', PD: 'LA ?LIGA|PRIMERA', SA: 'SERIE A', BL1: 'BUNDESLIGA', FL1: 'LIGUE 1', CL: 'LIGA [ŠS]AMPIONA|LIGA PRVAKA|CHAMPIONS LEAGUE', EL: 'LIGA EVROPE|LIGA EUROPE|EUROPA LEAGUE', UNL: 'LIGA NACIJA|NATIONS LEAGUE' };
+const notOtherComp = (code) => new RegExp(`\\b(${Object.entries(YU_TAGS).filter(([c]) => c !== code).map(([, t]) => t).join('|')})\\b`, 'i');
+const SPORTKLUB = (handle, lang, cut, code) => ({ handle, cut, format: SPORTKLUB_FORMAT, lang, commentary: true, checked: false, aliases: SRHR_NAMES, ...YU_SPLIT(cut),
+  ...(cut === 'extended' ? { when: (u) => !notOtherComp(code).test(u.title) } : { when: (u) => u.durationSec < 420 && !notOtherComp(code).test(u.title) }) });
+for (const [code, comp] of [['PL', 'PREMIER LEAGUE'], ['PD', 'PRIMERA LA LIGA'], ['SA', 'SERIE A'], ['BL1', 'BUNDESLIGA'], ['FL1', 'LIGUE 1'], ['CL', 'UEFA CHAMPIONS LEAGUE'], ['EL', 'UEFA Europa League']]) {
+  for (const cut of ['extended', 'short']) SHARED[code][cut].push(ARENA(comp, cut));
+}
+for (const code of ['PL', 'PD', 'SA', 'BL1', 'FL1', 'CL', 'EL', 'UNL']) {
+  for (const cut of ['extended', 'short']) SHARED[code][cut].push(SPORTKLUB('@sportklubhrvatska3019', 'hr', cut, code), SPORTKLUB('@sportklub', 'sr', cut, code));
+}
 // Greece, found 2026-12-27 from Greece. Magenta Sport GR (@magentasportgr, verified; MagentaTV, until autumn COSMOTE TV,
 // Greece's LaLiga, Serie A, Champions League and Europa League rights holder): "Αθλέτικ Μπιλμπάο - Μπέτις 2 - 1 | Highlights -
 // LaLiga EA SPORTS 2026/27 - 21/12/2026 | MagentaTV" (also "- Serie A 2026/27 -", "- UEFA Champions League 26/27 -",
