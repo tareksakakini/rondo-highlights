@@ -1166,6 +1166,28 @@ const KLAN_UNL = (cut) => ({ handle: '@KlanKosovaOfficial', cut, format: /^Highl
 SHARED.UNL.extended.push(KLAN_UNL('extended')); SHARED.UNL.short.push(KLAN_UNL('short'));
 SHARED.UNL.short.push({ ...UNL_FED('@LFFTV', 'Latvia', /^Kopsavilkums \| [^|]+ - [^|]+ \| \d/i), aliases: { Latvia: ['latvija'], Cyprus: ['kipra'], Armenia: ['armenija'], Montenegro: ['melnkalne'] } });
 
+// Turkey, found 2026-12-28 from Turkey (YouTube search, then one batched read), all TR-only, Turkish commentary (asr:tr 9/9, 2026-12-28):
+// beIN SPORTS Türkiye (@beINSPORTSTürkiye, verified): Premier League and Ligue 1, "Crystal Palace - Arsenal | 17. Hafta MAÇ ÖZETİ |
+// Premier League - 2026/27", 5-7 min; S Sport (@ssport, verified): LaLiga and Serie A "Alaves - Getafe - Maç Özeti - LaLiga 2026/27",
+// Bundesliga "Bayern Münih - Stuttgart | Bundesliga 2026/27", 5-8 min, many not embeddable; TRT Spor (@trtspor, verified, the public
+// broadcaster): Champions League and Europa League "Şampiyonlar Ligi 6. Hafta | Barcelona - Manchester City (Özet)", "Avrupa Ligi …".
+// Their Süper Lig, Portuguese league, cup, Conference League, basketball and studio shows stay out. 7 min and longer count as extended.
+const TR_NAMES = { 'FC Bayern München': ['bayern munih', 'bayern'], 'Olympique de Marseille': ['marsilya'], Marseille: ['marsilya'], Jagiellonia: ['j bialystok', 'jagiellonia'], 'AZ Alkmaar': ['az'], 'Sporting Clube de Portugal': ['sporting lizbon', 'sporting'], 'FC Internazionale Milano': ['inter'],
+  'Club Brugge KV': ['brugge'], 'Fenerbahçe SK': ['fenerbahce'], 'Galatasaray SK': ['galatasaray'], 'Paris Saint-Germain FC': ['psg', 'paris saint germain'], 'PAE AEK': ['aek'],
+  'FK Bodø/Glimt': ['bodo glimt', 'bodo/glimt'], 'SK Slavia Praha': ['slavia prag', 'slavia praha'], 'Olympiakos Piraeus': ['olympiakos'], 'Dinamo Zagreb': ['dinamo zagreb'],
+  'Borussia Mönchengladbach': ['monchengladbach', 'gladbach'], 'Eintracht Frankfurt': ['eintracht frankfurt', 'frankfurt'], 'Bayer 04 Leverkusen': ['leverkusen'], 'Bayer Leverkusen': ['leverkusen'] };
+const TR_SPLIT = (cut) => (cut === 'extended' ? { minSec: 420 } : { when: (u) => u.durationSec < 420 });
+const TRS = (handle, cut, format) => ({ handle, cut, format, lang: 'tr', commentary: true, aliases: TR_NAMES, ...TR_SPLIT(cut) });
+for (const cut of ['extended', 'short']) {
+  SHARED.PL[cut].push(TRS('@beINSPORTSTürkiye', cut, /^[^|]+ ?[|-] ?\d+\. Hafta MAÇ ÖZETİ \| Premier League\b/i));
+  SHARED.FL1[cut].push(TRS('@beINSPORTSTürkiye', cut, /^[^|]+ ?[|-] ?\d+\. Hafta MAÇ ÖZETİ \| Ligue 1\b/i));
+  SHARED.PD[cut].push(TRS('@ssport', cut, /^[^|]+ - Maç Özeti - LaLiga \d{4}\/\d\d\s*$/i));
+  SHARED.SA[cut].push(TRS('@ssport', cut, /^[^|]+ - Maç Özeti - Serie A \d{4}\/\d\d\s*$/i));
+  SHARED.BL1[cut].push(TRS('@ssport', cut, /^[^|]+ \| Bundesliga \d{4}\/\d\d\s*$/i));
+  SHARED.CL[cut].push(TRS('@trtspor', cut, /^Şampiyonlar Ligi \d+\. Hafta \| [^|]+ \(Özet\)/i));
+  SHARED.EL[cut].push(TRS('@trtspor', cut, /^Avrupa Ligi \d+\. Hafta \| [^|]+ \(Özet\)/i));
+}
+
 /** The registered countries of a competition (empty when it has none). */
 export const sourceCountries = (code) => Object.keys(SOURCES[code] ?? {});
 
