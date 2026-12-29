@@ -1183,8 +1183,8 @@ const TRS = (handle, cut, format) => ({ handle, cut, format, lang: 'tr', comment
 for (const cut of ['extended', 'short']) {
   SHARED.PL[cut].push(TRS('@beINSPORTSTürkiye', cut, /^[^|]+ ?[|-] ?\d+\. Hafta MAÇ ÖZETİ \| Premier League\b/i));
   SHARED.FL1[cut].push(TRS('@beINSPORTSTürkiye', cut, /^[^|]+ ?[|-] ?\d+\. Hafta MAÇ ÖZETİ \| Ligue 1\b/i));
-  SHARED.PD[cut].push(TRS('@ssport', cut, /^[^|]+ - Maç Özeti - LaLiga \d{4}\/\d\d\s*$/i));
-  SHARED.SA[cut].push(TRS('@ssport', cut, /^[^|]+ - Maç Özeti - Serie A \d{4}\/\d\d\s*$/i));
+  SHARED.PD[cut].push(TRS('@ssport', cut, /^([^|]+\| )?[^|]+ ?- Maç Özeti - LaLiga \d{4}\/\d\d\s*$/i));
+  SHARED.SA[cut].push(TRS('@ssport', cut, /^([^|]+\| )?[^|]+ ?- Maç Özeti - Serie A \d{4}\/\d\d\s*$/i));
   SHARED.BL1[cut].push(TRS('@ssport', cut, /^[^|]+ \| Bundesliga \d{4}\/\d\d\s*$/i));
   SHARED.CL[cut].push(TRS('@trtspor', cut, /^Şampiyonlar Ligi \d+\. Hafta \| [^|]+ \(Özet\)/i));
   SHARED.EL[cut].push(TRS('@trtspor', cut, /^Avrupa Ligi \d+\. Hafta \| [^|]+ \(Özet\)/i));
@@ -1197,7 +1197,7 @@ for (const cut of ['extended', 'short']) {
 // clips (under 4 min), CONCACAF Nations League, Liga MX, women's and Central American league cuts stay out. Spanish commentary
 // (heard 2026-12-28 from GT: syllable-band share 0.29 and 0.36, Spanish speech track). 7 min and longer count as extended.
 const FOX_CAM_SPLIT = (cut) => (cut === 'extended' ? { minSec: 420 } : { minSec: 240, when: (u) => u.durationSec < 420 });
-const FOX_CAM = (comp, cut) => ({ handle: '@Foxdeportes_CAM', cut, format: new RegExp(`^(?!.*(Femenil|Femenina|Women|Concacaf))[^|]*\\| [^|]+ \\d+ ?- ?\\d+ [^|]+ \\| (HIGHLIGHTS \\| )?(Jornada \\d+,? )?(${comp})\\b`, 'i'), lang: 'es', commentary: true, ...FOX_CAM_SPLIT(cut) });
+const FOX_CAM = (comp, cut) => ({ handle: '@Foxdeportes_CAM', cut, format: new RegExp(`^(?!.*(Femenil|Femenina|Women|Concacaf))([^|]*\\| )?[^|]+ \\d+ ?- ?\\d+ ?[^|]+ \\| (HIGHLIGHTS \\| )?(Jornada \\d+,? (\\| )?)?(${comp})\\b`, 'i'), lang: 'es', commentary: true, ...FOX_CAM_SPLIT(cut) });
 for (const cut of ['extended', 'short']) {
   SHARED.PL[cut].push(FOX_CAM('Premier League', cut));
   SHARED.BL1[cut].push(FOX_CAM('Bundesliga', cut));
@@ -1263,7 +1263,7 @@ const TH_NAMES = {
 const TH_SPLIT = (cut) => (cut === 'extended' ? { minSec: 420 } : { when: (u) => u.durationSec < 420 });
 const THS = (handle, cut, format) => ({ handle, cut, format, lang: 'th', commentary: true, checked: false, aliases: TH_NAMES, ...TH_SPLIT(cut) });
 const TRUEV = (comp) => new RegExp(`^ไฮไลท์ฟุตบอล ?(${comp})( สเปน)? \\d\\d(\\d\\d)?\\/\\d\\d [^:]*: .+ พบ .+$`);
-const MONOMAX = (comp) => new RegExp(`^\\[Highlights\\] (${comp}) 20\\d\\d\\/\\d\\d : .+ vs .+ \\(\\d\\d-\\d\\d-\\d\\d\\)?`, 'i');
+const MONOMAX = (comp) => new RegExp(`^\\[Highlights\\] (${comp}) 20\\d\\d\\/\\d\\d : +.+ (vs|v) .+ \\(\\d\\d?-\\d\\d?-\\d\\d\\)?`, 'i');
 for (const cut of ['extended', 'short']) {
   SHARED.BL1[cut].push(THS('@AISPLAYOfficial', cut, /^\[ไฮไลต์\] .+ พบ .+ \| บุนเดสลีกา\s*$/));
   SHARED.PD[cut].push(THS('@TrueVisionsOfficial', cut, TRUEV('ลาลีกา')));
@@ -1279,7 +1279,7 @@ for (const cut of ['extended', 'short']) {
 // of every game, "Crystal Palace 1 - 1 Arsenal | Premier League Highlights 2026/27 | #MaxisFreeLiveSports", MY-only. English
 // commentary. Its goal clips, pundit pieces and Community Shield cuts stay out. 7 min and longer count as extended.
 for (const cut of ['extended', 'short']) {
-  SHARED.PL[cut].push({ handle: '@stadiumastro', cut, format: /^[^|]+ \d+ - \d+ [^|]+ \| Premier League Highlights 20\d\d\/\d\d\b/, lang: 'en', commentary: true, checked: false, ...(cut === 'extended' ? { minSec: 420 } : { minSec: 240, when: (u) => u.durationSec < 420 }) });
+  SHARED.PL[cut].push({ handle: '@stadiumastro', cut, format: /^[^|]+ \d+ ?- ?\d+ [^|]+\| ?Premier League Highlights 20\d\d\/\d\d\b/, lang: 'en', commentary: true, checked: false, ...(cut === 'extended' ? { minSec: 420 } : { minSec: 240, when: (u) => u.durationSec < 420 }) });
 }
 
 /** The registered countries of a competition (empty when it has none). */
