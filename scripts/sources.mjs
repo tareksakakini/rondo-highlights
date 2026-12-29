@@ -1195,9 +1195,9 @@ for (const cut of ['extended', 'short']) {
 // Manchester City | HIGHLIGHTS | Premier League 26/27", "Resumen Completo | Union Berlin 1-5 Hoffenheim | Bundesliga", "Gol y resumen |
 // Omonia 1-0 Celta | Jornada 1, Europa League", 6-12 min, most for CR GT HN NI PA SV only, some Bundesliga cuts everywhere. Its goal
 // clips (under 4 min), CONCACAF Nations League, Liga MX, women's and Central American league cuts stay out. Spanish commentary
-// (checked: false until heard). 7 min and longer count as extended.
+// (heard 2026-12-28 from GT: syllable-band share 0.29 and 0.36, Spanish speech track). 7 min and longer count as extended.
 const FOX_CAM_SPLIT = (cut) => (cut === 'extended' ? { minSec: 420 } : { minSec: 240, when: (u) => u.durationSec < 420 });
-const FOX_CAM = (comp, cut) => ({ handle: '@Foxdeportes_CAM', cut, format: new RegExp(`^(?!.*(Femenil|Femenina|Women|Concacaf))[^|]*\\| [^|]+ \\d+ ?- ?\\d+ [^|]+ \\| (HIGHLIGHTS \\| )?(Jornada \\d+,? )?(${comp})\\b`, 'i'), lang: 'es', commentary: true, checked: false, ...FOX_CAM_SPLIT(cut) });
+const FOX_CAM = (comp, cut) => ({ handle: '@Foxdeportes_CAM', cut, format: new RegExp(`^(?!.*(Femenil|Femenina|Women|Concacaf))[^|]*\\| [^|]+ \\d+ ?- ?\\d+ [^|]+ \\| (HIGHLIGHTS \\| )?(Jornada \\d+,? )?(${comp})\\b`, 'i'), lang: 'es', commentary: true, ...FOX_CAM_SPLIT(cut) });
 for (const cut of ['extended', 'short']) {
   SHARED.PL[cut].push(FOX_CAM('Premier League', cut));
   SHARED.BL1[cut].push(FOX_CAM('Bundesliga', cut));
