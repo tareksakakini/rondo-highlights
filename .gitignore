@@ -13,3 +13,6 @@ public/_redirects
 
 # Per-run gate baselines (eval --save=nightly-before), never committed
 eval/out/nightly-*.json
+
+# Titles the last snapshot left out (eval/snapshot.mjs), read by the title sweep
+eval/out/dropped-titles.txt

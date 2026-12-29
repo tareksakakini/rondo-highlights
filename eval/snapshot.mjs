@@ -15,19 +15,20 @@
 // channels' interviews, women's and youth games all name a team, so the hard cases stay in.
 
 import fs from 'node:fs';
+import path from 'node:path';
 import { COMPETITIONS } from '../scripts/config.mjs';
 import { SHARED_ALIASES, COUNTRIES } from '../scripts/sources.mjs';
 import { registryHandles } from '../scripts/lib/registry.mjs';
 import { normalize, teamAliases, looksLikeMatchHighlight } from '../scripts/lib/match.mjs';
 import {
-  loadEnv, dataBranchFile, corpusFile, readJsonlGz, writeJsonlGz, readJson, readJsonGz, writeJsonGz, evalComps, loadFixtures,
+  EVAL_DIR, loadEnv, dataBranchFile, corpusFile, readJsonlGz, writeJsonlGz, readJson, readJsonGz, writeJsonGz, evalComps, loadFixtures,
 } from './lib/corpus.mjs';
 
 const args = Object.fromEntries(process.argv.slice(2).map((a) => { const [k, v] = a.replace(/^--/, '').split('='); return [k, v ?? true]; }));
 const log = (...a) => console.log(...a);
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const BUDGET = Number(args.budget ?? 3000);
-const OVERLAP_MS = 2 * 86400e3; // incremental runs re-read this much before a channel's newest stored upload
+const OVERLAP_MS = 2 * 86400e3; // incremental runs re-read this much before a channel's last read
 const SEASON = Number(args.season ?? 2026);
 
 let quota = 0;
@@ -120,7 +121,10 @@ async function readUploads(info, sinceMs, key) {
     if (older || !pageToken) return { uploads: out, complete: true };
     if (quota >= BUDGET * 0.8) return { uploads: out, complete: false };
   }
-  return { uploads: out, complete: false };
+  // 200 pages (10,000 uploads) and still not back at `sinceMs`: a channel that posts that much (a TV
+  // station's news clips: Klan Kosova, İctimai TV) can't be read back any further, so it counts as read
+  // from the oldest upload reached. Marking it partial made every later read start over and hit the cap again.
+  return { uploads: out, complete: false, capped: true };
 }
 
 async function details(ids, key) {
@@ -178,6 +182,12 @@ async function main() {
   log(`\nUploads from ${handles.length} channels (budget ${BUDGET} units)`);
 
   const fresh = [];
+  // Titles a registry source posted that the filter below dropped but that look like a match (a score, or
+  // a highlights word in some language): what the title sweep can't see, since they never reach the corpus
+  // (Shakhtar's "Слован – Шахтар – 0:3 … Голи та огляд матчу" was one, for want of two aliases).
+  const sources = new Set(registry);
+  const dropped = [];
+  const MATCHLIKE = /\d{1,2}\s*[-:–]\s*\d{1,2}|highlight|r[ée]sum|melhores momentos|[öo]zet|s[ae]stri|zostrih|sa[žz]etak|огляд|обзор|ملخص|ハイライト|하이라이트|ไฮไลต์|მიმოხილვა|տեսություն/i;
   let stopped = null;
   for (const handle of handles) {
     if (quota >= BUDGET * 0.8) { stopped = handle; break; }
@@ -187,24 +197,36 @@ async function main() {
       if (!item) { log(`  ! ${handle}: not found`); continue; }
       info = { id: item.id, title: item.snippet.title, uploads: item.contentDetails.relatedPlaylists.uploads };
     }
+    // Carry on from the last read (less the overlap), not from the newest upload kept: a channel that posts
+    // much and keeps little (a TV station) would otherwise be read back weeks every time. To read a channel
+    // from the corpus start again (after a filter or alias change), delete its entry in channels.json.
     const newest = newestByHandle.get(handle);
-    const from = since ?? (newest && !meta[handle]?.partial ? Date.parse(newest) - OVERLAP_MS : Date.parse(book.since));
+    const lastRead = meta[handle]?.partial ? null : meta[handle]?.readAt ?? newest;
+    const from = since ?? (lastRead ? Date.parse(lastRead) - OVERLAP_MS : Date.parse(book.since));
     let read;
     try { read = await readUploads(info, from, YT); } catch (e) { log(`  ! ${handle}: ${String(e.message).slice(0, 80)}`); continue; }
-    const { uploads, complete } = read;
+    const { uploads, complete, capped } = read;
     const keep = uploads.filter((u) => !byId.has(u.videoId) && (namesTeam(u.title) || looksLikeMatchHighlight(u.title, { fixtures: true, channelId: info.id })));
     for (const u of keep) fresh.push({ ...u, handle, channelId: info.id });
+    if (sources.has(handle)) {
+      const kept = new Set(keep.map((u) => u.videoId));
+      for (const u of uploads) if (!kept.has(u.videoId) && !byId.has(u.videoId) && MATCHLIKE.test(u.title)) dropped.push(`${handle}\t${u.publishedAt.slice(0, 10)}\t${u.videoId}\t${u.title}`);
+    }
     const covered = complete ? new Date(from).toISOString() : (uploads.at(-1)?.publishedAt ?? new Date().toISOString());
     const prev = meta[handle]?.since;
     meta[handle] = {
       id: info.id, title: info.title,
-      since: prev && prev < covered && !meta[handle]?.partial ? prev : covered,
+      since: prev && prev < covered && !meta[handle]?.partial && !capped ? prev : covered,
       readAt: new Date().toISOString(),
-      ...(complete ? {} : { partial: true }),
+      ...(complete || capped ? {} : { partial: true }),
     };
-    log(`  ${handle.padEnd(26)} ${String(uploads.length).padStart(5)} uploads → ${String(keep.length).padStart(4)} kept${complete ? '' : '  (stopped early: budget)'}`);
+    log(`  ${handle.padEnd(26)} ${String(uploads.length).padStart(5)} uploads → ${String(keep.length).padStart(4)} kept${complete ? '' : capped ? '  (10,000 uploads: read from there on)' : '  (stopped early: budget)'}`);
   }
   if (stopped) log(`\n! Budget reached before ${stopped}: run again tomorrow to carry on.`);
+  const droppedFile = path.join(EVAL_DIR, 'out', 'dropped-titles.txt');
+  fs.mkdirSync(path.dirname(droppedFile), { recursive: true });
+  fs.writeFileSync(droppedFile, dropped.sort().join('\n') + (dropped.length ? '\n' : ''));
+  log(`${dropped.length} match-like titles from registry sources left out by the filter: ${path.relative(process.cwd(), droppedFile)}`);
 
   log(`\nDetails for ${fresh.length} new uploads`);
   const d = await details(fresh.map((u) => u.videoId), YT);

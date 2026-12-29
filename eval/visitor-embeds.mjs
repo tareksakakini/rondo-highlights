@@ -3,7 +3,7 @@
 // channel on watches of the channels that can refuse; the collector adds the visitor's network country
 // (netlify/lib/analytics.mjs withCountry). Unlike a test over a VPN, these come from real connections.
 //
-//   STATS_KEY=… npm run eval:visitors              # reads https://rondohighlights.com/api/stats?days=90
+//   npm run eval:visitors                          # STATS_KEY from .env or the environment; reads https://rondohighlights.com/api/stats?days=90
 //   npm run eval:visitors -- --file=stats.json     # or a saved copy of that response
 //   npm run eval:visitors -- --days=30 --min=3     # fewer days; reports needed before a suggestion
 //
@@ -11,12 +11,14 @@
 // "block" (refused, never played) or "lift" (listed as blocked, but visitors watched it). Changes nothing.
 import fs from 'node:fs';
 import { EMBED_BLOCKED } from '../scripts/config.mjs';
+import { loadEnv } from './lib/corpus.mjs';
 
 const args = Object.fromEntries(process.argv.slice(2).map((a) => { const [k, v] = a.replace(/^--/, '').split('='); return [k, v ?? true]; }));
 const MIN = Number(args.min ?? 2);
 
 async function stats() {
   if (args.file) return JSON.parse(fs.readFileSync(String(args.file), 'utf8'));
+  loadEnv(); // STATS_KEY may be in .env
   const key = process.env.STATS_KEY;
   if (!key) throw new Error('Set STATS_KEY (the /stats key) or pass --file=<saved /api/stats response>');
   const res = await fetch(`https://rondohighlights.com/api/stats?days=${Number(args.days ?? 90)}`, { headers: { Authorization: `Bearer ${key}` } });
