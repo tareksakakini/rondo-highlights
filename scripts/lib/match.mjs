@@ -15,6 +15,9 @@ const TRANSLIT = Object.fromEntries([
   // Georgian (Mkhedruli), for Setanta's Georgian-commentary titles ("კრისტალ პალასი VS არსენალი - მიმოხილვა").
   ...'ა a ბ b გ g დ d ე e ვ v ზ z თ t ი i კ k ლ l მ m ნ n ო o პ p ჟ zh რ r ს s ტ t უ u ფ p ქ k ღ gh ყ q შ sh ჩ ch ც ts ძ dz წ ts ჭ ch ხ kh ჯ j ჰ h'
     .split(' ').reduce((acc, x, i, a) => (i % 2 ? acc : [...acc, [x, a[i + 1]]]), []),
+  // Armenian, for the federation's Nations League titles ("Ազգերի լիգա․ Հայաստան-Կիպրոս՝ 1-1" → "hayastan kipros").
+  ...'ա a բ b գ g դ d ե e զ z է e ը y թ t ժ zh ի i լ l խ kh ծ ts կ k հ h ձ dz ղ gh ճ ch մ m յ y ն n շ sh ո o չ ch պ p ջ j ռ r ս s վ v տ t ր r ց ts ւ v փ p ք k օ o ֆ f և ev'
+    .split(' ').reduce((acc, x, i, a) => (i % 2 ? acc : [...acc, [x, a[i + 1]]]), []),
   ...'α a β v γ g δ d ε e ζ z η i θ th ι i κ k λ l μ m ν n ξ x ο o π p ρ r σ s ς s τ t υ y φ f χ ch ψ ps ω o'
     .split(' ').reduce((acc, x, i, a) => (i % 2 ? acc : [...acc, [x, a[i + 1]]]), []),
   // Arabic, consonants as written (short vowels and hamza seats are dropped by the NFD step below; ج and غ both
@@ -50,6 +53,7 @@ export function normalize(s) {
     .replace(/[\u0370-\u03ff\u0400-\u04ff]/g, (ch) => TRANSLIT[ch] ?? '')
     .replace(/[\u0600-\u06ff]/g, (ch) => TRANSLIT[ch] ?? '')
     .replace(/[\u10d0-\u10ff]/g, (ch) => TRANSLIT[ch] ?? '')
+    .replace(/[\u0561-\u0587]/g, (ch) => TRANSLIT[ch] ?? '')
     .replace(/(?<=[a-z0-9])['’`]s\b/g, '') // possessive: "Liverpool's defense" names Liverpool
     .replace(/['’`]/g, '')
     .replace(/&/g, ' and ')

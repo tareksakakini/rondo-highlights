@@ -936,8 +936,10 @@ SHARED.FL1.short.push({ handle: '@ITVSport', cut: 'short', format: /^HIGHLIGHTS 
 // Arena Sport TV (@TVArenaSport): every competition, "Union Berlin - Hoffenheim 1:5 | BUNDESLIGA (14. kolo) | 20. decembar 2026.",
 // 5-11 min; Sport Klub Hrvatska (@sportklubhrvatska3019) and Sport Klub (@sportklub, Serbia): "VfB Stuttgart vs. Borussia
 // Monchengladbach - Game Highlights", "Turska vs Belgija 1:2 - Sažetak // LIGA NACIJA - 5. kolo // SPORT KLUB", "… // Pregled
-// Utakmice // …", 3 or 8 min. All embeddable in those six countries only; Serbian/Croatian commentary (checked: false until
-// heard). Their basketball (NBA, EuroLeague: same "Game Highlights" words), goals-only ("Golovi") and best-moments ("Najbolji
+// Utakmice // …", 3 or 8 min. All embeddable in those six countries only. Commentary heard 2026-12-28 from Serbia (no speech
+// tracks: YouTube has no Serbian/Croatian captions; share of the speech band's envelope power at 3-7 Hz, syllable rate, over 30 s):
+// Sport Klub 0.35-0.44 on 3 of 4 cuts (Serbian/Croatian commentary), Arena Sport 0.08-0.09 on 3 of 3 Premier League cuts (crowd
+// only, the world feed), against 0.45 for a SuperSport commentary cut, 0.24 for a talk show and 0.07 for a Real Madrid club cut. Their basketball (NBA, EuroLeague: same "Game Highlights" words), goals-only ("Golovi") and best-moments ("Najbolji
 // momenti") clips stay out. 7 min and longer count as extended. Country names in Serbian and Croatian through SRHR_NAMES.
 const SRHR_NAMES = {
   Albania: ['albanija'], Andorra: ['andora'], Armenia: ['armenija', 'jermenija'], Austria: ['austrija'], Azerbaijan: ['azerbejdzan'], Belarus: ['bjelorusija', 'belorusija'],
@@ -951,13 +953,13 @@ const SRHR_NAMES = {
   Switzerland: ['svicarska', 'svajcarska'], Turkey: ['turska'], Ukraine: ['ukrajina'], Wales: ['vels'],
 };
 const YU_SPLIT = (cut) => (cut === 'extended' ? { minSec: 420 } : { when: (u) => u.durationSec < 420 });
-const ARENA = (comp, cut) => ({ handle: '@TVArenaSport', cut, format: new RegExp(`^[^|]+ \\d+:\\d+ \\| ${comp} \\(\\d+\\. ?kolo\\)`, 'i'), lang: 'sr', commentary: true, checked: false, aliases: SRHR_NAMES, ...YU_SPLIT(cut) });
+const ARENA = (comp, cut) => ({ handle: '@TVArenaSport', cut, format: new RegExp(`^[^|]+ \\d+:\\d+ \\| ${comp} \\(\\d+\\. ?kolo\\)`, 'i'), lang: null, commentary: false, aliases: SRHR_NAMES, ...YU_SPLIT(cut) });
 const SPORTKLUB_FORMAT = /^(?!.*\b(Basket\w*|Beko|NBA|EUROL\w*|EVROL\w*|Euroleauge|KO[ŠS]ARK\w*|Golovi|GOLOVI|Najbolji|U\d\d|[ŽZ]ENE)\b)(?=.*\d+:\d+|.*\bvs\.? |.* - Game High|.*\b(Sa[žz]etak|Pregled) Utakmice\b)(?=.*\b(Game High\w*|Match High\w*|Sa[žz]etak|Pregled Utakmice)\b)/i;
 // Their titles name the competition in Serbian/Croatian, which detectComps doesn't read: a title tagged with another competition
 // stays out of each list ("Feyenoord vs. Inter Milan 0:3 // LIGA ŠAMPIONA" would otherwise pair with Milan-Inter in Serie A).
 const YU_TAGS = { PL: 'PREMIER LEAGUE|PREMIJER', PD: 'LA ?LIGA|PRIMERA', SA: 'SERIE A', BL1: 'BUNDESLIGA', FL1: 'LIGUE 1', CL: 'LIGA [ŠS]AMPIONA|LIGA PRVAKA|CHAMPIONS LEAGUE', EL: 'LIGA EVROPE|LIGA EUROPE|EUROPA LEAGUE', UNL: 'LIGA NACIJA|NATIONS LEAGUE' };
 const notOtherComp = (code) => new RegExp(`\\b(${Object.entries(YU_TAGS).filter(([c]) => c !== code).map(([, t]) => t).join('|')})\\b`, 'i');
-const SPORTKLUB = (handle, lang, cut, code) => ({ handle, cut, format: SPORTKLUB_FORMAT, lang, commentary: true, checked: false, aliases: SRHR_NAMES, ...YU_SPLIT(cut),
+const SPORTKLUB = (handle, lang, cut, code) => ({ handle, cut, format: SPORTKLUB_FORMAT, lang, commentary: true, aliases: SRHR_NAMES, ...YU_SPLIT(cut),
   ...(cut === 'extended' ? { when: (u) => !notOtherComp(code).test(u.title) } : { when: (u) => u.durationSec < 420 && !notOtherComp(code).test(u.title) }) });
 for (const [code, comp] of [['PL', 'PREMIER LEAGUE'], ['PD', 'PRIMERA LA LIGA'], ['SA', 'SERIE A'], ['BL1', 'BUNDESLIGA'], ['FL1', 'LIGUE 1'], ['CL', 'UEFA CHAMPIONS LEAGUE'], ['EL', 'UEFA Europa League']]) {
   for (const cut of ['extended', 'short']) SHARED[code][cut].push(ARENA(comp, cut));
