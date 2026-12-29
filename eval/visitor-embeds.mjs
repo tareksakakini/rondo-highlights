@@ -43,7 +43,8 @@ export function embedReports(s, blocked = EMBED_BLOCKED, min = MIN) {
 }
 
 if (import.meta.url === `file://${process.argv[1]}`) {
-  const rows = embedReports(await stats());
+  let rows;
+  try { rows = embedReports(await stats()); } catch (e) { console.error(`✖ ${e.message}`); process.exit(1); }
   if (!rows.length) console.log('No embed reports yet.');
   for (const r of rows) {
     console.log(`${r.cc}  ${r.ch.padEnd(26)} refused ${String(r.refused).padStart(4)}  played ${String(r.played).padStart(4)}  ${r.blocked ? 'in EMBED_BLOCKED' : ''.padEnd(16)}  ${r.suggest ? `→ ${r.suggest}` : ''}`);
