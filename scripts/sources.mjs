@@ -1275,6 +1275,13 @@ for (const cut of ['extended', 'short']) {
   SHARED.FL1[cut].push(THS('@MonomaxSports', cut, MONOMAX('(France )?Ligue 1')));
 }
 
+// Stadium Astro (@stadiumastro; added 2026-12-28): Astro is the Premier League's Malaysian rights holder and posts a 5-11 min cut
+// of every game, "Crystal Palace 1 - 1 Arsenal | Premier League Highlights 2026/27 | #MaxisFreeLiveSports", MY-only. English
+// commentary. Its goal clips, pundit pieces and Community Shield cuts stay out. 7 min and longer count as extended.
+for (const cut of ['extended', 'short']) {
+  SHARED.PL[cut].push({ handle: '@stadiumastro', cut, format: /^[^|]+ \d+ - \d+ [^|]+ \| Premier League Highlights 20\d\d\/\d\d\b/, lang: 'en', commentary: true, checked: false, ...(cut === 'extended' ? { minSec: 420 } : { minSec: 240, when: (u) => u.durationSec < 420 }) });
+}
+
 /** The registered countries of a competition (empty when it has none). */
 export const sourceCountries = (code) => Object.keys(SOURCES[code] ?? {});
 
