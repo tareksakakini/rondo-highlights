@@ -1190,6 +1190,91 @@ for (const cut of ['extended', 'short']) {
   SHARED.EL[cut].push(TRS('@trtspor', cut, /^Avrupa Ligi \d+\. Hafta \| [^|]+ \(Özet\)/i));
 }
 
+// Central America, found 2026-12-28 (a YouTube search from Luxembourg, then one batched read): FOX Deportes Centroamérica
+// (@Foxdeportes_CAM, verified): Premier League, Bundesliga and Europa League cuts, "¡Victoria sufrida del City! | Newcastle 1-2
+// Manchester City | HIGHLIGHTS | Premier League 26/27", "Resumen Completo | Union Berlin 1-5 Hoffenheim | Bundesliga", "Gol y resumen |
+// Omonia 1-0 Celta | Jornada 1, Europa League", 6-12 min, most for CR GT HN NI PA SV only, some Bundesliga cuts everywhere. Its goal
+// clips (under 4 min), CONCACAF Nations League, Liga MX, women's and Central American league cuts stay out. Spanish commentary
+// (checked: false until heard). 7 min and longer count as extended.
+const FOX_CAM_SPLIT = (cut) => (cut === 'extended' ? { minSec: 420 } : { minSec: 240, when: (u) => u.durationSec < 420 });
+const FOX_CAM = (comp, cut) => ({ handle: '@Foxdeportes_CAM', cut, format: new RegExp(`^(?!.*(Femenil|Femenina|Women|Concacaf))[^|]*\\| [^|]+ \\d+ ?- ?\\d+ [^|]+ \\| (HIGHLIGHTS \\| )?(Jornada \\d+,? )?(${comp})\\b`, 'i'), lang: 'es', commentary: true, checked: false, ...FOX_CAM_SPLIT(cut) });
+for (const cut of ['extended', 'short']) {
+  SHARED.PL[cut].push(FOX_CAM('Premier League', cut));
+  SHARED.BL1[cut].push(FOX_CAM('Bundesliga', cut));
+  SHARED.EL[cut].push(FOX_CAM('(UEFA )?Europa League', cut));
+}
+// Portugal's Nations League games, found 2026-12-28 (a search from Angola), read the same night: RTP Desporto (@RTPDesporto, the
+// public broadcaster), "Melhores Momentos - Portugal 1-0 País de Gales | UEFA Liga das Nações", 4-11 min, PT-only. Its goal clips,
+// full replays, press conferences and Taça de Portugal cuts stay out. Portuguese commentary (checked: false until heard).
+const RTP_UNL = (cut) => ({ handle: '@RTPDesporto', cut, format: /^Melhores Momentos - [^|]+ \d+ ?- ?\d+ [^|]+ \| UEFA Liga das Na[çc][õôo]es/i, lang: 'pt', commentary: true, checked: false,
+  aliases: { Wales: ['pais de gales', 'gales'], Norway: ['noruega'], Denmark: ['dinamarca'] }, ...(cut === 'extended' ? { minSec: 420 } : { when: (u) => u.durationSec < 420 }) });
+SHARED.UNL.extended.push(RTP_UNL('extended')); SHARED.UNL.short.push(RTP_UNL('short'));
+
+// Thailand, found 2026-12-28 from Thailand (YouTube search, then one batched read), all verified, Thai titles: AIS PLAY
+// (@AISPLAYOfficial): every Bundesliga game, "[ไฮไลต์] บาเยิร์น มิวนิค พบ แวร์เดอร์ เบรเมน | บุนเดสลีกา", 4-8 min, TH-only (its
+// Bundesliga 2, Thai League and Asian Games cuts stay out); TrueVisions (@TrueVisionsOfficial): LaLiga, Serie A, Champions League and
+// Europa League, "ไฮไลท์ฟุตบอล ยูฟ่า แชมเปี้ยนส์ ลีก 26/27 รอบลีกเฟส นัด 6 : ลิเวอร์พูล พบ ปอร์โต", 5-9 min, TH-only (Conference League,
+// Turkish league, futsal, badminton and Muay Thai out); Monomax Sports (@MonomaxSports): Premier League (TH, KH, LA), Nations League
+// and Ligue 1 (TH), "[Highlights] Premier League 2026/27 : แมนเชสเตอร์ ซิตี้ vs เชลซี (13-12-69)" (Thai or English names; the date
+// is in the Buddhist era), 3-6 min. Thai commentary (checked: false until heard). Thai names in TH_NAMES, read 2026-12-28 by pairing
+// each title with the fixtures that kicked off up to 30 h before it (in most of the name's titles) and the closest consonant
+// skeleton, then read by eye (6 pairings corrected by hand). normalize() spells Thai letters in Latin ones. 7 min and longer
+// count as extended.
+const TH_NAMES = {
+  '1. FC Köln': ['โคโลญจน์'], '1. FC Union Berlin': ['อูนิโอน เบอร์ลิน'], '1. FSV Mainz 05': ['ไมนซ์ 05'], '1899 Hoffenheim': ['ฮอฟเฟนไฮม์'],
+  'AC Milan': ['มิลาน', 'เอซี มิลาน'], 'AC Monza': ['มอนซา'], 'ACF Fiorentina': ['ฟิออเรนตินา', 'ฟิออเรนติน่า'], 'AS Roma': ['โรมา'],
+  'AZ Alkmaar': ['อาแซด อัลค์มาร์'], 'Anderlecht': ['อันเดอร์เลชท์'], 'Ararat-Armenia': ['อารารัต-อาร์เมเนีย'],
+  'Arsenal FC': ['อาร์เซนอล', 'อาร์เซน่อล'], 'Aston Villa FC': ['แอสตัน วิลลา', 'แอสตัน วิลล่า'], 'Atalanta BC': ['อตาลันตา'],
+  'Athletic Club': ['แอธ. บิลเบา', 'แอธเลติก บิลเบา'], 'Bayer Leverkusen': ['เลเวอร์คูเซน', 'ไบเออร์ เลเวอร์คูเซ่น'], 'Benfica': ['เบนฟิกา'],
+  'Besiktas': ['เบซิกตัส', 'เบซิคตัส'], 'Bologna FC 1909': ['โบโลญญา'], 'Borussia Dortmund': ['ดอร์ทมุนด์', 'โบรุสเซีย ดอร์ทมุนด์'],
+  'Borussia Mönchengladbach': ['โบรุสเซีย มึนเชนกลัดบัค'], 'Bournemouth': ['บอร์นมัธ'], 'Brentford FC': ['เบรนท์ฟอร์ด'],
+  'Brighton & Hove Albion FC': ['ไบรท์ตัน', 'ไบรท์ตัน แอนด์ โฮฟ อัลเบียน'], 'CA Osasuna': ['โอซาซูนา'], 'Cagliari Calcio': ['กายารี'],
+  'Celje': ['เซลเย่'], 'Celtic': ['เซลติก'], 'Chelsea FC': ['เชลซี'], 'Club Atlético de Madrid': ['แอต. มาดริด', 'แอตเลติโก มาดริด'],
+  'Club Brugge KV': ['คลับ บรูจจ์'], 'Como 1907': ['โคโม', 'โคโม่'], 'Coventry City FC': ['โคเวนทรี ซิตี้', 'โคเวนทรีซิตี้'],
+  'Crystal Palace': ['คริสตัล พาเลซ'], 'Deportivo Alavés': ['อลาเบส'], 'Dinamo Zagreb': ['ดินาโม ซาเกร็บ'],
+  'Eintracht Frankfurt': ['ไอน์ทรัค แฟรงก์เฟิร์ต'], 'Elche CF': ['เอลเช', 'เอลเช่'], 'Everton FC': ['เอฟเวอร์ตัน'], 'FC Augsburg': ['เอาก์สบวร์ก'],
+  'FC Barcelona': ['บาร์เซโลนา'], 'FC Bayern München': ['บาเยิร์น', 'บาเยิร์น มิวนิค'], 'FC Internazionale Milano': ['อินเตอร์', 'อินเตอร์ มิลาน'],
+  'FC Porto': ['ปอร์โต'], 'FC Schalke 04': ['ชาลเก้ 04'], 'FK Bodø/Glimt': ['โบโด กลิมท์'], 'FK Shakhtar Donetsk': ['ชัคห์ตาร์'],
+  'Fenerbahçe SK': ['เฟเนร์บาห์เช'], 'Ferencvárosi TC': ['เฟเรนซ์วารอส'], 'Feyenoord Rotterdam': ['เฟเยนูร์ด'], 'Frosinone Calcio': ['โฟรซิโนเน'],
+  'Fulham FC': ['ฟูแล่ม'], 'Galatasaray SK': ['กาลาตาซาราย'], 'Genoa CFC': ['เจนัว'], 'Getafe CF': ['เกตาเฟ', 'เคตาเฟ'], 'Hamburger SV': ['ฮัมบูร์ก'],
+  'Hapoel Beer Sheva': ['ฮาโปเอล เบียร์ เชวา'], 'Hull City AFC': ['ฮัลล์ ซิตี้'], 'Ipswich Town FC': ['อิปสวิช ทาวน์'],
+  'Jagiellonia': ['จาเกียลโลเนีย เบียลีสต็อก'], 'Juventus FC': ['ยูเวนตุส'], 'LASK Linz': ['ลาสค์ ลินซ์', 'แอลเอเอสเค ลินซ์'],
+  'Lech Poznan': ['เลช พอซนาน'], 'Leeds United FC': ['ลีดส์', 'ลีดส์ ยูไนเต็ด'], 'Levante UD': ['เลบันเต'], 'Levski Sofia': ['เลฟสกี โซเฟีย'],
+  'Lille OSC': ['ลีลล์'], 'Lillestrøm': ['ลิลล์สตรอม', 'ลีลล์สตรอม'], 'Liverpool FC': ['ลิเวอร์พูล'], 'Lyon': ['ลียง', 'โอลิมปิก ลียง'],
+  'Manchester City FC': ['แมนฯ ซิตี', 'แมนฯ ซิตี้', 'แมนเชสเตอร์ ซิตี้'], 'Manchester United FC': ['แมนฯ ยูไนเต็ด', 'แมนเชสเตอร์ ยูไนเต็ด'],
+  'Marseille': ['มาร์กเซย'], 'Málaga CF': ['มาลากา'], 'NEC Nijmegen': ['เอ็นอีซี ไนจ์เมเกน'],
+  'Newcastle United FC': ['นิวคาสเซิล', 'นิวคาสเซิลยูไนเต็ด'], 'Nottingham Forest FC': ['น็อตติ้งแฮม ฟอเรสต์'], 'OFI Crete': ['โอเอฟไอ ครีต'],
+  'Olympiakos Piraeus': ['โอลิมเปียกอส'], 'Omonia Nicosia': ['โอโมเนีย นิโคเซีย'], 'PAE AEK': ['เออีเค เอเธนส์'], 'PSV': ['พีเอสวี'],
+  'Paris Saint-Germain FC': ['เปแอสเช'], 'Parma Calcio 1913': ['ปาร์มา'], 'Plzen': ['วิคตอเรีย พิลเซน'], 'RB Leipzig': ['แอร์เบ ไลป์ซิก'],
+  'RB Salzburg': ['ซัลซ์บวร์ก'], 'RC Celta de Vigo': ['เซลตา บีโก', 'เซลต้า บีโก'],
+  'RC Deportivo La Coruña': ['เดปอร์ติโบ ลา คอรุญญา', 'เดปอร์ติโบ ลา คอรุนญา', 'เดปอร์ติโบ อา กอรุญญา', 'เดปอร์ติโบ อา กอรุนญา'],
+  'RCD Espanyol de Barcelona': ['เอสปันญอล', 'เอสปันญ่อล'], 'Racing Club de Lens': ['ล็องส์', 'ล๊องส์'], 'Rayo Vallecano de Madrid': ['ราโย บาเยกาโน'],
+  'Real Betis Balompié': ['เรอัล เบติส'], 'Real Madrid CF': ['เรอัล มาดริด'],
+  'Real Racing Club de Santander': ['ราซิง ซานตันเดร์', 'ราซิง ซานตานเดร์'], 'Real Sociedad de Fútbol': ['เรอัล โซเซียดาด'], 'Rennes FC': ['แรนส์'],
+  'SC Freiburg': ['ไฟรบวร์ก'], 'SC Paderborn 07': ['พาเดอร์บอร์น 07'], 'SK Slavia Praha': ['สลาเวีย ปราก'], 'SS Lazio': ['ลาซิโอ'],
+  'SSC Napoli': ['นาโปลี'], 'SV 07 Elversberg': ['เอลเวอร์สแบร์ก'], 'SV Werder Bremen': ['แวร์เดอร์ เบรเมน'], 'Sabah FK': ['ซาบาห์ เอฟเค'],
+  'Sevilla FC': ['เซบียา', 'เซบีย่า'], 'Sparta Praha': ['สปาร์ตา ปราก'], 'Sporting Clube de Portugal': ['สปอร์ติง'], 'Sturm Graz': ['สตวร์ม กราซ'],
+  'Sunderland': ['ซันเดอร์แลนด์'], 'Torino FC': ['โตริโน'], 'Torreense': ['ตอร์เรนเซ'], 'Tottenham Hotspur FC': ['สเปอร์ส', 'สเปอ์รส'],
+  'US Lecce': ['เลชเช'], 'US Sassuolo Calcio': ['ซาสซูโอโล'], 'Udinese Calcio': ['อูดิเนเซ'],
+  'Union Saint-Gilloise': ['อูนิยง แซงต์-ชิลลวส', 'อูนียง แซงต์-ชิลลวส'], 'Valencia CF': ['บาเลนเซีย'], 'Venezia FC': ['เวเนเซีย'],
+  'VfB Stuttgart': ['สตุดการ์ท', 'สตุตการ์ท', 'สตุ๊ตการ์ท'], 'Viking FK': ['ไวกิง เอฟเค'], 'Villarreal CF': ['บียาร์เรอัล'],
+  'ŠK Slovan Bratislava': ['สโลวาน บราติสลาวา'],
+};
+const TH_SPLIT = (cut) => (cut === 'extended' ? { minSec: 420 } : { when: (u) => u.durationSec < 420 });
+const THS = (handle, cut, format) => ({ handle, cut, format, lang: 'th', commentary: true, checked: false, aliases: TH_NAMES, ...TH_SPLIT(cut) });
+const TRUEV = (comp) => new RegExp(`^ไฮไลท์ฟุตบอล ?(${comp})( สเปน)? \\d\\d(\\d\\d)?\\/\\d\\d [^:]*: .+ พบ .+$`);
+const MONOMAX = (comp) => new RegExp(`^\\[Highlights\\] (${comp}) 20\\d\\d\\/\\d\\d : .+ vs .+ \\(\\d\\d-\\d\\d-\\d\\d\\)?`, 'i');
+for (const cut of ['extended', 'short']) {
+  SHARED.BL1[cut].push(THS('@AISPLAYOfficial', cut, /^\[ไฮไลต์\] .+ พบ .+ \| บุนเดสลีกา\s*$/));
+  SHARED.PD[cut].push(THS('@TrueVisionsOfficial', cut, TRUEV('ลาลีกา')));
+  SHARED.SA[cut].push(THS('@TrueVisionsOfficial', cut, TRUEV('กัลโซ เซเรีย อา')));
+  SHARED.CL[cut].push(THS('@TrueVisionsOfficial', cut, TRUEV('ยูฟ่า แชมเปี้ยนส์ ลีก|ยูฟา แชมเปี้ยนส์ ลีก')));
+  SHARED.EL[cut].push(THS('@TrueVisionsOfficial', cut, TRUEV('ยูฟา ยูโรปา ลีก|ยูฟ่า ยูโรปา ลีก')));
+  SHARED.PL[cut].push(THS('@MonomaxSports', cut, MONOMAX('Premier League')));
+  SHARED.UNL[cut].push(THS('@MonomaxSports', cut, MONOMAX('UEFA Nations League')));
+  SHARED.FL1[cut].push(THS('@MonomaxSports', cut, MONOMAX('(France )?Ligue 1')));
+}
+
 /** The registered countries of a competition (empty when it has none). */
 export const sourceCountries = (code) => Object.keys(SOURCES[code] ?? {});
 

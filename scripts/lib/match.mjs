@@ -18,6 +18,10 @@ const TRANSLIT = Object.fromEntries([
   // Armenian, for the federation's Nations League titles ("Ազգերի լիգա․ Հայաստան-Կիպրոս՝ 1-1" → "hayastan kipros").
   ...'ա a բ b գ g դ d ե e զ z է e ը y թ t ժ zh ի i լ l խ kh ծ ts կ k հ h ձ dz ղ gh ճ ch մ m յ y ն n շ sh ո o չ ch պ p ջ j ռ r ս s վ v տ t ր r ց ts ւ v փ p ք k օ o ֆ f և ev'
     .split(' ').reduce((acc, x, i, a) => (i % 2 ? acc : [...acc, [x, a[i + 1]]]), []),
+  // Thai, for AIS PLAY's, TrueVisions' and Monomax's titles ("[ไฮไลต์] บาเยิร์น มิวนิค พบ แวร์เดอร์ เบรเมน"): each letter on its
+  // own, tone and silencing marks dropped. Only consistency matters: TH_NAMES aliases go through the same mapping.
+  ...'ก k ข kh ฃ kh ค kh ฅ kh ฆ kh ง ng จ ch ฉ ch ช ch ซ s ฌ ch ญ y ฎ d ฏ t ฐ th ฑ th ฒ th ณ n ด d ต t ถ th ท th ธ th น n บ b ป p ผ ph ฝ f พ ph ฟ f ภ ph ม m ย y ร r ฤ rue ล l ฦ lue ว w ศ s ษ s ส s ห h ฬ l อ o ฮ h ฯ _ ะ a ั a า a ำ am ิ i ี i ึ ue ื ue ุ u ู u ฺ _ เ e แ ae โ o ใ ai ไ ai ๅ _ ๆ _ ็ _ ่ _ ้ _ ๊ _ ๋ _ ์ _ ํ _ ๎ _ ๐ 0 ๑ 1 ๒ 2 ๓ 3 ๔ 4 ๕ 5 ๖ 6 ๗ 7 ๘ 8 ๙ 9'
+    .split(' ').reduce((acc, x, i, a) => (i % 2 ? acc : [...acc, [x, a[i + 1] === '_' ? '' : a[i + 1]]]), []),
   ...'α a β v γ g δ d ε e ζ z η i θ th ι i κ k λ l μ m ν n ξ x ο o π p ρ r σ s ς s τ t υ y φ f χ ch ψ ps ω o'
     .split(' ').reduce((acc, x, i, a) => (i % 2 ? acc : [...acc, [x, a[i + 1]]]), []),
   // Arabic, consonants as written (short vowels and hamza seats are dropped by the NFD step below; ج and غ both
@@ -54,6 +58,7 @@ export function normalize(s) {
     .replace(/[\u0600-\u06ff]/g, (ch) => TRANSLIT[ch] ?? '')
     .replace(/[\u10d0-\u10ff]/g, (ch) => TRANSLIT[ch] ?? '')
     .replace(/[\u0561-\u0587]/g, (ch) => TRANSLIT[ch] ?? '')
+    .replace(/[\u0e01-\u0e59]/g, (ch) => TRANSLIT[ch] ?? '')
     .replace(/(?<=[a-z0-9])['’`]s\b/g, '') // possessive: "Liverpool's defense" names Liverpool
     .replace(/['’`]/g, '')
     .replace(/&/g, ' and ')
@@ -331,8 +336,8 @@ export function looksLikeMatchHighlight(title, { fixtures = false, channelId } =
   if (NOT_FIRST_TEAM_RE.test(t) || EXCLUDE_RE.test(t) || (!fixtures && CLASSIC_RE.test(t))) return false;
   // Interviews alone are left out; highlights with interviews after them are kept (and ranked last, see hasInterviews).
   if (INTERVIEW_RE.test(t) && !HIGHLIGHT_WITH_INTERVIEWS_RE.test(t)) return false;
-  // ハイライト, 하이라이트, მიმოხილვა: "highlight"/"review" in Japanese, Korean and Georgian (\b doesn't work around them, so they get their own test).
-  if (HIGHLIGHT_RE.test(t) || HIGHLIGHT_LOCAL_RE.test(t) || /ハイライト|하이라이트|მიმოხილვა/.test(title) || titledHighlight(title, channelId)) return true;
+  // ハイライト, 하이라이트, მიმოხილვა, ไฮไลต์/ไฮไลท์: "highlight"/"review" in Japanese, Korean, Georgian and Thai (\b doesn't work around them, so they get their own test).
+  if (HIGHLIGHT_RE.test(t) || HIGHLIGHT_LOCAL_RE.test(t) || /ハイライト|하이라이트|მიმოხილვა|ไฮไลต์|ไฮไลท์/.test(title) || titledHighlight(title, channelId)) return true;
   return !QUOTE_OPEN_RE.test(t) && (INLINE_SCORE_RE.test(t) || PAREN_SCORE_RE.test(t));
 }
 
