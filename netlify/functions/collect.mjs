@@ -9,7 +9,7 @@
 // keeps the time); that's kept only as whole days, to tell new visitors from returning ones.
 
 import { createHash, randomBytes } from 'node:crypto';
-import { ageDays, dayKey, device, isBot, parseHit } from '../lib/analytics.mjs';
+import { ageDays, dayKey, device, isBot, parseHit, withCountry } from '../lib/analytics.mjs';
 import { analyticsStore } from '../lib/store.mjs';
 
 const nothing = (status = 204) => new Response(null, { status });
@@ -31,10 +31,11 @@ export default async (req, context) => {
     const day = dayKey(now, process.env.STATS_TZ);
     const salt = await saltFor(store, day);
     const { hours, ...rest } = hit;
-    hit = rest;
+    const country = context.geo?.country?.code ?? null;
+    hit = withCountry(rest, country);
     const who = {
       id: createHash('sha256').update(`${salt}|${context.ip}|${ua}`).digest('base64url').slice(0, 12),
-      country: context.geo?.country?.code ?? null,
+      country,
       device: device(ua),
       age: hours === undefined ? undefined : ageDays(hours, now, process.env.STATS_TZ),
     };

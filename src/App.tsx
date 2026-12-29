@@ -9,7 +9,7 @@ import { usePersistentState } from './lib/storage';
 import { describeYtError } from './lib/youtube';
 import { compHead, compHeading, compPath, homeHead, isTeamsPath, legacyHash, resolvePath, roundHead, roundHeading, roundPath, TEAMS_PATH, teamsHead } from './lib/routes';
 import { applyHead } from './lib/head';
-import { track, trackView, trackWatch } from './lib/track';
+import { track, trackRefused, trackView, trackWatch } from './lib/track';
 import { addProgress, saveWatched, shareOf, type Progress, type WatchedMap } from './lib/watched';
 import type { WatchTag } from './components/Player';
 import { Logo } from './components/Logo';
@@ -669,7 +669,7 @@ export default function App({ onReady }: { onReady?: () => void } = {}) {
   // to the stats (trackWatch); and as it goes, to this browser's list of watched matches
   // (the cards' progress bar and "Watched"), saved at once so a reload can't lose it.
   const watchTag = current && picked && playing
-    ? { ...playing, match: String(current.match.id), len: String(cutSec(picked)), condensed: picked.condensed ? '1' : '' }
+    ? { ...playing, match: String(current.match.id), len: String(cutSec(picked)), condensed: picked.condensed ? '1' : '', ch: video?.channelId ?? '' }
     : null;
   const watchedRef = useRef(watched);
   watchedRef.current = watched;
@@ -697,6 +697,7 @@ export default function App({ onReady }: { onReady?: () => void } = {}) {
       // 101/150 also show up when a video is blocked in the viewer's country: after a
       // couple of those, suggest checking the country setting (VPNs, travel).
       if (code === 101 || code === 150) {
+        trackRefused(video.videoId, video.channelId, code);
         setEmbedErrors((n) => n + 1);
         const key = region ?? '??';
         const since = Date.now() - EMBED_FAIL_DAYS * 864e5;

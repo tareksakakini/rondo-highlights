@@ -19,9 +19,23 @@
 //                             `watch` events (one per highlight played) carry
 //                             min: "<cut>:<whole minutes played>:<1 if it ended, else 0>",
 //                             which summarize() turns into the watch-length histogram
+//                             `refused` events and watches of channels that can refuse carry
+//                             k: "<country>:<channel id>" (withCountry)
 
 /** Events the site sends (src/lib/track.ts); anything else is dropped. */
-export const EVENTS = ['play', 'video', 'finish', 'queue', 'setting', 'watch'];
+export const EVENTS = ['play', 'video', 'finish', 'queue', 'setting', 'watch', 'refused'];
+
+/**
+ * Embed reports: a `refused` event (a video refused to play, player error 101/150) and a `watch`
+ * of a channel that can refuse carry the channel id as `ch`. The collector swaps it for
+ * k: "<country>:<channel id>", the country from the visitor's network (not the site's own guess,
+ * which goes by time zone), so the stats can say per country which channels refuse and which play.
+ */
+export function withCountry(hit, country) {
+  if (hit.type !== 'event' || !hit.props.ch) return hit;
+  const { ch, ...props } = hit.props;
+  return /^[\w-]{10,30}$/.test(ch) ? { ...hit, props: { ...props, k: `${/^[A-Z]{2}$/.test(country ?? '') ? country : '??'}:${ch}` } } : { ...hit, props };
+}
 
 /** Watch lengths in whole minutes; WATCH_MAX and over share the last bin (src/lib/track.ts). */
 export const WATCH_MAX = 20;
@@ -276,7 +290,8 @@ export function summarize(records) {
     watch: { max: WATCH_MAX, bins: watchBins(events.watch?.by.min) },
     events: Object.fromEntries(Object.entries(events).map(([name, ev]) => [name, {
       n: ev.n,
-      by: Object.fromEntries(Object.entries(ev.by).map(([prop, vals]) => [prop, top(vals, 30)])),
+      // Embed reports (`k`, see withCountry) are kept whole: the eval reads every country and channel.
+      by: Object.fromEntries(Object.entries(ev.by).map(([prop, vals]) => [prop, top(vals, prop === 'k' ? MAX_KEYS : 30)])),
     }])),
   };
 }

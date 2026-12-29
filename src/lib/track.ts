@@ -8,7 +8,22 @@
 // it arrived by (rondo:camp) and every landing view sends it, so the stats page can tell
 // whether visitors from a campaign come back. The tags are then taken out of the address.
 
-export type TrackEvent = 'play' | 'video' | 'finish' | 'queue' | 'setting' | 'watch';
+export type TrackEvent = 'play' | 'video' | 'finish' | 'queue' | 'setting' | 'watch' | 'refused';
+
+/**
+ * Channels that refuse to play in other sites in some countries (scripts/config.mjs EMBED_BLOCKED, plus
+ * Atalanta): a watch of one of their videos also reports the channel, so the stats show where it plays,
+ * next to where it refused (trackRefused). The collector adds the visitor's network country.
+ */
+export const REFUSAL_PRONE: Record<string, string> = {
+  'UCTv-XvfzLX3i4IGWAm4sbmA': 'LALIGA',
+  UCQsH5XtIc9hONE1BQjucM0g: 'Ligue 1',
+  UCBJeMCIeLQos7wacox4hmLQ: 'Serie A',
+  UC6UL29enLNe4mqwTfAyeNuw: 'Bundesliga',
+  'UC7am34-1rGU_ky1vWYnoOJQ': 'German Football',
+  'UC0R-isVeRhMDe3vFTWP5Spg': 'Atalanta',
+  UCpcTrCXblq78GZrTUTLWeBw: 'FIFA',
+};
 
 /** Watches of this many minutes or more share the last bin (netlify/lib/analytics.mjs WATCH_MAX). */
 export const WATCH_MAX = 20;
@@ -105,8 +120,21 @@ export function track(name: TrackEvent, props: Record<string, string | undefined
  * `min: "<cut>:<minutes>:<1 if it played to the end, else 0>"`, so the stats page can
  * draw minutes by cut and by finished or not.
  */
-export function trackWatch(seconds: number, ended: boolean, tag: { comp?: string; cut?: string }) {
+export function trackWatch(seconds: number, ended: boolean, tag: { comp?: string; cut?: string; ch?: string }) {
   if (!tag.cut) return;
   const minutes = Math.min(WATCH_MAX, Math.floor(seconds / 60));
-  track('watch', { comp: tag.comp, cut: tag.cut, min: `${tag.cut}:${minutes}:${ended ? 1 : 0}` });
+  const ch = tag.ch && REFUSAL_PRONE[tag.ch] ? tag.ch : undefined;
+  track('watch', { comp: tag.comp, cut: tag.cut, min: `${tag.cut}:${minutes}:${ended ? 1 : 0}`, ch });
+}
+
+const reported = new Set<string>();
+/**
+ * A video that refused to play here (player error 101/150): its channel, once per video a page
+ * load. Visitors' reports say, country by country, which channels really refuse in other sites,
+ * which no test over a VPN can (some channels refuse every VPN).
+ */
+export function trackRefused(videoId: string, channelId: string | undefined, code: number) {
+  if (!channelId || reported.has(videoId)) return;
+  reported.add(videoId);
+  track('refused', { ch: channelId, code: String(code) });
 }

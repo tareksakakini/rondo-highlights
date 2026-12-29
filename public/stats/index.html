@@ -346,6 +346,22 @@
       </div>`;
   }
 
+  // Embed reports (netlify/lib/analytics.mjs withCountry): per "<country>:<channel id>", how often a video
+  // refused to play there and how often one of a refusal-prone channel's videos was watched there.
+  const CHANNELS = { 'UCTv-XvfzLX3i4IGWAm4sbmA': 'LALIGA', UCQsH5XtIc9hONE1BQjucM0g: 'Ligue 1', UCBJeMCIeLQos7wacox4hmLQ: 'Serie A', UC6UL29enLNe4mqwTfAyeNuw: 'Bundesliga', 'UC7am34-1rGU_ky1vWYnoOJQ': 'German Football', 'UC0R-isVeRhMDe3vFTWP5Spg': 'Atalanta', UCpcTrCXblq78GZrTUTLWeBw: 'FIFA' };
+  function embedCard(ev) {
+    const refused = new Map(ev.refused?.by.k ?? []);
+    const played = new Map(ev.watch?.by.k ?? []);
+    const keys = [...new Set([...refused.keys(), ...played.keys()])]
+      .sort((a, b) => (refused.get(b) ?? 0) - (refused.get(a) ?? 0) || (played.get(b) ?? 0) - (played.get(a) ?? 0) || a.localeCompare(b));
+    const name = (k) => { const [cc, ch] = k.split(':'); return `${cc === '??' ? 'Unknown' : country(cc)} · ${CHANNELS[ch] ?? ch}`; };
+    const body = keys.length
+      ? `<table><tr><th></th><th class="n">Refused</th><th class="n">Played</th></tr>${keys.slice(0, 60).map((k) => `
+        <tr><td class="k"><span>${esc(name(k))}</span></td><td class="n">${num(refused.get(k) ?? 0)}</td><td class="n">${num(played.get(k) ?? 0)}</td></tr>`).join('')}</table>`
+      : '<div class="empty">Nothing yet</div>';
+    return `<div class="card"><h2>Embeds by country</h2>${body}<p class="muted small">Refused: videos that wouldn't play in our player (YouTube error 101/150), any channel. Played: watches of the league channels and others that refuse somewhere. Country from the visitor's network.</p></div>`;
+  }
+
   function eventBlock(ev, props) {
     if (!ev) return '<div class="empty">Nothing yet</div>';
     return props.filter(([p]) => ev.by[p]?.length).map(([p, title]) => `
@@ -391,6 +407,7 @@
         <div class="card"><h2>Pages viewed</h2>${table(s.pages)}</div>
         <div class="card"><h2>Countries</h2>${table(s.countries, country)}</div>
         <div class="card"><h2>Highlights started</h2>${eventBlock(ev.video, [['comp', 'By competition'], ['cut', 'By cut']])}</div>
+        ${embedCard(ev)}
         <div class="card"><h2>Play buttons pressed</h2>${eventBlock(ev.play, [['from', 'From'], ['comp', 'By competition']])}</div>
         <div class="card"><h2>Added to the queue</h2>${eventBlock(ev.queue, [['from', 'From'], ['comp', 'By competition']])}</div>
         <div class="card"><h2>Devices and settings</h2>${table(s.devices, (d) => d[0].toUpperCase() + d.slice(1))}

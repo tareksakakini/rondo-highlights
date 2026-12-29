@@ -213,3 +213,29 @@ test('summarize follows each campaign\'s visitors, new and returning', () => {
     { tag: 'youtube/test-1/hook-b', landings: 1, visitors: 1, fresh: 1, back: 0, watchers: 0, videos: 0 },
   ]);
 });
+
+test('embed reports carry the visitor\'s network country with the channel', async () => {
+  const { withCountry } = await import('../netlify/lib/analytics.mjs');
+  const refused = parseHit({ t: 'event', n: 'refused', p: '/', d: { ch: 'UC6UL29enLNe4mqwTfAyeNuw', code: '150' } });
+  assert.deepEqual(withCountry(refused, 'TH').props, { code: '150', k: 'TH:UC6UL29enLNe4mqwTfAyeNuw' });
+  assert.equal(withCountry(refused, null).props.k, '??:UC6UL29enLNe4mqwTfAyeNuw');
+  const watch = parseHit({ t: 'event', n: 'watch', p: '/', d: { comp: 'BL1', cut: 'short', min: 'short:3:1', ch: 'UC6UL29enLNe4mqwTfAyeNuw' } });
+  assert.deepEqual(withCountry(watch, 'DE').props, { comp: 'BL1', cut: 'short', min: 'short:3:1', k: 'DE:UC6UL29enLNe4mqwTfAyeNuw' });
+  // Events without a channel are left as they are.
+  const play = parseHit({ t: 'event', n: 'play', p: '/', d: { from: 'all' } });
+  assert.equal(withCountry(play, 'DE'), play);
+  // Every country and channel survives the summary (other lists keep their top 30).
+  const day = emptyDay();
+  for (let i = 0; i < 40; i++) addHit(day, withCountry(refused, ['DE', 'TH', 'GR', 'ET', 'NO'][i % 5]), who(`r${i}`));
+  const s = summarize([['2026-12-29', day]]);
+  assert.equal(s.events.refused.n, 40);
+  assert.deepEqual(new Set(s.events.refused.by.k.map(([k]) => k.split(':')[0])), new Set(['DE', 'TH', 'GR', 'ET', 'NO']));
+});
+
+test('eval:visitors suggests blocks and lifts from visitors\' reports', async () => {
+  const { embedReports } = await import('../eval/visitor-embeds.mjs');
+  const s = { events: { refused: { by: { k: [['TH:UCx', 3], ['DE:UCy', 1]] } }, watch: { by: { k: [['AT:UCy', 4], ['TH:UCz', 2]] } } } };
+  const rows = embedReports(s, { UCy: ['AT', 'DE'] }, 2);
+  const by = Object.fromEntries(rows.map((r) => [`${r.cc}:${r.ch}`, r.suggest]));
+  assert.deepEqual(by, { 'TH:UCx': 'block', 'DE:UCy': '', 'AT:UCy': 'lift', 'TH:UCz': '' });
+});
