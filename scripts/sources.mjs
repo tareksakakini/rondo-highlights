@@ -36,7 +36,7 @@ const club = (handle, team, short, extended, extra = {}) => [
 // Premier League club channels, checked 2026-11-24: every one has English commentary
 // (Spurs by audio, its captions are off). Formats from their 2026/27 uploads.
 const PL_CLUBS = [
-  ...club('@arsenal', 'Arsenal FC', /(^|\| )HIGHLIGHTS \|/, /EXTENDED HIGHLIGHTS/i),
+  ...club('@arsenal', 'Arsenal FC', /(^|\| )HIGHLIGHTS \||(^|\sl )Highlights l /i, /EXTENDED HIGHLIGHTS/i), // "Havertz on the scoresheet l Highlights l Crystal Palace vs Arsenal (1-1) l Premier League" (Dec 2026)
   ...club('@avfcofficial', 'Aston Villa FC', /\| Premier League Hi\w*ts\s*$|\| HIGHLIGHTS\s*$/i, /\| (Premier League Extended|Extended Premier League) Highlights\s*$/i),
   // Titled "<storyline> | AFC Bournemouth 2-0 Leeds United", no "highlights".
   ...club('@afcbournemouth', 'AFC Bournemouth', /^[^|]+\| [^|]*\d+-\d+[^|]*$/, /extended highlights/i),
@@ -45,7 +45,7 @@ const PL_CLUBS = [
   ...club('@OfficialBHAFC', 'Brighton & Hove Albion FC', /^HIGHLIGHTS \|/, /^EXTENDED HIGHLIGHTS \|/i),
   ...club('@chelseafc', 'Chelsea FC', /\| HIGHLIGHTS \| Premier League/, /\| HIGHLIGHTS - Extended \|/i),
   ...club('@CoventryCityFC', 'Coventry City FC', /(?<!Extended )Premier League Highlights\s*$/i, /Extended Premier League Highlights\s*$/i),
-  ...club('@OfficialCPFC', 'Crystal Palace FC', /\| Premier League Highlights\s*$|^Match Highlights \|/i, /^EXTENDED HIGHLIGHTS \|/i),
+  ...club('@OfficialCPFC', 'Crystal Palace FC', /\| Premier League Highlights\s*$|^Match Highlights \|/i, /^EXTENDED HIGHLIGHTS \||\| Extended Highlights\s*$/i), // "ARSENAL DENIED BY DISASI | Crystal Palace 1-1 Arsenal | Extended Highlights" (Dec 2026)
   ...club('@Everton', 'Everton FC', /\| Premier League highlights\s*$/i, /\| EXTENDED Premier League highlights\s*$/i),
   ...club('@FulhamFC', 'Fulham FC', /\| Premier League (Highlights|\d{4}\/\d{2})\s*$/i, /\| Extended Highlights\s*$/i),
   // Some titles carry no "highlights": "Defeat At Craven Cottage | Fulham 1-0 Hull City".
@@ -1166,6 +1166,11 @@ const SQ_NAMES = {
 };
 const KLAN_UNL = (cut) => ({ handle: '@KlanKosovaOfficial', cut, format: /^Highlights\s*[,:]\s*[^|]+ ?- ?[^|]+$/i, lang: 'sq', commentary: true, aliases: SQ_NAMES, ...(cut === 'extended' ? { minSec: 420 } : { when: (u) => u.durationSec < 420 }) });
 SHARED.UNL.extended.push(KLAN_UNL('extended')); SHARED.UNL.short.push(KLAN_UNL('short'));
+// Armenia's federation (FFA TV Official, @FFArmOfficial; 2b retry 2026-12-29): 2-min Armenian-titled cuts of Armenia's home games
+// (see TITLED_CHANNELS in match.mjs for the formats), playable everywhere. Country names in Armenian through normalize's
+// transliteration ("Հայաստան" → "hayastan").
+SHARED.UNL.short.push({ ...UNL_FED('@FFArmOfficial', 'Armenia', /^(?:Ազգերի լիգա[․.:]\s*)?[^․.:«»]+?\s?-\s?[^․.:«»]+?(?: հանդիպման(?: գոլերի)? տեսությունը|՝\s*\d{1,2}\s*-\s*\d{1,2})\s*$/),
+  aliases: { Armenia: ['hayastan'], Montenegro: ['chernogoria'], Cyprus: ['kipros'], Latvia: ['latvia'] } });
 SHARED.UNL.short.push({ ...UNL_FED('@LFFTV', 'Latvia', /^Kopsavilkums \| [^|]+ - [^|]+ \| \d/i), aliases: { Latvia: ['latvija'], Cyprus: ['kipra'], Armenia: ['armenija'], Montenegro: ['melnkalne'] } });
 
 // Turkey, found 2026-12-28 from Turkey (YouTube search, then one batched read), all TR-only, Turkish commentary (asr:tr 9/9, 2026-12-28):

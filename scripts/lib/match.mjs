@@ -134,6 +134,9 @@ const NAME_ALIASES = {
   'as monaco fc': ['monaco', 'as monaco'],
   'stade rennais fc 1901': ['rennes', 'stade rennais'],
   'olympique lyonnais': ['lyon', 'olympique lyonnais'],
+  // Shakhtar's own Ukrainian titles, through the Cyrillic transliteration: "Слован – Шахтар – 0:3. … Голи та огляд матчу".
+  'fk shakhtar donetsk': ['shakhtar'],
+  'sk slovan bratislava': ['slovan'],
   'rc strasbourg alsace': ['strasbourg', 'rc strasbourg'],
   'olympique de marseille': ['marseille'],
   // Toulouse's own channel: "Le résumé vidéo de RC Lens - TéFéCé (1-1)".
@@ -321,6 +324,10 @@ const TITLED_CHANNELS = new Map([
   // a 7-12 min cut of every Bundesliga match, Germany only. Its 2. Bundesliga, Frauen-Bundesliga
   // and Nations League cuts are titled the same way with another competition name.
   ['UClCIWcZNvq15p0Y-E4ToGOw', /^[^|]+\s[–-]\s[^|]+\|\s*Bundesliga, \d{1,2}\. Spieltag\b/i],
+  // Armenia's federation (FFA TV Official): its men's Nations League cuts are titled in Armenian with no highlight word,
+  // "Ազգերի լիգա․ Հայաստան-Կիպրոս՝ 1-1", "Ազգերի լիգա․ Հայաստան-Չեռնոգորիա հանդիպման տեսությունը" ("review of the match"),
+  // "Հայաստան-Լատվիա հանդիպման գոլերի տեսությունը" ("review of the goals"). Women's (Կանանց) and youth (Մ-21) cuts are left out.
+  ['UCtY08I_ERIXE_3mCImIGh8Q', /^(?!.*(?:Կանանց|կանանց|Մ-\d\d))(?:Ազգերի լիգա[․.:]\s*)?[^․.:«»]+?\s?-\s?[^․.:«»]+?(?: հանդիպման(?: գոլերի)? տեսությունը|՝\s*\d{1,2}\s*-\s*\d{1,2})\s*$/],
 ]);
 /** True for a title in its channel's fixed highlights format (see TITLED_CHANNELS). */
 const titledHighlight = (title, channelId) => TITLED_CHANNELS.get(channelId)?.test(title) ?? false;
