@@ -1,9 +1,9 @@
 {
- "generatedAt": "2026-12-30T21:42:12.832Z",
+ "generatedAt": "2026-12-30T21:52:05.152Z",
  "source": "live",
- "rev": "9aed51ea214eec02a392ab93156f82f2a78c7db3",
+ "rev": "f3b340bbaecee36dc7a5b08bad555ffd1b274784",
  "crestsRev": "c040bde384722a6c39f8a0650175562714a34417",
- "publishedAt": "2026-12-30T21:43:42.706Z",
+ "publishedAt": "2026-12-30T21:53:33.733Z",
  "competitions": [
   {
    "code": "PL",
@@ -140,7 +140,7 @@
      "label": "Matchweek 18",
      "firstDate": "2026-12-29T19:30:00Z",
      "matches": 10,
-     "withHighlights": 7
+     "withHighlights": 8
     },
     {
      "key": "md-19",
