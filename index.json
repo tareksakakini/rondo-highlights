@@ -1,9 +1,9 @@
 {
- "generatedAt": "2027-01-02T13:32:20.618Z",
+ "generatedAt": "2027-01-02T14:32:36.509Z",
  "source": "live",
- "rev": "25b23ea81f7b7e43f22cf878398e7d13a5e5a353",
+ "rev": "1c68bf92f55b643e3e09971cc65ee870010f4431",
  "crestsRev": "c040bde384722a6c39f8a0650175562714a34417",
- "publishedAt": "2027-01-02T14:23:52.441Z",
+ "publishedAt": "2027-01-02T14:34:06.524Z",
  "competitions": [
   {
    "code": "PL",
@@ -147,7 +147,7 @@
      "label": "Matchweek 19",
      "firstDate": "2027-01-01T20:00:00Z",
      "matches": 10,
-     "withHighlights": 1
+     "withHighlights": 2
     },
     {
      "key": "md-20",
